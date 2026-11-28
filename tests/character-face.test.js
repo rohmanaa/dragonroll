@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes pemisahan Wajah (bentuk wajah) dari Mata. Jalankan: node tests/character-face.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const R = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');

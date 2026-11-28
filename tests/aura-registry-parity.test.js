@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes Registry Aura Stage 7: manifest, ItemCatalog, aset bersama, halaman konsumen, dan PlayerData. */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');

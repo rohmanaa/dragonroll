@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Efek (Aura) sebagai view SPA: modul 'efek', renderer pratinjau 3D milik UT.SharedGL (acquire saat mount, release saat unmount). */
 const assert = require('assert');
 const fs = require('fs');

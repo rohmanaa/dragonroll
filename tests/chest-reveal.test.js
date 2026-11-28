@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes pembukaan chest sinematik (core/chest-reveal.js): jadwal murni, urutan hadiah, skala drama per jenis, mode kurangi-gerakan, dan kabel halaman/aset.
    Jalankan: node tests/chest-reveal.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');

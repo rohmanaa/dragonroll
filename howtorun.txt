@@ -1,1 +1,10 @@
-npx http-server -p 30002
+npm install
+npm run dev
+
+Buka http://localhost:30002
+
+Catatan migrasi Vite (branch vite-migrasi, sejak Fase 2):
+- `npx http-server -p 30002` TIDAK lagi cukup: assets/images|audio|fonts|icons, data/, sw.js,
+  manifest.webmanifest sudah dipindah ke public/ dan hanya dilayani benar oleh `npm run dev`.
+- Electron (main.js memakai loadFile index.html) dan deploy Vercel statis belum bisa memuat
+  aset itu sampai Fase 6 dan 7 (build ke dist/). Uji di browser lewat `npm run dev`.

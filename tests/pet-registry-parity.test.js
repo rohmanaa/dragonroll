@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes paritas Pet (Stage 4): manifest data/inventory/pet/items/* <-> ItemCatalog (baseline & runtime) <-> seed server <-> file di disk.
    Jalankan: node tests/pet-registry-parity.test.js
    Lapisan aset dilaporkan TERPISAH: A. manifest valid  B. FORMAT path  C. file ada + header WebP  D. pemuatan di browser = TIDAK diuji di sini (NOT TESTED). */

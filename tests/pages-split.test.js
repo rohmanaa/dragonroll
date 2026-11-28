@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Halaman root (selain gameplay.html) tidak boleh menyimpan CSS/JS besar inline: pecah ke assets/css/pages & assets/js/pages
    (python3 tools/extract-inline.py). Inline kecil (<300 karakter, mis. bootstrap UT.App.init) dan importmap boleh. */
 const assert = require("assert"), fs = require("fs"), path = require("path");

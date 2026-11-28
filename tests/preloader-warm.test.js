@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Pembukaan berikutnya tidak memindai/mengunduh ulang ratusan file yang sudah ada di cache perangkat. */
 const assert = require('assert');
 const fs = require('fs');

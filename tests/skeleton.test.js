@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Sistem "item memuat" ala COC: kerangka UI langsung tampil, gambar item yang belum tiba = placeholder kilap lalu fade-in. */
 const assert = require('assert');
 const fs = require('fs');

@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes paritas Frame: manifest data/inventory/frame/* <-> ItemCatalog (runtime) <-> frame-fx.js <-> seed server (migrasi SQL) <-> file di disk.
    Jalankan: node tests/frame-registry-parity.test.js
    Empat lapis dilaporkan TERPISAH (lulus satu lapis != lulus lapis lain):

@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes UT.AuraView (assets/js/renderers/aura-view.js): kunci aura dari katalog/PlayerData/data server, dan siklus pasang-ganti-lepas pada karakter blocky. */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const PG = require("./_page");

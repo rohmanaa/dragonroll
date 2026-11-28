@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Lobi harus menampilkan tampilan/outfit AKTIF akun dari server tanpa membuka halaman Karakter dulu. Jalankan: node tests/lobby-appearance.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const PG = require("./_page");

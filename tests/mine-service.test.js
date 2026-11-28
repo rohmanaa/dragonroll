@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes klien tambang (tanpa jaringan): pembungkus RPC, penolakan lokal, tidak dobel, cermin saldo, kegagalan tidak melempar. */
 const assert = require('assert');
 const { create } = require('../data/mining/js/mine-service.js');

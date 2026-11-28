@@ -40,6 +40,8 @@ def index_files():
         if stage != "0":
             continue
         path = os.fsdecode(raw_path).replace(os.sep, "/")
+        if path.startswith("public/"):
+            path = path[len("public/"):]  # public/ dilayani di akar situs: kunci manifest = URL
         parts = path.split("/")
         if not any(path.startswith(directory + "/") for directory in INC_DIRS):
             continue
@@ -74,7 +76,7 @@ def main():
     files = index_files()
     sizes = blob_sizes(object_id for _, object_id in files)
     manifest = {path: sizes[object_id] for path, object_id in files}
-    output_path = ROOT / "assets" / "preload-manifest.json"
+    output_path = ROOT / "public" / "assets" / "preload-manifest.json"
     output_path.write_text(
         json.dumps(dict(sorted(manifest.items())), separators=(",", ":")),
         encoding="utf-8",
@@ -85,7 +87,7 @@ def main():
         for path, object_id in files
         if Path(path).suffix.lower() in MEDIA_EXT
     }
-    (ROOT / "assets" / "media-hash.json").write_text(
+    (ROOT / "public" / "assets" / "media-hash.json").write_text(
         json.dumps(dict(sorted(media.items())), separators=(",", ":")),
         encoding="utf-8",
         newline="",

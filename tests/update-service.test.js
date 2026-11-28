@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Modal "Unduh Data" di Lobby: pembaruan hanya diunduh setelah pemain menekan Unduh; Mulai ulang = SKIP_WAITING lalu reload. */
 const assert = require('assert');
 const fs = require('fs');

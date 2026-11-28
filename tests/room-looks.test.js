@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes statis room.html: avatar pemain online lain = wajah karakter dari server (room_appearance_get), bukan huruf awal. */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const PG = require("./_page");

@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes paritas Dice (Stage 5): manifest data/inventory/dice/* <-> ItemCatalog (baseline & runtime) <-> DiceKit <-> seed server <-> halaman.
    Jalankan: node tests/dice-registry-parity.test.js
    Lapisan aset dilaporkan TERPISAH: A. manifest valid  B. FORMAT path  C. file ada  D. pemuatan di browser = TIDAK diuji di sini (NOT TESTED). */
@@ -134,10 +135,10 @@ t('Gameplay implementation tetap utuh dan file SFX hanya berpindah path', () => 
   const python = process.platform === 'win32' ? 'python' : 'python3';
   const gameplay = cp.execFileSync(python, ['tools/rename-stage1.py', '--verify-only'], { cwd: ROOT }).toString();
   assert.ok(/Pembekuan gameplay sudah dicabut/.test(gameplay), gameplay);
-  const changes = cp.execFileSync('git', ['diff', '--name-status', '--find-renames=100%', 'HEAD', '--', 'assets'], { cwd: ROOT }).toString();
+  const changes = cp.execFileSync('git', ['diff', '--name-status', '--find-renames=100%', 'HEAD', '--', 'assets', 'public/assets'], { cwd: ROOT }).toString();
   const identicalMoves = new Set(changes.split(/\r?\n/).filter(line => line.startsWith('R100\t')).map(line => line.split('\t')[2]));
-  const audio = cp.execFileSync('git', ['ls-files', 'assets/audio/sfx'], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(file => /\.(?:mp3|ogg)$/i.test(file));
-  const changedAudio = new Set(cp.execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'assets/audio/sfx'], { cwd: ROOT }).toString().split(/\r?\n/).filter(Boolean));
+  const audio = cp.execFileSync('git', ['ls-files', 'public/assets/audio/sfx'], { cwd: ROOT }).toString().trim().split(/\r?\n/).filter(file => /\.(?:mp3|ogg)$/i.test(file));
+  const changedAudio = new Set(cp.execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'public/assets/audio/sfx'], { cwd: ROOT }).toString().split(/\r?\n/).filter(Boolean));
   assert.ok(audio.length > 0 && audio.every(file => identicalMoves.has(file) || !changedAudio.has(file)), 'SFX biner tetap utuh: tidak berubah atau dipindah tanpa mengubah isi');
 });
 

@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes integrasi Stage 3: ItemRegistry (14 manifest Frame) -> ItemCatalog -> konsumen existing.
    Jalankan: node tests/frame-catalog-integration.test.js
    Pembanding = tests/fixtures/item-catalog-baseline.json (snapshot runtime ItemCatalog SEBELUM integrasi; 147 item asli + 20 item set PVP).

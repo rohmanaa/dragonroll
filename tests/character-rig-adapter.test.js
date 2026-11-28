@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes fondasi rig CharacterData/BlockyCharacter tanpa mengubah pilihan renderer halaman. */
 const assert = require('assert');
 const fs = require('fs');

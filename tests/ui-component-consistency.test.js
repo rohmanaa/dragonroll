@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* tests/ui-component-consistency.test.js
    Memastikan konsistensi interaction states (focus-visible, hover restrictions, active, disabled)
    pada komponen UI bersama (Button, Tabs, Modal, Cards) selaras dengan Tahap 5. */

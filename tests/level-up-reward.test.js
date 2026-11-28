@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes hadiah naik level (sisi klien): WalletService.claimLevelRewards + hook modal di gameplay/js/main.js.
    Nominal dihitung SERVER (supabase/migrations/202611300001_level_up_rewards.sql, diuji supabase/tests/level_up_rewards_test.sql);
    tes ini memastikan klien tidak menghitung nominal sendiri, mencerminkan saldo dari balasan server, dan ikon hadiah ada.

@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Dadu sebagai view SPA: modul 'dadu'; DiceKit memakai renderer bersama (sharedGL:'inv-dadu') hanya untuk tab ini — gameplay tetap mandiri. */
 const assert = require('assert');
 const fs = require('fs');

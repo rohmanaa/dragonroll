@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Update SW harus inkremental: media di cache permanen + media-hash.json selalu sinkron dengan isi repo. */
 const assert = require('assert');
 const fs = require('fs');
@@ -20,7 +21,7 @@ t('assets/media-hash.json sinkron dengan id blob git (jalankan tools/gen-preload
   const want = {};
   execFileSync('git', ['ls-files', '--stage', '-z'], { cwd: root, maxBuffer: 1 << 28 }).toString('utf8').split('\0').forEach(rec => {
     if (!rec) return;
-    const [meta, p] = rec.split('\t'); const [, id, stage] = meta.split(' ');
+    const [meta, raw] = rec.split('\t'); const [, id, stage] = meta.split(' '); const p = raw.replace(/^public\//, '');
     if (stage !== '0' || !INC.some(d => p.startsWith(d + '/')) || p.split('/').some(x => SKIP.includes(x)) || !MEDIA.test(p)) return;
     want[p] = id.slice(0, 12);
   });
