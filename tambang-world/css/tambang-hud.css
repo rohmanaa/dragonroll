@@ -25,7 +25,7 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #tambang-title{position:absolute;left:140px;top:28px;font-size:72px;line-height:1;font-weight:400;-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(10,6,24,.5);z-index:5}
 #tambang-sum{position:absolute;left:142px;top:116px;font:800 32px var(--tambang-font-body);color:#ebe6ff;z-index:5;text-shadow:0 2px 0 rgba(10,6,24,.9),0 0 8px rgba(10,6,24,.9);white-space:nowrap}
 #tambang-sum b{color:#6be04a;font:400 40px var(--tambang-font-title)}
-/* Emerald & Coin = komponen bersama .ut-rbar (assets/components/resource-bar), seperti Lobby; posisi milik halaman */
+/* Emerald & Coin = komponen bersama .ut-rbar (src/components/resource-bar), seperti Lobby; posisi milik halaman */
 #tambang-cur-em,#tambang-cur-co{position:absolute;top:26px;width:290px;height:56px;--rb-fs:28px;z-index:5}
 #tambang-cur-em{left:1100px}#tambang-cur-co{left:1420px}
 #tambang-cur-em.bump,#tambang-cur-co.bump{animation:tambang-bump .4s}

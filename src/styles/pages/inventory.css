@@ -1,0 +1,95 @@
+/* inventory.css — halaman Inventory: tab atas (Frame, Dadu, Efek, Power-up, Pet) + isi tab dimuat di iframe. */
+html,body{background:linear-gradient(rgba(30,30,30,.65),rgba(30,30,30,.65)) fixed,#1e1e1e!important;overflow:hidden}
+/* panel penuh layar (bingkai-dialog, 9-slice) di bawah isi tab, seperti Toko/Pet/Profil */
+#pframe{position:fixed;inset:-8px;z-index:0;pointer-events:none;box-sizing:border-box;border:3px solid #000;border-radius:18px;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16)}
+#pframe::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3!important}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;background:none!important;overflow:visible!important;pointer-events:none;z-index:3}
+#views{position:fixed;inset:0;z-index:1;background:none}
+/* saat modal di dalam tab terbuka (pesan ut-inv-modal) iframe naik di atas judul/tab supaya ikut digelapkan */
+#views.top{z-index:10}
+#view-loading{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font:400 28px/1 var(--font-title);text-shadow:0 2px 0 rgba(10,6,24,.6)}
+#view-loading[hidden]{display:none}
+#view-loading span{width:36px;height:36px;border:4px solid rgba(255,255,255,.25);border-top-color:#ffd45a;border-radius:50%;animation:inv-spin .8s linear infinite}
+@keyframes inv-spin{to{transform:rotate(360deg)}}
+.view{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;background:transparent;display:none;opacity:0;transition:opacity .18s}
+.view.on{display:block}
+.view.warm{display:block;pointer-events:none}
+.view.warm.on{pointer-events:auto}
+.view.on.ready{opacity:1}
+#stage #back,#stage #title,#tabs,#cur-em,#cur-co{pointer-events:auto}
+#stage{pointer-events:none}
+#back{position:absolute;left:auto;right:100px;top:46px;width:80px;height:80px;z-index:7;padding:0}
+/* tab: baris penuh di tengah atas, antara judul dan tombol Tutup (tata letak Toko) */
+#tabs{position:absolute;left:100px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
+#fade.on{opacity:1;pointer-events:all}
+@media (prefers-reduced-motion:reduce){.view{transition:none}#view-loading span{animation:none}}
+/* tab native (Ore, Log): kosong dulu sampai Tambang & Farm masuk. Ukuran memakai --invs (skala kanvas 1920x1080 yang diset inventory.js) */
+.view.native{background:none}
+.view.native.on{display:grid;place-items:center}
+.native .empty{display:flex;flex-direction:column;align-items:center;gap:calc(14px*var(--invs,1));text-align:center;color:#fff;margin-top:calc(60px*var(--invs,1))}
+.native .empty img{height:calc(150px*var(--invs,1));width:auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));opacity:.55}
+.native .empty strong{font:400 calc(44px*var(--invs,1))/1 var(--font-title,'Lilita One',sans-serif);text-shadow:0 3px 0 rgba(10,6,24,.6)}
+.native .empty p{margin:0;max-width:calc(560px*var(--invs,1));font:700 calc(26px*var(--invs,1))/1.3 'Nunito','Segoe UI',sans-serif;color:#d9d3f3}
+.native .empty button{position:relative;display:grid;place-items:center;width:calc(320px*var(--invs,1));height:calc(96px*var(--invs,1));margin-top:calc(8px*var(--invs,1));padding:0}
+.native .empty button span{position:relative;font:400 calc(30px*var(--invs,1))/1 var(--font-title,'Lilita One',sans-serif)}
+
+/* tab Chest (native): pola UI tab Power-up (grid slot abu saja + tombol aksi tunggal, tanpa panel pratinjau kiri). Kanvas 1920x1080, ukuran lewat zoom:--invs */
+.view.native[data-k="chest"].on{display:grid;place-items:start center}
+#chestBox,#oreBox{margin-top:calc(170px*var(--invs,1))}
+#cbox{position:relative;width:1920px;height:900px;color:#fff;zoom:var(--invs,1);animation:cmIn .3s both}
+#cbox #cr{position:absolute;left:0;top:0;width:1920px;height:100%}
+/* grid sama dengan tab Power-up (zoom 1.5, slot 130px mulai dari kiri) */
+#cbox #cg{position:absolute;left:62.67px;top:2px;width:1140px;max-height:520px;display:grid;grid-template-columns:repeat(auto-fill,130px);grid-auto-rows:130px;justify-content:start;gap:20px;zoom:1.5;overflow-y:auto;overflow-x:hidden;padding:6px 4px;box-sizing:content-box;overscroll-behavior:contain;scrollbar-width:thin}
+#cbox .fslot{--slot-size:130px;transition:transform .1s,filter .1s}   /* tampilan slot = komponen .ut-slot (slot.css) */
+#cbox .fslot:hover{filter:brightness(1.08)}#cbox .fslot:active{transform:scale(.95)}
+#cbox .fslot .dc{display:block;position:absolute;left:50%;top:50%;width:78px;height:78px;transform:translate(-50%,-50%);object-fit:contain}
+#cbox .fslot .chip-n{z-index:2;position:absolute;right:6px;top:6px;min-width:30px;padding:1px 7px;border-radius:5px;text-align:center;background:#2c9a3a;border:2px solid #9be86a;font:400 17px/1.3 var(--font-title,'Lilita One',sans-serif);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+#cbox .fslot.add{display:grid;place-items:center}
+#cbox .fslot.add .pl{font:400 64px/1 var(--font-title,'Lilita One',sans-serif);color:#fff;text-shadow:0 3px 0 rgba(10,6,24,.6)}
+#cbox .fslot.add:hover{filter:brightness(1.2)}
+#cbox .cempty .fslot.add{display:grid;margin:24px auto 0}
+#cbox .fslot .dc .ut-ic{width:100%;height:100%;object-fit:contain;display:block}
+#cbox #cact2{position:absolute;right:420px;bottom:30px;width:240px;height:84px;z-index:5}
+#cbox .oinfo{position:absolute;right:100px;bottom:130px;width:640px;text-align:right;font:400 36px/1.2 var(--font-title,'Lilita One',sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#cbox .oinfo small{display:block;font:700 24px/1.3 'Nunito','Segoe UI',sans-serif;color:#d9d3f3}
+#cbox .oinfo .msg{display:block;min-height:28px;font:700 22px/1.3 'Nunito','Segoe UI',sans-serif;font-style:normal;color:#fff3a8}
+#cbox #cact{position:absolute;right:100px;bottom:30px;width:300px;height:84px;z-index:5}
+#cbox .btn{position:relative;display:grid;place-items:center;padding:0}
+#cbox .btn span{position:relative;font:400 28px/1 var(--font-title,'Lilita One',sans-serif)}
+#cbox .cb{width:260px;height:76px}
+#cbox .cempty{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 40px/1.3 var(--font-title,'Lilita One',sans-serif);opacity:.85}
+#cbox .cempty small{display:block;margin-top:12px;font:700 24px/1.3 'Nunito','Segoe UI',sans-serif;color:#d9d3f3}
+#cbox .rwd{position:absolute;left:0;right:0;top:130px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:cmIn .35s both}
+#cbox .rwd .rt{font:400 52px/1 var(--font-title,'Lilita One',sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#cbox .rwd img.mi{width:240px;height:auto;margin-bottom:6px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5));animation:cmShake .9s ease-out both}
+#cbox .rwd .cb{margin-top:18px}
+#cbox .rw{display:flex;align-items:center;justify-content:center;gap:12px;font:400 44px/1.25 var(--font-title,'Lilita One',sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#cbox .rw img{width:52px;height:auto}
+#cbox .rw.pw{font-size:34px;color:#9fe3ff}
+@keyframes cmIn{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cmShake{0%{transform:scale(.9) rotate(0)}15%{transform:rotate(-7deg)}30%{transform:rotate(7deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(0) scale(1)}78%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#cbox,#cbox .rwd,#cbox .rwd img.mi{animation:none}}
+#invToast{position:fixed;left:50%;bottom:8%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:20;padding:12px 26px;border-radius:14px;
+  background:rgba(20,16,34,.92);color:#fff;font:700 20px/1.2 'Nunito','Segoe UI',sans-serif;transition:opacity .2s,transform .2s}
+#invToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* saldo: kiri bawah seperti Toko/Pet (coin & emerald) */
+#cur-em,#cur-co{position:absolute;bottom:28px;width:290px;height:56px;--rb-fs:28px;z-index:2}   /* komponen .ut-rbar (src/components/resource-bar) */
+#cur-em{left:100px}#cur-co{left:410px}
+
+/* ===== Tab & tombol dari komponen HUD (button.css / tabs.css): di sini hanya ukuran & tata letak ===== */
+/* tab atas: tampilan .ut-tabs/.ut-tab; tata letak sama dengan Hadiah & Misi */
+.tab.ut-tab{flex:1;min-width:0;flex-direction:row;gap:10px;padding:0}
+.tab.ut-tab.on{cursor:default}
+.tab.ut-tab img.ic{height:44px;width:auto;max-width:52px;flex:none}
+/* judul digantikan tab (sama dengan Hadiah & Misi): tetap ada untuk pembaca layar */
+#title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* tombol Tutup: .ut-gl .ut-c-r; X digambar CSS */
+#back img{display:none}
+#back::before,#back::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
+#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
+/* tombol: tampilan dari .ut-gl; gambar bingkai lama disembunyikan */
+.btn.ut-gl>img{display:none}
+.btn.ut-gl span{text-shadow:inherit;margin-top:0}

@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INC_DIRS = ("assets", "data", "gameplay", "hud", "promosi")
+INC_DIRS = ("assets", "data", "gameplay", "hud", "promosi", "src")
 EXT = {
     ".png", ".webp", ".jpg", ".jpeg", ".gif", ".svg", ".mp3", ".ogg",
     ".wav", ".js", ".css", ".woff", ".woff2", ".webm",

@@ -1,5 +1,5 @@
 /* game-dialog.js — dialog bergaya game yang dipakai bersama (modal "Unduh Data", modal "Ketentuan Layanan").
-   Skrip klasik. Gaya: assets/css/components/game-dialog.css (dimuat otomatis di samping skrip ini bila belum ada).
+   Skrip klasik. Gaya: src/styles/components/game-dialog.css (dimuat otomatis di samping skrip ini bila belum ada).
    Semua teks lewat textContent (tanpa HTML string).
 
      var d = UT.GameDialog.open({
@@ -23,10 +23,10 @@
   function ensureCss() {
     if (!D || D.getElementById(CSS_ID)) return;
     /* gaya modal kit (.ut-mk) + tombol (.ut-gl) dimuat dulu bila halaman belum memuatnya, lalu game-dialog.css */
-    function link(id, rel) { if (D.getElementById(id)) return; var l = D.createElement('link'); l.rel = 'stylesheet'; l.id = id; l.href = SELF ? new G.URL(rel, SELF).href : rel.replace(/^(\.\.\/)+/, 'assets/'); D.head.appendChild(l); }
-    if (!D.querySelector('link[href*="modal-kit.css"]')) link('gd-kit-css', '../../components/modal/modal-kit.css');
-    if (!D.querySelector('link[href*="button/button.css"]')) link('gd-btn-css', '../../components/button/button.css');
-    link(CSS_ID, '../../css/components/game-dialog.css');
+    function link(id, rel) { if (D.getElementById(id)) return; var l = D.createElement('link'); l.rel = 'stylesheet'; l.id = id; l.href = SELF ? new G.URL(rel, SELF).href : rel.replace(/^(\.\.\/)+/, ''); D.head.appendChild(l); }
+    if (!D.querySelector('link[href*="modal-kit.css"]')) link('gd-kit-css', '../../../src/components/modal/modal-kit.css');
+    if (!D.querySelector('link[href*="button/button.css"]')) link('gd-btn-css', '../../../src/components/button/button.css');
+    link(CSS_ID, '../../../src/styles/components/game-dialog.css');
   }
   function el(tag, cls, text) { var n = D.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 

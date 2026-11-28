@@ -7,12 +7,12 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const buttonCss = fs.readFileSync(path.join(root, 'assets/components/button/button.css'), 'utf8');
-const tabsCss = fs.readFileSync(path.join(root, 'assets/components/tabs/tabs.css'), 'utf8');
-const modalCss = fs.readFileSync(path.join(root, 'assets/components/modal/modal-kit.css'), 'utf8');
-const cardCss = fs.readFileSync(path.join(root, 'assets/components/card/card.css'), 'utf8');
-const statCardCss = fs.readFileSync(path.join(root, 'assets/components/stat-card/stat-card.css'), 'utf8');
-const cardPanelNewCss = fs.readFileSync(path.join(root, 'assets/components/card-panel-new/card-panel-new.css'), 'utf8');
+const buttonCss = fs.readFileSync(path.join(root, 'src/components/button/button.css'), 'utf8');
+const tabsCss = fs.readFileSync(path.join(root, 'src/components/tabs/tabs.css'), 'utf8');
+const modalCss = fs.readFileSync(path.join(root, 'src/components/modal/modal-kit.css'), 'utf8');
+const cardCss = fs.readFileSync(path.join(root, 'src/components/card/card.css'), 'utf8');
+const statCardCss = fs.readFileSync(path.join(root, 'src/components/stat-card/stat-card.css'), 'utf8');
+const cardPanelNewCss = fs.readFileSync(path.join(root, 'src/components/card-panel-new/card-panel-new.css'), 'utf8');
 const swJs = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 let n = 0;

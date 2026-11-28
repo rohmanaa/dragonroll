@@ -7,8 +7,8 @@ const root = path.join(__dirname, '..');
 const rawLobby = fs.readFileSync(path.join(root, 'lobby.html'), 'utf8');
 const lobby = PG.readFileSync(path.join(root, 'lobby.html'), 'utf8');
 
-assert.ok(rawLobby.includes('assets/css/pages/lobby.css'));
-assert.ok(lobby.includes('assets/css/scene-bg.css'));
+assert.ok(rawLobby.includes('src/styles/pages/lobby.css'));
+assert.ok(lobby.includes('src/styles/scene-bg.css'));
 assert.ok(lobby.includes('assets/js/renderers/scene-bg.js" data-auto data-preset="soft" data-image="assets/images/background/lobby-kastel.webp" data-lights="lobby"'));
 assert.ok(lobby.includes('.sbg-clouds{display:none!important}'));
 assert.ok(lobby.includes('.sbg-stars,.sbg-moon,.sbg-fog,.sbg-rays{display:none!important}'));
@@ -32,8 +32,8 @@ assert.ok(lobby.includes('assets/images/background/lobby-kastel.webp'));
 assert.ok(!lobby.includes('lobby-bg.webp'));
 /* Emerald & Coin = komponen bersama resource-bar (ikon dipecahkan oleh komponen, bukan ditulis di lobby.html) */
 assert.ok(lobby.includes('data-rbar="gem"') && lobby.includes('data-rbar="coin"'));
-assert.ok(lobby.includes('assets/components/resource-bar/resource-bar.js'));
-assert.ok(PG.readFileSync(path.join(root, 'assets/components/resource-bar/resource-bar.js'), 'utf8').includes("'ikon-koin-emas.webp'"));
+assert.ok(lobby.includes('src/components/resource-bar/resource-bar.js'));
+assert.ok(PG.readFileSync(path.join(root, 'src/components/resource-bar/resource-bar.js'), 'utf8').includes("'ikon-koin-emas.webp'"));
 assert.ok(!lobby.includes('assets/images/icon/mode/console.webp'));
 assert.ok(lobby.includes('AUR.only(bc.root,UT.AuraView.equippedKey(),{facing:-hero.rotation.y})'));
 assert.ok(lobby.includes('AUR.update(motionDt)'));

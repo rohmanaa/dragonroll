@@ -79,7 +79,7 @@ body.kr #info{position:absolute;left:70px;top:760px;width:820px;height:240px;pad
 #eqL,#eqR{position:absolute;top:140px;display:grid;grid-template-rows:repeat(4,124px);grid-auto-flow:row;gap:26px;z-index:3}
 #eqL{left:64px}
 #eqR{left:772px}
-/* tampilan slot = komponen .ut-slot (assets/components/slot/slot.css); di sini hanya ukuran, warna isi, status pilih & isi slot */
+/* tampilan slot = komponen .ut-slot (src/components/slot/slot.css); di sini hanya ukuran, warna isi, status pilih & isi slot */
 .eq{--slot-size:124px;position:relative;width:124px;height:124px;padding:0;transition:transform .1s,filter .1s}
 .eq:hover{filter:brightness(1.08)}.eq:active{transform:scale(.95)}
 .eq.empty .en{color:#efeaff}
@@ -117,7 +117,7 @@ body.kr #info{top:700px}
 #stage #cur-em{left:60px!important}
 #stage #cur-co{left:370px!important}
 
-/* kartu item karakter = komponen card-item (.ut-ci, assets/components/card-item/card-item.css), sama seperti slot Dadu.
+/* kartu item karakter = komponen card-item (.ut-ci, src/components/card-item/card-item.css), sama seperti slot Dadu.
    Gaya .card lama (bingkai ungu/hijau) dimatikan untuk .kcard; ukuran font disesuaikan dengan lebar kolom 130px (1em = 14.7px, rasio 168:226). */
 #grid .kcard{width:100%;height:auto;gap:0;font-size:14.7px;padding:.53em .42em .42em;justify-content:flex-start;animation:pop .35s both}
 #grid .kcard::before{content:none;display:none}

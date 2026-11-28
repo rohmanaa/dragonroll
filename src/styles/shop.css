@@ -1,0 +1,274 @@
+/* shop.html — mengikuti layar Shop Gold (assets/penerapan/1OMg+6.png): tab teks di atas, kartu paket horizontal, tombol hijau harga. */
+#back{left:40px;top:30px;width:64px;height:72px}
+#back img,#home img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#title{left:140px;top:28px;font-size:72px;font-weight:400;-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(10,6,24,.5)}
+#home{position:absolute;left:1812px;top:30px;width:68px;height:72px}
+#home:active,#back:active{transform:scale(.92)}
+#cur-em{left:1100px}#cur-co{left:1420px}
+
+/* tab */
+
+/* kartu */
+#cards{position:absolute;left:0;right:0;top:270px;display:flex;justify-content:center;gap:70px}
+.card{position:relative;width:500px;height:738px;display:flex;flex-direction:column;align-items:center;padding:74px 30px 40px;animation:inU .45s cubic-bezier(.2,.9,.2,1) both}
+.card:nth-child(2){animation-delay:.07s}.card:nth-child(3){animation-delay:.14s}
+@keyframes inU{from{opacity:0;transform:translateY(40px)}}
+.card.hl{animation:glow 1.1s ease-in-out 2}
+.card.fx.hl{animation:glowfx 1.1s ease-in-out 2}
+@keyframes glowfx{0%,100%{filter:drop-shadow(0 -4px 16px color-mix(in srgb,var(--g) 55%,transparent))}50%{filter:drop-shadow(0 -4px 34px color-mix(in srgb,var(--g) 95%,transparent))}}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px rgba(255,210,90,.95))}}
+.card .rib{position:absolute;left:50%;top:-16px;width:300px;height:auto;transform:translateX(-50%)}
+.card .rt{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:300px;text-align:center;font:400 30px/1 var(--font-title);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.card .nm{font:800 42px/1.1 var(--font-body);color:var(--dr-text-secondary, #d9d3ee);text-align:center;min-height:50px}
+.card .pic{flex:1;width:100%;display:grid;place-items:center}
+.card .pic img{max-width:320px;max-height:310px;width:auto;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.card .amt{font:400 56px/1 var(--font-title);color:#ffb81c;text-shadow:0 3px 0 rgba(70,30,0,.7);margin:6px 0 26px}
+.card .amt small{display:block;margin-top:8px;font:800 26px var(--font-body);color:var(--dr-text-muted, #b9b1d3);text-shadow:none}
+.buy{width:410px;height:112px}
+.buy span img{position:static;width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+
+/* dialog */
+#dlg{position:absolute;inset:0;z-index:70;display:none;place-items:center;background:rgba(10,8,30,.72)}
+#dlg.on{display:grid}
+#dbox{position:relative;width:840px;padding:64px 50px 48px;text-align:center;isolation:isolate;animation:pop .28s cubic-bezier(.2,1.4,.4,1);border:3px solid #000;border-radius:18px;color:#fff;background:linear-gradient(#4a4a4a 0 50%,#303030 50%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.4)}
+#dbox::before{content:"";position:absolute;inset:8px;border-radius:12px;background:#262626;z-index:-1;pointer-events:none}
+#dlg-t{font-size:54px;line-height:1}
+#dlg-s{margin-top:18px;font:800 30px/1.3 var(--font-body);color:var(--dr-text-secondary, #ddd7f7)}
+.dbtns{display:flex;gap:24px;justify-content:center;margin-top:40px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+/* iklan simulasi */
+#ad{position:absolute;inset:0;z-index:75;display:none;place-items:center;background:rgba(10,8,30,.78);text-align:center}
+#ad.on{display:grid}
+/* kotak iklan memakai bingkai dialog kit + pita judul (bukan container polos) */
+#adbox{position:relative;width:820px;padding:96px 50px 56px;isolation:isolate;animation:pop .28s cubic-bezier(.2,1.4,.4,1);border:3px solid #000;border-radius:18px;color:#fff;background:linear-gradient(#4a4a4a 0 50%,#303030 50%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.4)}
+#adbox::before{content:"";position:absolute;inset:8px;border-radius:12px;background:#262626;z-index:-1;pointer-events:none}
+#ad-t{position:absolute;left:50%;top:-34px;transform:translateX(-50%);height:84px;padding:0 64px;line-height:70px;white-space:nowrap;font-size:40px;background:url(../../assets/images/ui/banner-label/banner-judul-ungu-polos.webp) center/100% 100% no-repeat;text-shadow:0 2px 0 rgba(20,5,70,.7)}
+#ad-n{font:400 200px/1 var(--font-title);color:#ffd45a;margin:0 0 10px;text-shadow:0 6px 0 rgba(60,30,0,.55)}#ad-s{font:800 30px var(--font-body);color:var(--dr-text-secondary, #ddd7f7)}
+
+/* ===== CHEST (mengikuti 8eYSQP) ===== */
+#cards:has(.chest){gap:36px}
+.card.chest{width:420px}
+.card.chest .nm{font-size:38px}
+.card.chest .pic img{max-width:270px;max-height:290px}
+.card .amt.sm{margin:0 0 18px;min-height:30px}.card .amt.sm small{font:800 24px var(--font-body);color:var(--dr-text-muted, #b9b1d3);margin:0}
+.brow{display:flex;gap:14px;justify-content:center;width:100%}
+.card.chest .buy{width:340px;height:104px}
+.card.chest.two .buy{width:172px}
+/* efek cahaya peti (ala 8eYSQP): aura warna di belakang peti, pendar di tepi atas kartu, kilau berkedip */
+.card.fx{filter:drop-shadow(0 -4px 16px color-mix(in srgb,var(--g) 55%,transparent))}
+.card.fx .pic{position:relative}
+.card.fx .pic img{position:relative;z-index:1;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--g) 70%,transparent)) drop-shadow(0 10px 10px rgba(0,0,0,.5));animation:flt 3.2s ease-in-out infinite}
+.glow{position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--g) 62%,transparent) 0%,color-mix(in srgb,var(--g) 26%,transparent) 38%,transparent 68%);animation:pls 2.6s ease-in-out infinite}
+@keyframes pls{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes flt{50%{transform:translateY(-8px)}}
+.spk{position:absolute;z-index:2;width:22px;height:22px;pointer-events:none;opacity:0;animation:tw 2.4s ease-in-out infinite;
+  background:radial-gradient(circle,#fff 0 22%,transparent 24%),linear-gradient(#fff,#fff) center/3px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 3px no-repeat;filter:drop-shadow(0 0 6px var(--g))}
+.spk.s1{left:22%;top:20%}.spk.s2{right:20%;top:34%;animation-delay:.8s;width:16px;height:16px}.spk.s3{left:30%;bottom:16%;animation-delay:1.5s;width:18px;height:18px}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* hasil buka chest */
+#rw{position:absolute;inset:0;z-index:72;display:none;place-items:center;background:rgba(10,8,30,.8)}
+#rw.on{display:grid}
+#rbox{position:relative;width:760px;min-height:640px;padding:50px 40px 44px;text-align:center;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #000;border-radius:18px;color:#fff;background:linear-gradient(#4a4a4a 0 50%,#303030 50%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.4)}
+#rbox::before{content:"";position:absolute;inset:8px;border-radius:12px;background:#262626;z-index:-1;pointer-events:none}
+#rw-chest{width:330px;height:auto;filter:drop-shadow(0 12px 12px rgba(0,0,0,.55))}
+#rbox.shake #rw-chest{animation:shk .28s linear 4 alternate}
+@keyframes shk{from{transform:rotate(-7deg) scale(1.02)}to{transform:rotate(7deg) scale(1.08)}}
+#rw-res{display:flex;flex-direction:column;align-items:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+#rw-tag{font:400 40px/1 var(--font-title);padding:6px 28px;border-radius:12px;margin-bottom:10px}
+#rw-tag.new{background:#e0392f;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#rw-tag.dup{background:#4b4468;color:#ddd7f7}
+#rw-ico{width:230px;height:230px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#fff) 55%,transparent),transparent 68%)}
+#rw-img{max-width:170px;max-height:170px;width:auto;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.55))}
+#rw-nm{font:400 54px/1.1 var(--font-title);margin-top:6px;text-shadow:0 3px 0 rgba(10,6,24,.5)}
+#rw-rar{font:800 30px var(--font-body);margin-top:4px}
+#rw-sub{font:800 26px var(--font-body);color:var(--dr-text-secondary, #ddd7f7);margin-top:10px;max-width:600px}
+#rw-coin{display:flex;align-items:center;gap:12px;margin-top:16px}
+#rw-coin img{width:56px;height:auto}
+#rw-coin b{font:400 56px var(--font-title);color:#ffb81c;text-shadow:0 3px 0 rgba(70,30,0,.7)}
+
+.card .pic .glow{z-index:0}
+.card .buy.soon span{font-size:34px}
+#cards.history-view{display:block;overflow:auto;scrollbar-width:none}
+#cards.history-view::-webkit-scrollbar{display:none}
+.history-panel{width:1180px;min-height:640px;margin:0 auto;padding:52px 60px 48px;text-align:center}
+.history-head .nm{font:400 54px/1.1 var(--font-title);color:var(--dr-text-secondary, #d9d3ee)}
+.history-head p{margin:12px 0 24px;color:var(--dr-text-muted, #b9b1d3);font-size:26px;font-weight:800}
+.history-button{min-width:280px;height:74px;padding:0 28px;font:400 32px var(--font-title)}
+#histlist{max-height:390px;overflow:auto;margin-top:24px;scrollbar-width:thin}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 20px;margin:8px 0;border-radius:16px;background:rgba(10,20,40,.55);text-align:left;font-size:24px}
+.hr .hl{min-width:0}.hr .hl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .hl small{display:block;color:#b9b1d3;font-size:18px}
+.hr .ha{display:flex;gap:18px;flex:none;font-weight:900}
+.hr .ha span{display:flex;align-items:center;gap:5px}
+.hr .ha img{width:28px;height:28px}
+.hr .up{color:#7dff8a}.hr .dn{color:#ff9a9a}
+.hempty{padding:18px;color:#cdd8ea;font-size:24px}
+
+#modal{position:absolute;inset:0;z-index:70;display:none;place-items:center;background:rgba(10,8,30,.78)}
+#modal.show{display:grid;opacity:1}
+#modal>.box{position:relative;width:840px;max-height:90%;overflow:auto;text-align:center;animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
+#mb p{margin:0 0 24px;color:#ddd7f7;font-size:30px;font-weight:800}
+.pack{display:flex;align-items:center;justify-content:space-between;width:100%;padding:20px 28px;font:800 30px var(--font-body)}
+/* (lapisan gelap tambahan body:has(#modal.show)::after dihapus: dobel dengan #modal; kini #modal sendiri menutup seluruh layar) */
+
+/* kilau tipis melayang di sekitar gambar Coin & Chest */
+.card .pic{position:relative}
+.card .pic .sp{position:absolute;z-index:2;width:14px;height:14px;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff 0 18%,rgba(255,236,160,.9) 30%,rgba(255,220,120,0) 70%);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter:drop-shadow(0 0 4px rgba(255,230,150,.9));animation:spk 3.6s ease-in-out infinite}
+.sp.a{left:24%;top:22%}.sp.b{left:70%;top:16%;animation-delay:1.1s;width:10px;height:10px}
+.sp.c{left:80%;top:52%;animation-delay:2.2s}.sp.d{left:16%;top:62%;animation-delay:.6s;width:10px;height:10px}
+.sp.e{left:50%;top:8%;animation-delay:2.9s;width:9px;height:9px}
+@keyframes spk{0%{opacity:0;transform:translateY(8px) scale(.3) rotate(0)}30%{opacity:.95;transform:translateY(-4px) scale(1) rotate(45deg)}60%{opacity:.5;transform:translateY(-16px) scale(.7) rotate(90deg)}100%{opacity:0;transform:translateY(-26px) scale(.2) rotate(135deg)}}
+@media (prefers-reduced-motion:reduce){.card .pic .sp{animation:none;display:none}}
+/* latar voxel pasar (cara sama dengan tambang.css/mode.css: lapisan tetap di belakang #wrap, agak transparan) */
+body.dm::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+
+/* ===== Toko ala Clash of Clans: tab ikon di tengah, kartu panjang bergulir ke samping, tanpa tombol beli ===== */
+#cards{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:0 70px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#cards::-webkit-scrollbar{display:none}
+#cards>.card{flex:none;scroll-snap-align:center}
+#cards>.card:first-child{margin-left:auto}#cards>.card:last-child{margin-right:auto}
+#cards:has(.item){gap:34px}
+.card.item{width:380px;position:relative}
+.card.item .nm{font-size:36px;min-height:44px}
+.card.item .pic{min-height:0}
+.card.item .art{position:relative;z-index:1;width:280px;height:300px;display:grid;place-items:center;animation:flt 3.2s ease-in-out infinite}
+.card.item .art>svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.card.item.k-frame .art{width:260px;height:260px}
+.card.item .art .fr-th{width:100%;height:100%}
+.card.item .pic img{max-width:none;max-height:none}
+.card.item .art .fr-img{position:absolute;inset:0;width:100%;height:100%;filter:none}
+.card.item .chip{position:absolute;z-index:3;right:34px;top:92px;min-width:62px;padding:4px 14px;border-radius:16px;background:rgba(10,8,26,.78);border:3px solid rgba(255,255,255,.35);font:400 34px/1.1 var(--font-title);color:#9fe3ff;text-align:center}
+.eye{position:absolute;z-index:3;left:36px;bottom:158px;width:70px;height:70px;padding:0;display:grid;place-items:center}
+/* modal preview / konfirmasi */
+.pv{display:grid;place-items:center;height:340px;margin:0 0 18px;border-radius:24px;background:radial-gradient(circle,color-mix(in srgb,var(--g) 45%,transparent),rgba(10,8,26,.4) 72%)}
+.pv .art{width:300px;height:310px;display:grid;place-items:center;position:relative}
+.pv .art>svg{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.pv .art .fr-th{width:100%;height:100%}
+.pv .art .fr-img{position:absolute;inset:0;width:100%;height:100%}
+.qty{display:flex;align-items:center;justify-content:center;gap:28px;margin:0 0 24px}
+.qty b{min-width:90px;font:400 64px var(--font-title)}
+.mrow{display:flex;gap:24px;justify-content:center}
+/* tab Set: kartu pakai emoji tema set; daftar bagian di modal beli */
+.card.item.k-set .art{width:260px;height:280px}
+.setimg{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.slist{max-height:420px;overflow:auto;margin:0 0 18px;text-align:left}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:6px 0;font-size:32px;font-weight:800;color:var(--dr-text-secondary, #ddd7f7)}
+.srow span:last-child{display:flex;align-items:center;gap:8px;color:#ffe36a}
+.srow img{width:36px;height:auto}
+
+/* preview hidup di modal (3D / animasi) */
+.pv{position:relative;height:440px;width:100%;overflow:hidden}
+.pvh{position:absolute;inset:0;display:grid;place-items:center}
+.pvh>svg,.pvh>.fr-th{width:300px;height:300px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.pvh .fr-th{position:relative}
+.pvh .fr-img{position:absolute;inset:0;width:100%;height:100%}
+.pvh canvas{touch-action:none}
+.eye img{width:42px;height:42px;object-fit:contain}
+.card.item .art .dthumb{width:250px;height:250px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+#modal>.box{max-height:1000px}
+#modal>#box{min-height:0;margin-top:0;height:auto;max-height:1000px}
+
+/* ===================================================================================================
+   Tata letak mengikuti pet.html: bingkai + latar profil, judul kiri & tombol Tutup bulat kanan atas, saldo kiri bawah,
+   kartu = .card-panel-new, warna rarity di "sumur" thumbnail, bar harga = tombol kuning (harga + ikon di kanan),
+   ikon mata tanpa kotak, modal pratinjau/konfirmasi memakai panel & tombol aset yang sama.
+   =================================================================================================== */
+#pmodal{position:absolute;left:calc(-1 * var(--hub-ex,0px) - 8px);top:calc(-1 * var(--hub-ey,0px) - 8px);width:calc(1920px + 2 * var(--hub-ex,0px) + 16px);height:calc(1080px + 2 * var(--hub-ey,0px) + 16px);
+  pointer-events:none;box-sizing:border-box;z-index:0;border:3px solid #000;border-radius:18px;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16)}
+#pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
+html.ut-inv-embed #pmodal,html.ut-room-embed #pmodal{display:none}
+#stage:has(#pmodal){overflow:visible!important}
+#back{left:auto;right:76px;top:40px;width:80px;height:80px;z-index:7}
+#title{left:100px;top:34px}
+#stage #cur-em,#stage #cur-co{top:auto!important;right:auto!important;bottom:28px;z-index:2}
+#stage #cur-em{left:60px!important}
+#stage #cur-co{left:370px!important}
+/* tab ikon: baris tengah di antara judul dan tombol Tutup */
+/* area kartu */
+#cards{left:60px;right:auto;width:1800px;top:175px;height:780px;box-sizing:border-box;padding:12px 8px 24px;gap:22px;align-items:center;z-index:1}
+#cards:has(.item){gap:22px;align-items:stretch}
+/* kartu item */
+.card.item{--c1:#9a96b3;--c2:#5e5a78;--c3:#bdb9d4;--cb:#d6d2ea;--cd:#3d3a52;
+  width:auto;height:100%;aspect-ratio:9/16;box-sizing:border-box;padding:18px;align-items:stretch}
+/* bingkai & isi kartu = komponen .card-panel-new (sama untuk semua tier); warna rarity tetap di belakang gambar (.pic) */
+.card.item.r-uncommon{--c1:#4fcf7a;--c2:#1f8f4a;--c3:#8cf0ac;--cb:#aef5c4;--cd:#115c2f}
+.card.item.r-rare{--c1:#4aa8f0;--c2:#1f62c4;--c3:#8fd0ff;--cb:#b4defc;--cd:#123f82}
+.card.item.r-epic{--c1:#c05cf0;--c2:#7a2bc0;--c3:#e29bff;--cb:#e8b6ff;--cd:#4b1a7e}
+.card.item.r-legendary{--c1:#ffc83a;--c2:#d48a10;--c3:#ffe27a;--cb:#ffe9a8;--cd:#8a5508}
+.card.item.r-mythic{--c1:#ff6a5e;--c2:#b3261e;--c3:#ff9d93;--cb:#ffbfb8;--cd:#6f1510}
+.card.item.r-divine{--c1:#fff2b0;--c2:#d9b24a;--c3:#ffffff;--cb:#fffbe6;--cd:#8a6b1c}
+.card.item .nm{display:grid;place-items:center;flex:none;min-height:96px;padding:0 6px;font:400 44px/1.05 var(--font-title);color:#fff;text-shadow:0 3px 0 rgba(10,6,24,.6),0 0 6px rgba(10,6,24,.35)}
+.card.item .pic{position:relative;flex:1;min-height:0;width:auto;margin:4px 0 12px;border-radius:12px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 38%,var(--c3),var(--c2) 78%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.14),inset 0 8px 16px rgba(0,0,0,.25)}
+.card.item .pic .glow{display:none}
+.card.item .art,.card.item.k-frame .art,.card.item.k-set .art{width:100%;height:100%;display:grid;place-items:center;animation:none}
+.card.item .art>svg,.card.item .art>img,.card.item .art .setimg,.card.item .art .dthumb{width:74%;height:auto;max-height:74%;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+.card.item .art .fr-th{width:70%;height:auto;aspect-ratio:1;position:relative}
+.card.item .chip{right:22px;top:112px;z-index:3}
+.eye{left:30px;bottom:140px;width:76px;height:76px;z-index:3}
+.eye img{width:44px;height:44px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+/* modal: panel & tombol aset (sama dengan pet) */
+#modal>#box{width:1000px;padding:110px 30px 30px}
+#modal>#box>#mx{left:auto;right:22px;top:20px;margin:0}   /* frame.css/sub.css memberi #mx left/top/margin (gaya lama dialog pesan); X modal kit di pojok kanan atas */
+.pv{height:500px;background:none;border-radius:0;margin:0}
+.rar{margin-top:6px;font:400 28px/1 var(--font-title);text-shadow:0 2px 0 rgba(10,6,24,.6)}
+#mb p{margin:10px 0 0;font:700 24px/1.3 var(--font-body);color:#ddd7f7}
+.mrow{margin-top:18px}
+
+.pv.sm{height:320px}
+.mrow .btn{width:330px;height:100px}
+.mrow .btn span{display:flex;align-items:center;justify-content:center;gap:10px;font-size:42px}
+.mrow .btn span img{position:static;width:50px;height:50px;object-fit:contain}
+/* panel mengikuti slider Pengaturan -> Transparansi panel (--panel-a diset shop-page.js); aturan alpha tetap .22 dihapus */
+/* performa gulir: kartu item tanpa drop-shadow besar di seluruh kartu & tanpa animasi gambar terus-menerus; render kartu di luar layar ditunda */
+.card.item.fx{filter:none}
+.card.item.fx .pic img{animation:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+/* gulir ke samping di HP: jangan pakai contain/content-visibility (merusak lebar scroll & memotong bayangan kartu) */
+#cards{touch-action:pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:none;cursor:grab;user-select:none;-webkit-user-select:none}
+/* geser ditangani shop-page.js (roda/seret/sentuh + momentum): pan-y = jari horizontal diberikan ke skrip, daftar vertikal tetap bisa digulir; snap dimatikan agar tidak melawan seretan */
+#cards.drag{cursor:grabbing}
+#cards.drag .card{pointer-events:none}
+#cards img{-webkit-user-drag:none;user-drag:none}
+#cards.history-view{cursor:auto;user-select:auto;-webkit-user-select:auto}
+
+/* lapisan gelap modal/dialog/iklan/hadiah menutup SELURUH layar (bukan hanya kanvas 16:9): sisi kiri-kanan sama gelapnya dengan tengah.
+   --hub-ex/--hub-ey = sisa layar di luar kanvas 1920x1080 (diisi fit() di shop-page.js); #stage overflow:visible. */
+#modal,#dlg,#ad,#rw{inset:auto;left:calc(-1 * var(--hub-ex,0px) - 8px);top:calc(-1 * var(--hub-ey,0px) - 8px);width:calc(1920px + 2 * var(--hub-ex,0px) + 16px);height:calc(1080px + 2 * var(--hub-ey,0px) + 16px)}
+
+/* ===== Tab & tombol dari komponen HUD (button.css / tabs.css): di sini hanya ukuran & tata letak ===== */
+/* tab atas: tampilan .ut-tabs/.ut-tab; tata letak sama dengan Hadiah & Misi. Kelas .tabb tetap untuk JS; aturan .tabb di sub.css dinetralkan. */
+#tabs{position:absolute;left:100px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
+.tabb.ut-tab{position:relative;flex:1;min-width:0;flex-direction:row;gap:10px;padding:0;font-size:var(--tab-fs);color:#fff}
+.tabb.ut-tab.on{cursor:default;color:#fff}
+.tabb.ut-tab.on::after{content:none}
+.tabb.ut-tab .ic{height:44px;width:auto;max-width:52px;flex:none;transform:none}
+/* judul digantikan tab (sama dengan Hadiah & Misi): tetap ada untuk pembaca layar */
+#title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* tombol Tutup: .ut-gl .ut-c-r; X digambar CSS (cara sama dengan Hadiah & Misi) */
+#back{right:100px;top:46px;padding:0}
+#back img{display:none}
+#back::before,#back::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
+#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
+/* margin kiri = kanan = 100px: tab, kartu, saldo, tombol Tutup */
+#stage #cur-em{left:100px!important}#stage #cur-co{left:410px!important}
+#cards{left:100px;width:1720px;padding-left:0;padding-right:0}
+/* tombol: tampilan dari .ut-gl; gambar bingkai lama disembunyikan, ikon harga (di dalam span / tombol) tetap */
+.btn.ut-gl>img{display:none}
+.btn.ut-gl span{text-shadow:inherit;margin-top:0}
+.buy span{display:flex;align-items:center;gap:12px;font:400 48px/1 var(--font-title)}
+.buy span img{position:static;width:54px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.plate{width:100%;max-width:none;height:100px;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;font:400 50px/1 var(--font-title)}
+.plate img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.plate.own{font-size:38px;cursor:default}
+.qty button{width:80px;height:80px;padding:0;font:400 52px/1 var(--font-title)}
+
+/* kartu Shop = krem seperti Contoh Popup (game-cards): isi #f0e8db, teks gelap; sumur rarity di belakang gambar tetap berwarna */
+.card.card-panel-new{color:#222}
+.card.card-panel-new::before{background:#f0e8db}
+.card.card-panel-new .nm,.card.card-panel-new.item .nm{color:#222;text-shadow:none}
+.card.card-panel-new .amt{color:#c27a00;text-shadow:none}
+.card.card-panel-new .amt small,.card.card-panel-new .amt.sm small{color:#5a554b}
