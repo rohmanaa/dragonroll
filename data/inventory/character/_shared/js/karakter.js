@@ -1202,6 +1202,10 @@ $('#back').addEventListener('click',()=>{nav('lobby.html');});
 try{let t=parseInt(UT.Prefs.get('panelTransparency',16),10);if(!isFinite(t))t=16;document.documentElement.style.setProperty('--panel-a',(1-Math.max(0,Math.min(70,t))/100).toFixed(2));}catch(e){}
 $('#rnd').addEventListener('click',()=>{endPreview();randomize();});
 $('#shp').addEventListener('click',()=>{nav('shop.html');});
+/* tombol tema kayu: Reset / Acak / Putar / Simpan & Keluar / Konfirmasi / Toko / gender */
+$('#bRand').addEventListener('click',()=>$('#rnd').click());
+$('#bShop').addEventListener('click',()=>$('#shp').click());
+$('#g1').addEventListener('click',()=>quickGender('m'));$('#g2').addEventListener('click',()=>quickGender('f'));
 $('#cur-em').addEventListener('click',()=>{nav('tambang.html?from=karakter.html')});$('#cur-co').addEventListener('click',()=>{nav('shop.html?coin=1')});
 function setMode(m){mode=m;}
 function renderCurrency(){try{$('#v-em').textContent=(PD.walletReady()?fmt(PD.gems()):'—');$('#v-co').textContent=(PD.walletReady()?fmt(PD.coins()):'—');}catch(e){}}
@@ -1478,6 +1482,32 @@ const GROUPS=[
   {name:'Set',ico:'🎭',keys:['preset']}
 ];   /* Set (preset) = tab sendiri setelah Aksesori (bukan sub Penampilan); Outfit memuat Baju/Celana/Kepala/Zirah/Bahu/Jubah/Senjata/Sepatu */
 const subsEl=$('#subs');
+/* ---- Kerangka tema kayu: pintasan kiri, tombol gender, tombol bawah (tata letak meniru desain "Sesuaikan Petualangmu") ---- */
+const ltabsEl=$('#ltabs');
+const LTABS=[['preset','🎭','Set'],['body','🧍','Tubuh'],['face','😊','Wajah'],['skin','🎨','Kulit']];
+function renderLtabs(){
+  if(!ltabsEl)return;
+  const cur=CATS[cat].key;ltabsEl.innerHTML='';
+  LTABS.forEach(a=>{
+    const b=document.createElement('button');b.type='button';b.className='lt'+(cur===a[0]?' on':'');
+    b.innerHTML='<i></i><span></span>';b.querySelector('i').textContent=a[1];b.querySelector('span').textContent=a[2];
+    b.setAttribute('aria-label',a[2]);
+    b.addEventListener('click',()=>{if(CATS[cat].key!==a[0])goCat(a[0]);});
+    ltabsEl.appendChild(b);
+  });
+}
+function syncChrome(){
+  try{renderLtabs();}catch(e){}
+  try{const gp=document.getElementById('gpanel');if(gp)gp.dataset.t=CATS[cat].name;}catch(e){}
+  try{const g=B().gender;[['g1','m'],['g2','f']].forEach(a=>{const e=document.getElementById(a[0]);if(e)e.classList.toggle('on',g===a[1]);});}catch(e){}
+}
+function quickGender(g){
+  if(B().gender===g)return;
+  endPreview();
+  const cur=cfg,o=clone(START[g]);o.hair.dye=cur.hair.dye;o.eyes.dye=cur.eyes.dye;o.face=clone(cur.face);o.skin=cur.skin;o.body=clone(cur.body);
+  stage('g'+g,g==='m'?'Laki-laki':'Perempuan',o);commitDraft();
+  renderOpts();renderEq();updateInfo();syncChrome();
+}
 const slotTabs={chest:'Outfit',shoulder:'Outfit',cape:'Outfit',weapon:'Outfit'};
 const grpOf=k=>GROUPS.findIndex(g=>g.keys.includes(k)||slotTabs[k]===g.name);
 function goCat(k,keepSel){const i=CATS.findIndex(x=>x.key===k);if(i<0)return;endPreview();selectedActionKey=null;if(!keepSel)eqSel=null;cat=i;renderTabs();renderOpts();}
@@ -1503,6 +1533,7 @@ function renderTabs(){
   });
 }
 function renderOpts(){
+  try{syncChrome();}catch(e){}
   optsEl.innerHTML='';dyesEl.innerHTML='';optsEl.classList.remove('flat');cardActions.clear();cardActions.set('dye',DRAFT_ACTION);cardActions.set('body',DRAFT_ACTION);
   THUMB.reset();
   const c=CATS[cat];let n=0;
@@ -1746,6 +1777,20 @@ function unequip(it){
   eqSel=null;renderEq();updateInfo();
   toast(it.name+' dilepas');
 }
+function doReset(){
+  if(!resetSnap)return;
+  endPreview();cfg=clone(DEFAULT);apply(clone(resetSnap),true);
+  renderOpts();renderEq();updateInfo();toast('Tampilan dikembalikan');
+}
+function doConfirm(){
+  if(pv&&pv.draft){commitDraft();return;}
+  endPreview();toast('Tampilan sudah dipakai');
+}
+$('#bReset').addEventListener('click',doReset);
+$('#bOk').addEventListener('click',doConfirm);
+$('#bSave').addEventListener('click',()=>{if(pv&&pv.draft)commitDraft();else endPreview();nav('lobby.html');});
+$('#bSpin').addEventListener('click',()=>{const from=camYaw,to=camYaw+Math.PI,t0=performance.now();
+  (function st(n){const k=Math.min(1,(n-t0)/450);camYaw=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(st);})(t0);});
 renderTabs();
 
 /* ================================================================
@@ -1792,6 +1837,7 @@ fit();
 /* ================================================================
    12. START & LOOP
    ================================================================ */
+let resetSnap=null; /* tampilan saat halaman dibuka: tujuan tombol Reset */
 function loadCfg(){
   const L=PD.look(),G=PD.gearLook();
   if(!L){cfg=clone(DEFAULT);apply(null,true);return;}
@@ -1803,12 +1849,12 @@ function loadCfg(){
   ACCS.forEach(a=>{const g=G['g.acc.'+a.id];if(g)o.accessories.push({id:a.id,dye:g.dye||undefined});});
   cfg=clone(DEFAULT);apply(o,true);
 }
-loadCfg();
+loadCfg();resetSnap=clone(cfg);
 try{const WS=window.UT&&UT.WalletService&&UT.WalletService.get();
   if(PD.serverMode()&&WS)WS.refresh().then(async r=>{
     if(!(r&&r.ok))return;
     const A=AS();if(A)await A.refresh();   /* tampilan aktif + outfit dari server (server menang) */
-    loadCfg();
+    loadCfg();resetSnap=clone(cfg);
   });}catch(e){}
 
 const camTarget=new THREE.Vector3(0,0.95,0);
