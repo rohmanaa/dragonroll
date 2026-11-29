@@ -7,6 +7,7 @@
 #phub{position:absolute;inset:0;z-index:10}
 #pane{position:absolute;inset:0;outline:none}
 #pane.loading{opacity:.55;transition:opacity .12s}
+#pane.pending{opacity:0;pointer-events:none;transition:none}
 #pane[aria-busy="true"]{cursor:progress}
 
 /* Latar halaman = gambar latar MASING-MASING panel (assets/images/background), dipilih lewat #pane[data-tab] (diisi UT.AccountHub.setActiveTab):

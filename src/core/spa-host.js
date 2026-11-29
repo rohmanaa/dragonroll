@@ -249,7 +249,8 @@
       } catch (e) { /* abaikan */ }
       return out;
     }
-    function pendingImages(withDecode) {
+    function pendingImages(withDecode, root) {
+      root = root || view;
       var waits = [], seen = Object.create(null);
       function add(src) {
         if (!src || seen[src] || bgDone[src]) return;
@@ -261,19 +262,20 @@
           if (im.complete) { bgDone[src] = 1; res(); }
         }));
       }
-      Array.prototype.forEach.call(view.querySelectorAll('img'), function (i) {
+      Array.prototype.forEach.call(root.querySelectorAll('img'), function (i) {
         if (!i.complete && i.src) waits.push(new Promise(function (res) { i.addEventListener('load', res, { once: true }); i.addEventListener('error', res, { once: true }); }));
         else if (withDecode && i.decode && i.src && !keptUrl[i.src]) waits.push(i.decode().catch(function () {}));
       });
-      var els = view.querySelectorAll('*'), n = Math.min(els.length, 800);
+      var els = root.querySelectorAll('*'), n = Math.min(els.length, 800);
       for (var k = 0; k < n; k++) bgUrls(els[k]).forEach(function (u) { try { add(new G.URL(u, G.document.baseURI).href); } catch (e) { /* abaikan */ } });
       return waits;
     }
-    function settle() {
-      if (!G.document || !view || !view.querySelectorAll || !G.Image || !G.getComputedStyle) return Promise.resolve();
+    function settle(root) {
+      root = root || view;
+      if (!G.document || !root || !root.querySelectorAll || !G.Image || !G.getComputedStyle) return Promise.resolve();
       var t0 = Date.now();
       function pass(n) {
-        var w = pendingImages(n === 0);
+        var w = pendingImages(n === 0, root);
         if (!w.length || n >= 3 || Date.now() - t0 > SETTLE_CAP) return Promise.resolve();
         return Promise.all(w).then(function () {
           return new Promise(function (r) { (G.requestAnimationFrame || G.setTimeout)(function () { r(); }, 16); });
@@ -421,6 +423,7 @@
     api.canon = canon;
     api.current = function () { return current ? { name: current.name, url: current.url } : null; };
     api.initialUrl = function () { return initialUrl; };
+    api.settle = function (el) { return settle(el); };   /* hub Profil memakai ini untuk pane tab: gambar siap sebelum tab ditampilkan */
     api.viewList = function () { return Object.keys(VIEWS); };
     return api;
   }
