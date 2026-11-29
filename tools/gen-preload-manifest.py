@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generate the preload manifest from paths and blob sizes in the Git index."""
 
-import argparse
 import json
 import os
 import subprocess
@@ -73,35 +72,7 @@ def blob_sizes(object_ids):
     }
 
 
-def add_dist_bundle(dist_dir):
-    """Fase 7 (a): tambahkan berkas hasil bundel Vite (dist/bundle/*, nama ber-hash) ke manifest pra-muat.
-    Hanya menulis salinan di dist/assets/preload-manifest.json; manifest sumber di public/ tidak disentuh."""
-    dist = (ROOT / dist_dir).resolve()
-    bundle = dist / "bundle"
-    manifest_path = dist / "assets" / "preload-manifest.json"
-    if not bundle.is_dir() or not manifest_path.is_file():
-        raise SystemExit("dist belum ada: jalankan vite build dulu (" + str(dist) + ")")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    added = 0
-    for f in sorted(bundle.rglob("*")):
-        if f.is_file() and f.suffix.lower() in EXT and ".old." not in f.name:
-            manifest[f.relative_to(dist).as_posix()] = f.stat().st_size
-            added += 1
-    manifest_path.write_text(
-        json.dumps(dict(sorted(manifest.items())), separators=(",", ":")),
-        encoding="utf-8",
-        newline="",
-    )
-    print("dist:", added, "berkas bundle/ ditambahkan ke", manifest_path.relative_to(ROOT).as_posix())
-
-
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dist", metavar="DIR", help="tambahkan dist/bundle/* ke dist/assets/preload-manifest.json (langkah akhir build)")
-    args = parser.parse_args()
-    if args.dist:
-        add_dist_bundle(args.dist)
-        return
     files = index_files()
     sizes = blob_sizes(object_id for _, object_id in files)
     manifest = {path: sizes[object_id] for path, object_id in files}

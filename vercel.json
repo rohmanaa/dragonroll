@@ -1,7 +1,7 @@
 {
-  "buildCommand": "",
-  "outputDirectory": ".",
-  "installCommand": "echo skip",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci",
   "rewrites": [
     {
       "source": "/:t([a-z0-9]{20})/:page([a-z0-9-]+)/:id([0-9a-f-]{36})/:rest+",

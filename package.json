@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npm run build && electron .",
     "dev": "vite",
-    "build": "vite build && python tools/gen-preload-manifest.py --dist dist",
+    "build": "vite build && node tools/gen-dist-manifest.mjs dist",
     "preview": "vite preview",
     "electron:build": "npm run build && electron-builder"
   },
