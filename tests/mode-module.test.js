@@ -55,9 +55,9 @@ t('spa-host, frame-guard mengenal mode; app.js memulai Presence untuk halaman mo
   assert(/'mail','mode'\]\.indexOf\(UT\.App\.page\)/.test(rd('src/core/app.js')));
   assert(/'mode\.html': \['gameplay\.html', 'room\.html', 'lobby\.html'\]/.test(rd('src/pages/play/play.js')));
 });
-t('play.js: hook leave shell tidak lagi memakai overlay (tirai loading dihapus; view tertahan lewat spa-host)', () => {
+t('play.js: hook leave shell hanya membuka layar muat gameplay (ut:nav-heavy); tidak ada tirai antar halaman biasa', () => {
   const p = rd('src/pages/play/play.js');
-  assert(/leave: function \(kind\) \{ \}/.test(p));
-  assert(!/ut:nav-heavy/.test(p));
+  assert(/leave: function \(kind\) \{ if \(heavyFlag\(\)\) setGp\(true\); \}/.test(p));
+  assert(!/showOv|hideOv/.test(p));
 });
 console.log(n + ' tes lulus');
