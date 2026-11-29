@@ -4,10 +4,11 @@
   "description": "Dragon Roll Desktop Game",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "build": "electron-builder",
+    "start": "npm run build && electron .",
     "dev": "vite",
-    "preview": "vite preview"
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:build": "vite build && electron-builder"
   },
   "devDependencies": {
     "electron": "^45.4.1",
@@ -21,19 +22,19 @@
       "output": "release"
     },
     "files": [
-      "**/*",
-      "!release/**/*",
-      "!node_modules/.cache/**/*"
+      "main.js",
+      "electron-preload.js",
+      "dist/**/*"
     ],
     "win": {
-      "icon": "assets/icons/favicon.ico",
+      "icon": "dist/assets/icons/favicon.ico",
       "target": "nsis"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "installerIcon": "assets/icons/favicon.ico",
-      "uninstallerIcon": "assets/icons/favicon.ico"
+      "installerIcon": "dist/assets/icons/favicon.ico",
+      "uninstallerIcon": "dist/assets/icons/favicon.ico"
     },
     "linux": {
       "category": "Game"

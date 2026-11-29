@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
-import { readFileSync, statSync } from 'node:fs'
-import { join, normalize, sep } from 'node:path'
+import { readFileSync, statSync, cpSync, readdirSync } from 'node:fs'
+import { join, normalize, sep, resolve } from 'node:path'
 
 // Skrip klasik harus dilayani apa adanya: Vite menyisipkan `import` ke berkas
 // yang memakai import() dinamis, sehingga <script> biasa gagal dijalankan
@@ -30,23 +30,48 @@ const rawClassicScripts = {
   }
 }
 
-// Fase 1: Vite hanya sebagai dev server. Tidak ada file yang dipindah dan
-// build produksi belum dipakai; semua berkas dilayani apa adanya dari root.
-//
-// Halaman gameplay, powerup, dan shop memetakan "three" lewat
-// <script type="importmap">. Vite tidak membaca import map itu, jadi di dev
-// specifier yang sama dipetakan ke berkas vendor yang sama lewat alias.
-// URL hasilnya identik dengan versi import map, sehingga Three.js tetap
-// hanya dimuat satu kali.
-export default defineConfig({
-  plugins: [rawClassicScripts],
+// Fase 6: build produksi (MPA) ke dist/.
+// - Semua halaman HTML di root menjadi entri. `base: './'` supaya dist/ bisa dibuka
+//   lewat file:// (Electron) maupun hosting statis/PWA.
+// - Skrip klasik (<script src>) tidak dibundel Vite dan tidak disalin otomatis, jadi
+//   plugin `copy-src` menyalin src/ apa adanya ke dist/src (URL `src/...` tetap sama).
+//   Berkas di public/ (assets, data, gameplay, tambang-world, sw.js, manifest) disalin Vite.
+// - assetsDir 'bundle': nama default 'assets' bentrok dengan public/assets.
+// - "three" ditandai external pada build: pelayan <script type="importmap"> di
+//   gameplay/powerup/shop yang memetakannya, jadi Three.js tetap satu instans.
+//   Pada dev, alias di bawah menjaga hal yang sama.
+const root = process.cwd()
+const pages = Object.fromEntries(
+  readdirSync(root).filter(f => f.endsWith('.html')).map(f => [f.slice(0, -5), resolve(root, f)])
+)
+
+const copySrc = {
+  name: 'copy-src',
+  apply: 'build',
+  closeBundle() {
+    cpSync(join(root, 'src'), join(root, 'dist', 'src'), { recursive: true })
+  }
+}
+
+export default defineConfig(({ command }) => ({
+  plugins: [rawClassicScripts, copySrc],
+  base: './',
   server: { port: 30002, host: true },
   preview: { port: 30002 },
   optimizeDeps: { noDiscovery: true, include: [] },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    assetsDir: 'bundle',
+    rollupOptions: {
+      input: pages,
+      external: [/^three(\/|$)/]
+    }
+  },
   resolve: {
-    alias: [
+    alias: command === 'serve' ? [
       { find: /^three\/addons\//, replacement: '/src/vendor/three-addons/' },
       { find: /^three$/, replacement: '/src/vendor/three.r170.module.min.js' }
-    ]
+    ] : []
   }
-})
+}))

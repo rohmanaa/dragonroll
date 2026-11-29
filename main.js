@@ -22,7 +22,7 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, 'index.html'));
+  win.loadFile(path.join(__dirname, 'dist', 'index.html')); /* hasil vite build */
 }
 
 ipcMain.handle('window:set-fullscreen', (event, value) => {
