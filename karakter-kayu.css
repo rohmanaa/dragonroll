@@ -1,0 +1,181 @@
+/* =====================================================
+   DRAGON ROLL — KARAKTER: TEMA KAYU (hutan & danau)
+   Diadopsi dari desain "karakter-petualang.html".
+   Hanya CSS: tidak mengubah JavaScript, inventory, atau logika item.
+   Dimuat PALING AKHIR di karakter.html (setelah karakter-improve.css).
+   Semua aturan dibatasi ke body.kr supaya halaman lain tidak terpengaruh.
+===================================================== */
+
+@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url(assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
+
+body.kr{
+  --font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --font-body:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --ut-font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --wd-grain:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 6px,transparent 6px 20px);
+  --wd-lt:linear-gradient(#7d5836,#47301d);
+  --wd-dk:linear-gradient(#5d3f26,#3d2817);
+  --wd-line:#2a190c;
+  --gold:#f3e4aa;
+  --ink:#5b3d22;
+  font-family:var(--font-body);
+}
+
+/* ===== LATAR: hutan, danau, gunung (SVG dari desain; vinyet sudah ada di dalam SVG) ===== */
+html{
+  background:url(assets/images/background/karakter-hutan.svg) center/cover no-repeat fixed #16241a !important;
+}
+html body.kr{background:none !important}
+
+/* lapisan abu-abu penuh layar (#pmodal, kredit.css) menutupi latar: diganti tint hijau tipis supaya hutan terlihat */
+body.kr #pmodal{border:0;border-radius:0;box-shadow:none}
+body.kr #pmodal::before{background:rgba(14,30,18,.10)}
+
+/* ===== JUDUL: papan kayu + daun ===== */
+body.kr #title{
+  left:140px;top:30px;min-width:380px;padding:6px 64px 10px;text-align:center;
+  font:700 46px/1.1 var(--font-title);color:var(--gold);-webkit-text-stroke:0;paint-order:normal;
+  border:6px solid var(--wd-line);border-radius:22px;
+  background:var(--wd-grain),var(--wd-dk);
+  box-shadow:inset 0 3px 0 rgba(255,220,160,.25),0 8px 12px rgba(0,0,0,.4);
+  text-shadow:0 3px 0 #24160b;
+}
+body.kr #title::before,body.kr #title::after{
+  content:"";position:absolute;width:70px;height:46px;pointer-events:none;background-repeat:no-repeat;background-size:contain;
+}
+body.kr #title::before{left:-22px;bottom:-20px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M2 20C8 8 18 6 30 8' stroke='%234d7a2a' stroke-width='2.5' fill='none'/%3E%3Cellipse cx='12' cy='9' rx='6' ry='3.2' transform='rotate(-30 12 9)' fill='%237fb03a'/%3E%3Cellipse cx='22' cy='6' rx='6' ry='3' transform='rotate(10 22 6)' fill='%238fc045'/%3E%3C/svg%3E")}
+body.kr #title::after{right:-22px;top:-22px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M32 2C26 14 16 16 4 14' stroke='%234d7a2a' stroke-width='2.5' fill='none'/%3E%3Cellipse cx='22' cy='13' rx='6' ry='3.2' transform='rotate(-30 22 13)' fill='%237fb03a'/%3E%3Cellipse cx='12' cy='15' rx='6' ry='3' transform='rotate(10 12 15)' fill='%238fc045'/%3E%3C/svg%3E")}
+
+/* ===== TOMBOL TUTUP: bulat kayu gelap ===== */
+body.kr #back.ut-gl{
+  --b1:#6a4a30;--b2:#5a3f28;--b3:#4a3322;--b4:#38261a;--gl-line:#24160b;--gl-bw:5px;--gl-ledge:5px;
+  width:72px;height:72px;left:48px;top:34px;border-radius:50%;border-color:#8a6a3a;
+}
+body.kr #back::before,body.kr #back::after{background:#e9dcae;box-shadow:0 2px 0 #24160b;left:13px;right:13px;height:8px;margin-top:-4px}
+
+/* ===== BAR EMERALD & KOIN: pil kayu ===== */
+body.kr .ut-rbar{
+  border:4px solid var(--wd-line);border-radius:30px;
+  background:var(--wd-dk);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 3px 0 rgba(255,220,160,.25),0 5px 6px rgba(0,0,0,.4);
+}
+body.kr .ut-rbar-num{color:var(--gold);text-shadow:0 3px 0 #24160b;font-family:var(--font-title);font-weight:700}
+
+/* ===== PREVIEW KARAKTER: tanpa kotak, berdiri di panggung kayu bundar ===== */
+body.kr #show{background:none;border:0;box-shadow:none;border-radius:0}
+body.kr #show canvas{background:none;border-radius:0}
+body.kr #show::before{
+  content:"";position:absolute;left:-32px;top:344px;width:424px;height:132px;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 132'%3E%3Cellipse cx='212' cy='104' rx='206' ry='24' fill='%232a1a0e' opacity='.55'/%3E%3Cpath d='M8 62V90A204 40 0 0 0 416 90V62Z' fill='%237a4d26'/%3E%3Cpath d='M8 62V90A204 40 0 0 0 416 90V62' fill='none' stroke='%233b2411' stroke-width='5'/%3E%3Cg stroke='%234a2c14' stroke-opacity='.5' stroke-width='3'%3E%3Cpath d='M60 76v32M120 84v34M180 88v36M244 88v36M304 84v34M364 76v32'/%3E%3C/g%3E%3Cellipse cx='212' cy='62' rx='204' ry='40' fill='%23b67f45' stroke='%233b2411' stroke-width='5'/%3E%3Cellipse cx='212' cy='62' rx='178' ry='33' fill='none' stroke='%237a4d26' stroke-width='4'/%3E%3Cellipse cx='212' cy='62' rx='128' ry='24' fill='none' stroke='%238a5a2f' stroke-width='3' opacity='.8'/%3E%3Cg stroke='%238a5a2f' stroke-width='3' opacity='.7'%3E%3Cpath d='M110 56l120-4M150 72l160 2M190 44l96 2'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* ===== SLOT PERLENGKAPAN: ubin krem berbingkai kayu ===== */
+body.kr .eq{
+  opacity:1;
+  --slot-bg:linear-gradient(#f9f1da,#e9dcb8);--slot-rim:#c9ac76;--slot-ink:#3b2411;
+  border:5px solid var(--wd-line);border-radius:20px;
+  box-shadow:inset 0 0 0 3px var(--slot-rim),inset 0 8px 0 rgba(120,80,30,.12),0 5px 0 rgba(0,0,0,.35),0 8px 10px rgba(0,0,0,.3);
+}
+body.kr .eq.sel,body.kr .eq[aria-current="true"]{
+  --slot-bg:linear-gradient(#fcf8e8,#efe3bd);--slot-rim:#7fa53a;
+  box-shadow:inset 0 0 0 3px var(--slot-rim),inset 0 8px 0 rgba(120,80,30,.12),0 0 0 5px rgba(127,165,58,.45),0 5px 0 rgba(0,0,0,.35);
+}
+body.kr .eq .en{color:var(--ink);text-shadow:none;font-size:16px;font-weight:700}
+body.kr .eq.empty .en{color:#8a6a3a}
+body.kr .eq.empty .th .em{filter:grayscale(1) brightness(0);opacity:.28}
+body.kr .eq.more .count{background:#5c7430;border-color:#a8cc55}
+
+/* ===== PANEL INFO & PANEL INVENTORY: bingkai kayu + perkamen ===== */
+body.kr .card-panel-new.popover{
+  border:6px solid var(--wd-line);border-radius:26px;color:var(--ink);
+  background:var(--wd-grain),var(--wd-lt);
+  box-shadow:inset 0 4px 0 rgba(255,225,170,.35),inset 0 -6px 0 rgba(0,0,0,.3),0 10px 20px rgba(0,0,0,.5);
+}
+body.kr .card-panel-new.popover::before{
+  inset:9px;border-radius:16px;border:3px solid #7a5a35;
+  background:linear-gradient(#dcc9a0,#d1bc90);
+  box-shadow:inset 0 6px 12px rgba(70,45,20,.28);
+}
+body.kr #info #iname{color:var(--ink);text-shadow:0 2px 0 rgba(255,240,200,.6);font-weight:700}
+body.kr #info #idesc{color:#6a4a2a;font-weight:500}
+body.kr #info .badge{
+  background:linear-gradient(#9bb653,#5c7430);border:3px solid #3b4f1b;color:#fff;
+  text-shadow:0 2px 0 #2e3d12;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 4px rgba(0,0,0,.35);
+}
+
+/* ===== TOMBOL: hijau / biru / kayu gelap ===== */
+body.kr .ut-gl.ut-c-y,body.kr .ut-gl.ut-c-g{--b1:#aac85a;--b2:#97b64d;--b3:#7a9a3a;--b4:#5e7b2c;--gl-line:#243a10}
+body.kr .ut-gl.ut-c-b{--b1:#6aa6dc;--b2:#538fc9;--b3:#3f78b2;--b4:#2e6098;--gl-line:#1b3a5e}
+body.kr .ut-gl.ut-c-d{--b1:#6a4a30;--b2:#5a3f28;--b3:#4a3322;--b4:#38261a;--gl-line:#24160b}
+body.kr .ut-gl{text-shadow:0 2px 0 rgba(0,0,0,.45);font-family:var(--font-title);font-weight:700}
+body.kr #panelActions .bt,body.kr #act{border-radius:14px}
+
+/* ===== TAB KATEGORI: kayu, aktif hijau ===== */
+body.kr #tabs .ut-tab{
+  --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
+  color:#f0e0b8;font-weight:700;border-width:5px;border-radius:18px 18px 0 0;
+  text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25);
+}
+body.kr #tabs .ut-tab.on{
+  --t1:#9bb653;--t2:#86a043;--t3:#6f8a38;--t4:#5c7430;--tb:#3b4f1b;--tl:#2e3d12;
+  color:#fff;box-shadow:inset 0 4px 0 rgba(255,255,255,.3);
+}
+body.kr #tabs .ut-tab .ic{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+
+/* ===== SUB KATEGORI ===== */
+body.kr #subs .ut-seg-i{
+  background:linear-gradient(#7d5836,#4a301d);border:4px solid var(--wd-line);color:#f0e0b8;font-weight:700;
+  text-shadow:0 2px 0 #24160b;box-shadow:inset 0 3px 0 rgba(255,220,170,.25),0 4px 0 #1a0f07;
+}
+body.kr #subs .ut-seg-i.on{
+  background:linear-gradient(#9bb653,#5c7430);border-color:#3b4f1b;color:#fff;
+  text-shadow:0 2px 0 #2e3d12;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 #26330f;
+}
+
+/* ===== KARTU ITEM: krem, rarity lewat pita nama ===== */
+body.kr #grid .kcard{
+  border-color:#6b4a2a;border-color:color-mix(in srgb,var(--edge) 55%,#3b2411);
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.55),rgba(255,255,255,0) 65%),linear-gradient(#fbf4de,#eddfb8);
+  box-shadow:inset 0 .105em 0 rgba(255,255,255,.6),inset 0 -.21em 0 rgba(120,80,30,.14),0 .16em 0 rgba(42,25,12,.45);
+  color:var(--ink);
+}
+body.kr #grid .kcard .ut-ci-nm{
+  box-sizing:border-box;width:100%;padding:.3em .3em .34em;border-radius:.42em;
+  background:linear-gradient(var(--top),var(--bot));border:.07em solid var(--edge);
+  color:#fff;text-shadow:0 .08em 0 rgba(0,0,0,.55);
+}
+body.kr #grid .kcard .ut-ci-ft{
+  background:linear-gradient(#97b64d,#5e7b2c);border:.07em solid #3b5219;color:#fff;
+  text-shadow:0 .08em 0 rgba(0,0,0,.45);box-shadow:inset 0 .1em 0 rgba(255,255,255,.4);
+}
+body.kr #grid .kcard.st-used .ut-ci-ft{background:linear-gradient(#538fc9,#2e6098);border-color:#1d4268}
+body.kr #grid .kcard.st-lock .ut-ci-ft{background:linear-gradient(#7d5836,#47301d);border-color:#2a190c;color:#f0e0b8}
+body.kr #grid .kcard.sel{
+  border-color:#7fa53a;
+  box-shadow:0 0 0 .16em rgba(143,192,60,.75),inset 0 .105em 0 rgba(255,255,255,.6),inset 0 -.21em 0 rgba(120,80,30,.14),0 .16em 0 rgba(42,25,12,.45);
+}
+body.kr #grid .kcard:focus-visible{outline:3px solid #7fa53a}
+
+/* daftar datar (slider, tombol) di dalam panel */
+body.kr .slrow{background:#f6ecd0;border:3px solid #b79a64;color:var(--ink);box-shadow:0 2px 3px rgba(70,45,20,.25)}
+
+/* ===== PILIHAN WARNA: bar kayu + bulatan ===== */
+body.kr #dyes{
+  background:var(--wd-grain),var(--wd-lt);border:5px solid var(--wd-line);border-radius:18px;color:var(--gold);
+  box-shadow:inset 0 3px 0 rgba(255,225,170,.35),inset 0 -4px 0 rgba(0,0,0,.3),0 6px 10px rgba(0,0,0,.45);
+}
+body.kr #dyes .lbl{color:var(--gold);text-shadow:0 2px 0 #24160b}
+body.kr #dyes .sw{
+  width:44px;height:44px;border-radius:50%;border:3px solid #f6ecd0;
+  box-shadow:inset 0 3px 3px rgba(255,255,255,.3),0 2px 0 rgba(0,0,0,.4);
+}
+body.kr #dyes .sw.on{outline:3px solid #a8cc55;outline-offset:3px}
+
+/* ===== TOAST ===== */
+body.kr #toast{
+  background:rgba(45,30,18,.94);color:var(--gold);border:3px solid #8a6a3a;border-radius:20px;
+  font-family:var(--font-title);font-weight:700;
+}
