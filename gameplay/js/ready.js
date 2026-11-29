@@ -24,6 +24,12 @@
     'padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}' +
     '#readyScreen .rd-box{margin:auto;width:min(560px,100%);background:#2a211b;border:4px solid #0f0b08;border-radius:8px;padding:14px 12px 16px;text-align:center;color:#fff;' +
     'box-shadow:inset 0 0 0 3px #6b5440;font-family:var(--font-display,inherit)}' +
+    '#readyScreen .rk-pop{position:fixed;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;transform-origin:center;will-change:transform;' +
+    'background:var(--pop-art,none) center/100% 100% no-repeat;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px var(--pc,#ffd45a))}' +
+    '#readyScreen .rk-pop::before{content:"";position:absolute;inset:14% 12%;border-radius:12px;background:rgba(10,6,24,.62)}' +
+    '#readyScreen .rk-pop>*{position:relative;color:#ffd45a;text-shadow:0 3px 0 rgba(10,6,24,.8);font-family:var(--gh-title,inherit)}' +
+    '#readyScreen .rk-pop-t{font-size:15px;font-weight:800;letter-spacing:.08em}#readyScreen .rk-pop-n{font-size:72px;line-height:1}' +
+    '#readyScreen .rk-pop-nm{max-width:78%;font-size:15px;font-weight:800;color:#fff3d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#readyScreen .rd-sub{margin:0 0 10px;font-size:11px;opacity:.85;min-height:1.3em}' +
     '#readyScreen .rd-time{display:inline-block;min-width:54px;margin:0 0 10px;padding:6px 12px;font-size:22px;font-weight:700;background:#0f0b08;border:3px solid #6b5440;border-radius:6px;color:#fff}' +
     '#readyScreen .rd-time.low{color:#ff6b6b}' +
@@ -91,41 +97,19 @@
       var nums = players.map(function (p, i) { return i + 1; });
       for (var j = nums.length - 1; j > 0; j--) { var r = Math.floor(rng() * (j + 1)), t = nums[j]; nums[j] = nums[r]; nums[r] = t; }
 
-      root = el('section'); root.id = 'readyScreen'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Acak giliran');
+      root = el('section'); root.id = 'readyScreen'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Acak giliran'); root.setAttribute('data-map', opts.map === 'nether' || opts.map === 'end' ? opts.map : 'world');
       var box = el('div', 'rd-box'); root.appendChild(box);
       var sub = el('div', 'rd-sub'); sub.setAttribute('aria-live', 'polite');
       var message = el('p', 'rd-msg'); sub.appendChild(message); box.appendChild(sub);
       var time = el('div', 'rd-time'); time.setAttribute('role', 'timer'); sub.appendChild(time);
       var grid = el('div', 'rk-grid'); grid.style.setProperty('--n', n); box.appendChild(grid);
-      var roster = el('div', 'rd-players'); roster.setAttribute('role', 'group'); roster.setAttribute('aria-label', 'Pemain dan urutan giliran'); box.appendChild(roster);
-      var rosterItems = [];
-
-      players.forEach(function (p) {
-        var card = el('div', 'rd-player'), avatar = el('img', 'rd-player-av'), details = el('div', 'rd-player-info');
-        avatar.alt = '';
-        try { avatar.src = opts.face ? opts.face(p) : ''; } catch (e) {}
-        var name = el('span', 'rd-player-name', p.name), status = el('span', 'rd-player-state', 'Menunggu');
-        details.appendChild(name); details.appendChild(status);
-        card.appendChild(avatar); card.appendChild(details); roster.appendChild(card);
-        rosterItems.push({ player: p, node: card, status: status });
-      });
-
       function setMessage(text) {
         message.textContent = text;
         sub.classList.toggle('rd-picking', text.indexOf('Giliran kamu memilih') === 0);
         sub.classList.toggle('rd-shuffling', text.indexOf('Kartu diacak') === 0);
       }
 
-      function renderRoster(active, ordered) {
-        var list = ordered ? players.slice().sort(function (a, b) { return a.turnOrder - b.turnOrder; }) : players;
-        list.forEach(function (p) { roster.appendChild(rosterItems[players.indexOf(p)].node); });
-        rosterItems.forEach(function (item) {
-          var picked = item.player.turnOrder > 0, current = !ordered && item.player === active;
-          item.node.classList.toggle('act', current);
-          item.status.classList.toggle('ok', picked);
-          item.status.textContent = picked ? 'Giliran ' + item.player.turnOrder : current ? 'Memilih…' : 'Menunggu';
-        });
-      }
+      function renderRoster() {} /* daftar pemain di bawah kartu dihapus: status ada di pesan atas & kartu */
 
       function updateTimer(s) {
         time.setAttribute('aria-label', 'Sisa waktu memilih ' + s + ' detik');
@@ -185,6 +169,34 @@
         });
       }
 
+      /* Kartu milik pemain (POV) zoom ke depan layar, menampilkan "GILIRAN KE N", lalu kembali ke tempatnya. Murni visual (WAAPI). */
+      function popCard(s, p) {
+        try {
+          var r = s.b.getBoundingClientRect(); if (!r.width || !s.b.animate) return false;
+          var pop = el('div', 'rk-pop'); pop.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+          pop.style.setProperty('--pc', p.css || '#f1d04a');
+          var tag = el('small', 'rk-pop-t', 'GILIRAN KE'), no = el('b', 'rk-pop-n', String(s.num)), nm = el('span', 'rk-pop-nm', p.name);
+          pop.appendChild(tag); pop.appendChild(no); pop.appendChild(nm); root.appendChild(pop);
+          s.b.style.visibility = 'hidden';
+          var vw = win.innerWidth, vh = win.innerHeight, k = Math.min(vh * 0.62 / r.height, vw * 0.6 / r.width, 2.6);
+          var dx = vw / 2 - (r.left + r.width / 2), dy = vh / 2 - (r.top + r.height / 2);
+          var mid = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
+          var calm = false; try { calm = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+          var dur = calm ? 1 : 1500;
+          var anim = pop.animate([
+            { transform: 'translate(0,0) scale(1)', offset: 0, easing: 'cubic-bezier(.2,1.2,.4,1)' },
+            { transform: mid, offset: .28 }, { transform: mid, offset: .78, easing: 'ease-in' },
+            { transform: 'translate(0,0) scale(1)', offset: 1 }
+          ], { duration: dur, fill: 'both' });
+          var txt = [tag, no, nm]; txt.forEach(function (n2) { n2.animate([{ opacity: 0 }, { opacity: 0, offset: .1 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .76 }, { opacity: 0 }], { duration: dur, fill: 'both' }); });
+          sfx('revealFirst');
+          var done = function () { s.b.style.visibility = ''; if (pop.parentNode) pop.parentNode.removeChild(pop); };
+          anim.onfinish = done; anim.oncancel = done;
+          reg('pop-clean'); A().start('pop-clean', dur + 200, done);
+          return true;
+        } catch (e) { return false; }
+      }
+
       function take(s, p, auto) {
         if (ctx.cancelled || finished || !s || s.owner) return;
         clearPickTimers(); setAvail(false);
@@ -196,7 +208,8 @@
         if (!auto) sfx('pop'); else sfx('shuffleTick');
         renderRoster(null, false);
         turn++;
-        A().start(reg('pick-next'), 450, nextPicker); /* jeda singkat: kartu terangkat terlihat dulu */
+        var zoomed = !p.cpu && popCard(s, p);
+        A().start(reg('pick-next'), zoomed ? 1900 : 450, nextPicker); /* jeda singkat: kartu terangkat terlihat dulu */
       }
 
       function allPicked() {
