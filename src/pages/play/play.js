@@ -8,6 +8,31 @@
   function nestedUrl(u) { return 'play.html?nested=1&go=' + encodeURIComponent(u); }
   function frameUrl(u) { try { if (!NESTED && window.matchMedia(ROT).matches) return nestedUrl(u); } catch (e) {} return u; }
   var f = document.getElementById('f'), go = 'splash.html';
+
+  /* ================= Layar muat KHUSUS gameplay (#ov.gp > #gl; src/pages/play/gameplay-loading.js) =================
+     Hanya untuk tujuan gameplay: pedang + "Mempersiapkan… / Siap?" + timer naik + ping. Pindah antar halaman biasa tetap tanpa layar muat
+     (view tertahan lewat spa-host). Peluncuran gameplay menyetel ut:nav-heavy; layar dibuka saat berangkat dan ditutup setelah adegan 3D
+     menggambar frame pertama (class gp-ready, maks 6 dtk). Layar tampil minimal GP_MIN agar terbaca. */
+  var ov = document.getElementById('ov'), GL = (window.UT && UT.GameLoading) || null, gpOn = false, gpAt = 0, gpT = 0, GP_MIN = 1500, GP_READY = 700;
+  function setGp(on) {
+    if (!GL || !ov) return;
+    on = !!on; if (on === gpOn) return;
+    clearTimeout(gpT); gpOn = on;
+    if (on) { gpAt = Date.now(); ov.classList.add('gp'); ov.classList.remove('hide'); GL.start(); return; }
+    GL.ready();
+    gpT = setTimeout(function () {
+      ov.classList.add('hide');
+      setTimeout(function () { if (!gpOn) { GL.stop(); ov.classList.remove('gp'); } }, 320);
+    }, Math.max(GP_READY, GP_MIN - (Date.now() - gpAt)));
+  }
+  function heavyFlag() { var h = false; try { h = sessionStorage.getItem('ut:nav-heavy') === '1'; if (h) sessionStorage.removeItem('ut:nav-heavy'); } catch (e) {} return h; }
+  function whenGameplayReady(w) {
+    var t0 = Date.now();
+    (function poll() {
+      var ok = false; try { ok = w.document.documentElement.classList.contains('gp-ready'); } catch (e) { ok = true; }
+      if (ok || Date.now() - t0 > 6000) setGp(false); else setTimeout(poll, 50);
+    })();
+  }
   try {
     if (window.UT && UT.PrettyUrl && UT.PrettyUrl.shouldUsePretty()) {
       go = UT.PrettyUrl.getGoFromUrl();
@@ -122,6 +147,8 @@
     if (window.UT && UT.Spa && UT.Spa.viewActive) return;
     var w; try { w = f.contentWindow; w.document; } catch (e) { return; }
     var name = (w.location.pathname.split('/').pop() || 'index.html');
+    if (name === 'gameplay.html' && gpOn) whenGameplayReady(w); else if (gpOn) setGp(false);
+    try { w.addEventListener('pagehide', function () { if (heavyFlag()) setGp(true); }); } catch (e) {}
     if (name === 'gameplay.html') { setWant(false); }
     else if (name === 'splash.html') { setWant(false); }
     else if (!/^(play|index)\.html$/.test(name)) { setWant(true); }
@@ -138,8 +165,9 @@
     UT.Spa.mount({
       frame: f, view: document.getElementById('view'), frameUrl: frameUrl,
       hooks: {
-        leave: function (kind) { },
+        leave: function (kind) { if (heavyFlag()) setGp(true); },
         ready: function (name) {
+          if (gpOn) setGp(false);
           setWant(true);
           prefetchNext(UT.Spa.page || name + '.html');
           if (!NESTED && UT.GraphicsAuto) UT.GraphicsAuto.afterReady();

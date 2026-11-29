@@ -1,3 +1,4 @@
+require("./_public-shim");
 /* Layar muat khusus gameplay: timer NAIK (bukan hitung mundur), "Mempersiapkan" -> "Siap?", pill hanya wifi + ms (tanpa LTE/baterai), pedang dari aset repo. */
 const assert = require('assert');
 const fs = require('fs');
@@ -63,11 +64,13 @@ function fakeDoc() {
     assert.ok(h.indexOf('gameplay-loading.js') > 0 && h.indexOf('gameplay-loading.js') < h.indexOf('pages/play/play.js'));
     assert.ok(/gameplay-loading\.css/.test(h));
   });
-  await t('play.js: layar khusus hanya untuk tujuan gameplay (ut:nav-heavy / gameplay.html); "Siap?" sebelum layar dibuka', () => {
+  await t('play.js: layar khusus hanya untuk tujuan gameplay (ut:nav-heavy); ditutup setelah gp-ready; "Siap?" sebelum layar dibuka', () => {
     const js = rd('src/pages/play/play.js');
-    assert.ok(/name === 'gameplay\.html' && shown\) setGp\(true\)/.test(js));
-    assert.ok((js.match(/if \((toGp|heavy)\) setGp\(true\)/g) || []).length === 2, 'kedua jalur peluncuran (iframe & SPA)');
-    assert.ok(/GL\.ready\(\)/.test(js) && /GL\.stop\(\)/.test(js));
+    assert.ok(/leave: function \(kind\) \{ if \(heavyFlag\(\)\) setGp\(true\); \}/.test(js), 'peluncuran dari view membuka layar');
+    assert.ok(/pagehide', function \(\) \{ if \(heavyFlag\(\)\) setGp\(true\)/.test(js), 'peluncuran dari halaman iframe membuka layar');
+    assert.ok(/name === 'gameplay\.html' && gpOn\) whenGameplayReady\(w\)/.test(js) && /gp-ready/.test(js), 'ditutup setelah adegan 3D menggambar frame pertama');
+    assert.ok(/GL\.ready\(\)/.test(js) && /GL\.stop\(\)/.test(js) && /GL\.start\(\)/.test(js));
+    assert.ok(!/showOv|hideOv|whenReady\(/.test(js), 'tidak ada tirai loading antar halaman biasa');
     const css = rd('src/pages/play/gameplay-loading.css'); assert.ok(/#ov\.gp \.ld\{display:none/.test(css), 'ring berputar umum disembunyikan di mode gameplay');
   });
   console.log(n + ' tes lulus');
