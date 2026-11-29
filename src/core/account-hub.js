@@ -293,6 +293,12 @@
           try { if (UT.App && UT.App.setPage) UT.App.setPage(tab.app); } catch (e) { /* abaikan */ }
           try { PM.mount(tab.module); }
           catch (e) { leave(); throw e; }
+          /* tab baru tertahan (#pane.pending) sampai gambarnya siap: tanpa ini kartu/ikon/bingkai muncul menyusul */
+          var S = UT.Spa && UT.Spa.settle;
+          if (!S) return;
+          pane.classList.add('pending');
+          var done = function () { if (cur === rec) pane.classList.remove('pending'); };
+          return S(pane).then(done, done);
         }).catch(function (e) { cleanup(rec); throw e; });
       });
     }
@@ -321,7 +327,7 @@
         silent = true;
         setActiveTab(k);
         pane.classList.add('loading'); pane.setAttribute('aria-busy', 'true');
-        leave();
+        pane.classList.remove('pending'); leave();
         enter(k).then(function () { if (!disposed) syncUrl(k); }, function (e) { if (!disposed) showError(k, e); })
           .then(function () { if (want) next(); else { busy = false; pane.classList.remove('loading'); pane.removeAttribute('aria-busy'); } });
       })();
