@@ -5,7 +5,7 @@
 <script>UT.PageShell.renderBase();</script>
 <title>Game Room</title><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 
-<link rel="stylesheet" href="src/components/button/button.css"><link rel="stylesheet" href="src/components/slot/slot.css"><link rel="stylesheet" href="src/components/modal/modal-kit.css"><link rel="stylesheet" href="src/components/tabs/tabs.css"><link rel="stylesheet" href="src/styles/pages/room-legacy.css"><link rel="stylesheet" href="src/styles/pages/room.css"><link rel="stylesheet" href="src/styles/bg.css">
+<link rel="stylesheet" href="src/components/button/button.css"><link rel="stylesheet" href="src/components/slot/slot.css"><link rel="stylesheet" href="src/components/modal/modal-kit.css"><link rel="stylesheet" href="src/components/tabs/tabs.css"><link rel="stylesheet" href="src/pages/room/room-legacy.css"><link rel="stylesheet" href="src/pages/room/room.css"><link rel="stylesheet" href="src/styles/bg.css">
 
 </head>
 <body class="dm">
@@ -87,7 +87,7 @@
 <script>UT.App.init({page:'room'});</script>
 <script type="module" src="data/inventory/dice/_shared/js/room-dice-art.js"></script>
 <script src="src/core/page-module.js"></script>
-<script src="src/pages/room.js"></script>
-<script type="module" src="src/pages/mp-boot-room.js"></script>
+<script src="src/pages/room/room.js"></script>
+<script type="module" src="src/pages/room/mp-boot-room.js"></script>
 <script src="src/core/modal-kit.js"></script><script>(function(){try{if(!(window.UT&&UT.ModalKit))return;[["inv","#invX"],["dr","#drX"],["pm","#pmX"],["em","#emX"]].forEach(function(p){var m=document.getElementById(p[0]);if(m)UT.ModalKit.watch(m,{initialFocus:p[1]});});}catch(e){}})();</script>
 </body></html>

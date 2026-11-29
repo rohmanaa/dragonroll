@@ -531,7 +531,7 @@ test('audio: memakai UT.GameplayAudio (sfx) yang ada, satu suara spasial per 250
 });
 
 test('reward FX terikat pada klaim sukses dan menggunakan data rarity/reward yang tersedia', () => {
-  const rewardPage = fs.readFileSync(path.join(root, 'src/pages/hadiah-misi.js'), 'utf8');
+  const rewardPage = fs.readFileSync(path.join(root, 'src/pages/hadiah-misi/hadiah-misi.js'), 'utf8');
   const claimDay = rewardPage.slice(rewardPage.indexOf('async function claimDay('), rewardPage.indexOf('function vHadiah('));
   const claimAch = rewardPage.slice(rewardPage.indexOf('async function claimAch('), rewardPage.indexOf('function vAch('));
   assert.ok(claimDay.indexOf('if(!r.ok)') < claimDay.indexOf('rewardBurst('), 'daily feedback harus setelah server menyetujui klaim');

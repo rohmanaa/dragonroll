@@ -34,10 +34,10 @@ test('equipment slots open their corresponding full-screen page modal', () => {
 });
 
 test('room loads its layout stylesheet before page-specific overrides exactly once', () => {
-  const layout = roomSource.indexOf('src/styles/pages/room-legacy.css');
-  const overrides = roomSource.indexOf('src/styles/pages/room.css');
+  const layout = roomSource.indexOf('src/pages/room/room-legacy.css');
+  const overrides = roomSource.indexOf('src/pages/room/room.css');
   assert.ok(layout > 0 && overrides > layout);
-  assert.strictEqual((roomSource.match(/src\/styles\/pages\/room\.css/g) || []).length, 1);
+  assert.strictEqual((roomSource.match(/src\/pages\/room\/room\.css/g) || []).length, 1);
 });
 
 test('equipment modal fills the viewport with an opaque backdrop outside the Room stage', () => {
@@ -49,7 +49,7 @@ test('equipment modal fills the viewport with an opaque backdrop outside the Roo
   assert.ok(bridge.includes('background:#4b4162!important'));
   assert.ok(bridge.includes('background:#483e60!important'));
   assert.ok(!bridge.includes('background:transparent'), 'embedded page uses an opaque Room background');
-  assert.ok(read('src/styles/pages/room-legacy.css').includes('--room-backdrop:#4b4162'));
+  assert.ok(read('src/pages/room/room-legacy.css').includes('--room-backdrop:#4b4162'));
   const bootGuard = read('src/core/boot-guard.js');
   assert.ok(bootGuard.includes("get('from') === 'room'"), 'embedded pages skip the cinematic black fade');
 });

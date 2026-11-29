@@ -51,7 +51,7 @@ t('hub = halaman penuh (bukan modal): tanpa role=dialog/aria-modal/inert/focus t
   assert(/tombol-tutup-bulat\.webp/.test(hub) && /'pclose'/.test(hub) && !/panah-kembali/.test(hub));
 });
 t('CSS hub: latar halaman standar (tanpa lapisan gelap/embed), tombol Tutup #pclose', () => {
-  const css = rd('src/styles/account-hub.css');
+  const css = rd('src/pages/profile/account-hub.css');
   assert(!/pbackdrop|ut-hub-embed|has-hub\)\{?\s*background|rgba\(10,8,24,\.66\)/.test(css), 'tidak ada lapisan gelap/embed');
   assert(/#pclose\{/.test(css) && !/#pback/.test(css));
   assert(!/embed=lobby|ut-hub-embed/.test(rd('profile.html')));
@@ -67,17 +67,17 @@ t('ganti tab = in-place: replaceState (bukan pushState/location.href), unmount s
   assert(/busy/.test(hub) && /want/.test(hub));
 });
 t('pane Teman/Pesan/Pengaturan tidak lagi memasang tab lama; Esc Pengaturan/Profil tidak meninggalkan halaman', () => {
-  ['friendship-page.js', 'mail.js', 'settings.js', 'profile.js'].forEach(f => assert(!/ProfileTabs/.test(rd('src/pages/' + f)), f));
-  assert(!/else home\(\)/.test(rd('src/pages/settings.js')));
-  assert(!/Escape/.test(rd('src/pages/profile.js')));
+  ['friendship-page.js', 'mail.js', 'settings.js', 'profile.js'].forEach(f => assert(!/ProfileTabs/.test(rd('src/pages/' + f.replace(/(-page)?\.js$/, '') + '/' + f)), f));
+  assert(!/else home\(\)/.test(rd('src/pages/settings/settings.js')));
+  assert(!/Escape/.test(rd('src/pages/profile/profile.js')));
 });
 t('profile.html = host hub: #stage kosong, template Profil, managed=true sebelum modul panel, account.js lalu mount mandiri', () => {
   const h = rd('profile.html');
   assert(/<div id="stage"><\/div>/.test(h) && /<template id="tpl-profil"/.test(h));
   const i = s => h.indexOf(s);
   assert(i('core/modal-kit.js') > 0 && i('core/account-hub.js') > i('core/modal-kit.js'));
-  assert(i('PageModule.managed=true') > i('core/page-module.js') && i('PageModule.managed=true') < i('pages/profile.js'));
-  assert(i('pages/account.js') > i('pages/profile.js') && i('PageModule.mount("profile")') > i('pages/account.js'));
+  assert(i('PageModule.managed=true') > i('core/page-module.js') && i('PageModule.managed=true') < i('pages/profile/profile.js'));
+  assert(i('pages/profile/account.js') > i('pages/profile/profile.js') && i('PageModule.mount("profile")') > i('pages/profile/account.js'));
   assert(!/profile-tabs/.test(h));
 });
 t('friendship/mail/settings.html: dialihkan ke hub bila dibuka langsung; tab lama dibuang', () => {

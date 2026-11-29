@@ -12,7 +12,7 @@ const ASSETS=[
   'src/styles/shared-ui.css',
   'src/styles/scene-bg.css',
   'src/systems/ambience.js',
-  'src/styles/night-fog.css',
+  'src/pages/splash/night-fog.css',
   'src/renderers/night-fog.js',
   'assets/images/effects/fx-fog-1.webp',
   'assets/images/effects/fx-fog-2.webp',

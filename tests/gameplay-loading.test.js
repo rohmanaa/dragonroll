@@ -2,7 +2,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const GL = require('../src/pages/gameplay-loading.js');
+const GL = require('../src/pages/play/gameplay-loading.js');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }
@@ -60,15 +60,15 @@ function fakeDoc() {
     assert.ok(!/LTE|baterai|battery|%/i.test(gl), 'tanpa LTE/baterai');
     assert.ok(!/Pull|wake up/i.test(gl));
     const m = /class="gl-sword" src="([^"]+)"/.exec(h); assert.ok(m && fs.existsSync(path.join(__dirname, '..', m[1])), 'aset pedang harus ada: ' + (m && m[1]));
-    assert.ok(h.indexOf('gameplay-loading.js') > 0 && h.indexOf('gameplay-loading.js') < h.indexOf('pages/play.js'));
+    assert.ok(h.indexOf('gameplay-loading.js') > 0 && h.indexOf('gameplay-loading.js') < h.indexOf('pages/play/play.js'));
     assert.ok(/gameplay-loading\.css/.test(h));
   });
   await t('play.js: layar khusus hanya untuk tujuan gameplay (ut:nav-heavy / gameplay.html); "Siap?" sebelum layar dibuka', () => {
-    const js = rd('src/pages/play.js');
+    const js = rd('src/pages/play/play.js');
     assert.ok(/name === 'gameplay\.html' && shown\) setGp\(true\)/.test(js));
     assert.ok((js.match(/if \((toGp|heavy)\) setGp\(true\)/g) || []).length === 2, 'kedua jalur peluncuran (iframe & SPA)');
     assert.ok(/GL\.ready\(\)/.test(js) && /GL\.stop\(\)/.test(js));
-    const css = rd('src/styles/pages/gameplay-loading.css'); assert.ok(/#ov\.gp \.ld\{display:none/.test(css), 'ring berputar umum disembunyikan di mode gameplay');
+    const css = rd('src/pages/play/gameplay-loading.css'); assert.ok(/#ov\.gp \.ld\{display:none/.test(css), 'ring berputar umum disembunyikan di mode gameplay');
   });
   console.log(n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });

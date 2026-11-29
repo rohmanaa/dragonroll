@@ -1,4 +1,4 @@
-/* profile.js — panel PROFIL di dalam hub (src/pages/account.js + UT.AccountHub). Dibungkus modul UT.PageModule ('profil');
+/* profile.js — panel PROFIL di dalam hub (src/pages/profile/account.js + UT.AccountHub). Dibungkus modul UT.PageModule ('profil');
    hub yang me-mount/unmount-nya saat tab Profil dipilih/ditinggalkan. Kerangka modal, tab, tombol X, dan Esc dikelola hub.
    Halaman mandiri otomatis mount; unmount() melepas rAF, listener, langganan, dan renderer WebGL bersama (SharedGL). */
 UT.PageModule.define('profil', function(env) {
@@ -318,13 +318,13 @@ try {
 try { const A = SV() && UT.AppearanceService && UT.AppearanceService.get(); if (A) A.refreshThrottled().catch(() => {}); } catch (e) {}
 (async () => {
   try {
-    await import('../multiplayer/client.js');
+    await import('../../multiplayer/client.js');
     if (env.disposed) return;
     const c = await UT.Multiplayer.getClient(), {data} = await c.auth.getSession();
     if (env.disposed) return;
     if (!data.session) return;
     PROF.uid = '#' + data.session.user.id.slice(0, 8).toUpperCase();
-    await import('../multiplayer/progress-service.js');
+    await import('../../multiplayer/progress-service.js');
     if (env.disposed) return;
     const sp = await UT.Multiplayer.Progress.getMyProfile();
     if (env.disposed) return;

@@ -119,7 +119,7 @@ t('Equip: slot dice terpasang selalu valid — DEFAULT dice.klasik ada di Regist
 });
 t('Shop/Inventory: dadu.html membaca kind dice dari ItemCatalog (tanpa salinan data); shop.js/inventory.js tidak membaca metadata dice', () => {
   assert.ok(/IC\.items\.filter\(i=>i\.kind==='dice'/.test(rd('data/inventory/dice/_shared/js/dadu.js')));
-  ['src/pages/shop.js', 'src/pages/inventory.js'].forEach(f => { if (ex(f)) assert.ok(!/kind\s*===?\s*'dice'/.test(rd(f)), f); });
+  ['src/pages/shop.js', 'src/pages/inventory/inventory.js'].forEach(f => { if (ex(f)) assert.ok(!/kind\s*===?\s*'dice'/.test(rd(f)), f); });
   const IC = viaDice.ItemCatalog; const shown = IC.items.filter(i => i.kind === 'dice' && !i.off); assert.strictEqual(shown.length, 24);
   shown.forEach(i => { const c = IC.cost(i); if (i.starter) assert.strictEqual(c, null); else assert.ok(c && ((c.coins > 0) !== (c.gems > 0)), i.id); });
 });

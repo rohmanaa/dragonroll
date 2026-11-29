@@ -378,7 +378,7 @@ if(ONLINE){
  let started=false;const start=()=>{if(started||env.disposed)return;started=true;setupOnline()};
  addEventListener('ut:multiplayer-ready',start,{once:true});
  if(UT.Multiplayer&&UT.Multiplayer.RoomService)start();
- else import('../multiplayer/room-service.js').then(()=>import('../multiplayer/presence.js')).then(start,start);
+ else import('../../multiplayer/room-service.js').then(()=>import('../../multiplayer/presence.js')).then(start,start);
 }
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')';document.documentElement.style.setProperty('--rs',s)} /* --rs = skala stage, dipakai zoom kotak modal (.cbx) seperti --ls di lobi */
 addEventListener('resize',fit);fit();

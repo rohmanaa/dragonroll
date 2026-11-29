@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="src/components/tabs/tabs.css">
 <link rel="stylesheet" href="src/components/stat-card/stat-card.css">
 <link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css">
-<link rel="stylesheet" href="src/styles/account-hub.css">
+<link rel="stylesheet" href="src/pages/profile/account-hub.css">
 </head>
 <body class="hub">
 <div id="wrap"><div id="stage"></div></div>
 <div id="fade"></div>
 <!-- isi panel Profil; dipasang UT.AccountHub ke #pane (CSS panel ikut dimuat/dilepas bersama panelnya) -->
-<template id="tpl-profil" data-css="src/styles/pages/profile-legacy.css src/styles/pages/profile.css">
+<template id="tpl-profil" data-css="src/pages/profile/profile-legacy.css src/pages/profile/profile.css">
   <!-- kartu atas: kiri = foto karakter (dada-kepala, tanpa aura), tengah = level/nama/tombol/guild/rank, kanan = foto pet 3D (dijepret sekali lalu di-cache, bukan thumbnail toko) -->
   <section id="hero" class="pcard card-panel-new deep">
     <div id="mid"><div id="art"></div></div>
@@ -87,7 +87,7 @@
 <script src="src/core/account-hub.js"></script>
 <script src="src/core/page-module.js"></script>
 <script>UT.PageModule.managed=true;</script>
-<script src="src/pages/profile.js"></script>
-<script src="src/pages/account.js"></script>
+<script src="src/pages/profile/profile.js"></script>
+<script src="src/pages/profile/account.js"></script>
 <script>UT.PageModule.mount("profile");</script>
 </body></html>

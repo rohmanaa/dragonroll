@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/pages/hadiah-misi.js'), html = rd('hadiah-misi.html');
+const js = rd('src/pages/hadiah-misi/hadiah-misi.js'), html = rd('hadiah-misi.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -30,11 +30,11 @@ t('timer & listener lewat env; visibilitychange lewat env.on', () => {
 });
 t('LiveSync (wallet + ach) dilepas dan dihentikan saat unmount', () => assert(/UT\.LiveSync\.remove\('wallet'\);UT\.LiveSync\.remove\('ach'\);UT\.LiveSync\.stop\(\)/.test(js)));
 t('callback async dijaga env.disposed', () => { assert((js.match(/env\.disposed/g) || []).length >= 14, 'env.disposed: ' + (js.match(/env\.disposed/g) || []).length); });
-t('hadiah-misi.html memuat page-module.js sebelum hadiah-misi.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/hadiah-misi.js')));
+t('hadiah-misi.html memuat page-module.js sebelum hadiah-misi.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/hadiah-misi/hadiah-misi.js')));
 t('halaman tidak punya id bentrok dengan shell (view, f, ov)', () => assert(!/id="(view|f|ov)"/.test(html)));
 t('spa-host dan frame-guard mengenal hadiah-misi; play.js punya prefetch', () => {
   assert(/'hadiah-misi\.html': 'hadiah-misi'/.test(rd('src/core/spa-host.js')));
   assert(/mode\|hadiah-misi[|)]/.test(rd('src/core/frame-guard.js')));
-  assert(/'hadiah-misi\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
+  assert(/'hadiah-misi\.html': \['lobby\.html'\]/.test(rd('src/pages/play/play.js')));
 });
 console.log(n + ' tes lulus');

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const js = fs.readFileSync(path.join(root, 'src/pages/play.js'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'src/pages/play/play.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'src/styles/pages/play.css'), 'utf8');
 
 const show = js.match(/function showOv\(kind\) \{([\s\S]*?)\n  \}\n  function hideOv/);

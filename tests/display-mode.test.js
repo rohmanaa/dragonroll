@@ -67,13 +67,13 @@ const win = (d, extra) => Object.assign({ document: d, setTimeout: (f) => f(), a
     assert.strictEqual(await D.set(false), false); assert.deepStrictEqual(calls, [false]);
   });
   await t('settings.html memuat display-mode.js & page-module.js sebelum settings.js; settings-electron.js yang tak terpakai sudah dihapus', () => {
-    const h = rd('settings.html'), i = h.indexOf('pages/settings.js');
+    const h = rd('settings.html'), i = h.indexOf('pages/settings/settings.js');
     assert(h.indexOf('core/display-mode.js') > 0 && h.indexOf('core/display-mode.js') < i);
     assert(h.indexOf('core/page-module.js') > 0 && h.indexOf('core/page-module.js') < i);
     assert(!fs.existsSync(path.join(__dirname, '../src/pages/settings-electron.js')));
   });
   await t('settings.js: tombol tampilan memakai UT.Display; dibungkus PageModule; nav lewat UT.Spa.go; langganan dilepas', () => {
-    const js = rd('src/pages/settings.js');
+    const js = rd('src/pages/settings/settings.js');
     assert(/UT\.PageModule\.define\('settings'/.test(js) && /\}\);\s*$/.test(js));
     assert(/UT\.Display/.test(js) && /D\.set\(want\)/.test(js) && /env\.own\(D\.on\(/.test(js));
     assert(/const go=u=>\{if\(UT\.Spa&&UT\.Spa\.go\)/.test(js));
@@ -84,7 +84,7 @@ const win = (d, extra) => Object.assign({ document: d, setTimeout: (f) => f(), a
   await t('settings terdaftar di spa-host, frame-guard, prefetch play.js', () => {
     assert(/'settings\.html': 'settings'/.test(rd('src/core/spa-host.js')));
     assert(/mail\|settings[|)]/.test(rd('src/core/frame-guard.js')));
-    assert(/'settings\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
+    assert(/'settings\.html': \['lobby\.html'\]/.test(rd('src/pages/play/play.js')));
   });
   console.log(n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });

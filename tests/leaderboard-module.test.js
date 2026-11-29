@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/pages/leaderboard.js'), html = rd('leaderboard.html'), fx = rd('src/renderers/podium-fx.js');
+const js = rd('src/pages/leaderboard/leaderboard.js'), html = rd('leaderboard.html'), fx = rd('src/renderers/podium-fx.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -21,9 +21,9 @@ t('PodiumFX di-mount dari modul dan punya unmount', () => {
   assert(/unmount: function/.test(fx) && /removeEventListener\('visibilitychange', onVis\)/.test(fx));
   assert(!/<script>UT\.PodiumFX/.test(html));
 });
-t('leaderboard.html memuat page-module.js sebelum leaderboard.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/leaderboard.js')));
-t('frame-guard dan play.js mengenal leaderboard', () => { assert(/profile\|leaderboard/.test(rd('src/core/frame-guard.js'))); assert(/'leaderboard\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js'))); });
+t('leaderboard.html memuat page-module.js sebelum leaderboard.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/leaderboard/leaderboard.js')));
+t('frame-guard dan play.js mengenal leaderboard', () => { assert(/profile\|leaderboard/.test(rd('src/core/frame-guard.js'))); assert(/'leaderboard\.html': \['lobby\.html'\]/.test(rd('src/pages/play/play.js'))); });
 t('tombol Coin/Gem berada di atas #board (z-index) - dulu tertutup', () => {
-  assert(/\.cur\{z-index:\s*[1-9]/.test(rd('src/styles/leaderboard.css')));
+  assert(/\.cur\{z-index:\s*[1-9]/.test(rd('src/pages/leaderboard/leaderboard.css')));
 });
 console.log(n + ' tes lulus');

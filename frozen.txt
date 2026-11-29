@@ -290,8 +290,8 @@ data/power/3d/trident.png	[tests/fixtures/item-catalog-baseline.json]
 data/power/3d/wooden_shield.png	[tests/fixtures/item-catalog-baseline.json]
 
 Known pre-existing broken references (leave unchanged):
-src/pages/room.js	gameplay/maps/banner-maps/world.webp
-src/pages/room.js	gameplay/maps/banner-maps/nether.webp
+src/pages/room/room.js	gameplay/maps/banner-maps/world.webp
+src/pages/room/room.js	gameplay/maps/banner-maps/nether.webp
 
 Typo cleanup, separate phase:
 assets/Images/icon/lobby/invenotry.webp

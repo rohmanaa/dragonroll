@@ -56,14 +56,14 @@ function t(name, fn) { fn(); n++; console.log('ok -', name); }
     'src/core/spa-host.js',
     'src/core/account-hub.js',
     'src/core/pretty-url.js',
-    'src/pages/play.js',
+    'src/pages/play/play.js',
     'src/core/pwa.js',
     'src/core/frame-guard.js',
     'src/core/boot-guard.js',
     'src/stores/inventory-bridge.js',
     'src/core/hub-redirect.js',
     'src/systems/game-integration.js',
-    'src/pages/room.js'
+    'src/pages/room/room.js'
   ];
 
   await t('Tidak ada konstruksi URL aset dari location.pathname di file JS kritis', () => {

@@ -19,7 +19,7 @@ for (const file of walk(path.join(root, 'src', 'pages')).filter(file => file.end
   assert.ok(!staleUiDirs.test(fs.readFileSync(file, 'utf8')), `${path.relative(root, file)} references a retired image folder`);
 }
 
-const modePage = fs.readFileSync(path.join(root, 'src', 'pages', 'mode.js'), 'utf8');
+const modePage = fs.readFileSync(path.join(root, 'src', 'pages', 'mode', 'mode.js'), 'utf8');
 assert.ok(modePage.includes("'ut-c-p'") && modePage.includes("'ut-gl'") === false && modePage.includes('opt ut-gl'), 'quick-start buttons use the HUD glossy purple button (ut-gl ut-c-p), no image frame');
 
 for (const file of walk(path.join(root, 'src', 'styles')).concat(walk(path.join(root, 'data', 'inventory'))).filter(file => file.endsWith('.css'))) {

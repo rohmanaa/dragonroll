@@ -3,14 +3,14 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const src = fs.readFileSync(path.join(root, 'src/pages/profile.js'), 'utf8');
+const src = fs.readFileSync(path.join(root, 'src/pages/profile/profile.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'profile.html'), 'utf8');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
 t('panel Profil dibungkus UT.PageModule.define("profil"); hub-nya modul "profile" (account.js)', () => {
   assert(/UT\.PageModule\.define\('profil'/.test(src));
-  const acc = fs.readFileSync(path.join(root, 'src/pages/account.js'), 'utf8');
+  const acc = fs.readFileSync(path.join(root, 'src/pages/profile/account.js'), 'utf8');
   assert(/UT\.PageModule\.define\('profile'/.test(acc));
 });
 t('panel Profil tidak memasang tab lama dan tidak meninggalkan halaman lewat Esc (hub yang mengelola)', () => {
@@ -42,11 +42,11 @@ t('tombol Pose + modal Pose ada di profile.html dan pose disimpan di Prefs', () 
 });
 t('tidak ada WebGLRenderer sendiri', () => assert(!/new THREE\.WebGLRenderer/.test(src)));
 t('profile.html memuat shared-gl dan page-module sebelum profile.js', () => {
-  const a = html.indexOf('core/shared-gl.js'), b = html.indexOf('core/page-module.js'), c = html.indexOf('pages/profile.js');
+  const a = html.indexOf('core/shared-gl.js'), b = html.indexOf('core/page-module.js'), c = html.indexOf('pages/profile/profile.js');
   assert(a > 0 && b > a && c > b);
 });
 t('tombol Coin/Gem berada di atas panel kanan (z-index) - dulu tertutup #right', () => {
-  const css = fs.readFileSync(path.join(root, 'src/styles/pages/profile-legacy.css'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'src/pages/profile/profile-legacy.css'), 'utf8');
   assert(/\.cur\{[^}]*z-index:\s*[1-9]/.test(css));
 });
 console.log(n + ' tes lulus');
