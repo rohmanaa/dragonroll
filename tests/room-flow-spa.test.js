@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const src = fs.readFileSync(path.join(__dirname, '..', 'assets/js/room-flow.js'), 'utf8');
+const src = fs.readFileSync(path.join(__dirname, '..', 'src/systems/room-flow.js'), 'utf8');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }
 

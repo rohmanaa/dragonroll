@@ -10,9 +10,9 @@ t("halaman tidak memuat Google Fonts (fonts.googleapis/gstatic)", () => {
 t("semua halaman yang memakai font lokal memuat src/styles/fonts.css", () => {
   ["splash.html", "play.html", "lobby.html", "karakter.html"].forEach(f => {
     const html = fs.readFileSync(path.join(root, f), "utf8");
-    assert.ok(/assets\/js\/core\/page-shell\.js/.test(html) && /PageShell\.renderBase/.test(html), f);
+    assert.ok(/src\/core\/page-shell\.js/.test(html) && /PageShell\.renderBase/.test(html), f);
   });
-  assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "assets/js/core/page-shell.js"), "utf8")));
+  assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "src/core/page-shell.js"), "utf8")));
   assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "gameplay.html"), "utf8")), "gameplay.html");
 });
 t("fonts.css merujuk file woff2 yang ada", () => {
@@ -21,8 +21,8 @@ t("fonts.css merujuk file woff2 yang ada", () => {
   files.forEach(f => assert.ok(fs.existsSync(path.join(root, "assets/fonts", f)), f));
 });
 t("client multiplayer memakai supabase-js lokal, bukan esm.sh", () => {
-  const js = fs.readFileSync(path.join(root, "assets/js/multiplayer/client.js"), "utf8");
+  const js = fs.readFileSync(path.join(root, "src/multiplayer/client.js"), "utf8");
   assert.ok(!/esm\.sh/.test(js) && /\.\.\/vendor\/supabase-js-[\d.]+\.mjs/.test(js));
-  assert.ok(fs.existsSync(path.join(root, "assets/js/vendor/supabase-js-2.119.0.mjs")));
+  assert.ok(fs.existsSync(path.join(root, "src/vendor/supabase-js-2.119.0.mjs")));
 });
 console.log(n + " tes lulus");

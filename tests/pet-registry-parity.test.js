@@ -4,7 +4,7 @@ require('./_public-shim');
    Lapisan aset dilaporkan TERPISAH: A. manifest valid  B. FORMAT path  C. file ada + header WebP  D. pemuatan di browser = TIDAK diuji di sini (NOT TESTED). */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const IR = require(path.join(ROOT, 'assets/js/core/item-registry.js'));
+const IR = require(path.join(ROOT, 'src/core/item-registry.js'));
 const PetCat = require(path.join(ROOT, 'data/inventory/pet/index.js'));
 const FrameCat = require(path.join(ROOT, 'data/inventory/frame/index.js'));
 const base = JSON.parse(rd('tests/fixtures/item-catalog-baseline.json'));
@@ -18,10 +18,10 @@ const reg = IR.create(), res = PetCat.register(reg), items = reg.getCategory('pe
 function boot(chains) {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-  chains.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  chains.concat(['src/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   return ctx;
 }
-const PET_CHAIN = ['assets/js/core/item-registry.js'].concat(PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js'), ['data/inventory/pet/index.js']);
+const PET_CHAIN = ['src/core/item-registry.js'].concat(PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js'), ['data/inventory/pet/index.js']);
 const FRAME_CHAIN = FrameCat.keys.map(k => 'data/inventory/frame/' + k + '/manifest.js').concat(['data/inventory/frame/index.js']);
 const legacy = boot([]), viaPet = boot(PET_CHAIN), viaBoth = boot(PET_CHAIN.concat(FRAME_CHAIN));
 
@@ -83,7 +83,7 @@ t('ItemCatalog: Pet dari Registry tidak mendapat field baru (mis. image) — ben
   assert.deepStrictEqual(Object.keys(viaPet.ItemCatalog.byId('pet.storm_wolf')).sort(), Object.keys(bp[4]).sort());
   const c2 = boot([]); /* VM bersih dengan manifest storm_wolf termutasi */
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
-  const x = vm.createContext(Object.assign(w, { console, Date, JSON, Math })); vm.runInContext(rd('assets/js/core/item-registry.js'), x);
+  const x = vm.createContext(Object.assign(w, { console, Date, JSON, Math })); vm.runInContext(rd('src/core/item-registry.js'), x);
   PetCat.keys.forEach(k => { let s = rd('data/inventory/pet/items/' + k + '/manifest.js'); if (k === 'storm_wolf') s = s.replace('"Storm Wolf"', '"Storm Wolf UJI"').replace('gems: 1500', 'gems: 1501'); vm.runInContext(s, x); });
   vm.runInContext(rd('data/inventory/pet/index.js'), x); vm.runInContext(rd('src/stores/item-catalog.js'), x);
   const s = x.ItemCatalog.byId('pet.storm_wolf'); assert.strictEqual(x.ItemCatalog.petSource(), 'registry'); assert.strictEqual(s.name, 'Storm Wolf UJI'); assert.strictEqual(s.gems, 1501);
@@ -99,7 +99,7 @@ t('ItemCatalog: semua API lama tetap ada; cost/byId/byGameKey/optionalSlots/KIND
 t('Ketahanan: Registry + index.js ada tetapi manifest belum dimuat -> jalur cadangan, katalog identik baseline', () => {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console: { error() {}, log() {} }, Date, JSON, Math }));
-  ['assets/js/core/item-registry.js', 'data/inventory/pet/index.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx));
+  ['src/core/item-registry.js', 'data/inventory/pet/index.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx));
   assert.strictEqual(ctx.ItemCatalog.petSource(), 'legacy'); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items);
 });
 t('Pemuatan ganda: item-catalog.js dimuat dua kali tidak menggandakan registrasi', () => {
@@ -265,7 +265,7 @@ t('Aset: gambar Pet baru dan ke-21 SFX terdaftar di preload-manifest.json dengan
 t('SFX: pet.html memuat manifest + pet/index.js SEBELUM PetViewer', () => {
   const s = srcs(rd('pet.html')), pv = s.indexOf(PV_PATH); assert.ok(pv > 0);
   const catalog = s.indexOf('src/stores/item-catalog.js'), playerData = s.indexOf('src/stores/player-data.js');
-  const three = s.indexOf('assets/js/vendor/three.min.js'), registry = s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js');
+  const three = s.indexOf('src/vendor/three.min.js'), registry = s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js');
   assert.ok(catalog >= 0 && catalog < playerData && playerData < three && three < registry && registry < pv);
   PET_CHAIN.concat(['src/stores/item-catalog.js']).forEach(f => assert.ok(s.indexOf(f) >= 0 && s.indexOf(f) < pv, f));
 });
@@ -276,21 +276,21 @@ t('pet.html: item-registry.js -> 7 manifest -> pet/index.js -> item-catalog.js -
   const html = rd('pet.html'), s = srcs(html), i = s.indexOf('src/stores/item-catalog.js'); assert.deepStrictEqual(s.slice(i - PET_CHAIN.length, i), PET_CHAIN);
   PET_CHAIN.concat(['src/stores/item-catalog.js']).forEach(f => assert.strictEqual(s.filter(x => x === f).length, 1, f)); assert.ok(s.indexOf('data/inventory/pet/_shared/js/pet-page.js') > i); assert.ok(!/document\.write/.test(html));
   assert.strictEqual(s.filter(x => x === 'data/inventory/pet/_shared/js/pet-model-registry.js').length, 1);
-  assert.ok(s.indexOf('assets/js/vendor/three.min.js') < s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
+  assert.ok(s.indexOf('src/vendor/three.min.js') < s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
   assert.ok(s.indexOf('src/stores/item-catalog.js') < s.indexOf('src/stores/player-data.js'));
-  assert.ok(s.indexOf('src/stores/player-data.js') < s.indexOf('assets/js/vendor/three.min.js'));
+  assert.ok(s.indexOf('src/stores/player-data.js') < s.indexOf('src/vendor/three.min.js'));
   assert.ok(s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js') < s.indexOf(PV_PATH));
   PET_CHAIN.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), f));
 });
 t('pet.html: simulasi urutan tag -> petSource = registry, katalog = baseline', () => {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w; const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-  srcs(rd('pet.html')).filter(f => /^(?:assets\/js\/core\/(?:item-registry|session)|src\/stores\/item-catalog)\.js$|^data\/inventory\/pet\/(?:items\/[^/]+\/manifest\.js|index\.js)$/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
+  srcs(rd('pet.html')).filter(f => /^(?:src\/core\/(?:item-registry|session)|src\/stores\/item-catalog)\.js$|^data\/inventory\/pet\/(?:items\/[^/]+\/manifest\.js|index\.js)$/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
   assert.strictEqual(ctx.ItemCatalog.petSource(), 'registry'); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items);
 });
 t('Halaman lain tidak memuat manifest Pet; gameplay.html tidak berubah', () => {
   fs.readdirSync(ROOT).filter(f => /\.html$/.test(f) && f !== 'pet.html').forEach(f => assert.ok(!/inventory\/pet\/items\/[^"']*manifest\.js/.test(rd(f)), f)); /* halaman lain boleh memakai CSS pet-page (dadu/frame), tapi tidak memuat manifest Pet */
 });
 t('Loader lama dibuang: tidak ada document.write di berkas Registry/manifest/index/katalog', () => {
-  ['assets/js/core/item-registry.js', 'src/stores/item-catalog.js', 'data/inventory/pet/index.js', 'data/inventory/frame/index.js'].concat(PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js')).forEach(f => assert.ok(!/document\.write/.test(rd(f)), f));
+  ['src/core/item-registry.js', 'src/stores/item-catalog.js', 'data/inventory/pet/index.js', 'data/inventory/frame/index.js'].concat(PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js')).forEach(f => assert.ok(!/document\.write/.test(rd(f)), f));
 });
 console.log('\n' + n + ' tes lulus');

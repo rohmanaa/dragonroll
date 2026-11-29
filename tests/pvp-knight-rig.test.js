@@ -1,5 +1,5 @@
 const assert = require('assert');
-const THREE = require('../assets/js/vendor/three.min.js');
+const THREE = require('../src/vendor/three.min.js');
 const PvpKnight = require('../gameplay/js/pvp-knight-rig.js');
 
 function run() {

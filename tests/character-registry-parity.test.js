@@ -3,10 +3,10 @@ require('./_public-shim');
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const exists = p => fs.existsSync(path.join(ROOT, p)), clone = o => JSON.parse(JSON.stringify(o));
-const IR = require(path.join(ROOT, 'assets/js/core/item-registry.js'));
+const IR = require(path.join(ROOT, 'src/core/item-registry.js'));
 const CharacterCat = require(path.join(ROOT, 'data/inventory/character/index.js'));
 const baseline = JSON.parse(rd('tests/fixtures/item-catalog-baseline.json'));
-const BASE_CHAIN = ['assets/js/core/item-registry.js']
+const BASE_CHAIN = ['src/core/item-registry.js']
   .concat(CharacterCat.keys.map(k => 'data/inventory/character/' + k + '/manifest.js'), ['data/inventory/character/index.js']);
 const PAGES = ['karakter.html', 'lobby.html', 'profile.html', 'room.html', 'gameplay.html', 'mode.html', 'leaderboard.html', 'hadiah-misi.html'];
 const srcs = html => Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g), m => m[1]);
@@ -21,7 +21,7 @@ function boot(chain, withPlayerData) {
   };
   const w = { addEventListener() {}, localStorage }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math, localStorage }));
-  chain.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js'])
+  chain.concat(['src/core/session.js', 'src/stores/item-catalog.js'])
     .forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   if (withPlayerData) vm.runInContext(rd('src/stores/player-data.js'), ctx, { filename: 'src/stores/player-data.js' });
   return { ctx, store };
@@ -107,7 +107,7 @@ test('ItemCatalog mengambil metadata Karakter dari manifest saat Registry lengka
     if (f.endsWith('/ender/manifest.js')) source = source.replace("name: 'Enderman'", "name: 'Manifest Enderman'").replace('price: 700', 'price: 701');
     vm.runInContext(source, ctx, { filename: f });
   });
-  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['src/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.skinSource(), 'registry');
   assert.strictEqual(ctx.ItemCatalog.byId('skin.ender').name, 'Manifest Enderman');
   assert.strictEqual(ctx.ItemCatalog.byId('skin.ender').price, 701);
@@ -149,7 +149,7 @@ test('Halaman konsumen memuat Registry, enam manifest, index, lalu ItemCatalog t
   PAGES.forEach(file => {
     const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' tidak boleh memuat skrip ganda');
-    const registry = scripts.indexOf('assets/js/core/item-registry.js'), index = scripts.indexOf('data/inventory/character/index.js');
+    const registry = scripts.indexOf('src/core/item-registry.js'), index = scripts.indexOf('data/inventory/character/index.js');
     assert.ok(registry >= 0 && registry < index && index < cat, file);
     CharacterCat.keys.forEach(k => {
       const i = scripts.indexOf('data/inventory/character/' + k + '/manifest.js');

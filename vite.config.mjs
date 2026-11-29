@@ -45,8 +45,8 @@ export default defineConfig({
   optimizeDeps: { noDiscovery: true, include: [] },
   resolve: {
     alias: [
-      { find: /^three\/addons\//, replacement: '/assets/js/vendor/three-addons/' },
-      { find: /^three$/, replacement: '/assets/js/vendor/three.r170.module.min.js' }
+      { find: /^three\/addons\//, replacement: '/src/vendor/three-addons/' },
+      { find: /^three$/, replacement: '/src/vendor/three.r170.module.min.js' }
     ]
   }
 })

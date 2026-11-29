@@ -211,7 +211,7 @@
     function playFadeIn() {
       try {
         if (!G.document || G.sessionStorage.getItem('ut:fadein') !== '1') return;
-        var s = G.document.createElement('script'); s.src = 'assets/js/boot-guard.js'; G.document.head.appendChild(s);
+        var s = G.document.createElement('script'); s.src = 'src/core/boot-guard.js'; G.document.head.appendChild(s);
       } catch (e) { /* abaikan */ }
     }
 

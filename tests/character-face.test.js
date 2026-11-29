@@ -16,7 +16,7 @@ function faces(src) {
 t('FACES identik di renderer (template) dan builder Karakter', () => {
   const sl = s => s.slice(s.indexOf('const lipC='), s.indexOf('/* ---- rambut ---- */'));
   assert.strictEqual(sl(SRC.template), sl(SRC.karakter));
-  assert.strictEqual(R('assets/js/renderers/blocky-character.js'), SRC.template, 'asset runtime = template');
+  assert.strictEqual(R('src/renderers/blocky-character.js'), SRC.template, 'asset runtime = template');
 });
 t('wajah: id unik, ada nama, klasik jadi pilihan pertama (default)', () => {
   const F = faces(SRC.template); const ids = F.map(f => f.id);

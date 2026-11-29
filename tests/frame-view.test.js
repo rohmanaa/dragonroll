@@ -4,8 +4,8 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('data/inventory/frame/_shared/js/frame.js'), html = rd('frame.html'), host = rd('assets/js/core/spa-host.js');
-const InvTabs = require('../assets/js/core/inv-tabs.js');
+const js = rd('data/inventory/frame/_shared/js/frame.js'), html = rd('frame.html'), host = rd('src/core/spa-host.js');
+const InvTabs = require('../src/core/inv-tabs.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -31,7 +31,7 @@ t('frame.html: page-module.js + inv-tabs.js sebelum frame.js; CSS bar tab', () =
 });
 t('spa-host: frame.html = view; canon memetakan semua tab view; frame-guard & prefetch mengenal frame', () => {
   assert(/'frame\.html': 'frame'/.test(host) && /INV_VIEW_TABS = \{ frame: 'frame\.html', dadu: 'dadu\.html', efek: 'efek\.html', pet: 'pet\.html' \}/.test(host));
-  assert(/\|pet\|frame\|efek\|dadu\)\\\.html/.test(rd('assets/js/frame-guard.js')));
+  assert(/\|pet\|frame\|efek\|dadu\)\\\.html/.test(rd('src/core/frame-guard.js')));
   assert(/'frame\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
   assert.deepStrictEqual(InvTabs.VIEW_TABS, { frame: 'frame.html', dadu: 'dadu.html', efek: 'efek.html', pet: 'pet.html' });
 });

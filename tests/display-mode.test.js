@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const DM = require('../assets/js/core/display-mode.js');
+const DM = require('../src/core/display-mode.js');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }
 
@@ -82,8 +82,8 @@ const win = (d, extra) => Object.assign({ document: d, setTimeout: (f) => f(), a
     assert(!/window\.addEventListener/.test(js));
   });
   await t('settings terdaftar di spa-host, frame-guard, prefetch play.js', () => {
-    assert(/'settings\.html': 'settings'/.test(rd('assets/js/core/spa-host.js')));
-    assert(/mail\|settings[|)]/.test(rd('assets/js/frame-guard.js')));
+    assert(/'settings\.html': 'settings'/.test(rd('src/core/spa-host.js')));
+    assert(/mail\|settings[|)]/.test(rd('src/core/frame-guard.js')));
     assert(/'settings\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
   });
   console.log(n + ' tes lulus');

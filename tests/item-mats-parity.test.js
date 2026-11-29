@@ -1,6 +1,6 @@
-/* Harga bahan klien (assets/js/item-mats.js) harus sama dengan migrasi server 202611530001_item_mats.sql. */
+/* Harga bahan klien (src/systems/item-mats.js) harus sama dengan migrasi server 202611530001_item_mats.sql. */
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const M = require('../assets/js/item-mats.js');
+const M = require('../src/systems/item-mats.js');
 const sql = fs.readFileSync(path.join(__dirname, '../supabase/migrations/202611530001_item_mats.sql'), 'utf8');
 const rows = {}; let m; const rx = /\('([a-z]+\.[a-z0-9]+)',\s*'(\{[^}]*\})'::jsonb\)/g;
 while ((m = rx.exec(sql))) rows[m[1]] = JSON.parse(m[2]);

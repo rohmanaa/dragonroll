@@ -65,7 +65,7 @@
   /* browser: isi otomatis; ulangi saat SW mengambil alih (kunjungan pertama belum punya controller) */
   if (G && G.document) {
     var script = G.document.currentScript, v;
-    var url = script && script.src ? new G.URL('../../../sw.js', script.src).href : 'sw.js';
+    var url = script && script.src ? new G.URL('../../sw.js', script.src).href : 'sw.js';
     var start = function () {
       v = G.UT && G.UT.Version; if (!v) return;
       /* arahkan cadangan ke sw.js di root situs (bukan relatif ke halaman) */

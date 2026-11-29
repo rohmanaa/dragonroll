@@ -104,7 +104,7 @@ t('halaman Pet aktif berada di root, memuat viewer dan metadata server tanpa dom
   const html = rd('pet.html'), page = rd('data/inventory/pet/_shared/js/pet-page.js');
   assert.ok(html.includes('data/inventory/pet/_shared/js/pet-viewer.js'));
   assert.ok(html.includes('data/inventory/pet/_shared/js/pet-model-registry.js'));
-  assert.ok(html.indexOf('assets/js/vendor/three.min.js') < html.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
+  assert.ok(html.indexOf('src/vendor/three.min.js') < html.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
   assert.ok(html.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js') < html.indexOf('data/inventory/pet/_shared/js/pet-viewer.js'));
   assert.ok(html.indexOf('data/inventory/pet/_shared/js/pet-viewer.js') < html.indexOf('data/inventory/pet/_shared/js/pet-page.js'));
   assert.ok(html.includes('data/inventory/pet/_shared/js/pet-page.js'));

@@ -13,11 +13,20 @@ const MOVED = /^(data(\/|$)|assets\/(images|audio|fonts|icons)(\/|$)|assets\/(me
 
 /* Fase 3b: services/stores/constants keluar dari assets/js. Tes yang merakit jalur dari
    prefix 'assets/js/' + nama berkas tetap menemukan berkasnya di lokasi baru. */
+/* Fase 3d: sisa assets/js pindah ke src/ (tabel sama dengan tools/migrasi/fase-3d.py). */
+const ROOT_JS = {
+  core: 'boot-guard|frame-guard|landscape|preloader|pwa|electron-preload|room-modal-bridge',
+  systems: 'game-integration|hearts-gate|item-mats|room-flow',
+  renderers: 'mob-view|floating-island|podium-fx|splash-fx',
+  services: 'auth',
+  stores: 'item-catalog|player-data|inventory-bridge',
+};
 function movedJs(rel) {
-  let m = /^assets\/js\/(item-catalog|player-data|inventory-bridge)\.js$/.exec(rel);
-  if (m) return 'src/stores/' + m[1] + '.js';
-  m = /^assets\/js\/services\/(.+)$/.exec(rel); if (m) return 'src/services/' + m[1];
+  let m = /^assets\/js\/services\/(.+)$/.exec(rel); if (m) return 'src/services/' + m[1];
   m = /^assets\/js\/data\/(.+)$/.exec(rel); if (m) return 'src/shared/constants/' + m[1];
+  m = /^assets\/js\/((?:core|systems|renderers|multiplayer|vendor)(?:\/.*)?)$/.exec(rel); if (m) return 'src/' + m[1];
+  m = /^assets\/js\/([a-z0-9-]+)\.js$/.exec(rel);
+  if (m) for (const dir of Object.keys(ROOT_JS)) if (ROOT_JS[dir].split('|').indexOf(m[1]) !== -1) return 'src/' + dir + '/' + m[1] + '.js';
   return null;
 }
 

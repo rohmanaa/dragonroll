@@ -192,10 +192,10 @@ if(SRV&&UT.WalletService&&UT.WalletService.get())UT.WalletService.get().refresh(
 /* Karakter di lobi = tampilan aktif akun di SERVER, tanpa harus membuka halaman Karakter dulu (maks 1x/20 dtk). */
 (function(){const A=PD.serverMode&&PD.serverMode()&&UT.AppearanceService&&UT.AppearanceService.get();if(A)A.refreshThrottled().catch(()=>{})})();
 /* login harian + XP server (tanpa membuat sesi baru; gagal/offline -> tetap data lokal) */
-const loadProgress=()=>import('../../../assets/js/multiplayer/progress-service.js').then(()=>UT.Multiplayer.Progress);
+const loadProgress=()=>import('../../../src/multiplayer/progress-service.js').then(()=>UT.Multiplayer.Progress);
 loadProgress().then(P=>{if(env.disposed)return;return P.dailyLogin&&P.dailyLogin()}).catch(()=>{});
 /* ID pemain di bawah nama (format sama dengan halaman Profil: # + 8 huruf pertama user id); tanpa sesi login -> kosong & tersembunyi */
-import('../../../assets/js/multiplayer/client.js').then(()=>UT.Multiplayer.getClient()).then(c=>c.auth.getSession()).then(({data})=>{
+import('../../../src/multiplayer/client.js').then(()=>UT.Multiplayer.getClient()).then(c=>c.auth.getSession()).then(({data})=>{
  if(env.disposed||!data||!data.session)return;const e=$('#ht-id');if(e)e.textContent='ID #'+data.session.user.id.slice(0,8).toUpperCase()}).catch(()=>{});
 /* lencana merah berangka (aset lencana-notifikasi-merah-segi-delapan): tampil hanya bila n>0; angka >99 jadi 99+ */
 function setBadge(id,n){const el=$('#'+id);if(!el)return;n=Math.max(0,Math.floor(+n)||0);el.hidden=!n;if(!n)return;
@@ -217,7 +217,7 @@ const pullQuest=()=>{const W=UT.WalletService&&UT.WalletService.get();if(!SRV||!
   paintQuestBadge();return {ok:true}}).catch(()=>({ok:false}))};
 pullQuest();
 /* titik merah Teman = ada permintaan pertemanan masuk */
-const pullFriends=()=>import('../../../assets/js/multiplayer/room-service.js').then(()=>UT.Multiplayer.RoomService.listRequests()).then(r=>{if(env.disposed)return {ok:false};PN.fr=(r&&r.length)||0;paintProf();return {ok:true}}).catch(()=>({ok:false}));
+const pullFriends=()=>import('../../../src/multiplayer/room-service.js').then(()=>UT.Multiplayer.RoomService.listRequests()).then(r=>{if(env.disposed)return {ok:false};PN.fr=(r&&r.length)||0;paintProf();return {ok:true}}).catch(()=>({ok:false}));
 pullFriends();
 /* lencana Pesan = jumlah surat berisi hadiah yang belum diklaim (RPC ringkas, tidak membuat surat sambutan) */
 const pullMail=()=>{const M=UT.MailService&&UT.MailService.get();return M?M.summary().then(r=>{if(env.disposed)return {ok:false};if(r&&r.ok){PN.mail=Math.max(0,+r.pending||0);paintProf()}return {ok:!!(r&&r.ok)}}):{ok:true}};

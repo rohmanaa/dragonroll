@@ -31,8 +31,8 @@ t('LiveSync dilepas dan dihentikan saat unmount', () => assert(/UT\.LiveSync\.re
 t('callback async dijaga env.disposed (history, exchange, chestBuy, wallet.refresh, render, toast, modal)', () => { assert((js.match(/env\.disposed/g) || []).length >= 9); });
 t('shop.html memuat page-module.js sebelum shop-page.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/shop-page.js')));
 t('spa-host dan frame-guard mengenal shop; play.js punya prefetch shop', () => {
-  assert(/'shop\.html': 'shop'/.test(rd('assets/js/core/spa-host.js')));
-  assert(/tambang\|friendship\|shop/.test(rd('assets/js/frame-guard.js')));
+  assert(/'shop\.html': 'shop'/.test(rd('src/core/spa-host.js')));
+  assert(/tambang\|friendship\|shop/.test(rd('src/core/frame-guard.js')));
   assert(/'shop\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');

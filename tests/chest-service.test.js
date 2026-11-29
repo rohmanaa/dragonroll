@@ -76,7 +76,7 @@ t('statis: Lobby = modal timeline klaim (Kayu/Silver/Gold); Inventory = slot che
   const lc = fs.readFileSync(root('src/styles/pages/lobby.css'), 'utf8');
   assert.ok(/#chestMd\{position:fixed;inset:0/.test(lc), 'backdrop fixed memenuhi layar');
   assert.ok(lh.indexOf('id="chestMd"') > lh.indexOf('id="fade"') - 900 && !/<div id="stage"[^]*<div id="chestMd"[^]*<div id="fade"/.test(lh.replace(/<div id="chestMd"[^]*?<\/div><\/div>/, '')) === true, 'modal di luar #stage');
-  const tabs = require('../assets/js/core/inv-tabs.js');
+  const tabs = require('../src/core/inv-tabs.js');
   assert.deepStrictEqual(tabs.GROUPS.inv.keys, ['power', 'chest', 'ore', 'log']);
 });
 t('timeline Lobby: bar maju per ruas menurut jumlah game', () => {
@@ -158,7 +158,7 @@ t('Power dari chest: roll berbobot 1/harga, masuk stok akun (maks 999) di collec
   assert.ok(b.indexOf("'saldo-kurang'") < b.indexOf('insert into public.player_inventory'));
   const shop = fs.readFileSync(root('src/pages/shop-page.js'), 'utf8'), ch = fs.readFileSync(root('src/pages/inventory.js'), 'utf8');
   assert.ok(shop.includes('UT.ChestReveal.play') && ch.includes('UT.ChestReveal.play'));
-  assert.ok(fs.readFileSync(root('assets/js/core/chest-reveal.js'), 'utf8').includes('r.power'), 'reveal menampilkan Power hadiah');
+  assert.ok(fs.readFileSync(root('src/core/chest-reveal.js'), 'utf8').includes('r.power'), 'reveal menampilkan Power hadiah');
 });
 
 t('Power chest murah: Kayu <=100 & Perak <=200 koin (harga katalog), Emas/Diamond semua; peluang tak berubah', () => {

@@ -31,8 +31,8 @@ t('mail.html memuat page-module.js sebelum mail.js; tanpa id bentrok shell', () 
   assert(!/id="(view|f|ov)"/.test(html));
 });
 t('spa-host dan frame-guard mengenal mail; play.js punya prefetch', () => {
-  assert(/'mail\.html': 'mail'/.test(rd('assets/js/core/spa-host.js')));
-  assert(/hadiah-misi\|mail[|)]/.test(rd('assets/js/frame-guard.js')));
+  assert(/'mail\.html': 'mail'/.test(rd('src/core/spa-host.js')));
+  assert(/hadiah-misi\|mail[|)]/.test(rd('src/core/frame-guard.js')));
   assert(/'mail\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');

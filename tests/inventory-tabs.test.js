@@ -5,10 +5,10 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'inventory.html'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'src/pages/inventory.js'), 'utf8');
-const tabsJs = fs.readFileSync(path.join(root, 'assets/js/core/inv-tabs.js'), 'utf8');
+const tabsJs = fs.readFileSync(path.join(root, 'src/core/inv-tabs.js'), 'utf8');
 const scripts = Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g), match => match[1]);
 
-assert.ok(!scripts.includes('assets/js/core/item-registry.js'));
+assert.ok(!scripts.includes('src/core/item-registry.js'));
 assert.ok(!scripts.some(src => /^data\/inventory\/(?:aura|frame|power)\//.test(src)));
 assert.ok(scripts.includes('src/stores/item-catalog.js'));
 assert.ok(scripts.includes('src/stores/player-data.js'));

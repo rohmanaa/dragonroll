@@ -12,7 +12,7 @@
     key: 'aura',
     kind: 'aura',
     label: 'Aura',
-    assets: { renderer: 'assets/js/renderers/aura-fx.js', view: 'assets/js/renderers/aura-view.js' }
+    assets: { renderer: 'src/renderers/aura-fx.js', view: 'src/renderers/aura-view.js' }
   };
 
   function manifests() {

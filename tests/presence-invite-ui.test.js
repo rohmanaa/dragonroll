@@ -3,7 +3,7 @@ require('./_public-shim');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const fsrc = fs.readFileSync(path.join(__dirname, '..', 'assets/js/multiplayer/presence.js'), 'utf8');
+const fsrc = fs.readFileSync(path.join(__dirname, '..', 'src/multiplayer/presence.js'), 'utf8');
 const BTN = 'assets/images/ui/buttons-and-controls/';
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }

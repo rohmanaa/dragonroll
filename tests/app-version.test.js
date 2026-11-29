@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const AV = require('../assets/js/core/app-version.js');
+const AV = require('../src/core/app-version.js');
 const swSrc = rd('sw.js');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }

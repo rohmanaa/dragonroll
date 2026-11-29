@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('data/inventory/aura/_shared/js/efek.js'), html = rd('efek.html'), host = rd('assets/js/core/spa-host.js');
+const js = rd('data/inventory/aura/_shared/js/efek.js'), html = rd('efek.html'), host = rd('src/core/spa-host.js');
 let n = 0;
 t0();
 function t0() {
@@ -47,8 +47,8 @@ t('efek.html: page-module/inv-tabs sebelum efek.js, shared-gl setelah three.js; 
 });
 t('routing: efek.html = view; masuk daftar tab view, frame-guard, prefetch', () => {
   assert(/'efek\.html': 'efek'/.test(host) && /efek: 'efek\.html'/.test(host));
-  assert(/efek: 'efek\.html'/.test(rd('assets/js/core/inv-tabs.js')));
-  assert(/\|efek\|dadu\)\\\.html/.test(rd('assets/js/frame-guard.js')));
+  assert(/efek: 'efek\.html'/.test(rd('src/core/inv-tabs.js')));
+  assert(/\|efek\|dadu\)\\\.html/.test(rd('src/core/frame-guard.js')));
   assert(/'efek\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 t('modal kit: pratinjau & konfirmasi memakai .ut-mk', () => {

@@ -3,7 +3,7 @@ require('./_public-shim');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const U = require('../assets/js/systems/update-service.js');
+const U = require('../src/systems/update-service.js');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }

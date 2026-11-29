@@ -1,4 +1,4 @@
-/* Dragon Roll — assets/js/item-mats.js
+/* Dragon Roll — src/systems/item-mats.js
    Harga BAHAN (batang/permata dari Tambang) untuk item toko tier bagus, dipakai Shop untuk tampilan + cek awal.
    SERVER otoritas (supabase/migrations/202611530001_item_mats.sql, kolom item_catalog.price_mats); salinan ini dijaga
    tests/item-mats-parity.test.js. Kunci bahan = goods tas Tambang: copper|iron|gold|lapis|amethyst|diamond. */

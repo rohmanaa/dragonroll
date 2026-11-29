@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const main = read('gameplay/js/main.js');
-const sync = read('assets/js/multiplayer/game-sync.js');
+const sync = read('src/multiplayer/game-sync.js');
 const ui = read('gameplay/js/duel-ui.js');
 
 /* duelCheck: room online tidak lagi dilewati total; hanya TAMU (bukan host) yang tidak menjalankan duel */

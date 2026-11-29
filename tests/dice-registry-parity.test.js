@@ -5,7 +5,7 @@ require('./_public-shim');
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
 const { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), ex = p => fs.existsSync(path.join(ROOT, p));
-const IR = require(path.join(ROOT, 'assets/js/core/item-registry.js'));
+const IR = require(path.join(ROOT, 'src/core/item-registry.js'));
 const DiceCat = require(path.join(ROOT, 'data/inventory/dice/index.js'));
 const PetCat = require(path.join(ROOT, 'data/inventory/pet/index.js'));
 const FrameCat = require(path.join(ROOT, 'data/inventory/frame/index.js'));
@@ -20,12 +20,12 @@ const reg = IR.create(), res = DiceCat.register(reg), items = reg.getCategory('d
 function boot(chains) {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-  chains.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  chains.concat(['src/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   return ctx;
 }
-const DICE_CHAIN = ['assets/js/core/item-registry.js'].concat(DiceCat.keys.map(k => 'data/inventory/dice/' + k + '/manifest.js'), ['data/inventory/dice/index.js']);
+const DICE_CHAIN = ['src/core/item-registry.js'].concat(DiceCat.keys.map(k => 'data/inventory/dice/' + k + '/manifest.js'), ['data/inventory/dice/index.js']);
 const DICEKIT_FILES = ['dice-animation.js', 'dice-catalog.js', 'dice-effects.js', 'dice-effects-core.js', 'dice-materials.js', 'dice-physics.js', 'dice-renderer.js', 'dice-textures.js', 'index.js', 'room-environment.js', 'rounded-box-geometry.js']
-  .map(name => 'assets/js/renderers/dice-kit/' + name);
+  .map(name => 'src/renderers/dice-kit/' + name);
 const PET_CHAIN = PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js').concat(['data/inventory/pet/index.js']);
 const FRAME_CHAIN = FrameCat.keys.map(k => 'data/inventory/frame/' + k + '/manifest.js').concat(['data/inventory/frame/index.js']);
 const legacy = boot([]), viaDice = boot(DICE_CHAIN), viaAll = boot(DICE_CHAIN.concat(PET_CHAIN, FRAME_CHAIN));
@@ -99,14 +99,14 @@ t('ItemCatalog: sumber = manifest (mutasi manifest pada VM bersih mengubah katal
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
   DICE_CHAIN.forEach(f => { let s = rd(f); if (f.endsWith('dragon/manifest.js')) s = s.replace('gems: 3000', 'gems: 3001'); vm.runInContext(s, ctx, { filename: f }); });
-  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['src/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.byId('dice.dragon').gems, 3001); assert.strictEqual(ctx.ItemCatalog.diceSource(), 'registry');
 });
 t('ItemCatalog: manifest Dice yang tidak cocok (hilang satu) -> jalur cadangan, katalog tetap utuh', () => {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console: { error() {}, log() {}, warn() {} }, Date, JSON, Math }));
   DICE_CHAIN.filter(f => !f.endsWith('/tnt/manifest.js')).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
-  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['src/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.diceSource(), 'legacy'); assert.strictEqual(ctx.ItemCatalog.items.length, 183); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items);
 });
 
@@ -124,15 +124,15 @@ t('Shop/Inventory: dadu.html membaca kind dice dari ItemCatalog (tanpa salinan d
   shown.forEach(i => { const c = IC.cost(i); if (i.starter) assert.strictEqual(c, null); else assert.ok(c && ((c.coins > 0) !== (c.gems > 0)), i.id); });
 });
 t('Equip->Gameplay: tiap gameKey Dice ada di DiceKit (DiceCatalog.js) sehingga dadu terpasang = dadu yang dirender; urutan sama', () => {
-  const ids = [...rd('assets/js/renderers/dice-kit/dice-catalog.js').matchAll(/^\s{2}\{\s*\n\s{4}id: '([a-z0-9_]+)'/gm)].map(m => m[1]);
+  const ids = [...rd('src/renderers/dice-kit/dice-catalog.js').matchAll(/^\s{2}\{\s*\n\s{4}id: '([a-z0-9_]+)'/gm)].map(m => m[1]);
   assert.deepStrictEqual(ids, DiceCat.keys);
-  assert.ok(/PD\.owns\('dice\.' \+ dice\)/.test(rd('assets/js/game-integration.js')) && /eqKey\('dice'\) \|\| 'klasik'/.test(rd('assets/js/game-integration.js')));
+  assert.ok(/PD\.owns\('dice\.' \+ dice\)/.test(rd('src/systems/game-integration.js')) && /eqKey\('dice'\) \|\| 'klasik'/.test(rd('src/systems/game-integration.js')));
   assert.ok(/window\.ItemCatalog\.byId\(di\)/.test(rd('gameplay/js/main.js')) && /p\.diceKey=\(it&&it\.gameKey\)/.test(rd('gameplay/js/main.js')));
   assert.ok(/DiceKit\.has\(want\.key\) \? want\.key : 'klasik'/.test(rd('gameplay/js/dice-ui.js')));
 });
 t('Gameplay implementation tetap utuh dan file SFX hanya berpindah path', () => {
   /* player-data.js dipindah ke src/stores di Fase 3b: pindah murni (R100) tidak dihitung sebagai perubahan isi. */
-  const frozen = cp.execFileSync('git', ['diff', '--name-status', '--find-renames=100%', 'HEAD', '--', 'assets/js/player-data.js', 'src/stores/player-data.js', 'assets/js/game-integration.js', 'supabase'], { cwd: ROOT }).toString().split(/\r?\n/).filter(l => l && !l.startsWith('R100\t'));
+  const frozen = cp.execFileSync('git', ['diff', '--name-status', '--find-renames=100%', 'HEAD', '--', 'assets/js/player-data.js', 'src/stores/player-data.js', 'assets/js/game-integration.js', 'src/systems/game-integration.js', 'supabase'], { cwd: ROOT }).toString().split(/\r?\n/).filter(l => l && !l.startsWith('R100\t'));
   assert.deepStrictEqual(frozen, [], 'player-data.js/game-integration.js/supabase tidak boleh berubah isinya');
   const python = process.platform === 'win32' ? 'python' : 'python3';
   const gameplay = cp.execFileSync(python, ['tools/rename-stage1.py', '--verify-only'], { cwd: ROOT }).toString();
@@ -177,7 +177,7 @@ t('Aset C: berkas rujukan benar-benar ada — renderKit (DiceCatalog.js) dan sel
 /* ---- Halaman ---- */
 t('Halaman: dadu/room memuat rantai Dice berurutan (registry -> 24 manifest -> index -> item-catalog), tanpa skrip ganda, semua berkas ada', () => {
   ['dadu.html', 'room.html'].forEach(h => { const s = srcs(rd(h)); assert.strictEqual(new Set(s).size, s.length, h + ' skrip ganda');
-    const iReg = s.indexOf('assets/js/core/item-registry.js'), iIdx = s.indexOf('data/inventory/dice/index.js'), iCat = s.indexOf('src/stores/item-catalog.js');
+    const iReg = s.indexOf('src/core/item-registry.js'), iIdx = s.indexOf('data/inventory/dice/index.js'), iCat = s.indexOf('src/stores/item-catalog.js');
     assert.ok(iReg >= 0 && iReg < iIdx && iIdx < iCat, h);
     DiceCat.keys.forEach(k => { const i = s.indexOf('data/inventory/dice/' + k + '/manifest.js'); assert.ok(i > iReg && i < iIdx, h + ' ' + k); });
     s.filter(x => /^data\/inventory\/dice\/|^assets\/js\/item-(registry|catalog)\.js$/.test(x)).forEach(x => assert.ok(ex(x), h + ' 404: ' + x)); });   /* hanya berkas rantai Dice/Registry/Catalog (room.html punya 404 lama di luar lingkup: gameplay/particle-fx.js, lihat audit) */
@@ -195,7 +195,7 @@ t('Service worker: VERSION dinaikkan dan preload-manifest memuat semua aset Dice
 
 /* ---- DiceKit (modul ES) : paritas visual katalog <-> DiceKit ---- */
 t('DiceKit: id/urutan DiceCatalog = manifest; warna bg/accent/pip & tier/collection/materialName selaras (nama emas dicatat: "Gold Dice" vs "Dadu Emas" — sudah ada sebelumnya, tidak diubah)', async () => {
-  const { DICE_CATALOG, validateCatalog } = await import(pathToFileURL(path.join(ROOT, 'assets/js/renderers/dice-kit/dice-catalog.js')).href);
+  const { DICE_CATALOG, validateCatalog } = await import(pathToFileURL(path.join(ROOT, 'src/renderers/dice-kit/dice-catalog.js')).href);
   assert.deepStrictEqual(validateCatalog(), []); assert.deepStrictEqual(DICE_CATALOG.map(d => d.id), DiceCat.keys);
   DICE_CATALOG.forEach(d => { const m = byId['dice.' + d.id]; assert.strictEqual(m.visual.bg, d.material.base, d.id); assert.strictEqual(m.visual.pip, d.material.pip.color, d.id);
     if (m.visual.accent !== undefined) assert.strictEqual(m.visual.accent, d.material.accent, d.id);

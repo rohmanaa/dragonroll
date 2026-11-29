@@ -96,7 +96,7 @@ t('UI: item & set PVP menampilkan MENANG N PVP dan klaim lewat server (bukan bel
   assert.ok(K.includes('UT.Multiplayer.Progress.claimPvpUnlocks(ids)'));
   assert.ok(K.includes("if(!SV()){toast('Masuk ke akun untuk membuka item PVP.');return;}"), 'tamu/lokal tidak bisa membuka');
   assert.ok(!K.includes('PD.grant') && !/PD\.(add|give)\w*\(/.test(K.slice(K.indexOf('async function claimPvp'), K.indexOf('function startPreview'))), 'klien tidak memberi item sendiri');
-  assert.ok(rd('assets/js/multiplayer/progress-service.js').includes("rpc('claim_pvp_unlocks',{p_item_ids:itemIds})"));
+  assert.ok(rd('src/multiplayer/progress-service.js').includes("rpc('claim_pvp_unlocks',{p_item_ids:itemIds})"));
 });
 
 /* ---- migrasi server ---- */

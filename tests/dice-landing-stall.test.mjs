@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { DiceAnimator } from '../assets/js/renderers/dice-kit/dice-animation.js';
-import { D6_FACES } from '../assets/js/renderers/dice-kit/dice-catalog.js';
-import * as THREE from '../assets/js/vendor/three.r170.module.min.js';
+import { DiceAnimator } from '../src/renderers/dice-kit/dice-animation.js';
+import { D6_FACES } from '../src/renderers/dice-kit/dice-catalog.js';
+import * as THREE from '../src/vendor/three.r170.module.min.js';
 
 const calls = [];
 const animator = Object.create(DiceAnimator.prototype);

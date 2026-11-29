@@ -10,7 +10,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const CAT = path.join(ROOT, 'assets', 'js', 'item-catalog.js');
+const CAT = path.join(ROOT, 'src', 'stores', 'item-catalog.js');
 const MIGDIR = path.join(ROOT, 'supabase', 'migrations');
 
 const w = {}; new Function('window', fs.readFileSync(CAT, 'utf8'))(w);

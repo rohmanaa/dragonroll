@@ -27,7 +27,7 @@
   function blocked() {
     try {
       if (win.document && win.document.visibilityState === 'hidden') return true;
-      var ro = win.document && win.document.getElementById('ut-rotate'); /* overlay "Putar HP" (assets/js/landscape.js) */
+      var ro = win.document && win.document.getElementById('ut-rotate'); /* overlay "Putar HP" (src/core/landscape.js) */
       return !!(ro && ro.classList && ro.classList.contains('on'));
     } catch (e) { return false; }
   }

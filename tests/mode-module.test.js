@@ -49,9 +49,9 @@ t('mode.html memuat page-module.js sebelum mode.js; blok module Presence tetap u
   assert(/Presence\.start\(\{status:'lobby'\}\)/.test(html));
 });
 t('spa-host, frame-guard mengenal mode; app.js memulai Presence untuk halaman mode; play.js punya prefetch mode', () => {
-  assert(/'mode\.html': 'mode'/.test(rd('assets/js/core/spa-host.js')));
-  assert(/friendship\|shop\|mode[|)]/.test(rd('assets/js/frame-guard.js')));
-  assert(/'mail','mode'\]\.indexOf\(UT\.App\.page\)/.test(rd('assets/js/core/app.js')));
+  assert(/'mode\.html': 'mode'/.test(rd('src/core/spa-host.js')));
+  assert(/friendship\|shop\|mode[|)]/.test(rd('src/core/frame-guard.js')));
+  assert(/'mail','mode'\]\.indexOf\(UT\.App\.page\)/.test(rd('src/core/app.js')));
   assert(/'mode\.html': \['gameplay\.html', 'room\.html', 'lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 t('play.js: hook leave shell memakai overlay "now" bila ut:nav-heavy disetel (peluncuran gameplay dari view)', () => {

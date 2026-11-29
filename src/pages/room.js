@@ -89,7 +89,7 @@ function skinArt(it){if(window.UT&&UT.CharacterFace){const h=UT.CharacterFace.ht
 function loadFace(){
  /* skrip yang sudah ada di dokumen (shell: three.min.js dari Lobby/Karakter) TIDAK dimuat ulang */
  const L=u=>new Promise(r=>{const abs=new URL(u,document.baseURI).href;if(Array.prototype.some.call(document.scripts,x=>x.src===abs))return r();const e=document.createElement('script');e.src=u;e.onload=e.onerror=()=>r();document.head.appendChild(e)});
- return L('assets/js/vendor/three.min.js').then(()=>env.disposed||L('assets/js/renderers/blocky-character.js')).then(()=>env.disposed||L('assets/js/renderers/character-face.js')).then(()=>{if(env.disposed)return;FACE_DONE=true;renderEq();renderPlayers();loadLooks();try{if(root.classList.contains('dro'))renderDrawer()}catch(e){}if(UT.CharacterFace)env.own(UT.CharacterFace.watch(()=>{renderEq();renderPlayers()}))})}
+ return L('src/vendor/three.min.js').then(()=>env.disposed||L('src/renderers/blocky-character.js')).then(()=>env.disposed||L('src/renderers/character-face.js')).then(()=>{if(env.disposed)return;FACE_DONE=true;renderEq();renderPlayers();loadLooks();try{if(root.classList.contains('dro'))renderDrawer()}catch(e){}if(UT.CharacterFace)env.own(UT.CharacterFace.watch(()=>{renderEq();renderPlayers()}))})}
 function skinGo(){if(ONLINE){toast('Ubah karakter lewat menu Karakter di lobby sebelum masuk room.');return}leave('karakter.html')}
 function renderEq(){
  $('#eq').innerHTML=EQ.map(([k,l])=>{const it=k==='effect'?IC.byId(PD.equippedId('aura')):eqItem(k);
@@ -378,7 +378,7 @@ if(ONLINE){
  let started=false;const start=()=>{if(started||env.disposed)return;started=true;setupOnline()};
  addEventListener('ut:multiplayer-ready',start,{once:true});
  if(UT.Multiplayer&&UT.Multiplayer.RoomService)start();
- else import('../../assets/js/multiplayer/room-service.js').then(()=>import('../../assets/js/multiplayer/presence.js')).then(start,start);
+ else import('../multiplayer/room-service.js').then(()=>import('../multiplayer/presence.js')).then(start,start);
 }
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')';document.documentElement.style.setProperty('--rs',s)} /* --rs = skala stage, dipakai zoom kotak modal (.cbx) seperti --ls di lobi */
 addEventListener('resize',fit);fit();

@@ -1345,7 +1345,7 @@ async function claimPvp(ci){ /* klaim SELURUH set PVP milik item ini sekaligus (
   if(!SV()){toast('Masuk ke akun untuk membuka item PVP.');return;}
   claiming=true;
   try{
-    await import(new URL('assets/js/multiplayer/progress-service.js',document.baseURI).href);
+    await import(new URL('src/multiplayer/progress-service.js',document.baseURI).href);
     const ids=IC.items.filter(i=>i.unlock&&i.unlock.type==='pvp'&&i.unlock.set===u.set).map(i=>i.id);
     const r=await UT.Multiplayer.Progress.claimPvpUnlocks(ids);
     if(r&&r.ok&&r.granted&&r.granted.length){

@@ -13,7 +13,7 @@ global.navigator = { userAgent: 'node', hardwareConcurrency: 8, deviceMemory: 8 
 global.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
 global.sessionStorage = global.localStorage; global.addEventListener = () => {}; global.location = { href: '', search: '', pathname: '/gameplay.html' };
 global.UT = {};
-global.THREE = require(R + 'assets/js/vendor/three.min.js');
+global.THREE = require(R + 'src/vendor/three.min.js');
 const THREE = global.THREE;
 for (const f of ['item-catalog.js', 'player-data.js', 'renderers/blocky-character.js']) vm.runInThisContext(read('assets/js/' + f), { filename: f });
 const BC = UT.BlockyCharacter;
@@ -77,10 +77,10 @@ t('mode jalan/lari/idle: tick stabil dan kembali ke idle; lompat selesai', () =>
 t('gameplay.html memuat skrip karakter baru berurutan & memakai API yang ada di rig', () => {
   const g = read('gameplay.html'), main = read('gameplay/js/main.js');
   const idx = s => { const i = g.indexOf(s); assert.ok(i > 0, s); return i; };
-  assert.ok(idx('vendor/three.min.js') < idx('assets/js/renderers/blocky-character.js'));
-  assert.ok(idx('player-data.js') < idx('assets/js/renderers/blocky-character.js'));
-  assert.ok(idx('assets/js/renderers/blocky-character.js') < idx('assets/js/renderers/character-face.js'));
-  assert.ok(idx('gameplay/js/main.js') > idx('assets/js/renderers/blocky-character.js'));
+  assert.ok(idx('vendor/three.min.js') < idx('src/renderers/blocky-character.js'));
+  assert.ok(idx('player-data.js') < idx('src/renderers/blocky-character.js'));
+  assert.ok(idx('src/renderers/blocky-character.js') < idx('src/renderers/character-face.js'));
+  assert.ok(idx('gameplay/js/main.js') > idx('src/renderers/blocky-character.js'));
   const used = ['loadFromPlayer', 'loadPreset', 'loadFromData', 'setMode', 'act', 'jump', 'tick', 'height'];
   const c = make(); used.forEach(k => assert.strictEqual(typeof c[k], 'function', k));
   assert.ok(/UT\.AppearanceService/.test(main) && /roomAppearance/.test(main));

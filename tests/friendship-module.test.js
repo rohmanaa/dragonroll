@@ -33,8 +33,8 @@ t('LiveSync dilepas dan dihentikan saat unmount', () => assert(/UT\.LiveSync\.re
 t('render/toast/renderCurrency/loadData dijaga env.disposed (DOM view sudah dibuang)', () => { assert((js.match(/env\.disposed/g) || []).length >= 6); });
 t('friendship.html memuat page-module.js sebelum friendship-page.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/friendship-page.js')));
 t('spa-host, frame-guard, dan play.js mengenal friendship', () => {
-  assert(/'friendship\.html': 'friendship'/.test(rd('assets/js/core/spa-host.js')));
-  assert(/tambang\|friendship/.test(rd('assets/js/frame-guard.js')));
+  assert(/'friendship\.html': 'friendship'/.test(rd('src/core/spa-host.js')));
+  assert(/tambang\|friendship/.test(rd('src/core/frame-guard.js')));
   assert(/'friendship\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 t('kirim hati: tombol data-action="gift" -> UT.HeartsService.send; status dari hearts_friends; script dimuat', () => {

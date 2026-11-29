@@ -14,8 +14,8 @@ function env(cachedSet, files, marker) {
   Object.defineProperty(global, 'caches', { configurable: true, value: { match: async u => (cachedSet.has(u) ? {} : undefined) } });
   global.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 0);
   global.fetch = async u => { calls.push(u); if (u === 'assets/preload-manifest.json') return { ok: true, json: async () => files }; if (files[u] === 'FAIL') return { ok: true, status: 404, body: null, arrayBuffer: async () => new ArrayBuffer(0) }; return { ok: true, status: 200, body: null, headers: { get: () => null }, arrayBuffer: async () => new ArrayBuffer(8) }; };
-  delete require.cache[require.resolve('../assets/js/preloader.js')];
-  require('../assets/js/preloader.js');
+  delete require.cache[require.resolve('../src/core/preloader.js')];
+  require('../src/core/preloader.js');
   return { P: global.UT_Preload, calls, store };
 }
 function manifest() { const m = {}; for (let i = 0; i < 30; i++) m['assets/js/f' + i + '.js'] = 1000 + i; for (let i = 0; i < 30; i++) m['assets/img/i' + i + '.webp'] = 5000 + i; return m; }

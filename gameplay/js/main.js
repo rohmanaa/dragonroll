@@ -2152,7 +2152,7 @@ function readGraphics(){
   try{ const a=UT.Prefs.get('ambience',null); if(a&&a.graphics) return a.graphics; }catch(e){}
   return 'high';
 }
-function gfxAutoApi(){ return UT.GraphicsAuto||null; } /* assets/js/systems/graphics-auto.js (dimuat di gameplay.html) */
+function gfxAutoApi(){ return UT.GraphicsAuto||null; } /* src/systems/graphics-auto.js (dimuat di gameplay.html) */
 function setGraphicsPref(g){ /* dari menu Pengaturan gameplay; aturan sama dengan halaman Pengaturan: Auto = preferensi lokal, tingkat manual mematikan Auto */
   const GA=gfxAutoApi();
   if(g==='auto'){ try{ if(GA) GA.setEnabled(true); }catch(e){} applyCineGraphics(); return; }
@@ -5117,7 +5117,7 @@ async function giveChest(p,tok){
    if(CHEST_LC.active||CHEST_LC.done.has(tok)) return {status:'rejected'};
    CHEST_LC.active=true; CHEST_LC.done.add(tok); const n=p.pos,gid=gameId;
    msBump(p,'chests');
-   try{ if(isLocalPlayer(p)) import(new URL('assets/js/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.bumpCounter('chests',1)).catch(()=>{}); }catch(e){}
+   try{ if(isLocalPlayer(p)) import(new URL('src/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.bumpCounter('chests',1)).catch(()=>{}); }catch(e){}
    try{
      openChest(n); sfx.chest(); /* OPEN: lid membuka + glow + sparkle + SFX open */
      await sleep(reduce?200:550); if(gid!==gameId) return {status:'stale'};
@@ -6040,7 +6040,7 @@ function mpRunDuelCue(c){
   }
   if(c.f==='close'){ MP_DUEL=null; try{ UI.close(); }catch(e){} return Promise.resolve(); }
   const D=MP_DUEL; if(!D) return Promise.resolve();
-  if(c.f==='won'){ const w=players.find(q=>q.idx===c.i); try{ if(w&&isLocalPlayer(w)) import(new URL('assets/js/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.recordPvpWin()).catch(()=>{}); }catch(e){} return Promise.resolve(); }
+  if(c.f==='won'){ const w=players.find(q=>q.idx===c.i); try{ if(w&&isLocalPlayer(w)) import(new URL('src/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.recordPvpWin()).catch(()=>{}); }catch(e){} return Promise.resolve(); }
   if(c.f==='wait'){
     const me=D.pair.some(q=>q.networkId===MP_ID&&!q.auto&&!q.left);
     if(!me){ UI.lockRoll('MENUNGGU PEMAIN...'); return Promise.resolve(); } /* penonton / pemain AUTO: tidak ada tombol */
@@ -6101,7 +6101,7 @@ async function duelCheck(p,gid){
     const w=pair[out.winner],l=pair[out.loser];
     setMsg(w.name+' menang duel! '+l.name+' mundur '+out.back+' petak.');
     if(!w.cpu) sfx.victory(); else if(!l.cpu) sfx.playerHurt();
-    try{ if(isLocalPlayer(w)&&!w.cpu) import(new URL('assets/js/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.recordPvpWin()).catch(()=>{}); }catch(e){} /* counter menang PVP ke server (batas harian di server) */
+    try{ if(isLocalPlayer(w)&&!w.cpu) import(new URL('src/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.recordPvpWin()).catch(()=>{}); }catch(e){} /* counter menang PVP ke server (batas harian di server) */
     if(ONLINE_ROOM&&!w.cpu) DU.won(w.idx); /* tamu pemenang mencatat counter menang PVP-nya sendiri */
     w.duelXp=(w.duelXp||0)+out.xp.winner; l.duelXp=(l.duelXp||0)+out.xp.loser; /* tercatat lokal; XP server tetap dari hasil match */
     l.duelHp=out.reviveHp;
@@ -6390,7 +6390,7 @@ async function recordMatchServer(PD,m){
   try{
     const lp=players.find(q=>isLocalPlayer(q)),mm=(lp&&lp.ms)||{},ST={dice:mm.dice|0,ladders:mm.ladders|0,snakes:mm.snakes|0,skills:mm.skills|0,dragon_hits:mm.dragon_hits|0,ingame_coins:mm.coins|0,ingame_xp:mm.xp|0,skill_ids:(mm.skill_ids||[]).slice()};
     const lvBefore=PD.levelInfo().level;
-    await import(new URL('assets/js/multiplayer/room-service.js', document.baseURI).href); await import(new URL('assets/js/multiplayer/progress-service.js', document.baseURI).href);
+    await import(new URL('src/multiplayer/room-service.js', document.baseURI).href); await import(new URL('src/multiplayer/progress-service.js', document.baseURI).href);
     const RS=UT.Multiplayer&&UT.Multiplayer.RoomService;
     if(!RS||!RS.submitMatchResult){ setWinRewardStatus(m.gameId,'Hasil pertandingan tidak dapat dimuat.'); return; }
     let r=null;
@@ -6650,7 +6650,7 @@ function applyGameSnapshot(s){
    if(v.ms&&typeof v.ms==='object')p.ms=v.ms;
    if(v.pawn&&p.pawn){p.pawn.position.set(v.pawn.x,v.pawn.y,v.pawn.z);p.pawn.rotation.y=v.pawn.ry||0;}
   });
-  if(!ONLINE_HOST){ try{ const lp=players.find(q=>isLocalPlayer(q)),d=lp&&lp.ms?Math.min(20,(lp.ms.chests|0)-CH_SENT):0; if(d>0){ CH_SENT+=d; import(new URL('assets/js/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.bumpCounter('chests',d)).catch(()=>{}); } }catch(e){} }
+  if(!ONLINE_HOST){ try{ const lp=players.find(q=>isLocalPlayer(q)),d=lp&&lp.ms?Math.min(20,(lp.ms.chests|0)-CH_SENT):0; if(d>0){ CH_SENT+=d; import(new URL('src/multiplayer/progress-service.js', document.baseURI).href).then(()=>UT.Multiplayer.Progress.bumpCounter('chests',d)).catch(()=>{}); } }catch(e){} }
   if(!ONLINE_HOST&&Array.isArray(s.traps))trapsSync(s.traps);
   cur=Math.max(0,Math.min(players.length-1,Number(s.cur)||0));winnerIndex=Number.isInteger(s.winnerIndex)?s.winnerIndex:-1;
   busy=false;gameOver=!!s.gameOver;AWK.done=!!s.awake;AWK.running=false;WF.risen=!!s.witherRisen;
