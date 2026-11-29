@@ -46,7 +46,8 @@ t('simulasi Quick Start memakai setTimeout milik env (batal otomatis saat unmoun
 t('mode.html memuat page-module.js sebelum mode.js; blok module Presence tetap untuk halaman mandiri', () => {
   const a = html.indexOf('core/page-module.js'), b = html.indexOf('pages/mode/mode.js');
   assert(a > 0 && a < b);
-  assert(/Presence\.start\(\{status:'lobby'\}\)/.test(html));
+  assert(/Presence\.start\(\{status:'lobby'\}\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src/pages/mode/mp-boot-mode.js'), 'utf8')), 'Presence lobby dimulai di mp-boot-mode.js (modul yang dimuat mode.html)');
+  assert(/mp-boot-mode\.js/.test(html));
 });
 t('spa-host, frame-guard mengenal mode; app.js memulai Presence untuk halaman mode; play.js punya prefetch mode', () => {
   assert(/'mode\.html': 'mode'/.test(rd('src/core/spa-host.js')));
@@ -54,8 +55,9 @@ t('spa-host, frame-guard mengenal mode; app.js memulai Presence untuk halaman mo
   assert(/'mail','mode'\]\.indexOf\(UT\.App\.page\)/.test(rd('src/core/app.js')));
   assert(/'mode\.html': \['gameplay\.html', 'room\.html', 'lobby\.html'\]/.test(rd('src/pages/play/play.js')));
 });
-t('play.js: hook leave shell memakai overlay "now" bila ut:nav-heavy disetel (peluncuran gameplay dari view)', () => {
+t('play.js: hook leave shell tidak lagi memakai overlay (tirai loading dihapus; view tertahan lewat spa-host)', () => {
   const p = rd('src/pages/play/play.js');
-  assert(/leave: function \(kind\) \{[\s\S]*?ut:nav-heavy[\s\S]*?removeItem\('ut:nav-heavy'\)[\s\S]*?\(kind === 'now' \|\| heavy\) \? 'now' : 'delay'/.test(p));
+  assert(/leave: function \(kind\) \{ \}/.test(p));
+  assert(!/ut:nav-heavy/.test(p));
 });
 console.log(n + ' tes lulus');
