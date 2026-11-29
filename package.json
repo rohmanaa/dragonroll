@@ -6,9 +6,9 @@
   "scripts": {
     "start": "npm run build && electron .",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && python tools/gen-preload-manifest.py --dist dist",
     "preview": "vite preview",
-    "electron:build": "vite build && electron-builder"
+    "electron:build": "npm run build && electron-builder"
   },
   "devDependencies": {
     "electron": "^45.4.1",

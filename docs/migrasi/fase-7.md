@@ -5,6 +5,11 @@ Status: **sebagian**. Langkah yang tidak butuh hasil build sudah dikerjakan; sis
 ## Sudah
 - `.github/workflows/db-migrate.yml`: filter `paths` memakai `src/**` (sebelumnya `assets/js/**`, yang sudah tidak ada). Berlaku untuk `push` dan `pull_request`, juga blok yang dikomentari.
 
+## Sudah (opsi a)
+- `tools/gen-preload-manifest.py --dist dist` menambahkan `dist/bundle/*` (nama ber-hash; `*.map` dan `.old.` dilewati) ke salinan `dist/assets/preload-manifest.json`. Manifest sumber di `public/` tidak berubah.
+- `npm run build` = `vite build && python tools/gen-preload-manifest.py --dist dist`; `electron:build` memakai `npm run build`.
+- SW tidak perlu diubah untuk ini: manifest dibaca `src/core/preloader.js` dan `update-service.js` saat jalan, bukan oleh `sw.js`. `VERSION` tidak dinaikkan.
+
 ## Menunggu hasil build
 1. Bandingkan isi `dist/` dengan `public/assets/preload-manifest.json`: berkas hasil bundel (`dist/bundle/*.js|css`) bernama berhash dan tidak ada di manifest. SW tetap bisa menyajikannya (diambil saat pertama dipakai), tetapi tidak ikut pra-muat.
 2. Putuskan: (a) generator membaca `dist/` setelah build (manifest ikut daftar berhash), atau (b) manifest tetap dari git index dan berkas `bundle/` dipra-muat lewat daftar tambahan. Saya condong ke (a): `tools/gen-preload-manifest.py --dist dist` dijalankan sebagai langkah terakhir `npm run build`.
