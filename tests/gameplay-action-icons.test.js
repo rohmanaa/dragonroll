@@ -5,7 +5,7 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'gameplay.html'), 'utf8');
-const main = fs.readFileSync(path.join(root, 'gameplay/js/main.js'), 'utf8');
+const main = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
 const preload = JSON.parse(fs.readFileSync(path.join(root, 'assets/preload-manifest.json'), 'utf8'));
 
 assert.match(html, /id="btnRoll"[^>]*aria-label="Roll"[^>]*><img id="btnRollIcon"[^>]*alt=""/);

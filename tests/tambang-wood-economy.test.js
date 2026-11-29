@@ -1,7 +1,7 @@
 /* Ekonomi kayu Tambang: angka klien (tambang-data.js) harus sama dengan migrasi 202611540001. */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const sql = fs.readFileSync(path.join(__dirname, '../supabase/migrations/202611540001_tambang_wood_economy.sql'), 'utf8');
-const js = fs.readFileSync(path.join(__dirname, '../tambang-world/js/tambang-data.js'), 'utf8');
+const js = fs.readFileSync(path.join(__dirname, '../src/tambang-world/js/tambang-data.js'), 'utf8');
 const inv = fs.readFileSync(path.join(__dirname, '../src/pages/inventory/inventory-ore.js'), 'utf8');
 const sr = /'wood_ratio',\s*([0-9.]+)/.exec(sql), sp = /'\{sell,wood,wood\}',\s*'([0-9.]+)'/.exec(sql);
 assert(sr && sp, 'migrasi tidak memuat wood_ratio / harga jual kayu');

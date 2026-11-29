@@ -1,8 +1,8 @@
 /* Tes reward in-game: pool Chest (koin/XP/Power), koin tiga-6, dan migrasi pembayaran server. Jalankan: node tests/ingame-rewards.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
-global.window = global; require('../gameplay/js/config.js');
+global.window = global; require('../src/gameplay/js/config.js');
 const CFG = global.UT.Gameplay.Config, root = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
-const main = root('gameplay/js/main.js');
+const main = root('src/gameplay/js/main.js');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok  - ' + name); };
 
 t('pool Chest total 1000 dan memuat coin, xp, power', () => {

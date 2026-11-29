@@ -1,6 +1,6 @@
 /* Tes klien Tambang World (tanpa jaringan): pembungkus RPC tambang_*, penolakan lokal, tidak dobel, cermin saldo, kegagalan tidak melempar. */
 const assert = require('assert');
-const { create } = require('../tambang-world/js/tambang-service.js');
+const { create } = require('../src/tambang-world/js/tambang-service.js');
 
 function setup(handlers, opts) {
   opts = opts || {};

@@ -5,9 +5,9 @@ const fs = require('fs');
 const path = require('path');
 const { harness } = require('./helpers/fx-harness');
 const root = path.join(__dirname, '..');
-const mainSrc = fs.readFileSync(path.join(root, 'gameplay/js/main.js'), 'utf8');
-const fxSrc = fs.readFileSync(path.join(root, 'gameplay/js/fx.js'), 'utf8');
-const cssSrc = fs.readFileSync(path.join(root, 'gameplay/css/gameplay.css'), 'utf8');
+const mainSrc = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
+const fxSrc = fs.readFileSync(path.join(root, 'src/gameplay/js/fx.js'), 'utf8');
+const cssSrc = fs.readFileSync(path.join(root, 'src/gameplay/css/gameplay.css'), 'utf8');
 
 let count = 0;
 const tests = [];

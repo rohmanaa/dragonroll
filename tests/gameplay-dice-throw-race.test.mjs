@@ -99,7 +99,7 @@ function createHarness(withKit) {
     requestAnimationFrame: () => 1,
     cancelAnimationFrame() {}
   });
-  vm.runInContext(fs.readFileSync('gameplay/js/dice-throw.js', 'utf8'), context);
+  vm.runInContext(fs.readFileSync('src/gameplay/js/dice-throw.js', 'utf8'), context);
   win.UT.GameplayDiceThrow.init(scene);
   return { api: win.UT.GameplayDiceThrow, clock, scene, get stage() { return stage; }, rollResolvers, animations, Vector3 };
 }

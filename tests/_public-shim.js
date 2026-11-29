@@ -9,7 +9,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const realExists = fs.existsSync;
-const MOVED = /^(data(\/|$)|assets\/(images|audio|fonts|icons)(\/|$)|assets\/(media-hash|preload-manifest)\.json$|sw\.js$|manifest\.webmanifest$)/;
+const MOVED = /^(data(\/|$)|gameplay\/assets(\/|$)|tambang-world\/(fonts|images)(\/|$)|assets\/(images|audio|fonts|icons)(\/|$)|assets\/(media-hash|preload-manifest)\.json$|sw\.js$|manifest\.webmanifest$)/;
 
 /* Fase 3b: services/stores/constants keluar dari assets/js. Tes yang merakit jalur dari
    prefix 'assets/js/' + nama berkas tetap menemukan berkasnya di lokasi baru. */
@@ -22,6 +22,9 @@ const ROOT_JS = {
   stores: 'item-catalog|player-data|inventory-bridge',
 };
 function movedJs(rel) {
+  /* Fase 5: gameplay/ dan tambang-world/ (kode) pindah ke src/ */
+  let g = /^((?:gameplay|tambang-world)\/(?:js|css)(?:\/.*)?)$/.exec(rel); if (g) return 'src/' + g[1];
+  if (rel === 'src/tambang-world/tambang-README.md') return 'src/tambang-world/tambang-README.md';
   let m = /^assets\/js\/services\/(.+)$/.exec(rel); if (m) return 'src/services/' + m[1];
   m = /^assets\/js\/data\/(.+)$/.exec(rel); if (m) return 'src/shared/constants/' + m[1];
   m = /^assets\/js\/((?:core|systems|renderers|multiplayer|vendor)(?:\/.*)?)$/.exec(rel); if (m) return 'src/' + m[1];

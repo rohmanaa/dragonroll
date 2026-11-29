@@ -4,8 +4,8 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const root = f => path.join(__dirname, '..', f);
-const css = fs.readFileSync(root('gameplay/css/hud-mockup.css'), 'utf8') + fs.readFileSync(root('gameplay/css/gameplay.css'), 'utf8') + fs.readFileSync(root('gameplay/css/gameplay-overrides.css'), 'utf8');
-const js = fs.readFileSync(root('gameplay/js/main.js'), 'utf8');
+const css = fs.readFileSync(root('src/gameplay/css/hud-mockup.css'), 'utf8') + fs.readFileSync(root('src/gameplay/css/gameplay.css'), 'utf8') + fs.readFileSync(root('src/gameplay/css/gameplay-overrides.css'), 'utf8');
+const js = fs.readFileSync(root('src/gameplay/js/main.js'), 'utf8');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim(), body: m[2] }));

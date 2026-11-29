@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const main = fs.readFileSync(path.join(root, 'gameplay/js/main.js'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'gameplay/css/gameplay.css'), 'utf8');
+const main = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'src/gameplay/css/gameplay.css'), 'utf8');
 const hitStart = main.indexOf('async function hitDragon(p,v){');
 const hitEnd = main.indexOf('\n}', hitStart);
 assert.ok(hitStart >= 0 && hitEnd > hitStart, 'Dragon hit handler should exist');

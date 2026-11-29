@@ -4,7 +4,7 @@ const path = require('path');
 const vm = require('vm');
 const { harness } = require('./helpers/fx-harness');
 const root = path.join(__dirname, '..');
-const mainSrc = fs.readFileSync(path.join(root, 'gameplay/js/main.js'), 'utf8');
+const mainSrc = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
 
 const plain = value => JSON.parse(JSON.stringify(value)); /* objek dari vm context beda realm -> bandingkan sebagai data biasa */
 let count = 0;
