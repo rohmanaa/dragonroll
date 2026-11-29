@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 62 migrasi (202611050001 s/d 202611520001); 177 fungsi, 34 tabel, 21 kolom tambahan.
+-- Cakupan: 63 migrasi (202611050001 s/d 202611530001); 177 fungsi, 34 tabel, 22 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -86,7 +86,7 @@ with fn(name, md5) as (values
   ('appearance_get_many', '1eca99094cbf6b6d2d02b27cfa822d3e'),
   ('appearance_save', 'a3ee5385151410af11da60c3acb242b8'),
   ('bump_player_counter', 'ef5abd937393f838ebd9f4517a13c6e2'),
-  ('buy_item', 'fdb95f3e362575ece918e8b337460635'),
+  ('buy_item', 'e293786b0b8f547cdfd67a2548abd239'),
   ('buy_powerup', 'a5bafd9fc3afee8e1b2e5b75c7011730'),
   ('buy_set', '6c9f572ac3466efdfc6fde2ad8e1e786'),
   ('chest_buy', '9a37262ff475ce1e6ffc55de72896ae3'),
@@ -224,6 +224,7 @@ with fn(name, md5) as (values
   ('game_rooms', 'last_dice_at'),
   ('item_catalog', 'gender'),
   ('item_catalog', 'price_gems'),
+  ('item_catalog', 'price_mats'),
   ('player_hearts', 'last_seen_at'),
   ('player_quest', 'base'),
   ('player_stats', 'best_login_streak'),
@@ -263,6 +264,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (177 fungsi, 34 tabel, 21 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (177 fungsi, 34 tabel, 22 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;
