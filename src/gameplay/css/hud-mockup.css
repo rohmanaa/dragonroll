@@ -1582,9 +1582,9 @@ html body #utGameplayHud .ut-ghud-c:not([hidden]):not([data-awakening="true"]) .
 #side .pnl.pu { transform: translateX(-50%) scale(var(--ghud-boost-pu, 1)) !important; transform-origin: 50% 100% !important; }
 
 /* Kartu pilih giliran: punggung kartu = seni peta (World / Nether / End). Isi: gambar saja, tanpa bingkai CSS lain. */
-#readyScreen { --pop-art: url("../../assets/images/ui/hud/kartu-peta-world.webp"); }
-#readyScreen[data-map="nether"] { --pop-art: url("../../assets/images/ui/hud/kartu-peta-nether.webp"); }
-#readyScreen[data-map="end"] { --pop-art: url("../../assets/images/ui/hud/kartu-peta-end.webp"); }
+#readyScreen { --pop-art: url("../../../assets/images/ui/hud/kartu-peta-world.webp"); }
+#readyScreen[data-map="nether"] { --pop-art: url("../../../assets/images/ui/hud/kartu-peta-nether.webp"); }
+#readyScreen[data-map="end"] { --pop-art: url("../../../assets/images/ui/hud/kartu-peta-end.webp"); }
 #readyScreen .rk-f,
 #readyScreen .rk-b {
   border: 0 !important;
