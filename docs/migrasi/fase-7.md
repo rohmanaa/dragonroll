@@ -1,0 +1,16 @@
+# Fase 7: PWA di atas build (`dist/`)
+
+Status: **sebagian**. Langkah yang tidak butuh hasil build sudah dikerjakan; sisanya menunggu `npm run build` berhasil di laptop.
+
+## Sudah
+- `.github/workflows/db-migrate.yml`: filter `paths` memakai `src/**` (sebelumnya `assets/js/**`, yang sudah tidak ada). Berlaku untuk `push` dan `pull_request`, juga blok yang dikomentari.
+
+## Menunggu hasil build
+1. Bandingkan isi `dist/` dengan `public/assets/preload-manifest.json`: berkas hasil bundel (`dist/bundle/*.js|css`) bernama berhash dan tidak ada di manifest. SW tetap bisa menyajikannya (diambil saat pertama dipakai), tetapi tidak ikut pra-muat.
+2. Putuskan: (a) generator membaca `dist/` setelah build (manifest ikut daftar berhash), atau (b) manifest tetap dari git index dan berkas `bundle/` dipra-muat lewat daftar tambahan. Saya condong ke (a): `tools/gen-preload-manifest.py --dist dist` dijalankan sebagai langkah terakhir `npm run build`.
+3. `media-hash.json` tidak berubah (media di `public/` disalin apa adanya); verifikasi hash `dist/` = hash sumber.
+4. Naikkan `VERSION` di `public/sw.js`; uji pembaruan dari SW lama di browser yang sudah memasang versi sebelumnya: cache lama dibuang, cache media `ut-media` utuh, tidak ada halaman basi.
+5. `tests/sw-incremental-media.test.js` dan tes manifest dijalankan terhadap hasil yang baru.
+
+## Kriteria selesai
+SW baru menggantikan SW lama tanpa cache basi; halaman dan aset hasil `vite build` termuat dari cache saat offline setelah kunjungan pertama.

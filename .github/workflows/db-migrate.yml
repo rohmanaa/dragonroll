@@ -8,9 +8,9 @@
 # on:
 #   push:
 #     branches: [main]
-#     paths: ['supabase/**', 'tests/**', 'assets/js/**', '.github/workflows/db-migrate.yml']
+#     paths: ['supabase/**', 'tests/**', 'src/**', '.github/workflows/db-migrate.yml']
 #   pull_request:
-#     paths: ['supabase/**', 'tests/**', 'assets/js/**', '.github/workflows/db-migrate.yml']
+#     paths: ['supabase/**', 'tests/**', 'src/**', '.github/workflows/db-migrate.yml']
 #   workflow_dispatch:
 
 # env:
@@ -86,9 +86,9 @@ name: db-migrate
 on:
   push:
     branches: [main]
-    paths: ['supabase/**', 'tests/**', 'assets/js/**', '.github/workflows/db-migrate.yml']
+    paths: ['supabase/**', 'tests/**', 'src/**', '.github/workflows/db-migrate.yml']
   pull_request:
-    paths: ['supabase/**', 'tests/**', 'assets/js/**', '.github/workflows/db-migrate.yml']
+    paths: ['supabase/**', 'tests/**', 'src/**', '.github/workflows/db-migrate.yml']
   workflow_dispatch:
 
 env:
