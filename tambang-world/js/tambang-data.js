@@ -77,7 +77,7 @@
   }
   function slotJson(i) {
     const r = L.mines[i];
-    if (!r) return { slot: i, unlocked: false, unlock_cost: UNLOCK[i], can_unlock: i === 1 || !!L.mines[i - 1], base_rate: BASE[i], mix: MIX[i] };
+    if (!r) return { slot: i, unlocked: false, unlock_cost: UNLOCK[i], unlock_wood: i > 1 ? D.woodNeed(UNLOCK[i]) : 0, can_unlock: i === 1 || !!L.mines[i - 1], base_rate: BASE[i], mix: MIX[i] };
     const t = Date.now(), stock = stockNow(r, t), cap = CAP[r.cap], rate = BASE[i] * SMULT[r.speed], duty = WORK_MS / cycOf(r).C, left = r.bu > t ? Math.ceil((r.bu - t) / 1000) : 0;
     const day = new Date(t + 7 * 3.6e6).toISOString().slice(0, 10), used = r.bd === day ? r.bc : 0, m = D.config.boost_mult;
     let full;
@@ -98,7 +98,7 @@
     get: async () => ({ ok: true, coins: L.coins, gems: L.gems, slots: [1, 2, 3, 4, 5].map(slotJson), config: D.config }),
     act: async (i, a) => {
       const r = L.mines[i], t = Date.now();
-      if (a === 'unlock') { if (r) return { ok: false, reason: 'sudah-dibuka' }; if (i > 1 && !L.mines[i - 1]) return { ok: false, reason: 'buka-berurutan' }; if (L.coins < UNLOCK[i]) return { ok: false, reason: 'saldo-kurang' }; L.coins -= UNLOCK[i]; L.mines[i] = { slot: i, speed: 1, cap: 1, stock: 0, at: t, t0: t, bu: 0, bd: '', bc: 0 }; }
+      if (a === 'unlock') { if (r) return { ok: false, reason: 'sudah-dibuka' }; if (i > 1 && !L.mines[i - 1]) return { ok: false, reason: 'buka-berurutan' }; if (L.coins < UNLOCK[i]) return { ok: false, reason: 'saldo-kurang' }; const uw = i > 1 ? D.woodNeed(UNLOCK[i]) : 0; if (D.woodHave() < uw) return { ok: false, reason: 'kayu-kurang' }; L.coins -= UNLOCK[i]; L.bag.wood -= uw; L.mines[i] = { slot: i, speed: 1, cap: 1, stock: 0, at: t, t0: t, bu: 0, bd: '', bc: 0 }; }
       else if (!r) return { ok: false, reason: 'terkunci' };
       else if (a === 'manager') { if (r.mgr) return { ok: false, reason: 'sudah-dibuka' }; if (L.gems < MGR[i]) return { ok: false, reason: 'emerald-kurang' }; L.gems -= MGR[i]; r.stock = stockNow(r, t); r.at = t; r.t0 = t; r.mgr = 1; }
       else if (a === 'collect') {
@@ -117,8 +117,8 @@
         L.coins -= BCOST[i]; r.stock = stockNow(r, t); r.at = t; r.bu = t + D.config.boost_secs * 1000; r.bc++;
       } else if (a === 'speed' || a === 'cap') {
         const k = a === 'speed' ? 'speed' : 'cap', lv = r[k]; if (lv >= 5) return { ok: false, reason: 'level-maks' };
-        const c = upCost(a, i, lv + 1); if (L.coins < c) return { ok: false, reason: 'saldo-kurang' };
-        L.coins -= c; r.stock = stockNow(r, t); r.at = t; r[k] = lv + 1;
+        const c = upCost(a, i, lv + 1); if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; if (D.woodHave() < D.woodNeed(c)) return { ok: false, reason: 'kayu-kurang' };
+        L.coins -= c; L.bag.wood -= D.woodNeed(c); r.stock = stockNow(r, t); r.at = t; r[k] = lv + 1;
       }
       lsSet(); subs.forEach((f) => f()); return { ok: true, slot_data: slotJson(i) };
     }
@@ -161,11 +161,11 @@
   D.lift = () => { const l = L.lift; return { on: !!l.on, cap_lv: l.cap, spd_lv: l.spd, cap: LIFT.cap[l.cap], spd: LIFT.spd[l.spd], unlock_cost: LIFT.unlock, next_cap_cost: l.cap >= 5 ? null : LIFT.capCost[l.cap + 1], next_spd_cost: l.spd >= 3 ? null : LIFT.spdCost[l.spd + 1] }; };
   D.liftAct = function (a) {
     const l = L.lift; let c;
-    if (a === 'unlock') { if (l.on) return { ok: false, reason: 'sudah-dibuka' }; c = LIFT.unlock; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; l.on = 1; }
+    if (a === 'unlock') { if (l.on) return { ok: false, reason: 'sudah-dibuka' }; c = LIFT.unlock; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; if (D.woodHave() < D.woodNeed(c)) return { ok: false, reason: 'kayu-kurang' }; l.on = 1; }
     else if (!l.on) return { ok: false, reason: 'lift-terkunci' };
-    else if (a === 'cap') { if (l.cap >= 5) return { ok: false, reason: 'level-maks' }; c = LIFT.capCost[l.cap + 1]; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; l.cap++; }
-    else if (a === 'spd') { if (l.spd >= 3) return { ok: false, reason: 'level-maks' }; c = LIFT.spdCost[l.spd + 1]; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; l.spd++; }
-    L.coins -= c; lsSet(); subs.forEach((f) => f()); if (D.onChange) D.onChange(); return { ok: true };
+    else if (a === 'cap') { if (l.cap >= 5) return { ok: false, reason: 'level-maks' }; c = LIFT.capCost[l.cap + 1]; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; if (D.woodHave() < D.woodNeed(c)) return { ok: false, reason: 'kayu-kurang' }; l.cap++; }
+    else if (a === 'spd') { if (l.spd >= 3) return { ok: false, reason: 'level-maks' }; c = LIFT.spdCost[l.spd + 1]; if (L.coins < c) return { ok: false, reason: 'saldo-kurang' }; if (D.woodHave() < D.woodNeed(c)) return { ok: false, reason: 'kayu-kurang' }; l.spd++; }
+    L.coins -= c; L.bag.wood -= D.woodNeed(c); lsSet(); subs.forEach((f) => f()); if (D.onChange) D.onChange(); return { ok: true };
   };
   D.lastLoad = () => L.lastLoad || null;
   D.inv = () => L.inv;
@@ -257,17 +257,21 @@
   const SELL = {
     goods: { copper: { c: 20 }, iron: { c: 30 }, lapis: { c: 80 }, gold: { c: 120 }, amethyst: { c: 150 }, diamond: { c: 400 } },
     ore: { copper: { c: 5 }, iron: { c: 7 }, lapis: { c: 20 }, gold: { c: 30 }, amethyst: { c: 25 }, diamond: { c: 60 }, coal: { c: 3 } },
-    wood: { wood: { c: 1 } }
+    wood: { wood: { c: 0.25 } }
   };
   D.SELL = SELL;
+  /* kayu dibutuhkan untuk buka/upgrade tambang & lift: ceil(biaya Koin x WOOD_RATIO), diambil dari Inventori (= _tb_cfg wood_ratio di server) */
+  const WOOD_RATIO = 0.15; D.WOOD_RATIO = WOOD_RATIO;
+  D.woodNeed = (coin) => coin == null ? 0 : Math.ceil(coin * WOOD_RATIO);
+  D.woodHave = () => (L.bag ? L.bag.wood : 0) || 0;
   const bagQ = (grp, k) => grp === 'goods' ? L.bag.goods[k] : grp === 'ore' ? L.bag.inv[k] : L.bag.wood;
   const bagSet = (grp, k, v) => { if (grp === 'goods') L.bag.goods[k] = v; else if (grp === 'ore') L.bag.inv[k] = v; else L.bag.wood = v; };
   D.sellItem = function (grp, k, n) {
     const pr = SELL[grp] && SELL[grp][k]; if (!pr) return { ok: false, reason: 'barang-tidak-ada' };
     const have = bagQ(grp, k) || 0, q = Math.min(n == null ? have : n, have); if (q < 1) return { ok: false, reason: 'inventori-kosong' };
-    bagSet(grp, k, have - q); const c = (pr.c || 0) * q, g = (pr.g || 0) * q; L.coins += c; L.gems += g; touch(); return { ok: true, n: q, coins: c, gems: g };
+    bagSet(grp, k, have - q); const c = Math.floor((pr.c || 0) * q), g = Math.floor((pr.g || 0) * q); L.coins += c; L.gems += g; touch(); return { ok: true, n: q, coins: c, gems: g };
   };
-  D.sellPlan = function () { let c = 0, g = 0, n = 0; for (const grp in SELL) for (const k in SELL[grp]) { const q = bagQ(grp, k) || 0; n += q; c += q * (SELL[grp][k].c || 0); g += q * (SELL[grp][k].g || 0); } return { n: n, coins: c, gems: g }; };
+  D.sellPlan = function () { let c = 0, g = 0, n = 0; for (const grp in SELL) for (const k in SELL[grp]) { const q = bagQ(grp, k) || 0; n += q; c += Math.floor(q * (SELL[grp][k].c || 0)); g += Math.floor(q * (SELL[grp][k].g || 0)); } return { n: n, coins: c, gems: g }; };
   D.sellAll = function () { const p = D.sellPlan(); if (p.n < 1) return { ok: false, reason: 'inventori-kosong' }; for (const grp in SELL) for (const k in SELL[grp]) bagSet(grp, k, 0); L.coins += p.coins; L.gems += p.gems; touch(); return { ok: true, n: p.n, coins: p.coins, gems: p.gems }; };
   D.deliver = function () {
     const tr = L.transit; if (!tr) return null;
@@ -324,7 +328,7 @@
     D.offlineReport = { mins: Math.round(eff / 60000), capped: lost > 0, ore: ore, wood: wood, smelted: sm, coin: L.coins - c0, gem: L.gems - g0, power: D.powerTotal() - p0 };
     return D.offlineReport;
   };
-  D.MSG = { 'inventori-kosong': 'Inventori kosong — klaim dari Gudang dulu.', 'barang-tidak-ada': 'Barang tidak dikenal.', 'buka-berurutan': 'Buka tambang sebelumnya dulu — tambang dibuka berurutan.', 'perlu-manager': 'Boost dilakukan Manager. Rekrut Manager dulu (Emerald).', 'batas-klaim': 'Batas klaim hari ini sudah habis. Upgrade batas harian atau tunggu besok.', 'gudang-kosong': 'Peti Gudang masih kosong.', 'hanya-cadangan': 'Hanya cadangan bahan bakar yang tersisa di Gudang.', 'emerald-kurang': 'Emerald tidak cukup untuk merekrut Manager.', 'furnace-belum': 'Bangun Furnace dulu di Base Camp.', 'ore-kosong': 'Tidak ada ore untuk dilebur.', 'bahan-bakar-kurang': 'Bahan bakar kurang. Tebang kayu atau ambil batu bara.', 'resep-tidak-ada': 'Resep tidak dikenal.', 'lift-terkunci': 'Buka Lift dulu untuk mengangkut ore dari tambang ini.', 'saldo-kurang': 'Saldo tidak cukup.', 'sudah-dibuka': 'Tambang sudah dibuka.', 'level-maks': 'Sudah level maksimum.', 'boost-aktif': 'Percepat masih aktif.', 'batas-harian': 'Batas Percepat hari ini habis.', 'peti-kosong': 'Peti belum ada isinya.', 'terkunci': 'Buka tambang dulu.', 'jaringan': 'Tidak dapat terhubung ke server.', 'belum-login': 'Silakan login ulang.', 'sedang-diproses': 'Sedang diproses…', 'mode-lokal': 'Tambang butuh akun login.', 'slot-tidak-valid': 'Slot tidak valid.', 'server-belum-siap': 'Server Tambang belum siap (migrasi database belum dijalankan).', 'jenis-salah': 'Jenis upgrade tidak dikenal.', 'tambang-tidak-ada': 'Tambang tidak ada.' };
+  D.MSG = { 'kayu-kurang': 'Kayu di Inventori kurang. Tebang kayu di Hutan & klaim dari Gudang dulu.', 'inventori-kosong': 'Inventori kosong — klaim dari Gudang dulu.', 'barang-tidak-ada': 'Barang tidak dikenal.', 'buka-berurutan': 'Buka tambang sebelumnya dulu — tambang dibuka berurutan.', 'perlu-manager': 'Boost dilakukan Manager. Rekrut Manager dulu (Emerald).', 'batas-klaim': 'Batas klaim hari ini sudah habis. Upgrade batas harian atau tunggu besok.', 'gudang-kosong': 'Peti Gudang masih kosong.', 'hanya-cadangan': 'Hanya cadangan bahan bakar yang tersisa di Gudang.', 'emerald-kurang': 'Emerald tidak cukup untuk merekrut Manager.', 'furnace-belum': 'Bangun Furnace dulu di Base Camp.', 'ore-kosong': 'Tidak ada ore untuk dilebur.', 'bahan-bakar-kurang': 'Bahan bakar kurang. Tebang kayu atau ambil batu bara.', 'resep-tidak-ada': 'Resep tidak dikenal.', 'lift-terkunci': 'Buka Lift dulu untuk mengangkut ore dari tambang ini.', 'saldo-kurang': 'Saldo tidak cukup.', 'sudah-dibuka': 'Tambang sudah dibuka.', 'level-maks': 'Sudah level maksimum.', 'boost-aktif': 'Percepat masih aktif.', 'batas-harian': 'Batas Percepat hari ini habis.', 'peti-kosong': 'Peti belum ada isinya.', 'terkunci': 'Buka tambang dulu.', 'jaringan': 'Tidak dapat terhubung ke server.', 'belum-login': 'Silakan login ulang.', 'sedang-diproses': 'Sedang diproses…', 'mode-lokal': 'Tambang butuh akun login.', 'slot-tidak-valid': 'Slot tidak valid.', 'server-belum-siap': 'Server Tambang belum siap (migrasi database belum dijalankan).', 'jenis-salah': 'Jenis upgrade tidak dikenal.', 'tambang-tidak-ada': 'Tambang tidak ada.' };
   L = (D.mode === 'server' ? null : lsGet()) || rawNew(); if (D.mode === 'server') { L.coins = 0; L.gems = 0; } [L.store, L.bag].forEach((B) => { if (B && B.inv && B.goods) GEMS.forEach((k) => { if (B.inv[k] > 0) { B.goods[k] += B.inv[k]; B.inv[k] = 0; } }); }); if (L.gup && L.gup.off > 2) L.gup.off = 2; if (L.gup && L.gup.off < 1) L.gup.off = 1; if (!L.powers) L.powers = {}; if (!L.drop) L.drop = { d: '', coin: 0, gem: 0, power: 0 };
   { const ni = emptyInv(), ng = emptyGoods(); OREK.forEach((k) => { ni[k] = (L.inv && L.inv[k]) || 0; }); GOODS.forEach((k) => { ng[k] = (L.goods && L.goods[k]) || 0; }); L.inv = ni; L.goods = ng; }
   if (!L.store) { L.store = mkBag(); OREK.forEach((k) => { L.store.inv[k] = L.inv[k]; }); GOODS.forEach((k) => { L.store.goods[k] = L.goods[k]; }); L.store.wood = L.wood || 0; L.inv = emptyInv(); L.goods = emptyGoods(); L.wood = 0; }
