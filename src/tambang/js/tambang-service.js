@@ -102,7 +102,7 @@
         if (!(w.UT && w.UT.Multiplayer && w.UT.Multiplayer.getClient)) {
           var clientUrl = SELF
             ? new URL('../../multiplayer/client.js', SELF)
-            : new URL('src/multiplayer/client.js', w.location.href);
+            : new URL('src/multiplayer/client.js', w.document.baseURI || w.location.href);
           await import(clientUrl.href);
         }
         return w.UT.Multiplayer.getClient();

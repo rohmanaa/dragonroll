@@ -37,8 +37,8 @@
   function ensureStyles(script) {
     if (doc.getElementById(CSS_ID)) return;
     var src = script && script.src;
-    if (!src) return;
-    var href = src.replace(/resource-bar\.js(\?.*)?$/, 'resource-bar.css');
+    /* di-import sebagai ES module: document.currentScript null -> path dari akar situs */
+    var href = src ? src.replace(/resource-bar\.js(\?.*)?$/, 'resource-bar.css') : 'src/components/resource-bar/resource-bar.css';
     if (href === src) return;
     var link = doc.createElement('link');
     link.rel = 'stylesheet';
@@ -48,9 +48,9 @@
   }
   ensureStyles(doc.currentScript);
 
-  /* ../../images/ui/... relatif terhadap folder komponen ini (src/components/resource-bar/) */
+  /* ../../../assets/images/ui/... relatif terhadap folder komponen ini (src/components/resource-bar/) */
   function iconUrl(type) {
-    var rel = '../../images/ui/' + ICON_DIR[type] + ICONS[type];
+    var rel = '../../../assets/images/ui/' + ICON_DIR[type] + ICONS[type];
     if (!SCRIPT_SRC) return 'assets/images/ui/' + ICON_DIR[type] + ICONS[type];
     try { return new win.URL(rel, SCRIPT_SRC).href; } catch (e) { return 'assets/images/ui/' + ICON_DIR[type] + ICONS[type]; }
   }

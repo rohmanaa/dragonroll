@@ -87,7 +87,7 @@
       G: w,
       getClient: async function () {
         if (!(w.UT && w.UT.Multiplayer && w.UT.Multiplayer.getClient)) {
-          var u = SELF ? new URL('../multiplayer/client.js', SELF) : new URL('src/multiplayer/client.js', w.location.href);
+          var u = SELF ? new URL('../multiplayer/client.js', SELF) : new URL('src/multiplayer/client.js', w.document.baseURI || w.location.href);
           await import(u.href);
         }
         return w.UT.Multiplayer.getClient();

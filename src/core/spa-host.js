@@ -24,6 +24,10 @@
   var SKIP_JS = /(^|\/)(page-shell|hub-redirect|room-modal-bridge|inventory-bridge|frame-guard|boot-guard)\.js$/;
   var ROTATED = '(orientation:portrait) and (pointer:coarse)';    // sama dengan aturan rotasi di play.css
 
+  /* Skrip yang sudah di-import src/boot/play-boot.js (ES module, tidak tercatat di document.scripts). Tanpa daftar ini loader memuatnya
+     lagi sebagai skrip klasik: registry PageModule tertimpa dan modul halaman ter-mount di halaman yang salah. Ditandai dengan <script type="text/plain">
+     (tidak diunduh/dijalankan) supaya semua pemuat (spa-host, account-hub) melihatnya di document.scripts. Samakan dengan play-boot.js. */
+  var SHELL_JS = ['src/core/page-shell.js','src/stores/item-catalog.js','src/stores/player-data.js','src/core/page-module.js','src/core/shared-gl.js','src/core/pretty-url.js','src/core/spa-host.js','src/views/gameplay-loading.js','src/systems/ambience.js','src/systems/graphics-auto.js','src/views/play.js'];
   var keptUrl = Object.create(null);   // href gambar yang sudah dipegang/didekode di latar (diisi retain() di pemuat, dibaca settle() di host)
   function pageOf(url) {
     var m = /^([A-Za-z0-9_-]+\.html)(?:[?#]|$)/.exec(String(url || ''));
@@ -37,6 +41,9 @@
 
     /* basis = baseURI (<base href="/">), BUKAN location.href: di pretty URL (/token/halaman/uuid/) location.href membuat kunci skrip berbeda tiap rute -> skrip inti dimuat/dijalankan ulang (registry modul hilang) */
     function base() { return (G.document && G.document.baseURI) || G.location.href; }
+    if (Array.prototype.some.call(D.scripts || [], function (s) { return /\/play-boot\.js(\?|$)/.test(s.src || ''); })) SHELL_JS.forEach(function (src) {
+      var m = D.createElement('script'); m.type = 'text/plain'; m.src = src; D.head.appendChild(m);
+    });
     function key(src) { try { return new G.URL(src, base()).pathname; } catch (e) { return src; } }
     Array.prototype.forEach.call(D.scripts || [], function (s) { if (s.src) scripts[key(s.src)] = Promise.resolve(); });
 

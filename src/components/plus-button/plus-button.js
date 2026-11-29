@@ -28,8 +28,8 @@
   function ensureStyles(script) {
     if (doc.getElementById(CSS_ID)) return;
     var src = script && script.src;
-    if (!src) return;
-    var href = src.replace(/plus-button\.js(\?.*)?$/, 'plus-button.css');
+    /* di-import sebagai ES module: document.currentScript null -> path dari akar situs */
+    var href = src ? src.replace(/plus-button\.js(\?.*)?$/, 'plus-button.css') : 'src/components/plus-button/plus-button.css';
     if (href === src) return;
     var link = doc.createElement('link');
     link.rel = 'stylesheet';
