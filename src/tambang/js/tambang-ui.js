@@ -44,6 +44,8 @@
   $('tambang-reset').addEventListener('click', () => ask('Reset Tambang', 'Semua objek kembali ke susunan awal.<br>Lanjutkan?', 'BATAL', 'RESET', () => { $('tambang-fade').classList.add('on'); setTimeout(() => location.reload(), 360); }));
   const D = MW.data, fmt = (n) => Number(n).toLocaleString('id-ID'), f1 = (n) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), f2 = (n) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ico = (k) => (UT.ItemIcon ? UT.ItemIcon.html(k) : '');
+  /* kayu (Inventori) wajib untuk buka/upgrade: lihat D.woodNeed */
+  const wn = (c) => c == null ? 0 : D.woodNeed(c), wlack = (c) => c != null && D.woodHave() < wn(c), wchip = (c) => ico('wood') + fmt(wn(c)), uwc = (s) => s.unlock_wood > 0 ? ' ' + ico('wood') + fmt(s.unlock_wood) : '', uwl = (s) => s.unlock_wood > D.woodHave();
   const ORI = 'assets/images/ui/item-icons/ore-iron.webp', EM = 'assets/images/ui/gem-medal-icons/berlian-hijau.webp', CN = 'assets/images/ui/hud/ikon-koin-emas.webp';
   /* navigasi: Kembali ke halaman asal (?from=, daftar putih seperti repo), Home ke lobby, Coin ke toko. Di luar game hanya memicu event. */
   const FROM_OK = ['lobby', 'karakter', 'frame', 'dadu', 'efek', 'powerup', 'profile', 'leaderboard', 'friendship', 'shop', 'mode', 'misi', 'hadiah-misi', 'dailyreward', 'settings', 'mail'];
@@ -273,7 +275,7 @@
   function liftHTML() {
     const l = D.lift();
     if (!l.on) return '<div class="hd tambang-ttl">LIFT</div><img class="gm" src="tambang-world/images/tambang-gembok-besar.webp" alt=""><div class="msg">Lift terkunci.<small>Buka lift untuk mengangkut ore dari Tambang 2–6 ke gudang.</small></div><button class="ut-gl ut-c-y tambang-btn opn" data-lift="unlock"><img src="tambang-world/images/tambang-tombol-kuning-polos.webp" alt=""><span><img src="' + CN + '" alt="">' + fmt(l.unlock_cost) + '</span></button>';
-    const up = (a, label, lv, mx, cost) => cost == null ? '<button class="ut-gl ut-c-d sm tambang-up" data-lift="' + a + '" disabled><b>' + label + ' MAKS</b><small>Lv ' + lv + '/' + mx + '</small></button>' : '<button class="ut-gl ut-c-d sm tambang-up" data-lift="' + a + '"><b>' + label + ' Lv ' + (lv + 1) + '</b><small><img src="' + CN + '" alt="">' + fmt(cost) + '</small></button>';
+    const up = (a, label, lv, mx, cost) => cost == null ? '<button class="ut-gl ut-c-d sm tambang-up" data-lift="' + a + '" disabled><b>' + label + ' MAKS</b><small>Lv ' + lv + '/' + mx + '</small></button>' : '<button class="ut-gl ut-c-d sm tambang-up" data-lift="' + a + '"><b>' + label + ' Lv ' + (lv + 1) + '</b><small><img src="' + CN + '" alt="">' + fmt(cost) + ' ' + wchip(cost) + '</small></button>';
     const last = D.lastLoad();
     return '<div class="hd tambang-ttl">LIFT</div><div class="sb">Muatan Lv ' + l.cap_lv + ' · Kecepatan Lv ' + l.spd_lv + '</div>'
       + '<div class="pill"><img src="' + ORI + '" alt=""><b class="bt">' + fmt(l.cap) + '</b></div><div class="st">ore per angkut · kecepatan ×' + l.spd + '</div>'
@@ -282,8 +284,8 @@
   }
   function cardHTML(i) {
     const s = D.slots[i - 1]; if (!s) return '<div class="msg">Memuat…</div>';
-    if (!s.unlocked) return '<div class="hd tambang-ttl">TAMBANG ' + i + '</div><img class="gm" src="tambang-world/images/tambang-gembok-besar.webp" alt=""><div class="msg">Buka supaya penambang mulai menggali.<small>' + f2(s.base_rate) + ' /jam (Lv1)</small></div><button class="ut-gl ut-c-y tambang-btn opn" data-a="unlock"><img src="tambang-world/images/tambang-tombol-kuning-polos.webp" alt=""><span><img src="' + CN + '" alt="">' + fmt(s.unlock_cost) + '</span></button>';
-    const up = (a, label, lv, cost) => cost == null ? '<button class="ut-gl ut-c-d sm tambang-up" data-a="' + a + '" disabled><b>' + label + ' MAKS</b><small>Lv ' + lv + '/5</small></button>' : '<button class="ut-gl ut-c-d sm tambang-up" data-a="' + a + '"><b>' + label + ' Lv ' + (lv + 1) + '</b><small><img src="' + CN + '" alt="">' + fmt(cost) + '</small></button>';
+    if (!s.unlocked) return '<div class="hd tambang-ttl">TAMBANG ' + i + '</div><img class="gm" src="tambang-world/images/tambang-gembok-besar.webp" alt=""><div class="msg">Buka supaya penambang mulai menggali.<small>' + f2(s.base_rate) + ' /jam (Lv1)</small></div><button class="ut-gl ut-c-y tambang-btn opn" data-a="unlock"><img src="tambang-world/images/tambang-tombol-kuning-polos.webp" alt=""><span><img src="' + CN + '" alt="">' + fmt(s.unlock_cost) + uwc(s) + '</span></button>';
+    const up = (a, label, lv, cost) => cost == null ? '<button class="ut-gl ut-c-d sm tambang-up" data-a="' + a + '" disabled><b>' + label + ' MAKS</b><small>Lv ' + lv + '/5</small></button>' : '<button class="ut-gl ut-c-d sm tambang-up" data-a="' + a + '"><b>' + label + ' Lv ' + (lv + 1) + '</b><small><img src="' + CN + '" alt="">' + fmt(cost) + ' ' + wchip(cost) + '</small></button>';
     return '<div class="hd tambang-ttl">TAMBANG ' + i + '</div><div class="sb">Kec. Lv ' + s.speed_lv + ' · Peti Lv ' + s.cap_lv + '</div>'
       + '<div class="tambang-mix">' + mixHTML(s.mix) + '</div><div class="pill"><img src="' + ORI + '" alt=""><b class="bt"></b></div>'
       + '<div class="tambang-rt"><img src="' + ORI + '" alt=""><b class="rv"></b><small>/jam</small><span class="tambang-bst">' + ico('boost') + ' x' + D.config.boost_mult + '</span></div>'
@@ -302,7 +304,7 @@
   }
   function tickCard() {
     const i = Wd.cur; if (!D.ready || card.hidden || Wd.cur < 1) return;
-    if (panel === 'lift') { const co2 = D.wallet.coins(); card.querySelectorAll('[data-lift]').forEach((b) => { const l = D.lift(), a = b.dataset.lift, c = a === 'unlock' ? l.unlock_cost : a === 'cap' ? l.next_cap_cost : l.next_spd_cost; b.classList.toggle('poor', c != null && co2 < c); }); return; }
+    if (panel === 'lift') { const co2 = D.wallet.coins(); card.querySelectorAll('[data-lift]').forEach((b) => { const l = D.lift(), a = b.dataset.lift, c = a === 'unlock' ? l.unlock_cost : a === 'cap' ? l.next_cap_cost : l.next_spd_cost; b.classList.toggle('poor', c != null && (co2 < c || wlack(c))); }); return; }
     const s = D.slots[i - 1]; if (!s || !s.unlocked) { card.classList.add('locked'); return; }
     card.classList.remove('locked');
     const st = D.status(i), bl = D.boostLeft(i), bOn = bl > 0;
@@ -322,7 +324,7 @@
     else { bb.disabled = false; q('.bl2').textContent = 'Percepat'; q('.bs').innerHTML = '<img src="' + CN + '" alt="">' + fmt(s.boost.cost); }
     const co = D.wallet.ready() ? D.wallet.coins() : Infinity;
     card.querySelectorAll('.tambang-mgr[data-a]').forEach((b) => b.classList.toggle('poor', D.wallet.gems() < s.mgr_cost));
-    card.querySelectorAll('.y,.tambang-up').forEach((b) => { const a = b.dataset.a, c = a === 'boost' ? (s.mgr ? s.boost.cost : null) : a === 'speed' ? s.next_speed_cost : s.next_cap_cost; b.classList.toggle('poor', c != null && co < c); });
+    card.querySelectorAll('.y,.tambang-up').forEach((b) => { const a = b.dataset.a, c = a === 'boost' ? (s.mgr ? s.boost.cost : null) : a === 'speed' ? s.next_speed_cost : s.next_cap_cost; b.classList.toggle('poor', c != null && (co < c || wlack(c))); });
   }
   function openPanel(which) {
     if (cardOpen && panel === which) cardOpen = false; else { cardOpen = true; panel = which; }
@@ -343,7 +345,9 @@
     if (c == null) { act(i, a); return; }
     const bal = D.wallet.coins();
     if (D.wallet.ready() && bal < c) { ask('Koin tidak cukup', 'Butuh ' + fmt(c) + ' Koin' + (a === 'unlock' ? ' untuk membuka tambang ini.' : ' untuk upgrade ' + nm + '.') + '<br>Saldo kamu ' + fmt(bal) + ' Koin.', 'TUTUP', '', null); return; }
-    ask('Konfirmasi', a === 'unlock' ? 'Buka Tambang ' + i + '<br>seharga ' + fmt(c) + ' Koin?' : 'Upgrade ' + nm + ' ke Lv ' + ((a === 'speed' ? s.speed_lv : s.cap_lv) + 1) + '<br>seharga ' + fmt(c) + ' Koin?', 'BATAL', a === 'unlock' ? 'BUKA' : 'UPGRADE', () => act(i, a));
+    const wNeed = a === 'unlock' ? s.unlock_wood : wn(c), wChip = ico('wood') + fmt(wNeed);
+    if (wNeed > D.woodHave()) { ask('Kayu tidak cukup', 'Butuh ' + wChip + ' Kayu' + (a === 'unlock' ? ' untuk membuka tambang ini.' : ' untuk upgrade ' + nm + '.') + '<br>Kayu di Inventori ' + fmt(D.woodHave()) + '.<br><small style="font-size:26px;color:#b9b1d3">Tebang di Hutan, lalu klaim dari Gudang.</small>', 'TUTUP', '', null); return; }
+    ask('Konfirmasi', a === 'unlock' ? 'Buka Tambang ' + i + '<br>seharga ' + fmt(c) + ' Koin' + (wNeed ? ' + ' + wChip + ' Kayu' : '') + '?' : 'Upgrade ' + nm + ' ke Lv ' + ((a === 'speed' ? s.speed_lv : s.cap_lv) + 1) + '<br>seharga ' + fmt(c) + ' Koin + ' + wChip + ' Kayu?', 'BATAL', a === 'unlock' ? 'BUKA' : 'UPGRADE', () => act(i, a));
   }
   function workerOf(i) { let w = null; const L = Wd.layers[i]; L.sub.Workers.children.forEach((c) => { if (c.userData.prodSlot === i) w = c; }); return w; }
   async function act(i, a) {
@@ -366,7 +370,8 @@
     const l = D.lift(), c = a === 'unlock' ? l.unlock_cost : a === 'cap' ? l.next_cap_cost : l.next_spd_cost, nm = a === 'unlock' ? 'Buka Lift' : a === 'cap' ? 'Upgrade Muatan Lift' : 'Upgrade Kecepatan Lift';
     if (c == null) return;
     if (D.wallet.coins() < c) { ask('Koin tidak cukup', 'Butuh ' + fmt(c) + ' Koin.<br>Saldo kamu ' + fmt(D.wallet.coins()) + ' Koin.', 'TUTUP', '', null); return; }
-    ask('Konfirmasi', nm + '<br>seharga ' + fmt(c) + ' Koin?', 'BATAL', 'YA', async () => { D.feedback(); const r = await D.liftAct(a); if (!r.ok) { toast(D.MSG[r.reason] || 'Gagal', true); return; } syncLift(); buildCard(); paintCur($('tambang-cur-co')); toast(a === 'unlock' ? 'Lift dibuka!' : 'Lift di-upgrade!'); });
+    if (wlack(c)) { ask('Kayu tidak cukup', 'Butuh ' + wchip(c) + ' Kayu.<br>Kayu di Inventori ' + fmt(D.woodHave()) + '.', 'TUTUP', '', null); return; }
+    ask('Konfirmasi', nm + '<br>seharga ' + fmt(c) + ' Koin + ' + wchip(c) + ' Kayu?', 'BATAL', 'YA', async () => { D.feedback(); const r = await D.liftAct(a); if (!r.ok) { toast(D.MSG[r.reason] || 'Gagal', true); return; } syncLift(); buildCard(); paintCur($('tambang-cur-co')); toast(a === 'unlock' ? 'Lift dibuka!' : 'Lift di-upgrade!'); });
   }
   let trip = null;
   function startTrip(pl) { trip = { n: pl.n, ores: pl.ores, mine: pl.mine, ph: 'up' }; MW.logi.hold[pl.mine] = pl.n; Wd.lift.setLoad(0, 1, null); Wd.lift.goTo(pl.mine); }
@@ -420,9 +425,9 @@
   document.querySelector('[data-dt="up"] .ic').innerHTML = ico("mine"); document.querySelector('[data-dt="gd"] .ic').innerHTML = ico('bag');
   const dr = $('tambang-dr'), drL = $('tambang-dr-l'), drT = $('tambang-dr-t');
   let drTab = 'up';
-  const cost = (c) => '<span class="ut-dr-cost"><img src="' + IC.coin + '" alt="">' + fmt(c) + '</span>';
+  const cost = (c, w, us) => '<span class="ut-dr-cost"><img src="' + IC.coin + '" alt="">' + fmt(c) + (us ? uwc(us) : w ? ' ' + wchip(c) : '') + '</span>';
   const gbtn = (lbl, attr, cls) => '<button class="ut-gl ' + cls + ' sm" ' + attr + '>' + lbl + '</button>';
-  const buy = (lbl, attr, c) => c == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(c) + gbtn(lbl, attr, D.wallet.coins() < c ? 'ut-c-d' : 'ut-c-g');
+  const buy = (lbl, attr, c, w, us) => c == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(c, w, us) + gbtn(lbl, attr, D.wallet.coins() < c || (w && wlack(c)) || (us && uwl(us)) ? 'ut-c-d' : 'ut-c-g');
   const itm = (ic, icCls, nm, sm, meta, z) => '<div class="ut-dr-item' + (z ? ' z' : '') + '"><div class="ut-dr-ic ' + (icCls || '') + '">' + ic + '</div><div class="ut-dr-name">' + nm + (sm ? '<small>' + sm + '</small>' : '') + '</div><div class="ut-dr-meta">' + (meta || '') + '</div></div>';
   const dot = (c) => '<i style="background:' + c + '"></i>';
   const wallet = () => '<div class="ut-dr-wal"><span><img src="' + IC.coin + '" alt="">' + fmt(D.wallet.coins()) + '</span><span><img src="' + IC.gem + '" alt="">' + fmt(D.wallet.gems()) + '</span></div>';
@@ -433,15 +438,15 @@
       + itm(ico('furnace'), 'defense', 'Furnace ' + fn.n + '/' + fn.max, fst, fn.next_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : (fn.next_cost === 0 ? '<span class="ut-dr-cost">GRATIS</span>' : cost(fn.next_cost)) + gbtn('BANGUN', 'data-furn="1"', fn.next_cost != null && D.wallet.coins() < fn.next_cost ? 'ut-c-d' : 'ut-c-g'));
     h += '<div class="ut-dr-sec" id="dr-sec-prod">Produksi <small>kecepatan & peti per tambang</small></div>';
     D.slots.forEach((s, k) => { const i = k + 1;
-      if (!s.unlocked) { h += itm(ico("mine"), 'army', 'Tambang ' + i, 'Terkunci · ' + f2(s.base_rate) + ' /jam (Lv1)', buy('BUKA', 'data-unl="' + i + '"', s.unlock_cost), true); return; }
+      if (!s.unlocked) { h += itm(ico("mine"), 'army', 'Tambang ' + i, 'Terkunci · ' + f2(s.base_rate) + ' /jam (Lv1)', buy('BUKA', 'data-unl="' + i + '"', s.unlock_cost, 0, s), true); return; }
       h += itm(ico("mine"), 'army', 'Tambang ' + i, 'Kec. Lv ' + s.speed_lv + ' · Peti Lv ' + s.cap_lv + (s.mgr ? ' · ' + ico('manager') : ''),
-        (s.next_speed_cost == null ? gbtn('KEC. MAKS', 'disabled', 'ut-c-d') : gbtn('KEC. ' + fmt(s.next_speed_cost), 'data-mup="' + i + ':speed"', D.wallet.coins() < s.next_speed_cost ? 'ut-c-d' : 'ut-c-g'))
-        + (s.next_cap_cost == null ? gbtn('PETI MAKS', 'disabled', 'ut-c-d') : gbtn('PETI ' + fmt(s.next_cap_cost), 'data-mup="' + i + ':cap"', D.wallet.coins() < s.next_cap_cost ? 'ut-c-d' : 'ut-c-g'))); });
+        (s.next_speed_cost == null ? gbtn('KEC. MAKS', 'disabled', 'ut-c-d') : gbtn('KEC. ' + fmt(s.next_speed_cost) + ' ' + wchip(s.next_speed_cost), 'data-mup="' + i + ':speed"', D.wallet.coins() < s.next_speed_cost || wlack(s.next_speed_cost) ? 'ut-c-d' : 'ut-c-g'))
+        + (s.next_cap_cost == null ? gbtn('PETI MAKS', 'disabled', 'ut-c-d') : gbtn('PETI ' + fmt(s.next_cap_cost) + ' ' + wchip(s.next_cap_cost), 'data-mup="' + i + ':cap"', D.wallet.coins() < s.next_cap_cost || wlack(s.next_cap_cost) ? 'ut-c-d' : 'ut-c-g'))); });
     h += '<div class="ut-dr-sec" id="dr-sec-forest">Hutan</div>'
       + itm(ico('tree'), 'resource', 'Hutan' + (f.workers > 0 ? ' · ' + f.workers + '/' + f.max + ' penebang' : ''), f.workers > 0 ? 'Pohon ' + f.up + '/' + f.total + ' · +' + f.yield + ' kayu/pohon · tumbuh ±' + f.regrow_min + ' mnt' : 'Kayu = bahan bakar Furnace', f.next_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(f.next_cost) + gbtn(f.workers > 0 ? '+ PENEBANG' : 'BUKA', 'data-hire="1"', D.wallet.coins() < f.next_cost ? 'ut-c-d' : 'ut-c-g'));
-    h += '<div class="ut-dr-sec" id="dr-sec-lift">Lift <small>gratis · bisa di-upgrade</small></div>';
-    h += itm(ico('lift'), 'hero', 'Muatan Lv ' + l.cap_lv, fmt(l.cap) + ' ore per angkut', l.next_cap_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(l.next_cap_cost) + gbtn('UPGRADE', 'data-lup="cap"', D.wallet.coins() < l.next_cap_cost ? 'ut-c-d' : 'ut-c-g'));
-    h += itm(ico('lift'), 'hero', 'Kecepatan Lv ' + l.spd_lv, 'kecepatan ×' + l.spd, l.next_spd_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(l.next_spd_cost) + gbtn('UPGRADE', 'data-lup="spd"', D.wallet.coins() < l.next_spd_cost ? 'ut-c-d' : 'ut-c-g'));
+    h += '<div class="ut-dr-sec" id="dr-sec-lift">Lift <small>upgrade pakai Koin + Kayu</small></div>';
+    h += itm(ico('lift'), 'hero', 'Muatan Lv ' + l.cap_lv, fmt(l.cap) + ' ore per angkut', l.next_cap_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(l.next_cap_cost, 1) + gbtn('UPGRADE', 'data-lup="cap"', D.wallet.coins() < l.next_cap_cost || wlack(l.next_cap_cost) ? 'ut-c-d' : 'ut-c-g'));
+    h += itm(ico('lift'), 'hero', 'Kecepatan Lv ' + l.spd_lv, 'kecepatan ×' + l.spd, l.next_spd_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(l.next_spd_cost, 1) + gbtn('UPGRADE', 'data-lup="spd"', D.wallet.coins() < l.next_spd_cost || wlack(l.next_spd_cost) ? 'ut-c-d' : 'ut-c-g'));
     return h;
   }
   function drGd() {
@@ -523,9 +528,9 @@
     if (lockEl.classList.contains('on') !== on) lockEl.classList.toggle('on', on);
     if (on) {
       lockT.textContent = 'TAMBANG ' + i;
-      const cu = s.can_unlock !== false, lb = lockBtn.lastElementChild, h = cu ? ico('unlock') + ' BUKA · ' + fmt(s.unlock_cost) + ' Koin' : ico('lock') + ' Buka Tambang ' + (i - 1) + ' dulu';
+      const cu = s.can_unlock !== false, lb = lockBtn.lastElementChild, h = cu ? ico('unlock') + ' BUKA · ' + fmt(s.unlock_cost) + ' Koin' + uwc(s) : ico('lock') + ' Buka Tambang ' + (i - 1) + ' dulu';
       if (lb.dataset.h !== h) { lb.dataset.h = h; lb.innerHTML = h; }
-      lockBtn.classList.toggle('poor', !cu || D.wallet.coins() < s.unlock_cost); lockBtn.classList.toggle('wait', !cu);
+      lockBtn.classList.toggle('poor', !cu || D.wallet.coins() < s.unlock_cost || uwl(s)); lockBtn.classList.toggle('wait', !cu);
     }
   }
   function updateBubbles() {
