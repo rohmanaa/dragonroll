@@ -32,7 +32,7 @@ t('frame.html: page-module.js + inv-tabs.js sebelum frame.js; CSS bar tab', () =
 t('spa-host: frame.html = view; canon memetakan semua tab view; frame-guard & prefetch mengenal frame', () => {
   assert(/'frame\.html': 'frame'/.test(host) && /INV_VIEW_TABS = \{ frame: 'frame\.html', dadu: 'dadu\.html', efek: 'efek\.html', pet: 'pet\.html' \}/.test(host));
   assert(/\|pet\|frame\|efek\|dadu\)\\\.html/.test(rd('assets/js/frame-guard.js')));
-  assert(/'frame\.html': \['lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'frame\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
   assert.deepStrictEqual(InvTabs.VIEW_TABS, { frame: 'frame.html', dadu: 'dadu.html', efek: 'efek.html', pet: 'pet.html' });
 });
 t('mountChrome (grup Perlengkapan): judul Perlengkapan, class inv-view, bar 3 tab (Karakter/Dadu/Efek; Frame = modal di Profil), klik tab lain = buka halamannya; tab aktif diabaikan; tab terakhir Inventory tidak diingat; unmount melepas class', () => {

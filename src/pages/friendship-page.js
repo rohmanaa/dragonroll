@@ -387,7 +387,7 @@ UT.PageModule.define('friendship', function (env) {
     return loadInFlight;
   }
 
-  const ready = import('../multiplayer/presence.js').then(async () => {
+  const ready = import('../../assets/js/multiplayer/presence.js').then(async () => {
     if (!PR()) throw new Error('Presence tidak tersedia.');
     await PR().start({ status: 'lobby', requireSession: true });
     if (env.disposed) return;

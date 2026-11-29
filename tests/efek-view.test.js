@@ -49,13 +49,13 @@ t('routing: efek.html = view; masuk daftar tab view, frame-guard, prefetch', () 
   assert(/'efek\.html': 'efek'/.test(host) && /efek: 'efek\.html'/.test(host));
   assert(/efek: 'efek\.html'/.test(rd('assets/js/core/inv-tabs.js')));
   assert(/\|efek\|dadu\)\\\.html/.test(rd('assets/js/frame-guard.js')));
-  assert(/'efek\.html': \['lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'efek\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 t('modal kit: pratinjau & konfirmasi memakai .ut-mk', () => {
   assert(html.includes('src/components/modal/modal-kit.css') && /id="pvBox" class="pet-info-panel ut-mk"/.test(html) && /class="panel ut-mk" id="box"/.test(html) && /id="mt" class="ut-mk-t"/.test(html));
 });
 t('rute: efek.html bukan tab Inventory; Tutup/Esc kembali ke asal; Profil membuka halamannya langsung', () => {
-  const br = rd('src/stores/inventory-bridge.js'), prof = rd('assets/js/pages/profile.js');
+  const br = rd('src/stores/inventory-bridge.js'), prof = rd('src/pages/profile.js');
   assert(/OWN_VIEW = \{[^}]*'efek\.html': 1/.test(br) && !/TABS = \{[^}]*'efek\.html'/.test(br));
   assert(/nav\(backTarget\(\)\)/.test(js) && !/nav\('lobby\.html'\)/.test(js));
   assert(prof.includes('"efek.html?from=profile.html"') && !/inventory\.html\?tab=(efek|dadu)/.test(prof) && /BUILT = \[[^\]]*'inventory\.html'/.test(prof));

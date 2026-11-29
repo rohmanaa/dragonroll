@@ -1,5 +1,5 @@
 require('./_public-shim');
-/* Halaman root (selain gameplay.html) tidak boleh menyimpan CSS/JS besar inline: pecah ke src/styles/pages & assets/js/pages
+/* Halaman root (selain gameplay.html) tidak boleh menyimpan CSS/JS besar inline: pecah ke src/styles/pages & src/pages
    (python3 tools/extract-inline.py). Inline kecil (<300 karakter, mis. bootstrap UT.App.init) dan importmap boleh. */
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."); let n = 0;
@@ -25,10 +25,10 @@ t("semua src/href ke assets/{js,css}/pages ada, dan url() CSS halaman menunjuk f
     });
   });
 });
-t("import() dinamis di JS halaman memakai path relatif ke assets/js/pages (../../../assets/...)", () => {
-  fs.readdirSync(path.join(root, "assets/js/pages")).forEach(f => {
-    const js = fs.readFileSync(path.join(root, "assets/js/pages", f), "utf8");
-    [...js.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)].forEach(m => assert.ok(fs.existsSync(path.join(root, "assets/js/pages", m[1])), f + " import(" + m[1] + ")"));
+t("import() dinamis di JS halaman memakai path relatif ke src/pages (../../../assets/...)", () => {
+  fs.readdirSync(path.join(root, "src/pages")).forEach(f => {
+    const js = fs.readFileSync(path.join(root, "src/pages", f), "utf8");
+    [...js.matchAll(/import\(\s*['"]([^'"]+)['"]\s*\)/g)].forEach(m => assert.ok(fs.existsSync(path.join(root, "src/pages", m[1])), f + " import(" + m[1] + ")"));
   });
 });
 console.log(n + " tes lulus");

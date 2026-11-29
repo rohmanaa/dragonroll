@@ -67,9 +67,9 @@ t('ganti tab = in-place: replaceState (bukan pushState/location.href), unmount s
   assert(/busy/.test(hub) && /want/.test(hub));
 });
 t('pane Teman/Pesan/Pengaturan tidak lagi memasang tab lama; Esc Pengaturan/Profil tidak meninggalkan halaman', () => {
-  ['friendship-page.js', 'mail.js', 'settings.js', 'profile.js'].forEach(f => assert(!/ProfileTabs/.test(rd('assets/js/pages/' + f)), f));
-  assert(!/else home\(\)/.test(rd('assets/js/pages/settings.js')));
-  assert(!/Escape/.test(rd('assets/js/pages/profile.js')));
+  ['friendship-page.js', 'mail.js', 'settings.js', 'profile.js'].forEach(f => assert(!/ProfileTabs/.test(rd('src/pages/' + f)), f));
+  assert(!/else home\(\)/.test(rd('src/pages/settings.js')));
+  assert(!/Escape/.test(rd('src/pages/profile.js')));
 });
 t('profile.html = host hub: #stage kosong, template Profil, managed=true sebelum modul panel, account.js lalu mount mandiri', () => {
   const h = rd('profile.html');

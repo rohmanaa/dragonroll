@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'inventory.html'), 'utf8');
-const js = fs.readFileSync(path.join(root, 'assets/js/pages/inventory.js'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'src/pages/inventory.js'), 'utf8');
 const tabsJs = fs.readFileSync(path.join(root, 'assets/js/core/inv-tabs.js'), 'utf8');
 const scripts = Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g), match => match[1]);
 

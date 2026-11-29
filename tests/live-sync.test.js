@@ -20,7 +20,7 @@ let n = 0; const T = async (name, fn) => { await fn(); n++; console.log('ok - ' 
     const legacy = 'assets/js/live-sync.js';
     assert.ok(fs.existsSync(path.join(ROOT, canonical)), 'implementasi canonical tersedia');
     [
-      { file: 'shop.html', controller: 'assets/js/pages/shop-page.js', page: 'shop' }
+      { file: 'shop.html', controller: 'src/pages/shop-page.js', page: 'shop' }
     ].forEach(({ file, controller, page }) => {
       const html = pageSource(file);
       const sources = pageScriptSources(html);

@@ -224,7 +224,7 @@ assets/js/renderers/power3d/PowerMaterials.js	[power3d kit held until gameplay]	
 assets/js/renderers/power3d/PowerParticles.js	[power3d kit held until gameplay]	assets/preload-manifest.json, data/inventory/power/index.js
 assets/js/renderers/power3d/PowerRegistry.js	[power3d kit held until gameplay]	assets/preload-manifest.json, data/inventory/power/index.js, tests/power-registry-parity.test.js
 assets/js/renderers/power3d/PowerRenderer.js	[power3d kit held until gameplay]	assets/preload-manifest.json, tools/power-icons/bake.html
-assets/js/renderers/power3d/power-show.js	[power3d kit held until gameplay]	assets/js/pages/powerup.js, assets/preload-manifest.json, tests/power3d.test.js, tools/power-icons/bake.html
+assets/js/renderers/power3d/power-show.js	[power3d kit held until gameplay]	src/pages/powerup.js, assets/preload-manifest.json, tests/power3d.test.js, tools/power-icons/bake.html
 data/inventory/dice/copper/manifest.js	[dice category held until gameplay]	assets/preload-manifest.json, dadu.html, frame.html, inventory.html, karakter.html, profile.html, room.html, shop.html
 data/inventory/dice/diamond/manifest.js	[dice category held until gameplay]	assets/preload-manifest.json, dadu.html, frame.html, inventory.html, karakter.html, profile.html, room.html, shop.html
 data/inventory/dice/emas/manifest.js	[dice category held until gameplay]	assets/preload-manifest.json, dadu.html, room.html
@@ -290,8 +290,8 @@ data/power/3d/trident.png	[tests/fixtures/item-catalog-baseline.json]
 data/power/3d/wooden_shield.png	[tests/fixtures/item-catalog-baseline.json]
 
 Known pre-existing broken references (leave unchanged):
-assets/js/pages/room.js	gameplay/maps/banner-maps/world.webp
-assets/js/pages/room.js	gameplay/maps/banner-maps/nether.webp
+src/pages/room.js	gameplay/maps/banner-maps/world.webp
+src/pages/room.js	gameplay/maps/banner-maps/nether.webp
 
 Typo cleanup, separate phase:
 assets/Images/icon/lobby/invenotry.webp

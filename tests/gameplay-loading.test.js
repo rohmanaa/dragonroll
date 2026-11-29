@@ -2,7 +2,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const GL = require('../assets/js/pages/gameplay-loading.js');
+const GL = require('../src/pages/gameplay-loading.js');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }
@@ -64,7 +64,7 @@ function fakeDoc() {
     assert.ok(/gameplay-loading\.css/.test(h));
   });
   await t('play.js: layar khusus hanya untuk tujuan gameplay (ut:nav-heavy / gameplay.html); "Siap?" sebelum layar dibuka', () => {
-    const js = rd('assets/js/pages/play.js');
+    const js = rd('src/pages/play.js');
     assert.ok(/name === 'gameplay\.html' && shown\) setGp\(true\)/.test(js));
     assert.ok((js.match(/if \((toGp|heavy)\) setGp\(true\)/g) || []).length === 2, 'kedua jalur peluncuran (iframe & SPA)');
     assert.ok(/GL\.ready\(\)/.test(js) && /GL\.stop\(\)/.test(js));

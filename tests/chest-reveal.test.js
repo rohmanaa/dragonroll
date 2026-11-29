@@ -37,7 +37,7 @@ t('play() aman tanpa DOM (Node): tidak melempar dan mengembalikan kendali', () =
   const c = R.play(full('gold'), {}); assert.ok(typeof c.skip === 'function' && typeof c.close === 'function'); c.skip(); c.close();
 });
 t('kabel: Inventory & Shop memuat css + js reveal SEBELUM skrip halaman dan memanggil play(); SFX yang dipakai ada', () => {
-  for (const [html, js] of [['inventory.html', 'assets/js/pages/inventory.js'], ['shop.html', 'assets/js/pages/shop-page.js']]) {
+  for (const [html, js] of [['inventory.html', 'src/pages/inventory.js'], ['shop.html', 'src/pages/shop-page.js']]) {
     const h = read(html);
     assert.ok(h.includes('src/styles/components/chest-reveal.css'), html + ' css');
     assert.strictEqual((h.match(/assets\/js\/core\/chest-reveal\.js/g) || []).length, 1, html + ' js tepat sekali');

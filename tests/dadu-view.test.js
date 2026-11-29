@@ -46,6 +46,6 @@ t('routing: dadu.html = view; masuk daftar tab view, frame-guard, prefetch', () 
   assert(/'dadu\.html': 'dadu'/.test(host) && /dadu: 'dadu\.html'/.test(host));
   assert(/dadu: 'dadu\.html'/.test(rd('assets/js/core/inv-tabs.js')));
   assert(/\|dadu\)\\\.html/.test(rd('assets/js/frame-guard.js')));
-  assert(/'dadu\.html': \['lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'dadu\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');

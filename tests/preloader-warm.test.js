@@ -53,7 +53,7 @@ const sigOf = m => Object.keys(m).length + ':' + Object.values(m).reduce((a, b) 
     assert.strictEqual(e.store['ut:preload:sig'], undefined);
   });
   await t('splash: batas tunggu cek pembaruan dipersingkat (maks 2,5 dtk) dan sw.js memakai ulang handle cache', () => {
-    assert.ok(/promptOnSplash\(2500,/.test(fs.readFileSync(path.join(__dirname, '..', 'assets/js/pages/splash.js'), 'utf8')));
+    assert.ok(/promptOnSplash\(2500,/.test(fs.readFileSync(path.join(__dirname, '..', 'src/pages/splash.js'), 'utf8')));
     const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
     assert.ok(/const mediaCache = /.test(sw) && /const codeCache = /.test(sw) && !/respondWith\(caches\.open/.test(sw));
   });

@@ -13,7 +13,7 @@ const PATTERN = /new\s+(?:THREE|T)\.WebGLRenderer\s*\(/;
 
 const SHARED_GL = 'assets/js/core/shared-gl.js';
 const PENGECUALIAN_SENGAJA = [
-  'assets/js/pages/floatingsample.js',
+  'src/pages/floatingsample.js',
   'gameplay/js/main.js',
   'gameplay/js/duel-ui.js',          // di area gameplay yang dibekukan
   'tambang-world/js/tambang-world.js'   // halaman mandiri demo tambang-world

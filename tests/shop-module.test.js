@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('assets/js/pages/shop-page.js'), html = rd('shop.html');
+const js = rd('src/pages/shop-page.js'), html = rd('shop.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -33,6 +33,6 @@ t('shop.html memuat page-module.js sebelum shop-page.js', () => assert(html.inde
 t('spa-host dan frame-guard mengenal shop; play.js punya prefetch shop', () => {
   assert(/'shop\.html': 'shop'/.test(rd('assets/js/core/spa-host.js')));
   assert(/tambang\|friendship\|shop/.test(rd('assets/js/frame-guard.js')));
-  assert(/'shop\.html': \['lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'shop\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');

@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('assets/js/pages/hadiah-misi.js'), html = rd('hadiah-misi.html');
+const js = rd('src/pages/hadiah-misi.js'), html = rd('hadiah-misi.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -35,6 +35,6 @@ t('halaman tidak punya id bentrok dengan shell (view, f, ov)', () => assert(!/id
 t('spa-host dan frame-guard mengenal hadiah-misi; play.js punya prefetch', () => {
   assert(/'hadiah-misi\.html': 'hadiah-misi'/.test(rd('assets/js/core/spa-host.js')));
   assert(/mode\|hadiah-misi[|)]/.test(rd('assets/js/frame-guard.js')));
-  assert(/'hadiah-misi\.html': \['lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'hadiah-misi\.html': \['lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');

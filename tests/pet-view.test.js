@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const page = rd('data/inventory/pet/_shared/js/pet-page.js'), viewer = rd('data/inventory/pet/_shared/js/pet-viewer.js');
-const html = rd('pet.html'), inv = rd('assets/js/pages/inventory.js'), host = rd('assets/js/core/spa-host.js');
+const html = rd('pet.html'), inv = rd('src/pages/inventory.js'), host = rd('assets/js/core/spa-host.js');
 const InvTabs = require('../assets/js/core/inv-tabs.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }

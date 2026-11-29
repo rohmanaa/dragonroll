@@ -8,7 +8,7 @@ let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
 const sql = read('supabase/migrations/202611390001_daily_reward_30.sql');
 const rows = [...sql.matchAll(/\(\s*(\d+),'(coin|gem|box|mix|frame)',\s*(\d+),\s*(\d+)\)/g)].map(m => ({ day: +m[1], type: m[2], coins: +m[3], gems: +m[4] }));
-const js = read('assets/js/pages/hadiah-misi.js');
+const js = read('src/pages/hadiah-misi.js');
 const rBlock = js.slice(js.indexOf('const R=['), js.indexOf('function applyDaily'));
 const labels = [...rBlock.matchAll(/\{t:'([^']+)'/g)].map(m => m[1]);
 const num = s => +s.replace(/\./g, '');

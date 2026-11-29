@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('assets/js/pages/mode.js'), html = rd('mode.html'), css = rd('src/styles/mode.css');
+const js = rd('src/pages/mode.js'), html = rd('mode.html'), css = rd('src/styles/mode.css');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -52,10 +52,10 @@ t('spa-host, frame-guard mengenal mode; app.js memulai Presence untuk halaman mo
   assert(/'mode\.html': 'mode'/.test(rd('assets/js/core/spa-host.js')));
   assert(/friendship\|shop\|mode[|)]/.test(rd('assets/js/frame-guard.js')));
   assert(/'mail','mode'\]\.indexOf\(UT\.App\.page\)/.test(rd('assets/js/core/app.js')));
-  assert(/'mode\.html': \['gameplay\.html', 'room\.html', 'lobby\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'mode\.html': \['gameplay\.html', 'room\.html', 'lobby\.html'\]/.test(rd('src/pages/play.js')));
 });
 t('play.js: hook leave shell memakai overlay "now" bila ut:nav-heavy disetel (peluncuran gameplay dari view)', () => {
-  const p = rd('assets/js/pages/play.js');
+  const p = rd('src/pages/play.js');
   assert(/leave: function \(kind\) \{[\s\S]*?ut:nav-heavy[\s\S]*?removeItem\('ut:nav-heavy'\)[\s\S]*?\(kind === 'now' \|\| heavy\) \? 'now' : 'delay'/.test(p));
 });
 console.log(n + ' tes lulus');

@@ -15,7 +15,7 @@ const pages = {
 const scripts = {
   frame: read("frame.html"),
   dadu: read("data/inventory/dice/_shared/js/dadu.js"),
-  room: read("assets/js/pages/room.js")
+  room: read("src/pages/room.js")
 };
 const headers = ["karakter.html", "frame.html", "dadu.html", "powerup.html", "shop.html", "friendship.html", "hadiah-misi.html", "tambang.html", "profile.html"];
 const pageCss = read("src/styles/page.css");

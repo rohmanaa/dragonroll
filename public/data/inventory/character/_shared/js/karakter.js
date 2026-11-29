@@ -1152,7 +1152,7 @@ const THUMB={
       this.r.setPixelRatio(1);this.r.setSize(160,160); /* renderer luring dipakai bersama character-face: set ukuran tiap render */
       try{this.r.render(scene,c);}finally{hid.forEach(o=>{o.visible=true;});}
       ground.visible=gv;
-      url=this.r.domElement.toDataURL('../../../assets/js/pages/image/png');
+      url=this.r.domElement.toDataURL('../../../src/pages/image/png');
     }catch(e){url='';}
     previewAll=pa;
     try{this.setCfg(saved);}catch(e){cfg=saved;}

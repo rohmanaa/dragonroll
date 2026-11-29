@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('assets/js/pages/room.js'), html = rd('room.html'), host = rd('assets/js/core/spa-host.js');
+const js = rd('src/pages/room.js'), html = rd('room.html'), host = rd('assets/js/core/spa-host.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -44,7 +44,7 @@ t('setupOnline berhenti bila halaman sudah ditinggalkan (setelah ensurePlayer da
   assert(/joinRoom\(\{code:JOIN,name:S\.mpIdentity\.name\}\)\}\n  if\(env\.disposed\)return;/.test(js));
 });
 t('modul multiplayer dimuat lewat import() di shell, dijaga flag started (tanpa setup ganda)', () => {
-  assert(/import\('\.\.\/multiplayer\/room-service\.js'\)\.then\(\(\)=>import\('\.\.\/multiplayer\/presence\.js'\)\)\.then\(start,start\)/.test(js));
+  assert(/import\('\.\.\/\.\.\/assets\/js\/multiplayer\/room-service\.js'\)\.then\(\(\)=>import\('\.\.\/\.\.\/assets\/js\/multiplayer\/presence\.js'\)\)\.then\(start,start\)/.test(js));
   assert(/let started=false;const start=\(\)=>\{if\(started\|\|env\.disposed\)return;started=true;setupOnline\(\)\}/.test(js));
 });
 t('loadFace tidak memuat ulang skrip yang sudah ada di dokumen (three.min.js bersama)', () => {
@@ -67,6 +67,6 @@ t('spa-host: room terdaftar; <script type=module> dimuat lewat import(); skrip y
 });
 t('frame-guard mengenal room; play.js punya prefetch', () => {
   assert(/mail\|settings\|room[|)]/.test(rd('assets/js/frame-guard.js')));
-  assert(/'room\.html': \['gameplay\.html', 'mode\.html'\]/.test(rd('assets/js/pages/play.js')));
+  assert(/'room\.html': \['gameplay\.html', 'mode\.html'\]/.test(rd('src/pages/play.js')));
 });
 console.log(n + ' tes lulus');
