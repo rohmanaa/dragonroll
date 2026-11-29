@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'referensi', 'release', 'tests', 'audit', 'docs', 'promosi', 'tools']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'referensi', 'release', 'dist', 'tests', 'audit', 'docs', 'promosi', 'tools']);
 const PATTERN = /new\s+(?:THREE|T)\.WebGLRenderer\s*\(/;
 
 const SHARED_GL = 'src/core/shared-gl.js';

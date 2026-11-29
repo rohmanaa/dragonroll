@@ -61,7 +61,7 @@ t('room.html mandiri tetap memuat modul multiplayer (modul mp-boot-room.js) dan 
   assert(/<script type="module" src="src\/pages\/room\/mp-boot-room\.js"><\/script>/.test(html));
   assert(/import '\.\.\/\.\.\/multiplayer\/room-service\.js'/.test(boot) && /ut:multiplayer-ready/.test(boot));
   assert(/SKIP_JS = .*mp-boot-room/.test(host));
-  assert(/<script type="module" src="data\/inventory\/dice\/_shared\/js\/room-dice-art\.js">/.test(html));
+  assert(/<script type="module" src="src\/renderers\/dice-kit\/room-dice-art\.js">/.test(html));
 });
 t('spa-host: room terdaftar; <script type=module> dimuat lewat import(); skrip yang sudah ada tidak diunduh ulang', () => {
   assert(/'room\.html': 'room'/.test(host));

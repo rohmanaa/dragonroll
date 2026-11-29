@@ -1,5 +1,5 @@
-import { getDice } from '../../../../../src/renderers/dice-kit/dice-catalog.js';
-import { diceThumbDataURL } from '../../../../../src/renderers/dice-kit/dice-textures.js';
+import { getDice } from './dice-catalog.js';
+import { diceThumbDataURL } from './dice-textures.js';
 
 window.RoomDiceArt = {
   thumb(gameKey, px) {
