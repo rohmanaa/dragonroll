@@ -6515,7 +6515,7 @@ function startGame(m,keys){
   if(!ONLINE_ROOM&&RD&&RD.show&&UT.GameplayAFK&&new URLSearchParams(location.search).get('ready')!=='0'){
     setRoll(false); setMsg('Pilih kartu untuk menentukan urutan giliran.'); focus=players[0].pawn; renderChips();
     const pre=players.filter(q=>PNG_DEFS.some(d=>d.key===q.key)).map(q=>loadSkin3D(q.key)).concat([frameWait()]); /* tunggu wajah PNG (maks 1,5 dtk) */
-    Promise.race([Promise.all(pre),sleep(1500)]).catch(()=>{}).then(()=>{ if(gidR!==gameId) return; return RD.show(players,{face:q=>framedFace(q),sfx:n=>{ try{ sfx[n]&&sfx[n](); }catch(e){} }}); }).then(r=>{ if(!r) return; if(gidR!==gameId) return;
+    Promise.race([Promise.all(pre),sleep(1500)]).catch(()=>{}).then(()=>{ if(gidR!==gameId) return; return RD.show(players,{map:themeKey,face:q=>framedFace(q),sfx:n=>{ try{ sfx[n]&&sfx[n](); }catch(e){} }}); }).then(r=>{ if(!r) return; if(gidR!==gameId) return;
       /* 4.1.15.6: hasil shuffle = sumber giliran. Urutkan ulang players[] (nextTurn/cur existing dipakai apa adanya); p.idx (slot api unggun) tidak berubah. */
       if(Array.isArray(r)&&r.length===players.length&&r.every(q=>players.indexOf(q)>-1)){ players.length=0; r.forEach(q=>players.push(q)); }
       cur=0; goPlay(); }).catch(e=>{ console.error(e); goPlay(); });
