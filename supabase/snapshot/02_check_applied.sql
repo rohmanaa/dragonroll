@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 62 migrasi (202611050001 s/d 202611520001); 177 fungsi, 34 tabel, 21 kolom tambahan.
+-- Cakupan: 64 migrasi (202611050001 s/d 202611540001); 179 fungsi, 34 tabel, 22 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -65,13 +65,15 @@ with fn(name, md5) as (values
   ('_tb_bag_add', 'aa6574db8348fbfc49b49eef52126917'),
   ('_tb_bag_get', '88e94fb84db48af381b48d9d1d60d659'),
   ('_tb_bag_total', '03ca0732625f1b697ed36bcf01df4fb0'),
-  ('_tb_cfg', '4f172bf57f8d98d3beadf6d85fb337be'),
+  ('_tb_cfg', '65e1e70a711ed7b95fcde48facc93f1c'),
   ('_tb_day', 'e7e493311fd79a1f4646f0e0aa785a6c'),
   ('_tb_ensure', '2490a77fc7671d5196601a359c36c61f'),
   ('_tb_log', '973aed7729c77fe4e8f2c04e0174fe23'),
   ('_tb_n', 'fc7a68d63bcc84de4cb72c29860e7bb8'),
   ('_tb_state', '6800306b6b312cf29d0ecae832387fd1'),
   ('_tb_stock', '79846486b1a747312fcf1b16a4a99136'),
+  ('_tb_wood_need', 'b7635a64168f20900768df50adc591cd'),
+  ('_tb_wood_take', 'fc76f3a2ef411c0a18dbfdaaafd91b4b'),
   ('_tb_worked', 'ac5d1d8ca92560ff16fe8d634d3f4c8b'),
   ('_tb_worked_to', '9394b0d245941e1246122879fdb1755b'),
   ('_tos_current_version', '6ebceba1516d1b8c52d508dc3039fc26'),
@@ -86,7 +88,7 @@ with fn(name, md5) as (values
   ('appearance_get_many', '1eca99094cbf6b6d2d02b27cfa822d3e'),
   ('appearance_save', 'a3ee5385151410af11da60c3acb242b8'),
   ('bump_player_counter', 'ef5abd937393f838ebd9f4517a13c6e2'),
-  ('buy_item', 'fdb95f3e362575ece918e8b337460635'),
+  ('buy_item', 'e293786b0b8f547cdfd67a2548abd239'),
   ('buy_powerup', 'a5bafd9fc3afee8e1b2e5b75c7011730'),
   ('buy_set', '6c9f572ac3466efdfc6fde2ad8e1e786'),
   ('chest_buy', '9a37262ff475ce1e6ffc55de72896ae3'),
@@ -170,13 +172,13 @@ with fn(name, md5) as (values
   ('tambang_get', '8f1997ec6b72531a60e20640233471ec'),
   ('tambang_gudang_upgrade', 'd8e94c024729e7fd81f214fe014e08fb'),
   ('tambang_hire', '1baa53445363ffa0a68efaedc63880bd'),
-  ('tambang_lift_upgrade', 'f0644b3798fe2642a93b19b979615b69'),
+  ('tambang_lift_upgrade', 'ea46ccaf07657cd4ebd80d2dea945e6e'),
   ('tambang_manager', '580825bd9d0076fc0b7315448cea3823'),
   ('tambang_sell', 'b71948d8f178f8e1014ec521db7013b8'),
   ('tambang_sell_all', 'd66020be8f0931aa1f4a4df4dd1c6b94'),
   ('tambang_sweep', 'bd44b326bc0ced229a1a2199c7f03ad8'),
-  ('tambang_unlock', 'e3da92fdf0feeb2e376234e59f7ad370'),
-  ('tambang_upgrade', '7942edc99ec36f15b2dbe1fe996a14a9'),
+  ('tambang_unlock', '670add73a770cc446d97be8139a4668e'),
+  ('tambang_upgrade', 'af24cc0598d2fd7029e778fde07082da'),
   ('tambang_work', 'd4ce0a7261d50d20be8e74dbaaa1271e'),
   ('tos_accept', 'a07ff8772221600361e91d31f32c20f6'),
   ('tos_status', 'c17a6642846fbd7f5c072d0297841ff5'),
@@ -224,6 +226,7 @@ with fn(name, md5) as (values
   ('game_rooms', 'last_dice_at'),
   ('item_catalog', 'gender'),
   ('item_catalog', 'price_gems'),
+  ('item_catalog', 'price_mats'),
   ('player_hearts', 'last_seen_at'),
   ('player_quest', 'base'),
   ('player_stats', 'best_login_streak'),
@@ -263,6 +266,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (177 fungsi, 34 tabel, 21 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (179 fungsi, 34 tabel, 22 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;

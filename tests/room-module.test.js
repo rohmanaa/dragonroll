@@ -56,8 +56,11 @@ t('room.html memuat page-module.js sebelum room.js; tanpa id bentrok shell', () 
   assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('pages/room.js'));
   assert(!/id="(view|f|ov)"/.test(html));
 });
-t('room.html mandiri tetap memuat modul multiplayer (blok module inline) dan room-dice-art', () => {
-  assert(/import '\.\/assets\/js\/multiplayer\/room-service\.js'/.test(html) && /ut:multiplayer-ready/.test(html));
+t('room.html mandiri tetap memuat modul multiplayer (modul mp-boot-room.js) dan room-dice-art', () => {
+  const boot = rd('src/pages/mp-boot-room.js');
+  assert(/<script type="module" src="src\/pages\/mp-boot-room\.js"><\/script>/.test(html));
+  assert(/import '\.\.\/\.\.\/assets\/js\/multiplayer\/room-service\.js'/.test(boot) && /ut:multiplayer-ready/.test(boot));
+  assert(/SKIP_JS = .*mp-boot-room/.test(host));
   assert(/<script type="module" src="data\/inventory\/dice\/_shared\/js\/room-dice-art\.js">/.test(html));
 });
 t('spa-host: room terdaftar; <script type=module> dimuat lewat import(); skrip yang sudah ada tidak diunduh ulang', () => {

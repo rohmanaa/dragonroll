@@ -1,0 +1,5 @@
+/* Chip bahan Tambang (UT.ItemMats.info().html) — dipakai Dadu/Efek/Pet/Karakter untuk harga "Koin + bahan". */
+.ut-mats{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin:.5em 0 0}
+.ut-mats .mt{display:inline-flex;align-items:center;gap:.3em;padding:.1em .7em .1em .25em;border:.12em solid #000;border-radius:999px;background:rgba(0,0,0,.35);font-weight:800;line-height:1.1}
+.ut-mats .mt .ut-ic{width:1.9em;height:1.9em}
+.ut-mats .mt.no{color:#ff8a80;border-color:#7a1f1f}

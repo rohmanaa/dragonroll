@@ -88,10 +88,6 @@
 <script type="module" src="data/inventory/dice/_shared/js/room-dice-art.js"></script>
 <script src="assets/js/core/page-module.js"></script>
 <script src="src/pages/room.js"></script>
-<script type="module">
-import './assets/js/multiplayer/room-service.js';
-import './assets/js/multiplayer/presence.js';
-window.dispatchEvent(new Event('ut:multiplayer-ready'));
-</script>
+<script type="module" src="src/pages/mp-boot-room.js"></script>
 <script src="assets/js/core/modal-kit.js"></script><script>(function(){try{if(!(window.UT&&UT.ModalKit))return;[["inv","#invX"],["dr","#drX"],["pm","#pmX"],["em","#emX"]].forEach(function(p){var m=document.getElementById(p[0]);if(m)UT.ModalKit.watch(m,{initialFocus:p[1]});});}catch(e){}})();</script>
 </body></html>

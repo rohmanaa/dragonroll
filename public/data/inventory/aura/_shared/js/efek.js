@@ -11,7 +11,7 @@ const fmt=n=>Number(n).toLocaleString('id-ID');
 const fmtPrice=n=>n>=100000?Math.round(n/1000)+'k':n>=1000?(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+'k':fmt(n);
 const GEM='assets/images/ui/gem-medal-icons/berlian-hijau.webp',KOIN='assets/images/ui/hud/ikon-koin-emas.webp',LOCK='assets/images/ui/white-glyphs/gembok.webp',STAR='assets/images/ui/white-glyphs/bintang-kilau.webp';
 const RAR={common:['Biasa','#cfc8ea'],uncommon:['Tidak Biasa','#6fe08a'],rare:['Langka','#4db3e6'],epic:['Epik','#b07cff'],legendary:['Legendaris','#ffd45a'],mythic:['Mitos','#ff6a5e'],divine:['Ilahi','#fff2b0']};
-const WMSG={'saldo-kurang':'Coin tidak cukup.','gem-kurang':'Emerald tidak cukup.','sudah-dimiliki':'Item sudah dimiliki.','tidak-tersedia':'Item tidak tersedia.','jaringan':'Tidak dapat terhubung ke server.','belum-login':'Silakan login ulang.','sedang-diproses':'Sedang diproses...'};
+const WMSG={'bahan-kurang':'Bahan belum cukup. Tambang dulu untuk dapat batang/permata.','saldo-kurang':'Coin tidak cukup.','gem-kurang':'Emerald tidak cukup.','sudah-dimiliki':'Item sudah dimiliki.','tidak-tersedia':'Item tidak tersedia.','jaringan':'Tidak dapat terhubung ke server.','belum-login':'Silakan login ulang.','sedang-diproses':'Sedang diproses...'};
 /* Efek = Aura karakter (UT.AuraFX). Item katalog kind 'aura' (off:true = takedown); slot 'aura' OPSIONAL: "Tanpa Efek" = PD.unequip('aura'). */
 const FX=window.UT&&UT.AuraFX;
 const NONE={id:'__none',none:true,name:'Tanpa Efek',rarity:'common',price:0,desc:'Tampil polos tanpa aura.'};
@@ -185,7 +185,9 @@ function buySelected(f){
     return;
   }
   if(coins<f.price)modal('Coin tidak cukup',`Kamu butuh ${fmt(f.price-coins)} Coin lagi.<br>Saldo kamu ${fmt(coins)} Coin.`,'TUTUP','DAPATKAN COIN',()=>nav('shop.html?coin=1'));
-  else modal('Konfirmasi',`Beli ${f.name}<br>seharga ${fmt(f.price)} Coin?`,'BATAL','BELI',()=>buy(f));
+  const mi=window.UT&&UT.ItemMats&&UT.ItemMats.info(f.id); /* item tier bagus: Koin + bahan Tambang */
+  if(mi&&mi.lack)modal('Bahan belum cukup',`${f.name} butuh bahan Tambang:${mi.html}<br>Dapatkan batang/permata di Tambang.`,'TUTUP','BUKA TAMBANG',()=>nav('tambang.html?from=efek.html'));
+  else modal('Konfirmasi',`Beli ${f.name}<br>seharga ${fmt(f.price)} Coin${mi?' + bahan:':'?'}${mi?mi.html:''}`,'BATAL','BELI',()=>buy(f));
 }
 /* ketuk bar bawah = beli / pakai / lepas; ikon mata ATAU badan kartu = pratinjau 3D (modal) */
 $('#grid').onclick=e=>{
@@ -276,7 +278,7 @@ function equip(f){
 async function buy(f){
   const r=SV()?await WS().buy(f.id):PD.purchase(f.id);
   if(!r||!r.ok){toast(WMSG[r&&r.reason]||'Pembelian gagal.');return}
-  snd('power');buzz();toast('Pembelian berhasil!');
+  snd('power');buzz();toast('Pembelian berhasil!');if(window.UT&&UT.ItemMats)UT.ItemMats.load();
   try{PD.equip(f.id)}catch(e){} /* langsung dipakai, sama seperti halaman Karakter */
   showWallet(true);draw();
 }

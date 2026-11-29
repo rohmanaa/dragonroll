@@ -10,7 +10,7 @@
   var CAT = [
     { grp: 'goods', sec: 'Batang & Permata', items: [['copper', 'Batang Copper', '#e0804a', 20], ['iron', 'Batang Iron', '#d6d0c8', 30], ['gold', 'Batang Emas', '#ffd24d', 120], ['lapis', 'Lapis Lazuli', '#3a5fe0', 80], ['amethyst', 'Amethyst', '#b06cff', 150], ['diamond', 'Diamond', '#6fe8ff', 400]] },
     { grp: 'ore', sec: 'Ore Mentah', items: [['copper', 'Ore Copper', '#e0804a', 5], ['iron', 'Ore Iron', '#d6d0c8', 7], ['lapis', 'Ore Lapis', '#3a5fe0', 20], ['gold', 'Ore Emas', '#ffd24d', 30], ['amethyst', 'Ore Amethyst', '#b06cff', 25], ['diamond', 'Ore Diamond', '#6fe8ff', 60], ['coal', 'Batu Bara', '#3a3a44', 3]] },
-    { grp: 'wood', sec: 'Kayu', items: [['wood', 'Kayu', '#8a5a2b', 1]] }
+    { grp: 'wood', sec: 'Kayu', items: [['wood', 'Kayu', '#8a5a2b', 0.25]] }
   ];
   function iconKey(g, k) { if (g === 'wood') return 'wood'; if (k === 'coal') return 'coal'; if (g === 'ore') return 'ore-' + k; return (k === 'copper' || k === 'iron' || k === 'gold') ? 'ingot-' + k : 'gem-' + k; }
   var fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
@@ -29,13 +29,13 @@
   function html(b, note) {
     var L = list(b), total = 0;
     if (!L.length) return '<div id="cbox">' + empty('Belum ada ore. Klaim dari Gudang di Tambang, hasilnya muncul di sini.') + '</div>';
-    L.forEach(function (x) { total += x.q * x.pr; });
+    L.forEach(function (x) { total += Math.floor(x.q * x.pr); });
     var cur = L.filter(function (x) { return x.id === sel; })[0] || L[0]; sel = cur.id;
     var h = '<div id="cbox"><section id="cr"><div id="cg">';
     L.forEach(function (x) {
       h += '<button class="fslot ut-slot gray' + (x.id === sel ? ' sel' : '') + '" type="button" data-pick="' + x.id + '" aria-label="' + x.nm + ', jumlah ' + x.q + ', ketuk untuk memilih"><i class="dc">' + (UT.ItemIcon ? UT.ItemIcon.html(iconKey(x.grp, x.key)) : '') + '</i><span class="chip-n">' + (x.q > 99 ? '99+' : x.q) + '</span></button>';
     });
-    h += '</div></section><div class="oinfo"><b>' + cur.nm + ' × ' + fmt(cur.q) + '</b><small>' + fmt(cur.pr) + ' Koin / buah · ' + fmt(cur.pr * cur.q) + ' Koin</small><em class="msg">' + (note || '') + '</em></div>'
+    h += '</div></section><div class="oinfo"><b>' + cur.nm + ' × ' + fmt(cur.q) + '</b><small>' + (cur.pr < 1 ? String(cur.pr).replace('.', ',') : fmt(cur.pr)) + ' Koin / buah · ' + fmt(Math.floor(cur.pr * cur.q)) + ' Koin</small><em class="msg">' + (note || '') + '</em></div>'
       + '<button class="btn ut-gl ut-c-g" id="cact2" type="button" data-sell="' + cur.grp + ':' + cur.key + ':' + cur.q + '"><span>JUAL</span></button>'
       + '<button class="btn ut-gl ut-c-y" id="cact" type="button" data-sellall="1"><span>JUAL SEMUA · ' + fmt(total) + '</span></button></div>';
     return h;

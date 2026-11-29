@@ -48,9 +48,9 @@
   }
   ensureStyles(doc.currentScript);
 
-  /* ../../images/ui/... relatif terhadap folder komponen ini (src/components/resource-bar/) */
+  /* ../../../assets/images/ui/... relatif terhadap folder komponen ini (src/components/resource-bar/) */
   function iconUrl(type) {
-    var rel = '../../images/ui/' + ICON_DIR[type] + ICONS[type];
+    var rel = '../../../assets/images/ui/' + ICON_DIR[type] + ICONS[type];
     if (!SCRIPT_SRC) return 'assets/images/ui/' + ICON_DIR[type] + ICONS[type];
     try { return new win.URL(rel, SCRIPT_SRC).href; } catch (e) { return 'assets/images/ui/' + ICON_DIR[type] + ICONS[type]; }
   }
