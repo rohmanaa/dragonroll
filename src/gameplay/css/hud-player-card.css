@@ -33,16 +33,16 @@ html body #players .pg .pr.shielded { outline: 0 !important; box-shadow: none !i
 /* ---------- panel: gambar crop referensi (tab + bar + frame sudah menyatu di gambar) ---------- */
 #players .pg .pr .hf { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--hf-img) 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 4px 0 rgba(8, 6, 20, .45)) drop-shadow(0 0 8px var(--hf-glow)); }
 #players .pg .pr .hf i { display: none; }
-#players .pg .pr { --hf-img: url(../../assets/images/hud/pcard-blue-silver.webp); }
-#players .pg .pr.on, #players .pg .pr.act { --hf-img: url(../../assets/images/hud/pcard-blue-gold.webp); }
-#players .pg .pr[data-seat="0"] { --hf-img: url(../../assets/images/hud/pcard-red-silver.webp); }
-#players .pg .pr[data-seat="0"].on, #players .pg .pr[data-seat="0"].act { --hf-img: url(../../assets/images/hud/pcard-red-gold.webp); }
-#players .pg .pr[data-seat="1"] { --hf-img: url(../../assets/images/hud/pcard-blue-silver.webp); }
-#players .pg .pr[data-seat="1"].on, #players .pg .pr[data-seat="1"].act { --hf-img: url(../../assets/images/hud/pcard-blue-gold.webp); }
-#players .pg .pr[data-seat="2"] { --hf-img: url(../../assets/images/hud/pcard-yellow-silver.webp); }
-#players .pg .pr[data-seat="2"].on, #players .pg .pr[data-seat="2"].act { --hf-img: url(../../assets/images/hud/pcard-yellow-gold.webp); }
-#players .pg .pr[data-seat="3"] { --hf-img: url(../../assets/images/hud/pcard-green-silver.webp); }
-#players .pg .pr[data-seat="3"].on, #players .pg .pr[data-seat="3"].act { --hf-img: url(../../assets/images/hud/pcard-green-gold.webp); }
+#players .pg .pr { --hf-img: url(../../../assets/images/hud/pcard-blue-silver.webp); }
+#players .pg .pr.on, #players .pg .pr.act { --hf-img: url(../../../assets/images/hud/pcard-blue-gold.webp); }
+#players .pg .pr[data-seat="0"] { --hf-img: url(../../../assets/images/hud/pcard-red-silver.webp); }
+#players .pg .pr[data-seat="0"].on, #players .pg .pr[data-seat="0"].act { --hf-img: url(../../../assets/images/hud/pcard-red-gold.webp); }
+#players .pg .pr[data-seat="1"] { --hf-img: url(../../../assets/images/hud/pcard-blue-silver.webp); }
+#players .pg .pr[data-seat="1"].on, #players .pg .pr[data-seat="1"].act { --hf-img: url(../../../assets/images/hud/pcard-blue-gold.webp); }
+#players .pg .pr[data-seat="2"] { --hf-img: url(../../../assets/images/hud/pcard-yellow-silver.webp); }
+#players .pg .pr[data-seat="2"].on, #players .pg .pr[data-seat="2"].act { --hf-img: url(../../../assets/images/hud/pcard-yellow-gold.webp); }
+#players .pg .pr[data-seat="3"] { --hf-img: url(../../../assets/images/hud/pcard-green-silver.webp); }
+#players .pg .pr[data-seat="3"].on, #players .pg .pr[data-seat="3"].act { --hf-img: url(../../../assets/images/hud/pcard-green-gold.webp); }
 
 /* ---------- avatar: mengisi petak gelap di frame gambar (frame 120px di kiri-atas; sisi dalam ~ 10px) ---------- */
 html body #players .pg .pr .av {

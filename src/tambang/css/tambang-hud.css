@@ -1,8 +1,8 @@
 /* tambang-hud.css — HUD Tambang, nilai disalin dari referensi/newgui/game (common/page/sub/tambang/bg.css).
    Kanvas 1920x1080 yang diskalakan; semua id/kelas berawalan tambang- agar tidak menimpa CSS halaman lain. */
-@font-face{font-family:'Lilita One';src:url(../fonts/tambang-lilita-one.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Nunito';src:url(../fonts/tambang-nunito-600.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Nunito';src:url(../fonts/tambang-nunito-800.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Lilita One';src:url(../../../tambang-world/fonts/tambang-lilita-one.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito';src:url(../../../tambang-world/fonts/tambang-nunito-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Nunito';src:url(../../../tambang-world/fonts/tambang-nunito-800.woff2) format('woff2');font-weight:800;font-display:swap}
 :root{--tambang-ink:#1b1430;--tambang-panel:rgba(38,31,62,.88);--tambang-line:#6d6590;--tambang-gold:#ffd45a;--tambang-font-title:'Lilita One',Impact,sans-serif;--tambang-font-body:'Nunito','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 [hidden]{display:none!important}
@@ -55,22 +55,22 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #tambang-dock{position:absolute;left:40px;right:40px;bottom:26px;height:108px;display:flex;align-items:center;gap:10px;padding:0 20px;border-radius:30px;background:rgba(14,10,26,.85);border:3px solid #6d6590;z-index:6;transition:border-color .15s,background .15s}
 #tambang-dock.del{border-color:#ff6a6a;background:rgba(70,14,24,.88)}
 #tambang-dock.del::after{content:'Lepas di sini untuk menghapus';position:absolute;inset:0;display:grid;place-items:center;border-radius:27px;background:rgba(70,14,24,.9);font:400 36px var(--tambang-font-title);color:#ffb0b0;text-shadow:0 2px 0 rgba(0,0,0,.6);pointer-events:none}
-.tambang-chip{position:relative;flex:1 1 0;min-width:0;height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:url(../images/tambang-tombol-gelap-polos.webp) center/100% 100% no-repeat;transition:transform .1s,filter .1s;touch-action:none;cursor:grab}
+.tambang-chip{position:relative;flex:1 1 0;min-width:0;height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:url(../../../tambang-world/images/tambang-tombol-gelap-polos.webp) center/100% 100% no-repeat;transition:transform .1s,filter .1s;touch-action:none;cursor:grab}
 .tambang-chip:active{transform:scale(.97)}
 .tambang-chip img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .tambang-chip em{font:400 22px/1 var(--tambang-font-title);font-style:normal;text-shadow:0 2px 0 rgba(0,0,0,.6);white-space:nowrap}
 .tambang-chip::after{content:'';position:absolute;left:18px;right:18px;bottom:6px;height:5px;border-radius:3px;background:var(--c,#8d8d96)}
 .tambang-sep{flex:none;width:3px;height:64px;border-radius:2px;background:#6d6590;opacity:.7;margin:0 4px}
 .tambang-tgwrap{flex:none;display:flex;align-items:center;gap:10px;font:400 30px var(--tambang-font-title);text-shadow:0 2px 0 rgba(0,0,0,.6);cursor:pointer}
-.tambang-tg{width:140px;height:65px;background:url(../images/tambang-toggle-off.webp) center/100% 100% no-repeat}
-.tambang-tg.on{background-image:url(../images/tambang-toggle-on.webp)}
+.tambang-tg{width:140px;height:65px;background:url(../../../tambang-world/images/tambang-toggle-off.webp) center/100% 100% no-repeat}
+.tambang-tg.on{background-image:url(../../../tambang-world/images/tambang-toggle-on.webp)}
 #tambang-reset{flex:none;width:84px;height:84px}
 #tambang-reset img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 #tambang-reset .ic{position:relative;width:46px;height:46px;object-fit:contain;inset:auto;margin-top:-6px}
 
 /* penanda Coming Soon = UI, bukan tekstur */
 #tambang-soon{position:absolute;left:50%;top:176px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:4;pointer-events:none}
-#tambang-soon .bn{position:relative;width:560px;height:110px;display:grid;place-items:center;background:url(../images/tambang-banner-judul-ungu-polos.webp) center/100% 100% no-repeat;font:400 54px/1 var(--tambang-font-title);text-shadow:0 3px 0 rgba(20,5,70,.7);padding-bottom:8px}
+#tambang-soon .bn{position:relative;width:560px;height:110px;display:grid;place-items:center;background:url(../../../tambang-world/images/tambang-banner-judul-ungu-polos.webp) center/100% 100% no-repeat;font:400 54px/1 var(--tambang-font-title);text-shadow:0 3px 0 rgba(20,5,70,.7);padding-bottom:8px}
 #tambang-soon p{margin:0;font:800 30px var(--tambang-font-body);color:#d8d2ee;text-shadow:0 2px 0 rgba(10,6,24,.8)}
 
 /* modal (sub.css #md/#box + page.css .panel) */
@@ -78,7 +78,7 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #tambang-md.on{display:flex}
 .tambang-panel{position:absolute}
 .tambang-panel::before{content:'';position:absolute;inset:-8px;z-index:-1;pointer-events:none}
-.tambang-panel>h3{position:absolute;left:50%;top:-34px;transform:translateX(-50%);margin:0;height:84px;padding:0 54px;font:400 40px/70px var(--tambang-font-title);background:url(../images/tambang-banner-judul-ungu-polos.webp) center/100% 100% no-repeat;white-space:nowrap;text-shadow:0 2px 0 rgba(20,5,70,.7)}
+.tambang-panel>h3{position:absolute;left:50%;top:-34px;transform:translateX(-50%);margin:0;height:84px;padding:0 54px;font:400 40px/70px var(--tambang-font-title);background:url(../../../tambang-world/images/tambang-banner-judul-ungu-polos.webp) center/100% 100% no-repeat;white-space:nowrap;text-shadow:0 2px 0 rgba(20,5,70,.7)}
 #tambang-box{position:relative;width:820px;min-height:440px;margin-top:20px;padding-bottom:150px}
 #tambang-mx{margin:96px 50px 0;text-align:center;font:700 34px/1.4 var(--tambang-font-body);color:#fff}
 #tambang-mbtns{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center;gap:40px}
@@ -123,7 +123,7 @@ body:has(#tambang-md.on)::after{content:'';position:fixed;inset:0;z-index:0;poin
 .tambang-btn.y .bl2{font:400 26px/1 var(--tambang-font-title)}.tambang-btn.y .bs{display:flex;align-items:center;gap:4px;font:800 20px/1 var(--tambang-font-body);color:#fff}
 .tambang-btn.y .bs img{width:26px;height:26px}
 .tambang-ups{display:flex;gap:12px;width:100%;margin-top:14px}
-.tambang-up{flex:1;height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;background:url(../images/tambang-tombol-gelap-polos.webp) center/100% 100% no-repeat;transition:transform .1s,filter .1s}
+.tambang-up{flex:1;height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;background:url(../../../tambang-world/images/tambang-tombol-gelap-polos.webp) center/100% 100% no-repeat;transition:transform .1s,filter .1s}
 .tambang-up:active{transform:scale(.97)}.tambang-up:disabled{filter:grayscale(1) brightness(.7);pointer-events:none}
 .tambang-up b{font:400 23px var(--tambang-font-title);text-shadow:0 2px 0 rgba(0,0,0,.6)}
 .tambang-up small{display:flex;align-items:center;gap:5px;font:400 28px var(--tambang-font-title);color:#ffe08a;text-shadow:0 2px 0 rgba(0,0,0,.6)}
@@ -172,19 +172,19 @@ body:has(#tambang-md.on)::after{content:'';position:fixed;inset:0;z-index:0;poin
 .tambang-rec{display:flex;align-items:center;gap:12px;margin:6px 0;padding:6px 12px;border-radius:14px;background:rgba(14,10,26,.55);border:2px solid #4c4570;font:800 24px var(--tambang-font-body)}
 .tambang-rec img{width:40px;height:40px;object-fit:contain}
 .tambang-rec .nm{flex:1;text-align:left}.tambang-rec .nm small{display:block;font:800 18px var(--tambang-font-body);color:#b9b1d3}
-.tambang-rec .go{min-width:104px;height:52px;padding:0 10px;border-radius:12px;font:400 22px var(--tambang-font-title);background:url(../images/tambang-tombol-hijau-polos.webp) center/100% 100% no-repeat;text-shadow:0 2px 0 rgba(0,0,0,.6)}
-.tambang-rec .go.all{background-image:url(../images/tambang-tombol-kuning-polos.webp);color:#4d2300;text-shadow:0 2px 0 rgba(255,236,160,.6)}
+.tambang-rec .go{min-width:104px;height:52px;padding:0 10px;border-radius:12px;font:400 22px var(--tambang-font-title);background:url(../../../tambang-world/images/tambang-tombol-hijau-polos.webp) center/100% 100% no-repeat;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.tambang-rec .go.all{background-image:url(../../../tambang-world/images/tambang-tombol-kuning-polos.webp);color:#4d2300;text-shadow:0 2px 0 rgba(255,236,160,.6)}
 .tambang-rec .go:disabled{filter:grayscale(1) brightness(.7);pointer-events:none}
 .tambang-vals{display:flex;gap:16px;justify-content:center;margin-top:6px}
 .tambang-val{display:flex;align-items:center;gap:8px;padding:4px 18px 4px 10px;border-radius:40px;background:rgba(14,10,26,.85);border:3px solid #6d6590;font:400 34px var(--tambang-font-title)}
 .tambang-val img{width:42px;height:42px;object-fit:contain}
 #tambang-mx:has(.tambang-sec){margin-top:84px;font-size:26px}
-.tambang-bigbtn{display:block;margin:12px auto 0;width:360px;height:84px;background:url(../images/tambang-tombol-kuning-polos.webp) center/100% 100% no-repeat;font:400 30px var(--tambang-font-title);color:#4d2300;text-shadow:0 2px 0 rgba(255,236,160,.6)}
+.tambang-bigbtn{display:block;margin:12px auto 0;width:360px;height:84px;background:url(../../../tambang-world/images/tambang-tombol-kuning-polos.webp) center/100% 100% no-repeat;font:400 30px var(--tambang-font-title);color:#4d2300;text-shadow:0 2px 0 rgba(255,236,160,.6)}
 .tambang-bigbtn:disabled{filter:grayscale(1) brightness(.7);pointer-events:none}
 .tambang-bigbtn.poor{filter:saturate(.45) brightness(.88)}
 
 /* tombol tutup kartu tambang/lift */
-.tambang-x{position:absolute;right:14px;top:14px;width:54px;height:54px;border:0;padding:0;cursor:pointer;z-index:3;background:url(../images/tambang-tombol-merah-polos.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.tambang-x{position:absolute;right:14px;top:14px;width:54px;height:54px;border:0;padding:0;cursor:pointer;z-index:3;background:url(../../../tambang-world/images/tambang-tombol-merah-polos.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
 .tambang-x::before,.tambang-x::after{content:'';position:absolute;left:14px;right:14px;top:50%;height:7px;margin-top:-3.5px;border-radius:4px;background:#fff;box-shadow:0 2px 0 rgba(90,10,10,.7)}
 .tambang-x::before{transform:rotate(45deg)}.tambang-x::after{transform:rotate(-45deg)}
 .tambang-x:active{transform:translateY(2px) scale(.96)}
@@ -238,7 +238,7 @@ body:has(#tambang-md.on)::after{content:'';position:fixed;inset:0;z-index:0;poin
 .tambang-cell{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(14,10,26,.6);border:2px solid #4c4570;font:800 21px var(--tambang-font-body);color:#fff;white-space:nowrap}
 .tambang-cell i{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .tambang-cell b{margin-left:auto;color:#ffe08a;font-weight:800}.tambang-cell.z{opacity:.42}.tambang-cell.z b{color:#fff}
-.tambang-bigbtn.claim{background-image:url(../images/tambang-tombol-hijau-polos.webp);color:#fff;text-shadow:0 2px 0 rgba(10,60,20,.7);width:420px;animation:none}
+.tambang-bigbtn.claim{background-image:url(../../../tambang-world/images/tambang-tombol-hijau-polos.webp);color:#fff;text-shadow:0 2px 0 rgba(10,60,20,.7);width:420px;animation:none}
 .tambang-bigbtn.claim:not(:disabled){animation:tambangGlow 1.8s ease-in-out infinite}
 @keyframes tambangGlow{50%{filter:brightness(1.12) drop-shadow(0 0 14px rgba(120,255,140,.55))}}
 .tambang-rec.up{padding:10px 14px}.tambang-rec.up .nm{font-size:25px;line-height:1.15}

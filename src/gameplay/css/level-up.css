@@ -66,13 +66,13 @@
 .lu-modal__slots { display: flex; gap: clamp(8px, 2vw, 18px); justify-content: center; flex-wrap: wrap; }
 .lu-modal__slot {
   position: relative; width: clamp(56px, 11vw, 84px); aspect-ratio: 1; display: grid; place-items: center;
-  background: url(../../assets/images/ui/slot-equipment/slot-terpilih.webp) center / 100% 100% no-repeat;   /* bingkai emas + isi navy (aset existing) */
+  background: url(../../../assets/images/ui/slot-equipment/slot-terpilih.webp) center / 100% 100% no-repeat;   /* bingkai emas + isi navy (aset existing) */
 }
 .lu-modal__slot:first-child { filter: drop-shadow(0 0 10px rgba(255, 226, 122, .6)); }
 .lu-modal__slot img { width: 64%; height: 64%; object-fit: contain; }
 .lu-modal__ic { display: block; width: 64%; height: 64%; background: center / contain no-repeat; }
-.lu-modal__ic--coins { background-image: url(../../assets/images/ui/hud/ikon-koin-emas.webp); }
-.lu-modal__ic--gems { background-image: url(../../assets/images/ui/gem-medal-icons/berlian-hijau.webp); }
+.lu-modal__ic--coins { background-image: url(../../../assets/images/ui/hud/ikon-koin-emas.webp); }
+.lu-modal__ic--gems { background-image: url(../../../assets/images/ui/gem-medal-icons/berlian-hijau.webp); }
 .lu-modal__slot b {
   position: absolute; left: 0; right: 0; bottom: 1px; font-size: clamp(11px, 2.2vw, 16px); font-weight: 800;
   text-shadow: 0 0 3px #000, 0 1px 2px #000;
@@ -90,7 +90,7 @@
   display: grid; place-items: center;
   font-family: "Lilita One", Impact, sans-serif; font-size: clamp(17px, 3.4vw, 28px); letter-spacing: .02em; color: #8a4a05;
   text-shadow: 0 1px 0 rgba(255, 235, 160, .6);
-  background: url("../../assets/images/ui/buttons-and-controls/tombol-kuning-polos.webp") center / 100% 100% no-repeat transparent;
+  background: url("../../../assets/images/ui/buttons-and-controls/tombol-kuning-polos.webp") center / 100% 100% no-repeat transparent;
   filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .45));
   opacity: 0; transition: opacity .4s .9s, transform .1s, filter .12s;
 }

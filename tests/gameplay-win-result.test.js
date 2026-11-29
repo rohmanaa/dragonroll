@@ -20,7 +20,7 @@ for (const [, asset] of screen.matchAll(/src="(assets\/ng\/[^"]+)"/g)) {
   assert.ok(fs.existsSync(path.join(root, asset)), `expected copied reference asset ${asset}`);
 }
 for (const [, asset] of css.matchAll(/url\(["']?([^"')]+\.webp)["']?\)/g)) {
-  assert.ok(fs.existsSync(path.resolve(root, 'gameplay/css', asset)), `expected result screen asset ${asset}`);
+  assert.ok(fs.existsSync(path.resolve(root, 'src/gameplay/css', asset)), `expected result screen asset ${asset}`);
 }
 
 assert.match(require('fs').readFileSync(require('path').join(__dirname, '../gameplay.html'), 'utf8'), /id="btnToMenu"/);
