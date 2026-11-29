@@ -1,0 +1,193 @@
+/* =====================================================
+   DRAGON ROLL — CHARACTER UI IMPROVEMENT
+   Landscape 1920x1080
+   CSS-only refinement
+   Tidak mengubah gameplay, inventory, atau JavaScript.
+===================================================== */
+
+/* ===== PREVIEW KARAKTER ===== */
+
+body.kr #show {
+  background: linear-gradient(
+    145deg,
+    #484848 0%,
+    #383838 55%,
+    #292929 100%
+  );
+
+  border: 3px solid #171717;
+  border-radius: 20px;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.16),
+    inset 0 -5px 0 rgba(0,0,0,.3),
+    0 4px 0 rgba(0,0,0,.28);
+}
+
+body.kr #show canvas {
+  border-radius: 14px;
+}
+
+/* ===== PANEL INFORMASI ===== */
+
+body.kr #info {
+  border-radius: 16px;
+  padding: 24px 28px 82px;
+}
+
+body.kr #info #iname {
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: .3px;
+}
+
+body.kr #info #idesc {
+  font-size: 22px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+/* ===== TOMBOL AKSI ===== */
+
+body.kr #panelActions {
+  gap: 10px;
+}
+
+body.kr #panelActions .bt {
+  min-width: 140px;
+  height: 58px;
+  border-radius: 12px;
+  transition: filter .14s, transform .1s;
+}
+
+body.kr #panelActions .bt:hover {
+  filter: brightness(1.08);
+}
+
+body.kr #panelActions .bt:active {
+  transform: translateY(2px) scale(.98);
+}
+
+/* ===== TAB KATEGORI UTAMA ===== */
+
+body.kr #tabs {
+  gap: 8px;
+}
+
+body.kr #tabs .ut-tab {
+  border-radius: 13px 13px 0 0;
+  letter-spacing: .2px;
+}
+
+body.kr #tabs .ut-tab .ic {
+  width: 36px;
+  height: 36px;
+}
+
+/* ===== SUB KATEGORI ===== */
+
+body.kr #subs {
+  gap: 7px;
+}
+
+body.kr #subs .ut-seg-i {
+  border-radius: 10px;
+  font-size: 20px;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.32),
+    0 3px 0 #6f675b;
+}
+
+/* ===== PANEL INVENTORY ===== */
+
+body.kr #gpanel {
+  border-radius: 16px;
+}
+
+body.kr #gwrap {
+  padding: 8px 10px 10px 2px;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #9b8c77 transparent;
+}
+
+/* ===== GRID ITEM ===== */
+
+body.kr #grid {
+  gap: 13px 12px;
+}
+
+body.kr #grid .kcard {
+  border-radius: 12px;
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+body.kr #grid .kcard:hover {
+  filter: brightness(1.045);
+}
+
+body.kr #grid .kcard:focus-visible {
+  outline: 3px solid white;
+}
+
+body.kr #grid .kcard.sel {
+  box-shadow:
+    0 0 0 3px #ffe27a,
+    inset 0 2px 0 rgba(255,255,255,.32),
+    inset 0 -4px 0 rgba(0,0,0,.14),
+    0 3px 0 rgba(0,0,0,.28);
+}
+
+body.kr #grid .kcard .ut-ci-ft {
+  border-radius: 6px;
+  font-weight: 900;
+}
+
+/* ===== PILIHAN WARNA ===== */
+
+body.kr #dyes {
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+body.kr #dyes .sw {
+  width: 44px;
+  height: 44px;
+
+  border: 3px solid #302a25;
+  border-radius: 9px;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.32),
+    0 2px 0 rgba(0,0,0,.24);
+
+  cursor: pointer;
+}
+
+body.kr #dyes .sw.on {
+  outline: 3px solid #ffd45a;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+
+/* ===== SLOT EQUIPMENT ===== */
+
+body.kr .eq {
+  border-radius: 12px;
+  transition: filter .12s, transform .1s;
+}
+
+body.kr .eq:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+/* ===== ACTION PANEL ===== */
+
+body.kr #act {
+  border-radius: 12px;
+}
