@@ -2,7 +2,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { create, FALLBACK_CURRENT } = require('../assets/js/services/tos-service.js');
+const { create, FALLBACK_CURRENT } = require('../src/services/tos-service.js');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 let n = 0;
 async function t(name, fn) { await fn(); n++; console.log('ok -', name); }

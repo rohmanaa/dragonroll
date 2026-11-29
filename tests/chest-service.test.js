@@ -2,7 +2,7 @@ require('./_public-shim');
 /* Tes sistem Chest (klien): method WalletService.chest* memanggil RPC yang benar, tanpa nominal dari klien, cermin saldo dari hasil server.
    Tes statis: tab Chest di Inventory, tombol di Lobby, aset gambar, dan migrasi. Jalankan: node tests/chest-service.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const Svc = require('../assets/js/services/wallet-service.js');
+const Svc = require('../src/services/wallet-service.js');
 const root = p => path.join(__dirname, '..', p);
 let n = 0; const queue = []; const t = (name, fn) => queue.push([name, fn]);
 

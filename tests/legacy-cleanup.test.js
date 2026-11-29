@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes pembersihan localStorage Tahap 1. Jalankan: node tests/legacy-cleanup.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 function boot(store, opts) {

@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..'), rd = p => PG.readFileSync(path.join(roo
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
 const w = { addEventListener() {} }; w.window = w; const ctx = vm.createContext(w);
-vm.runInContext(rd('assets/js/item-catalog.js'), ctx);
+vm.runInContext(rd('src/stores/item-catalog.js'), ctx);
 const IC = ctx.ItemCatalog, pus = IC.items.filter(i => i.kind === 'powerup');
 const powerKeys = require('../data/inventory/power/index.js').keys;
 const map = Object.fromEntries(powerKeys.map(k => [k, require('../data/inventory/power/' + k + '/manifest.js').visual.modelKey]));

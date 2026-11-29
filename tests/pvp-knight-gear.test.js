@@ -6,7 +6,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), cp
 const ROOT = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
-const w = {}; new Function('window', rd('assets/js/item-catalog.js'))(w);
+const w = {}; new Function('window', rd('src/stores/item-catalog.js'))(w);
 const C = w.ItemCatalog, pvp = C.items.filter(i => i.unlock && i.unlock.type === 'pvp');
 const PARTS = ['eyes', 'hair', 'top', 'legs', 'boots', 'helm', 'chest', 'shoulder', 'cape', 'weapon'];
 const SETS = { mahkota: 10, rival: 20 };

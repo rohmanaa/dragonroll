@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Validasi source kanonis dan parity generator BlockyCharacter tanpa browser. */
 const assert = require('assert');
 const fs = require('fs');

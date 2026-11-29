@@ -8,7 +8,7 @@ const gameplaySource = () => rd('gameplay.html') + rd('gameplay/js/main.js');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
 const w = { addEventListener() {} }; w.window = w; const ctx = vm.createContext(w);
-vm.runInContext(rd('assets/js/item-catalog.js'), ctx);
+vm.runInContext(rd('src/stores/item-catalog.js'), ctx);
 vm.runInContext(rd('data/power/power-fx.js'), ctx);
 vm.runInContext(rd('gameplay/js/config.js'), ctx);
 const IC = ctx.ItemCatalog, pus = IC.items.filter(i => i.kind === 'powerup'), C = ctx.UT.Gameplay.Config, FX = ctx.UT.PowerFX;

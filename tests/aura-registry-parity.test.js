@@ -19,9 +19,9 @@ function boot(chain, withPlayerData) {
   };
   const w = { addEventListener() {}, localStorage }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math, localStorage }));
-  chain.concat(['assets/js/core/session.js', 'assets/js/item-catalog.js'])
+  chain.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js'])
     .forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
-  if (withPlayerData) vm.runInContext(rd('assets/js/player-data.js'), ctx, { filename: 'assets/js/player-data.js' });
+  if (withPlayerData) vm.runInContext(rd('src/stores/player-data.js'), ctx, { filename: 'src/stores/player-data.js' });
   return { ctx, store };
 }
 
@@ -86,7 +86,7 @@ test('Semua manifest dan referensi aset bersama valid, tersedia di filesystem', 
 
 test('Shop, Character, Lobby, Profile, Gameplay memuat Aura Registry sebelum ItemCatalog', () => {
   ['efek.html', 'karakter.html', 'lobby.html', 'profile.html', 'gameplay.html'].forEach(file => {
-    const scripts = srcs(rd(file)), cat = scripts.indexOf('assets/js/item-catalog.js');
+    const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' tidak boleh memuat skrip ganda');
     const registry = scripts.indexOf('assets/js/core/item-registry.js'), index = scripts.indexOf('data/inventory/aura/index.js');
     assert.ok(registry >= 0 && registry < index, file + ' ItemRegistry sebelum manifest');

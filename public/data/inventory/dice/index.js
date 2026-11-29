@@ -1,5 +1,5 @@
 /* Kategori Dice (Stage 5) — mendaftarkan kategori + 24 manifest ke ItemRegistry (pola sama dengan data/inventory/frame|pet/index.js).
-   Urutan KEYS = urutan di ItemCatalog (assets/js/item-catalog.js). Satu item = satu folder (nama folder = gameKey = id DiceKit).
+   Urutan KEYS = urutan di ItemCatalog (src/stores/item-catalog.js). Satu item = satu folder (nama folder = gameKey = id DiceKit).
    fallbackId 'dice.klasik' = dadu bawaan (DEFAULT_EQUIPPED.dice di ItemCatalog; starter).
    Asset TIDAK dipindah: render/material/efek/suara dadu tetap di assets/js/renderers/dice-kit/ (DiceCatalog.js = sumber material & efek; efek suara prosedural di DiceEffectsCore.js);
    assets.renderKit di bawah hanya REFERENSI ke sumber render itu (bukan salinan). Berkas SFX dice-roll.mp3 dimiliki peta audio gameplay (gameplay/js/audio.js) — tidak diduplikasi di sini.

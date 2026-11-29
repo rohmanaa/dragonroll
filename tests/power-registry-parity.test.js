@@ -32,8 +32,8 @@ function boot(chains, playerData) {
   const w = { addEventListener() {}, localStorage };
   w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math, localStorage }));
-  chains.concat(['assets/js/core/session.js', 'assets/js/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
-  if (playerData) vm.runInContext(rd('assets/js/player-data.js'), ctx, { filename: 'assets/js/player-data.js' });
+  chains.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  if (playerData) vm.runInContext(rd('src/stores/player-data.js'), ctx, { filename: 'src/stores/player-data.js' });
   return ctx;
 }
 
@@ -105,7 +105,7 @@ t('Folder dan ikon: tepat 17 manifest unik, format path valid, PNG icon ada dan 
 });
 t('Shop/Room/Gameplay/Power-up: rantai Registry selesai sebelum ItemCatalog; tidak ada script duplikat', () => {
   ['shop.html', 'room.html', 'gameplay.html', 'powerup.html'].forEach(file => {
-    const scripts = srcs(rd(file)), cat = scripts.indexOf('assets/js/item-catalog.js');
+    const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' script ganda');
     assert.ok(scripts.indexOf('assets/js/core/item-registry.js') >= 0, file + ' Registry');
     assert.ok(scripts.indexOf('data/inventory/power/index.js') < cat, file + ' power index');
@@ -268,7 +268,7 @@ t('PlayerData dan server: Power tetap consumable non-equip; RPC use/buy dan harg
     assert.strictEqual(prices[m.gameKey], m.price, m.gameKey + ' harga server Coin');
     assert.strictEqual(m.gems, null, m.gameKey + ' tidak memakai Emerald');
   });
-  const wallet = rd('assets/js/services/wallet-service.js');
+  const wallet = rd('src/services/wallet-service.js');
   assert.ok(/rpc\('buy_powerup'/.test(wallet) && /rpc\('use_powerup'/.test(wallet));
   assert.ok(/p_item_id: String\(itemId \|\| ''\)/.test(wallet));
 });

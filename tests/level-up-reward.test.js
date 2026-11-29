@@ -5,7 +5,7 @@ require('./_public-shim');
    Jalankan: node tests/level-up-reward.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const WS = require(path.join(ROOT, 'assets/js/services/wallet-service.js'));
+const WS = require(path.join(ROOT, 'src/services/wallet-service.js'));
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok - ' + name); };
 const mk = (reply, opts) => { const calls = [], mirrored = [];
   const PD = { serverMode: () => !(opts && opts.local), applyServerWallet: o => mirrored.push(o) };
@@ -53,7 +53,7 @@ const mk = (reply, opts) => { const calls = [], mirrored = [];
     assert.strictEqual(fs.readFileSync(f).slice(8, 12).toString(), 'WEBP');
   });
   await t('gameplay.html memuat level-up.js dan wallet-service.js (UT.LevelUp / UT.WalletService tersedia)', async () => {
-    const h = rd('gameplay.html'); assert.ok(h.includes('gameplay/js/level-up.js')); assert.ok(/assets\/js\/services\/wallet-service\.js/.test(h));
+    const h = rd('gameplay.html'); assert.ok(h.includes('gameplay/js/level-up.js')); assert.ok(/src\/services\/wallet-service\.js/.test(h));
   });
   console.log('\n' + n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });

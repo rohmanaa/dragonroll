@@ -738,7 +738,7 @@ const ACCS=[
    Set PVP: Ksatria Mahkota & Ksatria Rival (dari referensi/pvp/Ksatria Mahkota PVP.html)
    Wajah (eyes) + rambut + baju + celana + sepatu + mahkota + zirah + bahu + jubah + pedang. Warna set TETAP (tanpa dye, kecuali
    iris mata & rambut karena server mewajibkan dye di tampilan). Item ini ada di katalog sebagai 'gear.<bagian>.<mahkota|rival>'
-   (assets/js/item-catalog.js, PVP_SETS) dan terkunci sampai server membukanya lewat kemenangan PVP.
+   (src/stores/item-catalog.js, PVP_SETS) dan terkunci sampai server membukanya lewat kemenangan PVP.
    ================================================================ */
 const KN={
   mahkota:{armor:0x3a3d4a,armorD:0x23252f,cloth:0x2b2d37,gold:0xe8b830,leather:0x5a3a22,red:0xb02a2a,redD:0x7e1d22,blade:0xffd34a,gem:0x4aa8ff,brow:0x2a2230},

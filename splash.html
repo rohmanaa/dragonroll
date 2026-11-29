@@ -65,11 +65,11 @@ body.quick #loadbox,body.quick #spin{visibility:hidden}
 <script src="assets/js/splash-fx.js"></script><script>UT.SplashFX&&UT.SplashFX.mount()</script>
 <script src="assets/js/renderers/night-fog.js"></script><script>/* TAP TO START malam: kabut tipis di dasar layar (di atas latar & vinyet, di bawah tombol/UI) */
 (function(){var h=document.getElementById("scene");if(h&&UT.NightFog)UT.NightFog.mount(h,{variant:"bottom",after:document.getElementById("vig")})})();</script>
-<script src="assets/js/item-catalog.js"></script>
-<script src="assets/js/player-data.js"></script>
+<script src="src/stores/item-catalog.js"></script>
+<script src="src/stores/player-data.js"></script>
 <script src="assets/js/preloader.js"></script>
 <script type="module" src="assets/js/auth.js"></script>
-<script src="assets/js/core/app-version.js"></script><script src="assets/js/systems/game-dialog.js"></script><script src="assets/js/systems/update-service.js"></script><script src="assets/js/services/tos-service.js"></script>
+<script src="assets/js/core/app-version.js"></script><script src="assets/js/systems/game-dialog.js"></script><script src="assets/js/systems/update-service.js"></script><script src="src/services/tos-service.js"></script>
 <script src="assets/js/pages/splash.js"></script>
 <script src="assets/js/core/modal-kit.js"></script><script>(function(){try{if(!(window.UT&&UT.ModalKit))return;[["m-login","#li-id"],["m-signup","#su-us"]].forEach(function(p){var m=document.getElementById(p[0]);if(m)UT.ModalKit.watch(m,{initialFocus:p[1]});});}catch(e){}})();</script>
 </body></html>

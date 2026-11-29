@@ -80,7 +80,7 @@ t('PlayerData.look: face tidak valid dibuang (bukan menolak seluruh look)', () =
   assert.strictEqual(PD.look().face, undefined);
 });
 t('katalog: slot eyes berlabel Mata (wajah bukan lagi nama slot mata)', () => {
-  assert.ok(R('assets/js/item-catalog.js').includes("{ key: 'eyes', label: 'Mata' }"));
+  assert.ok(R('src/stores/item-catalog.js').includes("{ key: 'eyes', label: 'Mata' }"));
 });
 console.log(n + ' tes lulus');
 

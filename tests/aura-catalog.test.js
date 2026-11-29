@@ -1,9 +1,10 @@
+require('./_public-shim');
 /* Tes katalog Aura: 15 aura = kind 'aura' (slot opsional 'aura'), id sama dengan aura-fx.js, harga naik per rarity, seed server sinkron.
    Jalankan: node tests/aura-catalog.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..'), rd = p => fs.readFileSync(path.join(root, p), 'utf8');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
-const w = {}; new Function('window', rd('assets/js/item-catalog.js'))(w); const IC = w.ItemCatalog;
+const w = {}; new Function('window', rd('src/stores/item-catalog.js'))(w); const IC = w.ItemCatalog;
 const auras = IC.items.filter(i => i.kind === 'aura');
 const fxIds = [...rd('assets/js/renderers/aura-fx.js').matchAll(/\{ id: '(\w+)', name: '[^']+', rarity: '(\w+)'/g)].map(m => [m[1], m[2]]);
 t('15 aura di katalog, id & rarity sama dengan aura-fx.js', () => {

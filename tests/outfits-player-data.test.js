@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes outfit pribadi di PlayerData (tahap a). Jalankan: node tests/outfits-player-data.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 function boot(store) {

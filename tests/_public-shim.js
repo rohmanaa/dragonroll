@@ -11,11 +11,23 @@ const PUBLIC = path.join(ROOT, 'public');
 const realExists = fs.existsSync;
 const MOVED = /^(data(\/|$)|assets\/(images|audio|fonts|icons)(\/|$)|assets\/(media-hash|preload-manifest)\.json$|sw\.js$|manifest\.webmanifest$)/;
 
+/* Fase 3b: services/stores/constants keluar dari assets/js. Tes yang merakit jalur dari
+   prefix 'assets/js/' + nama berkas tetap menemukan berkasnya di lokasi baru. */
+function movedJs(rel) {
+  let m = /^assets\/js\/(item-catalog|player-data|inventory-bridge)\.js$/.exec(rel);
+  if (m) return 'src/stores/' + m[1] + '.js';
+  m = /^assets\/js\/services\/(.+)$/.exec(rel); if (m) return 'src/services/' + m[1];
+  m = /^assets\/js\/data\/(.+)$/.exec(rel); if (m) return 'src/shared/constants/' + m[1];
+  return null;
+}
+
 function remap(p) {
   if (typeof p !== 'string') return p;
   const abs = path.resolve(p);
   if (abs !== ROOT && !abs.startsWith(ROOT + path.sep)) return p;
   const rel = path.relative(ROOT, abs).split(path.sep).join('/');
+  const mj = movedJs(rel);
+  if (mj) return realExists(abs) ? p : path.join(ROOT, mj);
   if (!MOVED.test(rel)) return p;
   const moved = path.join(PUBLIC, rel);
   return realExists(abs) ? p : moved;

@@ -60,7 +60,7 @@ function t(name, fn) { fn(); n++; console.log('ok -', name); }
     'assets/js/pwa.js',
     'assets/js/frame-guard.js',
     'assets/js/boot-guard.js',
-    'assets/js/inventory-bridge.js',
+    'src/stores/inventory-bridge.js',
     'assets/js/core/hub-redirect.js',
     'assets/js/game-integration.js',
     'assets/js/pages/room.js'

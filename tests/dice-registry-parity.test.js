@@ -20,7 +20,7 @@ const reg = IR.create(), res = DiceCat.register(reg), items = reg.getCategory('d
 function boot(chains) {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-  chains.concat(['assets/js/core/session.js', 'assets/js/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  chains.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js']).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   return ctx;
 }
 const DICE_CHAIN = ['assets/js/core/item-registry.js'].concat(DiceCat.keys.map(k => 'data/inventory/dice/' + k + '/manifest.js'), ['data/inventory/dice/index.js']);
@@ -99,14 +99,14 @@ t('ItemCatalog: sumber = manifest (mutasi manifest pada VM bersih mengubah katal
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
   DICE_CHAIN.forEach(f => { let s = rd(f); if (f.endsWith('dragon/manifest.js')) s = s.replace('gems: 3000', 'gems: 3001'); vm.runInContext(s, ctx, { filename: f }); });
-  ['assets/js/core/session.js', 'assets/js/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.byId('dice.dragon').gems, 3001); assert.strictEqual(ctx.ItemCatalog.diceSource(), 'registry');
 });
 t('ItemCatalog: manifest Dice yang tidak cocok (hilang satu) -> jalur cadangan, katalog tetap utuh', () => {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console: { error() {}, log() {}, warn() {} }, Date, JSON, Math }));
   DICE_CHAIN.filter(f => !f.endsWith('/tnt/manifest.js')).forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
-  ['assets/js/core/session.js', 'assets/js/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.diceSource(), 'legacy'); assert.strictEqual(ctx.ItemCatalog.items.length, 183); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items);
 });
 
@@ -131,7 +131,9 @@ t('Equip->Gameplay: tiap gameKey Dice ada di DiceKit (DiceCatalog.js) sehingga d
   assert.ok(/DiceKit\.has\(want\.key\) \? want\.key : 'klasik'/.test(rd('gameplay/js/dice-ui.js')));
 });
 t('Gameplay implementation tetap utuh dan file SFX hanya berpindah path', () => {
-  cp.execFileSync('git', ['diff', '--quiet', '--find-renames=100%', 'HEAD', '--', 'assets/js/player-data.js', 'assets/js/game-integration.js', 'supabase'], { cwd: ROOT });
+  /* player-data.js dipindah ke src/stores di Fase 3b: pindah murni (R100) tidak dihitung sebagai perubahan isi. */
+  const frozen = cp.execFileSync('git', ['diff', '--name-status', '--find-renames=100%', 'HEAD', '--', 'assets/js/player-data.js', 'src/stores/player-data.js', 'assets/js/game-integration.js', 'supabase'], { cwd: ROOT }).toString().split(/\r?\n/).filter(l => l && !l.startsWith('R100\t'));
+  assert.deepStrictEqual(frozen, [], 'player-data.js/game-integration.js/supabase tidak boleh berubah isinya');
   const python = process.platform === 'win32' ? 'python' : 'python3';
   const gameplay = cp.execFileSync(python, ['tools/rename-stage1.py', '--verify-only'], { cwd: ROOT }).toString();
   assert.ok(/Pembekuan gameplay sudah dicabut/.test(gameplay), gameplay);
@@ -154,8 +156,8 @@ t('Server: seed klien-server sinkron (gen-item-seed --check) dan harga/gems/star
 t('Server/PlayerData: manifest tidak memuat kepemilikan/saldo/equip/transaksi; skema PlayerData & server tidak berubah', () => {
   const FORBIDDEN = /^(owned|owns|equipped|equip|balance|wallet|coins|purchase|transaction|inventory)$/i;
   items.forEach(i => Object.keys(i).forEach(k => assert.ok(!FORBIDDEN.test(k), i.id + ' field terlarang ' + k)));
-  assert.ok(!/ItemRegistry|ItemCategories|data\/inventory\/dice/.test(rd('assets/js/player-data.js')));
-  assert.strictEqual(cp.execSync('git diff --name-only HEAD -- supabase assets/js/player-data.js', { cwd: ROOT }).toString().trim(), '');
+  assert.ok(!/ItemRegistry|ItemCategories|data\/inventory\/dice/.test(rd('src/stores/player-data.js')));
+  assert.deepStrictEqual(cp.execSync('git diff --name-status --find-renames=100% HEAD -- supabase assets/js/player-data.js src/stores/player-data.js', { cwd: ROOT }).toString().split(/\r?\n/).filter(l => l && !l.startsWith('R100\t')), []);
 });
 
 /* ---- Aset (lapisan dipisah) ---- */
@@ -175,7 +177,7 @@ t('Aset C: berkas rujukan benar-benar ada — renderKit (DiceCatalog.js) dan sel
 /* ---- Halaman ---- */
 t('Halaman: dadu/room memuat rantai Dice berurutan (registry -> 24 manifest -> index -> item-catalog), tanpa skrip ganda, semua berkas ada', () => {
   ['dadu.html', 'room.html'].forEach(h => { const s = srcs(rd(h)); assert.strictEqual(new Set(s).size, s.length, h + ' skrip ganda');
-    const iReg = s.indexOf('assets/js/core/item-registry.js'), iIdx = s.indexOf('data/inventory/dice/index.js'), iCat = s.indexOf('assets/js/item-catalog.js');
+    const iReg = s.indexOf('assets/js/core/item-registry.js'), iIdx = s.indexOf('data/inventory/dice/index.js'), iCat = s.indexOf('src/stores/item-catalog.js');
     assert.ok(iReg >= 0 && iReg < iIdx && iIdx < iCat, h);
     DiceCat.keys.forEach(k => { const i = s.indexOf('data/inventory/dice/' + k + '/manifest.js'); assert.ok(i > iReg && i < iIdx, h + ' ' + k); });
     s.filter(x => /^data\/inventory\/dice\/|^assets\/js\/item-(registry|catalog)\.js$/.test(x)).forEach(x => assert.ok(ex(x), h + ' 404: ' + x)); });   /* hanya berkas rantai Dice/Registry/Catalog (room.html punya 404 lama di luar lingkup: gameplay/particle-fx.js, lihat audit) */

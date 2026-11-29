@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes gear di PlayerData. Jalankan: node tests/gear-player-data.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 function boot(store) {

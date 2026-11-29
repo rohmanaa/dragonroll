@@ -21,9 +21,9 @@ function boot(chain, withPlayerData) {
   };
   const w = { addEventListener() {}, localStorage }; w.window = w;
   const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math, localStorage }));
-  chain.concat(['assets/js/core/session.js', 'assets/js/item-catalog.js'])
+  chain.concat(['assets/js/core/session.js', 'src/stores/item-catalog.js'])
     .forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
-  if (withPlayerData) vm.runInContext(rd('assets/js/player-data.js'), ctx, { filename: 'assets/js/player-data.js' });
+  if (withPlayerData) vm.runInContext(rd('src/stores/player-data.js'), ctx, { filename: 'src/stores/player-data.js' });
   return { ctx, store };
 }
 
@@ -107,7 +107,7 @@ test('ItemCatalog mengambil metadata Karakter dari manifest saat Registry lengka
     if (f.endsWith('/ender/manifest.js')) source = source.replace("name: 'Enderman'", "name: 'Manifest Enderman'").replace('price: 700', 'price: 701');
     vm.runInContext(source, ctx, { filename: f });
   });
-  ['assets/js/core/session.js', 'assets/js/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
+  ['assets/js/core/session.js', 'src/stores/item-catalog.js'].forEach(f => vm.runInContext(rd(f), ctx, { filename: f }));
   assert.strictEqual(ctx.ItemCatalog.skinSource(), 'registry');
   assert.strictEqual(ctx.ItemCatalog.byId('skin.ender').name, 'Manifest Enderman');
   assert.strictEqual(ctx.ItemCatalog.byId('skin.ender').price, 701);
@@ -142,12 +142,12 @@ test('PlayerData tetap memakai equipped.skin; registrasi tidak mengubah ownershi
   assert.strictEqual(b.PlayerData.equippedId('skin'), 'skin.steve');
   assert.strictEqual(b.PlayerData.look().skin, 's3');
   assert.strictEqual(b.PlayerData.owns('character.steve'), false);
-  assert.ok(!/ItemRegistry|ItemCategories|data\/inventory\/character/.test(rd('assets/js/player-data.js')));
+  assert.ok(!/ItemRegistry|ItemCategories|data\/inventory\/character/.test(rd('src/stores/player-data.js')));
 });
 
 test('Halaman konsumen memuat Registry, enam manifest, index, lalu ItemCatalog tanpa duplikasi', () => {
   PAGES.forEach(file => {
-    const scripts = srcs(rd(file)), cat = scripts.indexOf('assets/js/item-catalog.js');
+    const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' tidak boleh memuat skrip ganda');
     const registry = scripts.indexOf('assets/js/core/item-registry.js'), index = scripts.indexOf('data/inventory/character/index.js');
     assert.ok(registry >= 0 && registry < index && index < cat, file);

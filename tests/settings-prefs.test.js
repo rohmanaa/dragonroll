@@ -1,3 +1,4 @@
+require('./_public-shim');
 /* Tes Tahap 6b-3: PlayerData.settings()/setSettings() disimpan di UT.Prefs (perangkat). Jalankan: node tests/settings-prefs.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 function boot(store, withPrefs) {

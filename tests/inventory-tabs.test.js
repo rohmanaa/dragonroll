@@ -10,8 +10,8 @@ const scripts = Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g), match =>
 
 assert.ok(!scripts.includes('assets/js/core/item-registry.js'));
 assert.ok(!scripts.some(src => /^data\/inventory\/(?:aura|frame|power)\//.test(src)));
-assert.ok(scripts.includes('assets/js/item-catalog.js'));
-assert.ok(scripts.includes('assets/js/player-data.js'));
+assert.ok(scripts.includes('src/stores/item-catalog.js'));
+assert.ok(scripts.includes('src/stores/player-data.js'));
 assert.match(html, /id="view-loading" role="status" aria-live="polite"/);
 
 for (const [key, page] of Object.entries({

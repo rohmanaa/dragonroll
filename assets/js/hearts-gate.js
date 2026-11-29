@@ -1,4 +1,4 @@
-/* Hearts gate — lapisan UI tipis di atas UT.HeartsService (assets/js/services/hearts-service.js), khusus browser.
+/* Hearts gate — lapisan UI tipis di atas UT.HeartsService (src/services/hearts-service.js), khusus browser.
    Dipakai SEMUA jalur yang memulai match: RoomFlow.launch (Quick Start / VS Computer / Create Room / Online),
    serta "Mulai ulang" & "Main lagi" di gameplay. Satu pintu = aturan hati tidak bisa terlewat di salah satu jalur.
 

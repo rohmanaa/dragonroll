@@ -6,7 +6,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), vm
 const PG = require("./_page");
 const root = path.join(__dirname, '..'), rd = p => PG.readFileSync(path.join(root, p), 'utf8');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
-const w = {}; new Function('window', rd('assets/js/item-catalog.js'))(w); const IC = w.ItemCatalog;
+const w = {}; new Function('window', rd('src/stores/item-catalog.js'))(w); const IC = w.ItemCatalog;
 const pets = IC.items.filter(i => i.kind === 'pet').sort((a, b) => a.tier - b.tier);
 const MIG = 'supabase/migrations/202611290001_pet_catalog.sql';
 
