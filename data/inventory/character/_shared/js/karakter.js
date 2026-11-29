@@ -1204,7 +1204,6 @@ $('#rnd').addEventListener('click',()=>{endPreview();randomize();});
 $('#shp').addEventListener('click',()=>{nav('shop.html');});
 /* tombol tema kayu: Reset / Acak / Putar / Simpan & Keluar / Konfirmasi / Toko / gender */
 $('#bRand').addEventListener('click',()=>$('#rnd').click());
-$('#bShop').addEventListener('click',()=>$('#shp').click());
 $('#g1').addEventListener('click',()=>quickGender('m'));$('#g2').addEventListener('click',()=>quickGender('f'));
 $('#cur-em').addEventListener('click',()=>{nav('tambang.html?from=karakter.html')});$('#cur-co').addEventListener('click',()=>{nav('shop.html?coin=1')});
 function setMode(m){mode=m;}
@@ -1214,7 +1213,6 @@ renderCurrency();
 try{env.own(UT.Events.on('currencyChanged',renderCurrency));}catch(e){}
 
 const CATS=[
-  {key:'gender',label:'⚧ Gender',type:'gender'},
   {key:'skin',label:'🎨 Kulit',type:'skin'},
   {key:'face',label:'😊 Wajah',reg:'face'},
   {key:'eyes',label:'👁️ Mata',reg:'eyes',keepDye:true},
@@ -1232,7 +1230,7 @@ const CATS=[
   {key:'preset',label:'🎭 Set',type:'preset'}
 ];
 CATS.forEach(c=>{const i=c.label.indexOf(' ');c.ico=c.label.slice(0,i);c.name=c.label.slice(i+1);});
-let cat=0,accSel=null,eqSel=null; /* eqSel: slot "sedang dipakai" yang dipilih (kolom kiri) */
+let cat=CATS.findIndex(c=>c.key==='hair'),accSel=null,eqSel=null; /* eqSel: slot "sedang dipakai" yang dipilih (kolom kiri) */
 const FRAME={face:'eyes',eyes:'eyes',hair:'head',top:'bust',legs:'legs',boots:'boots',helm:'head',chest:'bust',shoulder:'bust',cape:'back',weapon:'full'};
 const tabsEl=$('#tabs'),optsEl=$('#grid'),dyesEl=$('#dyes'),toastEl=$('#toast');
 let toastT=0;
@@ -1248,9 +1246,9 @@ let selectedActionKey=null;
 const actionEl=$('#act');
 function renderAct(){
   const action=selectedActionKey&&cardActions.get(selectedActionKey);
-  if(!action){actionEl.style.display='none';actionEl.disabled=true;return;}
-  const state=action.state();
   actionEl.style.display='flex';
+  if(!action){actionEl.disabled=true;actionEl.dataset.mode='none';actionEl.querySelector('span').textContent='Konfirmasi';actionEl.setAttribute('aria-label','Konfirmasi (pilih item dulu)');return;}
+  const state=action.state();
   actionEl.disabled=!!state.disabled;
   actionEl.dataset.mode=state.mode;
   actionEl.querySelector('span').textContent=state.label;
@@ -1323,7 +1321,7 @@ function importCfg(){
 
 function setInfo(name,desc){$('#irar').textContent=CATS[cat].name;$('#iname').textContent=name||'';$('#idesc').textContent=desc||'';}
 function updateInfo(){
-  const c=CATS[cat];
+  const c=CATS[cat];try{syncChrome();}catch(e){}
   if(eqSel&&!pv){setInfo(eqSel.name,'Sedang dipakai. Pilih item terkait lalu gunakan tombol kanan bawah untuk melepas.');$('#irar').textContent=eqSel.cat;return;}
   if(pv&&pv.draft){setInfo(pv.name,'Pratinjau. Gunakan tombol kanan bawah untuk menerapkan pilihan; tanda centang menunjukkan yang sedang dipakai.');return;}
   if(pv&&pv.set){const ss=pv.set,sok=ss.cis.every(canSell),nm=ss.cis.map(x=>x.name).join(', ');
@@ -1475,62 +1473,53 @@ function slider(label,key,min,max){
 }
 /* Tab bergaya NewGUI; subkategori tetap tersedia untuk editor yang punya banyak bagian. */
 const GROUPS=[
-  {name:'Gender',ico:'⚧',keys:['gender']},
-  {name:'Penampilan',ico:'🎨',keys:['skin','face','eyes','hair','body']},
-  {name:'Outfit',ico:'👕',keys:['top','legs','helm','chest','shoulder','cape','weapon','boots']},
-  {name:'Aksesori',ico:'🎒',keys:['accessories']},
-  {name:'Set',ico:'🎭',keys:['preset']}
-];   /* Set (preset) = tab sendiri setelah Aksesori (bukan sub Penampilan); Outfit memuat Baju/Celana/Kepala/Zirah/Bahu/Jubah/Senjata/Sepatu */
+  {id:'hair',name:'Rambut',ico:'💇',keys:['hair'],zone:'top'},
+  {id:'cloth',name:'Pakaian',ico:'👕',keys:['top','legs','boots'],zone:'top'},
+  {id:'armor',name:'Zirah',ico:'🛡️',keys:['chest','shoulder','cape'],zone:'top'},
+  {id:'head',name:'Kepala',ico:'⛑️',keys:['helm'],zone:'top'},
+  {id:'acc',name:'Aksesori',ico:'🎒',keys:['accessories'],zone:'top'},
+  {id:'set',name:'Set',ico:'🎭',keys:['preset'],zone:'left'},
+  {id:'body',name:'Tubuh',ico:'🧍',keys:['skin','body'],zone:'left'},
+  {id:'face',name:'Wajah',ico:'😊',keys:['face','eyes'],zone:'left'},
+  {id:'weapon',name:'Senjata',ico:'⚔️',keys:['weapon'],zone:'left'}
+];   /* tab atas (5) = gaya utama; tab kiri (4) = Set/Tubuh/Wajah/Senjata. Gender = tombol ♂/♀ di atas karakter. Subkategori (seg) hanya untuk grup berkunci >1 */
 const subsEl=$('#subs');
 /* ---- Kerangka tema kayu: pintasan kiri, tombol gender, tombol bawah (tata letak meniru desain "Sesuaikan Petualangmu") ---- */
-const ltabsEl=$('#ltabs');
-const LTABS=[['preset','🎭','Set'],['body','🧍','Tubuh'],['face','😊','Wajah'],['skin','🎨','Kulit']];
-function renderLtabs(){
-  if(!ltabsEl)return;
-  const cur=CATS[cat].key;ltabsEl.innerHTML='';
-  LTABS.forEach(a=>{
-    const b=document.createElement('button');b.type='button';b.className='lt'+(cur===a[0]?' on':'');
-    b.innerHTML='<i></i><span></span>';b.querySelector('i').textContent=a[1];b.querySelector('span').textContent=a[2];
-    b.setAttribute('aria-label',a[2]);
-    b.addEventListener('click',()=>{if(CATS[cat].key!==a[0])goCat(a[0]);});
-    ltabsEl.appendChild(b);
-  });
-}
 function syncChrome(){
-  try{renderLtabs();}catch(e){}
   try{const gp=document.getElementById('gpanel');if(gp)gp.dataset.t=CATS[cat].name;}catch(e){}
-  try{const g=B().gender;[['g1','m'],['g2','f']].forEach(a=>{const e=document.getElementById(a[0]);if(e)e.classList.toggle('on',g===a[1]);});}catch(e){}
+  try{const g=cfg.gender;[['g1','m'],['g2','f']].forEach(a=>{const e=document.getElementById(a[0]);if(e)e.classList.toggle('on',g===a[1]);});}catch(e){}
 }
 function quickGender(g){
-  if(B().gender===g)return;
   endPreview();
-  const cur=cfg,o=clone(START[g]);o.hair.dye=cur.hair.dye;o.eyes.dye=cur.eyes.dye;o.face=clone(cur.face);o.skin=cur.skin;o.body=clone(cur.body);
-  stage('g'+g,g==='m'?'Laki-laki':'Perempuan',o);commitDraft();
-  renderOpts();renderEq();updateInfo();syncChrome();
+  if(B().gender===g){selectedActionKey=null;renderOpts();return;}
+  const cur=B(),o=clone(START[g]);o.hair.dye=cur.hair.dye;o.eyes.dye=cur.eyes.dye;o.face=clone(cur.face);o.skin=cur.skin;o.body=clone(cur.body);
+  renderOpts();
+  stage('g'+g,g==='m'?'Laki-laki':'Perempuan',o);
+  /* daftarkan aksi SETELAH stage (apply bisa merender ulang kartu & mengosongkan cardActions) */
+  cardActions.set('gender:'+g,{state:()=>({mode:'equip',label:'PAKAI',disabled:false}),run:()=>commitDraft()});
+  selectedActionKey='gender:'+g;updateInfo();renderAct();syncChrome();
 }
-const slotTabs={chest:'Outfit',shoulder:'Outfit',cape:'Outfit',weapon:'Outfit'};
-const grpOf=k=>GROUPS.findIndex(g=>g.keys.includes(k)||slotTabs[k]===g.name);
+const grpOf=k=>GROUPS.findIndex(g=>g.keys.includes(k));
 function goCat(k,keepSel){const i=CATS.findIndex(x=>x.key===k);if(i<0)return;endPreview();selectedActionKey=null;if(!keepSel)eqSel=null;cat=i;renderTabs();renderOpts();}
+/* tab = komponen UT.Hud 'tabs' (src/components/tabs/tabs.js): atas kind 'top', kiri & sub kind 'seg'; emoji ditambahkan di depan label */
+function mkTabs(host,kind,items,active,onPick){
+  host.innerHTML='';
+  const t=UT.Hud.create('tabs',{kind:kind,items:items.map(x=>({id:x.id,label:x.name})),active:active==null?items[0].id:active,onChange:onPick});
+  [].forEach.call(t.el.children,(b,i)=>{if(items[i].ico){const e=document.createElement('span');e.className='ce';e.textContent=items[i].ico;b.insertBefore(e,b.firstChild);}});
+  if(active==null)[].forEach.call(t.el.children,b=>{b.classList.remove('on');b.setAttribute('aria-selected','false');});
+  host.appendChild(t.el);return t;
+}
 function renderTabs(){
   const gi=grpOf(CATS[cat].key),G=GROUPS[gi];
-  tabsEl.innerHTML='';subsEl.innerHTML='';
-  GROUPS.forEach((g,i)=>{
-    const b=document.createElement('button');b.className='cat tab ut-tab'+(i===gi?' on':'');
-    b.innerHTML='<span class="ce"></span><span class="cl"></span>';
-    b.querySelector('.ce').textContent=g.ico;b.querySelector('.cl').textContent=g.name;
-    b.setAttribute('aria-label',g.name);
-    b.addEventListener('click',()=>{if(i!==gi||!g.keys.includes(CATS[cat].key))goCat(g.keys[0]);});
-    tabsEl.appendChild(b);
-  });
-  subsEl.style.display=G.keys.length>1?'':'none';
-  if(G.keys.length>1)G.keys.forEach(k=>{
-    const c=CATS.find(x=>x.key===k),b=document.createElement('button');b.className='cat sub ut-seg-i'+(c===CATS[cat]?' on':'');
-    b.innerHTML='<span class="ce"></span><span class="cl"></span>';
-    b.querySelector('.ce').textContent=c.ico;b.querySelector('.cl').textContent=c.name;
-    b.setAttribute('aria-label',c.name);
-    b.addEventListener('click',()=>{if(c!==CATS[cat])goCat(k);});
-    subsEl.appendChild(b);
-  });
+  const pick=g=>{if(g!==G||!g.keys.includes(CATS[cat].key))goCat(g.keys[0]);};
+  const top=GROUPS.filter(g=>g.zone==='top'),left=GROUPS.filter(g=>g.zone==='left');
+  mkTabs(tabsEl,'top',top,G.zone==='top'?G.id:null,id=>pick(GROUPS.find(g=>g.id===id)));
+  mkTabs($('#ltabs'),'seg',left,G.zone==='left'?G.id:null,id=>pick(GROUPS.find(g=>g.id===id)));
+  subsEl.innerHTML='';subsEl.style.display=G.keys.length>1?'':'none';
+  if(G.keys.length>1){
+    const subs=G.keys.map(k=>CATS.find(x=>x.key===k)).map(c=>({id:c.key,name:c.name}));
+    mkTabs(subsEl,'seg',subs,CATS[cat].key,k=>{if(k!==CATS[cat].key)goCat(k);});
+  }
 }
 function renderOpts(){
   try{syncChrome();}catch(e){}
@@ -1782,12 +1771,7 @@ function doReset(){
   endPreview();cfg=clone(DEFAULT);apply(clone(resetSnap),true);
   renderOpts();renderEq();updateInfo();toast('Tampilan dikembalikan');
 }
-function doConfirm(){
-  if(pv&&pv.draft){commitDraft();return;}
-  endPreview();toast('Tampilan sudah dipakai');
-}
 $('#bReset').addEventListener('click',doReset);
-$('#bOk').addEventListener('click',doConfirm);
 $('#bSave').addEventListener('click',()=>{if(pv&&pv.draft)commitDraft();else endPreview();nav('lobby.html');});
 $('#bSpin').addEventListener('click',()=>{const from=camYaw,to=camYaw+Math.PI,t0=performance.now();
   (function st(n){const k=Math.min(1,(n-t0)/450);camYaw=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(st);})(t0);});

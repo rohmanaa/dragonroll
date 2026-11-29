@@ -53,7 +53,7 @@ t('builder: face terdaftar di REG/KEYMAP/normalize/DEFAULT/START dan UI Wajah + 
   });
   const k = SRC.karakter;
   assert.ok(k.includes("{key:'face',label:'😊 Wajah',reg:'face'}") && k.includes("{key:'eyes',label:'👁️ Mata',reg:'eyes',keepDye:true}"));
-  assert.ok(k.includes("keys:['skin','face','eyes','hair','body']"));
+  assert.ok(k.includes("keys:['skin','body']") && k.includes("keys:['face','eyes']") && k.includes("keys:['hair']"), 'Wajah & Mata = grup Wajah (tab kiri); Rambut = tab atas');
   assert.ok(k.includes('face:cfg.face,eyes:cfg.eyes'), 'face ikut disimpan ke PlayerData');
 });
 

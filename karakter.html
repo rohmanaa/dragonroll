@@ -17,9 +17,8 @@
 <body class="kr">
 <div id="wrap"><div id="stage">
   <div id="pmodal" aria-hidden="true"></div>
-  <div id="kw-card" aria-hidden="true"></div><div id="kw-panel" aria-hidden="true"></div><div id="kw-lfoot" aria-hidden="true"></div>
+  <div id="kw-card" aria-hidden="true"></div><div id="kw-panel" aria-hidden="true"></div>
   <button id="back" class="ut-gl ut-c-r" aria-label="Tutup"><img src="assets/images/ui/buttons-and-controls/tombol-tutup-bulat.webp" alt=""></button>
-  <div id="title" class="ttl">Sesuaikan Petualangmu</div>
   <button id="g1" class="kw-gd" type="button" aria-label="Laki-laki">♂</button><button id="g2" class="kw-gd" type="button" aria-label="Perempuan">♀</button>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co"></div>
@@ -28,25 +27,24 @@
   <section id="left">
     <div id="show"><canvas id="gl"></canvas></div>
     <div id="eqL" aria-label="Perlengkapan sisi kiri"></div><div id="eqR" aria-label="Perlengkapan sisi kanan"></div>
-    <section id="info" class="card-panel-new popover"><span class="badge" id="irar"></span><div id="iname"></div><div id="idesc"></div><div id="extraAcc" aria-label="Aksesori tambahan"></div><div id="panelActions"><button class="bt ut-gl ut-c-b" id="rnd">🎲 Acak</button><button class="bt ut-gl ut-c-d" id="shp">🛒 Toko</button></div></section>
+    <section id="info" class="card-panel-new popover"><span class="badge" id="irar"></span><div id="iname"></div><div id="idesc"></div><div id="panelActions"><button class="bt ut-gl ut-c-b" id="rnd">🎲 Acak</button><button class="bt ut-gl ut-c-d" id="shp">🛒 Toko</button></div></section>
   </section>
 
   <section id="right">
-    <nav id="tabs" class="ut-tabs" aria-label="Kategori"></nav>
-    <nav id="subs" class="ut-seg" aria-label="Sub kategori"></nav>
+    <nav id="tabs" aria-label="Kategori"></nav>
+    <nav id="subs" aria-label="Sub kategori"></nav>
     <button class="bt ut-gl ut-c-b" id="ofm" style="display:none">✏️ Kelola</button>
     <div id="gpanel" class="card-panel-new popover" aria-hidden="true"></div>
     <div id="gwrap"><div id="grid"></div></div>
     <div id="dyes"></div>
-    <button class="bt ut-gl ut-c-y" id="act" type="button" aria-label="Aksi item terpilih" style="display:none"><span></span></button>
+    <div id="extraAcc" aria-label="Aksesori tambahan"></div>
   </section>
 
   <button class="kw-btn kw-g" id="bReset" type="button">Reset</button>
   <button class="kw-btn kw-bl" id="bRand" type="button"><span>🎲</span>Acak</button>
   <button class="kw-rd" id="bSpin" type="button" aria-label="Putar karakter">⟳</button>
   <button class="kw-btn kw-bl" id="bSave" type="button">Simpan &amp; Keluar</button>
-  <button class="kw-btn kw-g" id="bOk" type="button"><span>✔</span>Konfirmasi</button>
-  <button class="kw-rd" id="bShop" type="button" aria-label="Toko">🛒</button>
+  <button class="kw-btn kw-gc bt ut-gl ut-c-y" id="act" type="button" aria-label="Aksi item terpilih"><span></span></button>
 
   <div class="ov" id="modal"><div class="box ut-mk" id="box" role="dialog" aria-modal="true" aria-label="Dialog karakter"><button class="x ut-mk-x ut-gl ut-c-r" id="mx" type="button" aria-label="Tutup"></button><div id="mb"></div></div></div>
   <div id="toast"></div>
@@ -62,6 +60,7 @@
 <script src="src/core/app.js"></script>
 <script>UT.App.init({page:'karakter'});</script>
 <script src="src/components/ui-core.js"></script>
+<script src="src/components/tabs/tabs.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
 <script src="src/core/shared-gl.js"></script>

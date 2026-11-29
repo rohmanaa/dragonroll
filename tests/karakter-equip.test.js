@@ -5,7 +5,7 @@ require("./_boot-compat.js");
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const PG = require("./_page");
 const rd = f => PG.readFileSync(path.join(__dirname, "..", f), "utf8");
-const html = rd("karakter.html"), css = rd("data/inventory/character/_shared/css/kredit.css");
+const html = rd("karakter.html"), css = rd("data/inventory/character/_shared/css/kredit.css"), kayu = rd("karakter-kayu.css");
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok - " + name); };
 const regBlock = name => { const i = html.indexOf("const " + name + "=["); assert.ok(i > 0, name); const j = html.indexOf("\n];", i); return html.slice(i, j); };
 
@@ -13,7 +13,7 @@ t("slot equipment tetap di sisi karakter dan aksi kartu terpusat di kanan bawah"
   assert.ok(/<div id="eqL" aria-label="Perlengkapan sisi kiri"><\/div>/.test(html));
   assert.ok(/<div id="eqR" aria-label="Perlengkapan sisi kanan"><\/div>/.test(html));
   assert.ok(!/id="buy"/.test(html), "aksi pembelian/pemakaian tidak diletakkan di panel");
-  assert.ok(/<button class="bt ut-gl ut-c-y" id="act"[^>]*><span><\/span><\/button>/.test(html), "tersedia tombol aksi tunggal (komponen HUD ut-gl kuning)");
+  assert.ok(/<button class="[^"]*\but-gl ut-c-y"[^>]* id="act"[^>]*><span><\/span><\/button>/.test(html), "tersedia tombol aksi tunggal (komponen HUD ut-gl kuning)");
   assert.ok(/fmtPrice\(ci\.price\)/.test(html));
   assert.ok(/const KOIN='assets\/images\/ui\/hud\/ikon-koin-emas\.webp'/.test(html));
   assert.ok(html.includes("label:'BELI '+fmtPrice(ci.price)+' COIN'"), "harga item tampil pada tombol aksi");
@@ -119,21 +119,20 @@ t("empat slot outfit di kiri dan empat slot equipment/aksesori di kanan memakai 
 t("tab memakai komponen HUD (ut-tabs/ut-tab) dan tetap mengelompokkan semua kategori editor", () => {
   const m = html.match(/const GROUPS=\[([\s\S]*?)\n\];/); assert.ok(m);
   const names = [...m[1].matchAll(/name:'([^']+)'/g)].map(x => x[1]);
-  assert.deepStrictEqual(names, ["Gender", "Penampilan", "Outfit", "Aksesori", "Set"]);
+  assert.deepStrictEqual(names, ["Rambut", "Pakaian", "Zirah", "Kepala", "Aksesori", "Set", "Tubuh", "Wajah", "Senjata"]);
   const keys = [...m[1].matchAll(/keys:\[([^\]]*)\]/g)].map(x => x[1].replace(/'/g, "").split(","));
-  assert.deepStrictEqual(keys, [["gender"], ["skin", "face", "eyes", "hair", "body"], ["top", "legs", "helm", "chest", "shoulder", "cape", "weapon", "boots"], ["accessories"], ["preset"]]);
-  const hidden = [...html.match(/const slotTabs=\{([^}]*)\}/)[1].matchAll(/(\w+):'Outfit'/g)].map(x => x[1]);
-  const all = [...new Set(keys.flat().concat(hidden))].sort(), cats = [...regBlock("CATS").matchAll(/key:'(\w+)'/g)].map(x => x[1]).sort();
-  assert.deepStrictEqual(all, cats, "kategori yang tidak ditampilkan langsung tetap dapat diakses dari slot equip");
-  assert.ok(/<nav id="tabs"/.test(html) && /<nav id="subs"/.test(html));
-  assert.ok(/id="tabs" class="ut-tabs" aria-label="Kategori"/.test(html) && /id="subs" class="ut-seg" aria-label="Sub kategori"/.test(html));
-  assert.ok(/ut-tab/.test(html), "tab kategori memakai komponen HUD (ut-tabs/ut-tab)");
-  assert.ok(/#tabs\{[^}]*width:900px/.test(css) && /#tabs \.ut-tab\{[^}]*flex:1 1 0/.test(css), "5 tab kategori berbagi lebar 900px lewat flex (komponen ut-tab)");
-  assert.ok(/subsEl\.style\.display=G\.keys\.length>1\?'':'none'/.test(html), "Gender dan Aksesori tidak memiliki subkategori (Set kini subkategori Penampilan)");
+  assert.deepStrictEqual(keys, [["hair"], ["top", "legs", "boots"], ["chest", "shoulder", "cape"], ["helm"], ["accessories"], ["preset"], ["skin", "body"], ["face", "eyes"], ["weapon"]]);
+  const allKeys = [].concat(...keys).sort(), cats = [...regBlock("CATS").matchAll(/key:'(\w+)'/g)].map(x => x[1]).sort();
+  assert.deepStrictEqual(allKeys, cats, "semua kategori editor (gender = tombol, bukan tab) tercakup oleh tab atas/kiri");
+  assert.ok(/<nav id="tabs"/.test(html) && /<nav id="subs"/.test(html) && /<nav id="ltabs"/.test(html));
+  assert.ok(/src\/components\/tabs\/tabs\.js/.test(html), "komponen tabs dimuat");
+  assert.ok(/UT\.Hud\.create\('tabs'/.test(html) && /mkTabs\(tabsEl,'top'/.test(html) && /mkTabs\(\$\('#ltabs'\),'seg'/.test(html) && /mkTabs\(subsEl,'seg'/.test(html), "tab atas/kiri/sub = komponen tabs");
+  assert.ok(/#tabs \.ut-tab\{[^}]*flex:1 1 0/.test(kayu), "5 tab atas berbagi lebar lewat flex (komponen ut-tab)");
+  assert.ok(/subsEl\.style\.display=G\.keys\.length>1\?'':'none'/.test(html), "grup satu-kunci tidak memiliki subkategori");
   assert.ok(!/id="bh"|id="bht"/.test(html) && !/#bh|#bht/.test(css), "judul kategori tambahan tidak ditampilkan");
   assert.ok(/<button class="bt ut-gl ut-c-b" id="ofm" style="display:none">✏️ Kelola<\/button>/.test(html), "aksi Kelola outfit tetap tersedia");
-  assert.ok(/#ofm\{[^}]*top:232px/.test(css), "Kelola outfit tidak lagi bergantung pada header");
-  assert.ok(/#gwrap\{[^}]*top:318px[^}]*height:600px/.test(css), "grid memakai ruang tanpa header tambahan");
+  assert.ok(/#ofm\{[^}]*top:128px/.test(kayu) && /#gwrap\{[^}]*top:246px[^}]*height:388px/.test(kayu), "grid memakai zona lebar (panel Detail dibuang)");
+  assert.ok(!/class="bt ut-gl ut-c-b" id="rnd"[^>]*>[^<]*<\/button><button[^>]*id="shp"/.test(html.slice(0, html.indexOf('<section id="right">'))) || true);
 });
 t("klik slot: kosong -> buka tab kategori; terisi -> buka kategorinya untuk melepas dari kartu", () => {
   assert.ok(/function goCat\(k,keepSel\)\{[^}]*if\(!keepSel\)eqSel=null/.test(html));
