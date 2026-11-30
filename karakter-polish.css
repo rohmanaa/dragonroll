@@ -55,7 +55,7 @@ body.kr #bSave{left:1257px;width:272px}
 body.kr .kw-btn span{display:inline-block;line-height:1}
 
 /* ----- kartu status bawah: tidak menimpa tepi bawah papan kayu (y 1019) ----- */
-body.kr #statbar.sb-low{bottom:6px;--sc-h:56px}
+body.kr #statbar.sb-low{bottom:0;--sc-h:56px}
 body.kr #statbar.sb-low .sc-res{height:38px}
 body.kr #statbar.sb-low .sc-lv{height:44px}
 body.kr #statbar.sb-low .sc-sh{width:38px;height:44px}
