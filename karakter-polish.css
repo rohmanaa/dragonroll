@@ -1,0 +1,63 @@
+/* =====================================================
+   DRAGON ROLL — KARAKTER: POLISH (spacing, alignment, proporsi)
+   CSS-only. Dimuat SETELAH karakter-kayu.css. Tidak mengubah warna, teks, data, atau logika.
+   Ritme tata letak (stage 1920x1080):
+   - panel kanan kayu: x 705-1855 (dalam), y 123-999; semua zona di dalamnya berjarak 16px dari tepi
+   - zona item (gpanel) -> slot perlengkapan -> tombol bawah: jarak vertikal sama (~50px)
+   - tombol bawah: margin kiri = kanan = 22px dari tepi dalam panel, tinggi sama 69px, jarak antar-tombol 14px
+===================================================== */
+
+/* ----- tab kategori: lebar mengikuti isi (teks tidak terpotong), sisa ruang dibagi rata -> jarak antar-tab konstan ----- */
+body.kr #tabs{width:1052px;gap:10px}
+body.kr #tabs .ut-tabs{gap:10px}
+body.kr #tabs .ut-tab{flex:1 1 auto;justify-content:center;align-items:center;gap:8px;padding:0 14px;white-space:nowrap;text-align:center}
+body.kr #tabs .ut-tab .ce{flex:none;display:grid;place-items:center;width:30px;height:30px;font-size:26px}
+body.kr #tabs .ut-tab .ic{flex:none}
+/* tombol tutup sejajar dengan deret tab (tinggi sama) dan rata kanan dengan panel kayu */
+body.kr #back{left:1783px;top:36px;width:77px;height:77px}
+
+/* ----- panel preview karakter: gender di tengah, preview terpusat di dalam kayu ----- */
+body.kr #left::before{left:80px;top:222px;width:588px;height:756px}
+body.kr #show{left:90px;top:230px;width:568px;height:740px}
+body.kr #g1{left:287px}body.kr #g2{left:383px}
+
+/* ----- zona item (gpanel): inset 16px dari panel kayu; sub-tab, grid, warna sejajar di garis kiri/kanan yang sama ----- */
+body.kr #gpanel{left:21px;top:139px;width:1118px;height:580px}
+body.kr #subs{left:31px;width:1098px}
+body.kr #subs:not([style*="none"]){top:157px}
+body.kr #subs .ut-seg{gap:8px}
+body.kr #subs .ut-seg-i{border-radius:14px}
+body.kr #gwrap{left:31px;width:1098px}
+body.kr #subs:not([style*="none"])~#gwrap{top:221px;height:428px}
+body.kr #subs[style*="none"]~#gwrap{top:197px;height:452px}
+body.kr #ofm{top:146px}
+
+/* ----- pilihan warna: satu garis horizontal, label & swatch sejajar vertikal, rata kiri dengan grid ----- */
+body.kr #dyes{left:44px;top:661px;width:1070px;height:44px;gap:0 12px}
+body.kr #dyes .lbl{display:flex;align-items:center;height:44px;margin:0 8px 0 0}
+body.kr #dyes .sw{width:44px;height:44px;margin:0;padding:0;box-sizing:border-box}
+
+/* ----- perlengkapan: dua kelompok simetris, jarak atas = bawah (gpanel -> slot -> tombol) ----- */
+body.kr #eqL,body.kr #eqR{top:722px}
+body.kr #extraAcc{top:722px}
+body.kr .eq{border-radius:16px}
+body.kr .eq .th{display:grid;place-items:center}
+body.kr .eq .th .em{display:block;line-height:1}
+body.kr .eq .en{left:4px;right:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ----- tombol bawah: tinggi sama (69), margin kiri/kanan 22px, jarak 14px, radius seragam ----- */
+body.kr .kw-btn,body.kr #act{top:922px;height:69px;border-radius:18px;padding:0 20px;white-space:nowrap}
+body.kr #bReset{left:727px;width:150px}
+body.kr #bRand{left:891px;width:196px}
+body.kr #bSpin{left:1101px;top:922px;width:69px;height:69px}
+body.kr #act{left:1543px;width:290px}
+body.kr #bSave{left:1257px;width:272px}
+body.kr .kw-btn span{display:inline-block;line-height:1}
+
+/* ----- kartu status bawah: tidak menimpa tepi bawah papan kayu (y 1019) ----- */
+body.kr #statbar.sb-low{bottom:6px;--sc-h:56px}
+body.kr #statbar.sb-low .sc-res{height:38px}
+body.kr #statbar.sb-low .sc-lv{height:44px}
+body.kr #statbar.sb-low .sc-sh{width:38px;height:44px}
+body.kr #statbar.sb-low .sc-sh b{font-size:19px}
+body.kr #statbar.sb-low .sc-bar{height:22px}
