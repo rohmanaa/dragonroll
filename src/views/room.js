@@ -383,16 +383,8 @@ if(ONLINE){
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')';document.documentElement.style.setProperty('--rs',s)} /* --rs = skala stage, dipakai zoom kotak modal (.cbx) seperti --ls di lobi */
 addEventListener('resize',fit);fit();
 /* ---------- Hati: sisa hati + hitung mundur isi ulang di kanan atas (server: UT.HeartsService; tamu/lokal = chip disembunyikan) ---------- */
-(function(){const H=UT.HeartsService&&UT.HeartsService.get&&UT.HeartsService.get(),el=$('#hrt');if(!H||!el)return;
- const mmss=s=>{s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
- let key='';
- function paint(){if(env.disposed)return;if(!H.enabled()){el.hidden=true;key='';return}
-  const s=H.snapshot(),n=s.hearts|0,max=(s.max|0)||5,tm=(n>=max||!s.nextInSecs)?'':mmss(s.nextInSecs),k=n+'/'+max+'/'+tm;
-  if(k===key&&!el.hidden)return;key=k;el.hidden=false;el.classList.toggle('empty',n<1);
-  let h='';for(let i=0;i<max;i++)h+='<img src="assets/images/ui/white-glyphs/paha-ayam.webp" alt="" draggable="false"'+(i<Math.min(n,max)?'':' class="e"')+'>';
-  el.innerHTML=h+(n>max?'<b>+'+(n-max)+'</b>':'')+(tm?'<span>'+tm+'</span>':'');
-  el.setAttribute('aria-label','Hati '+n+' dari '+max+(tm?', hati berikutnya '+tm:''))}
- paint();env.own(H.onChange(paint));env.setInterval(paint,1000);if(H.enabled())H.get()})();
+/* kartu status bawah (komponen status-bar): nyawa, Coin, Emerald, level + bar level */
+try{const sc=UT.StatusBar&&UT.StatusBar.mount($('#statbar'));if(sc)env.own(()=>sc.destroy())}catch(e){}
 /* stok Power = Inventory server: segarkan & ikut berubah tanpa refresh (pola sama dengan lobby/mode); tugas LiveSync dilepas saat unmount */
 try{if(PD.serverMode&&PD.serverMode()&&UT.WalletService&&UT.WalletService.get()){UT.WalletService.get().refresh();if(UT.LiveSync){UT.LiveSync.add('wallet',()=>{if(!env.disposed)UT.WalletService.get().refresh()});UT.LiveSync.start({interval:20000});env.own(()=>{try{UT.LiveSync.remove('wallet');UT.LiveSync.stop()}catch(e){}})}}}catch(e){}
 document.documentElement.classList.add('ut-ready');

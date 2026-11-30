@@ -1,0 +1,22 @@
+/* status-bar.css — "status-bar": kartu status panjang (card-panel-new) untuk bagian BAWAH halaman.
+   Isi dari kiri: nyawa (paha ayam + hitung mundur) · Coin · Emerald · Shield level + bar progres level (emerald).
+   Pakai:  <div id="statbar" class="ut-statbar card-panel-new deep"></div>  lalu  UT.StatusBar.mount(el)  (lihat status-bar.js).
+   Posisi/ukuran milik halaman; komponen hanya mengatur isi. Ukuran isi mengikuti --sc-h (tinggi kartu, bawaan 86px). */
+.ut-statbar{--sc-h:86px;height:var(--sc-h);display:flex;align-items:center;gap:26px;padding:0 26px 0 24px;font-family:var(--font-body,'Nunito',sans-serif);color:#fff}
+.ut-statbar .sc-hrt{display:flex;align-items:center;gap:3px;flex:none;min-width:0}
+.ut-statbar .sc-hrt[hidden]{display:none}
+.ut-statbar .sc-hrt img{width:36px;height:30px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
+.ut-statbar .sc-hrt img.e{filter:brightness(0) opacity(.45)}
+.ut-statbar .sc-hrt b,.ut-statbar .sc-hrt span{margin-left:6px;font:400 24px/1 var(--font-title,'Lilita One',sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.ut-statbar .sc-hrt span{color:#ffe8a3}
+.ut-statbar .sc-res{display:flex;align-items:center;gap:10px;flex:none;min-width:150px;height:46px;padding:0 18px 0 8px;border-radius:12px;background:rgba(255,255,255,.07);box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.ut-statbar .sc-res img{width:38px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
+.ut-statbar .sc-res b{flex:1;text-align:right;font:400 28px/1 var(--font-title,'Lilita One',sans-serif);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.ut-statbar .sc-lv{position:relative;display:flex;align-items:center;flex:1;min-width:240px;max-width:520px;height:56px}
+.ut-statbar .sc-sh{position:relative;z-index:2;flex:none;width:48px;height:56px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.ut-statbar .sc-sh svg{position:absolute;inset:0;width:100%;height:100%}
+.ut-statbar .sc-sh b{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:4px;font:400 24px/1 var(--font-title,'Lilita One',sans-serif);-webkit-text-stroke:1.2px #0b2b57;paint-order:stroke fill}
+.ut-statbar .sc-sh b.w3{font-size:17px}
+.ut-statbar .sc-bar{position:relative;flex:1;height:26px;margin-left:-6px;box-sizing:border-box;border:3px solid #0b1a12;border-radius:0 13px 13px 0;background:rgba(0,0,0,.6);overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.ut-statbar .sc-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 10px 10px 0;transition:width .5s ease;background:linear-gradient(180deg,#7dffc0 0,#2fe08a 45%,#12b868 55%,#0c9a55 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.ut-statbar .sc-bar em{position:absolute;inset:0;display:grid;place-items:center;font:400 15px/1 var(--font-title,'Lilita One',sans-serif);font-style:normal;text-shadow:0 1px 0 #000,0 0 3px #000}

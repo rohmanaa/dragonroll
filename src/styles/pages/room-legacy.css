@@ -25,14 +25,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .chip.on{background:#2c8a2c;border-color:#8bdc63}
 #leave{position:absolute;right:26px;top:28px;width:230px;height:76px}
 /* sisa hati + hitung mundur isi ulang (hanya akun login; tamu/lokal disembunyikan oleh skrip) */
-#hrt{position:absolute;right:26px;top:108px;display:flex;align-items:center;gap:4px;padding:4px 16px 4px 12px}
-#hrt[hidden]{display:none}
-#hrt img{width:30px;height:24px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
-#hrt img.e{filter:brightness(0) opacity(.45)}
-#hrt b{margin-left:4px}
-#hrt span{margin-left:6px}
-#hrt span{color:#ffe08a;font-variant-numeric:tabular-nums}
-#hrt.empty{background:rgba(120,20,30,.78);border-color:#ff8a8a}
 
 .btn{position:relative;display:grid;place-items:center}
 .btn span{position:relative;font:400 34px/1 var(--font-title)}/* tampilan tombol: .ut-gl .ut-c-* (button.css) */
@@ -40,9 +32,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* panel */
 .panel{position:absolute;background:rgba(38,31,62,.84);border-radius:24px;border:4px solid var(--line);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 18px rgba(10,6,30,.4)}
 .panel>h3{position:absolute;left:24px;top:-22px;margin:0;padding:3px 28px 6px;font:400 30px var(--font-title);background:linear-gradient(180deg,#8e6df0,#5b3bc4);border-radius:12px;border:3px solid #2b1a70;text-shadow:0 2px 0 rgba(20,5,70,.7);white-space:nowrap}
-#equip{left:40px;top:160px;width:760px;height:300px;padding:44px 22px 20px}
-#power{left:40px;top:500px;width:760px;height:260px;padding:44px 22px 20px}
-#mapi{left:40px;top:800px;width:760px;height:240px;padding:44px 22px 20px;display:flex;gap:22px}
+#equip{left:40px;top:150px;width:760px;height:300px;padding:44px 22px 20px}
+#power{left:40px;top:466px;width:760px;height:236px;padding:44px 22px 20px}
+#mapi{left:40px;top:718px;width:760px;height:232px;padding:44px 22px 20px;display:flex;gap:22px}
 #equip .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:100%}
 .slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:16px;
   background:linear-gradient(180deg,#5b5288,#40386a);border:3px solid #8077ad;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 rgba(20,12,45,.55);transition:transform .1s,filter .1s}
@@ -66,7 +58,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #mapi .txt .n{font-size:44px;color:#fff}
 #mapi .txt b{color:var(--gold)}
 /* player room */
-#players{left:840px;top:160px;width:1040px;height:880px;padding:50px 28px 28px}
+#players{left:840px;top:150px;width:1040px;height:800px;padding:50px 28px 28px}
 #players h3{background:linear-gradient(180deg,#7be04a,#3fa13a);border-color:#12400e;text-shadow:0 2px 0 rgba(10,60,10,.7)}
 #bar{display:flex;gap:16px;align-items:center;height:76px}
 #code{flex:1;height:76px;border-radius:14px;background:#1b1631;border:3px solid #4c4468;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:800;font-size:24px}
@@ -148,3 +140,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .pl.lock:hover{filter:brightness(1.2)}.pl.lock:active{transform:scale(.98)}
 /* latar voxel malam (cara sama dengan tambang.css/mode.css: lapisan tetap di belakang #wrap, agak transparan) */
 body.dm::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+
+/* kartu status panjang di bawah (card-panel-new + komponen status-bar): nyawa, Coin, Emerald, level + bar level, rata kiri */
+#statbar{position:absolute;left:40px;top:970px;width:1840px;--sc-h:86px;z-index:2}
