@@ -73,7 +73,7 @@ Ide: peti di Lobby tidak hanya terbuka karena "main sekian kali", tetapi lewat m
 - **Yang perlu diputuskan nanti:** hari reset mingguan, penyimpanan progres (lokal atau server), cara menghitung tangga/ular di data game, tampilan di Lobby dan Profil.
 - Jangan dikerjakan sebelum bagian 1–4 selesai.
 
-## 8. Rencana: struktur folder ala Vue + Vite
+## 8. Struktur folder ala Vue (tanpa Vite)
 
 Lihat `struktur-vite.md` (keputusan sudah dijawab 26 Nov 2026: langsung di main, ES module sekarang, folder `views/`, mulai sekarang).
 
