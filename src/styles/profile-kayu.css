@@ -1,0 +1,80 @@
+/* profile-kayu.css — TEMA KAYU untuk tab PROFIL (meniru desain referensi "Profil petualang").
+   Dimuat PALING AKHIR di profile.html. Hanya aktif saat tab Profil: #phub:has(#pane[data-tab="profil"]) / #pane[data-tab="profil"].
+   Tata letak (koordinat) tidak diubah; hanya kulit: kartu kayu besar, panel perkamen, tab kayu, kotak statistik/koleksi. */
+@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
+
+html:has(#pane[data-tab="profil"]),html:has(#pane[data-tab="profil"]) body{
+  background:linear-gradient(rgba(10,18,12,.18),rgba(10,18,12,.18)),url(../../assets/images/background/karakter-hutan.svg) center/cover no-repeat fixed #1a2a1e !important}
+
+#phub:has(#pane[data-tab="profil"]){
+  --wd-lt:linear-gradient(#7d5836,#47301d);--wd-line:#2a190c;--ink:#3b2411;--ink2:#6b4a2a;--zone:#f6ecd0;--zone-line:#b79a64;--well:#e6d5ae;--well-line:#c9ac76;
+  --font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;--font-body:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+}
+
+/* ===== kartu kayu besar (menggantikan bingkai batu layar penuh) ===== */
+#phub:has(#pane[data-tab="profil"]) #pmodal{
+  left:70px;top:120px;width:1780px;height:920px;border:8px solid #2a190c;border-radius:34px;box-sizing:border-box;border-image:none;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#7d5836,#47301d);
+  box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5)}
+#phub:has(#pane[data-tab="profil"]) #pmodal::before{content:none}
+
+/* ===== tab kayu (aktif = perkamen, menyatu dengan panel) ===== */
+#phub:has(#pane[data-tab="profil"]) #ptabs{left:86px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
+#phub:has(#pane[data-tab="profil"]) #ptabs .ptab{
+  height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
+  --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
+  color:#f0e0b8;font:700 28px/1 var(--font-title);text-shadow:0 2px 0 #24160b;box-shadow:inset 0 3px 0 rgba(255,220,170,.25)}
+#phub:has(#pane[data-tab="profil"]) #ptabs .ptab.on{
+  --t1:#f6ecd0;--t2:#f3e7c8;--t3:#efe1bd;--t4:#ebdcb4;--tb:#2a190c;color:#5b3d22;text-shadow:none;box-shadow:none}
+#phub:has(#pane[data-tab="profil"]) #ptabs .ptab img.ic{height:44px}
+
+/* ===== tombol tutup kayu ===== */
+#phub:has(#pane[data-tab="profil"]) #pclose{
+  right:74px;top:40px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
+  background:linear-gradient(#8a6238,#4a301d);box-shadow:inset 0 3px 0 rgba(255,220,170,.3),0 5px 0 #1a0f07;--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
+#phub:has(#pane[data-tab="profil"]) #pclose::before,#phub:has(#pane[data-tab="profil"]) #pclose::after{background:#f3e4aa;box-shadow:0 2px 0 #24160b;left:18px;right:18px;height:9px}
+
+/* ===== panel perkamen (kartu atas, Statistik, Koleksi) ===== */
+#pane[data-tab="profil"] #hero,#pane[data-tab="profil"] #statc,#pane[data-tab="profil"] #kolc{
+  --cp-row:#d8c79d;border:4px solid #b79a64;border-radius:21px;background:#f6ecd0;color:var(--ink);
+  box-shadow:inset 0 8px 14px rgba(120,80,30,.16),0 4px 8px rgba(70,45,20,.3)}
+#pane[data-tab="profil"] #hero::before,#pane[data-tab="profil"] #statc::before,#pane[data-tab="profil"] #kolc::before{content:none}
+#pane[data-tab="profil"] #hero{overflow:visible}
+#pane[data-tab="profil"] .ph{font:700 44px/1 var(--font-title);color:var(--ink);text-shadow:none}
+
+/* kartu atas */
+#pane[data-tab="profil"] #hero #hnm{color:var(--ink);font-family:var(--font-title);font-weight:700}
+#pane[data-tab="profil"] #hero #hid{color:var(--ink2);font-family:var(--font-body);font-weight:600}
+#pane[data-tab="profil"] #hero .dv{background:linear-gradient(90deg,transparent,rgba(120,80,30,.35) 16%,rgba(120,80,30,.35) 84%,transparent)}
+#pane[data-tab="profil"] #hero #mid::after{background:linear-gradient(transparent,rgba(120,80,30,.3),transparent)}
+#pane[data-tab="profil"] #hero .prow b{color:var(--ink);font-family:var(--font-title);font-weight:700;font-size:38px}
+#pane[data-tab="profil"] #hero .prow small{color:var(--ink2);font-family:var(--font-body)}
+#pane[data-tab="profil"] #hero .prow .rp{background:#d8cdb4;border:3px solid #b79a64;box-shadow:inset 0 3px 0 rgba(0,0,0,.08)}
+#pane[data-tab="profil"] #hero .prow .rp b{color:#b86e00;font-size:44px}
+#pane[data-tab="profil"] #hero #guild>img{filter:none;opacity:.8}
+#pane[data-tab="profil"] #hero #mid::before{
+  content:"";position:absolute;left:22px;top:22px;width:430px;height:426px;border-radius:14px;
+  background:linear-gradient(#efe3c4,#dccaa0);box-shadow:inset 0 5px 10px rgba(90,60,25,.25)}
+#pane[data-tab="profil"] #hero #pet{border-radius:14px;background:linear-gradient(#cfdadd,#aebfc4);box-shadow:inset 0 5px 10px rgba(40,60,70,.3)}
+#pane[data-tab="profil"] #hero #pet .pnm{background:none;color:#fff;font:700 38px/1 var(--font-title);text-shadow:-2px -2px 0 #1b2a33,2px -2px 0 #1b2a33,-2px 2px 0 #1b2a33,2px 2px 0 #1b2a33}
+
+/* tombol Frame / Pose / Guild / emoji = kayu */
+#pane[data-tab="profil"] .ut-gl.ut-c-b,#pane[data-tab="profil"] .ut-gl.ut-c-d,#pane[data-tab="profil"] .ut-gl.ut-c-g{
+  --b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
+#pane[data-tab="profil"] #frbtn,#pane[data-tab="profil"] #pobtn,#pane[data-tab="profil"] #gbtn{color:#f3e4aa;font-family:var(--font-title);font-weight:700}
+#pane[data-tab="profil"] #frbtn span,#pane[data-tab="profil"] #pobtn span,#pane[data-tab="profil"] #gbtn{color:#f3e4aa;text-shadow:0 2px 0 #24160b}
+#pane[data-tab="profil"] #gbtn:disabled{filter:none;opacity:1}
+
+/* ===== kotak statistik & koleksi ===== */
+#pane[data-tab="profil"] #sg,#pane[data-tab="profil"] #kol{
+  background:var(--well);border:3px solid var(--well-line);border-radius:18px;box-shadow:inset 0 5px 8px rgba(90,60,25,.22)}
+#pane[data-tab="profil"] .ps.ut-sc,#pane[data-tab="profil"] .pk.ut-sc{
+  border:4px solid #3b2a1b;border-radius:14px;color:var(--ink);font-family:var(--font-title);
+  background:linear-gradient(#d9ccb4 0 50%,#c4b595 50%);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 rgba(42,25,12,.45)}
+#pane[data-tab="profil"] .ps.ut-sc.hp{background:linear-gradient(#97b64d 0 50%,#6f8f35 50%)}
+#pane[data-tab="profil"] .pk.ut-sc.gold{background:linear-gradient(#f3cf6a 0 50%,#e0b23f 50%)}
+#pane[data-tab="profil"] .ps :is(.ut-sc-l,.ut-sc-v),#pane[data-tab="profil"] .pk :is(.ut-sc-l,.ut-sc-v){
+  color:var(--ink);text-shadow:none;font-family:var(--font-title);font-weight:700}
+#pane[data-tab="profil"] .ps .ut-sc-v small{color:#3b2411}
+#pane[data-tab="profil"] .ps .ut-sc-bar{border-color:#3b2a1b;background:rgba(0,0,0,.2)}
