@@ -1,39 +1,39 @@
-/* profile-kayu.css — TEMA KAYU untuk tab PROFIL & PENGATURAN (meniru desain referensi "Profil petualang").
-   Dimuat PALING AKHIR di profile.html. Hanya aktif saat tab Profil: #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) / #pane[data-tab="profil"].
+/* profile-kayu.css — TEMA KAYU untuk semua tab hub (Profil, Teman, Pesan, Pengaturan) (meniru desain referensi "Profil petualang").
+   Dimuat PALING AKHIR di profile.html. Hanya aktif saat tab Profil: #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) / #pane[data-tab="profil"].
    Tata letak (koordinat) tidak diubah; hanya kulit: kartu kayu besar, panel perkamen, tab kayu, kotak statistik/koleksi. */
 @font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
   src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
 
-html:has(#pane:is([data-tab="profil"],[data-tab="setelan"])),html:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) body{
+html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])),html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) body{
   background:linear-gradient(rgba(10,18,12,.18),rgba(10,18,12,.18)),url(../../assets/images/background/karakter-hutan.svg) center/cover no-repeat fixed #1a2a1e !important}
 
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])){
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])){
   --wd-lt:linear-gradient(#7d5836,#47301d);--wd-line:#2a190c;--ink:#3b2411;--ink2:#6b4a2a;--zone:#f6ecd0;--zone-line:#b79a64;--well:#e6d5ae;--well-line:#c9ac76;
   --font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;--font-body:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
 }
 
 /* ===== kartu kayu besar (menggantikan bingkai batu layar penuh) ===== */
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #pmodal{
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal{
   left:70px;top:120px;width:1780px;height:920px;border:8px solid #2a190c;border-radius:34px;box-sizing:border-box;border-image:none;
   background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#7d5836,#47301d);
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5)}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #pmodal::before{content:none}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal::before{content:none}
 
 /* ===== tab kayu (aktif = perkamen, menyatu dengan panel) ===== */
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #ptabs{left:86px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #ptabs .ptab{
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:86px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{
   height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
   --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
   color:#f0e0b8;font:700 28px/1 var(--font-title);text-shadow:0 2px 0 #24160b;box-shadow:inset 0 3px 0 rgba(255,220,170,.25)}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #ptabs .ptab.on{
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab.on{
   --t1:#f6ecd0;--t2:#f3e7c8;--t3:#efe1bd;--t4:#ebdcb4;--tb:#2a190c;color:#5b3d22;text-shadow:none;box-shadow:none}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #ptabs .ptab img.ic{height:44px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab img.ic{height:44px}
 
 /* ===== tombol tutup kayu ===== */
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #pclose{
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose{
   right:74px;top:40px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
   background:linear-gradient(#8a6238,#4a301d);box-shadow:inset 0 3px 0 rgba(255,220,170,.3),0 5px 0 #1a0f07;--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #pclose::before,#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"])) #pclose::after{background:#f3e4aa;box-shadow:0 2px 0 #24160b;left:18px;right:18px;height:9px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose::before,#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose::after{background:#f3e4aa;box-shadow:0 2px 0 #24160b;left:18px;right:18px;height:9px}
 
 /* ===== panel perkamen (kartu atas, Statistik, Koleksi) ===== */
 #pane[data-tab="profil"] #hero,#pane[data-tab="profil"] #statc,#pane[data-tab="profil"] #kolc{
@@ -132,3 +132,48 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"])),html:has(#pane:is([
 #pane[data-tab="setelan"] #logout{box-shadow:0 0 0 5px #d6a93a,0 8px 0 5px #7a5a10}
 #pane[data-tab="setelan"] #logout span{font:700 36px/1 var(--font-title);text-shadow:-2px -2px 0 #5a0a0a,2px -2px 0 #5a0a0a,-2px 2px 0 #5a0a0a,2px 2px 0 #5a0a0a}
 #pane[data-tab="setelan"] #appver{color:rgba(243,228,170,.7);font:700 32px var(--font-title)}
+
+
+/* =====================================================================
+   TEMAN & PESAN (tab "teman", "pesan"): lembar perkamen + daftar di sumur krem + kartu baris krem
+===================================================================== */
+#pane:is([data-tab="teman"],[data-tab="pesan"])::before{
+  content:"";position:absolute;left:100px;top:150px;width:1720px;height:872px;box-sizing:border-box;
+  border:4px solid #b79a64;border-radius:26px;background:radial-gradient(ellipse at 50% 30%,#f6ecd0,#ecdcb2);
+  box-shadow:inset 0 8px 16px rgba(120,80,30,.2),0 4px 8px rgba(70,45,20,.3);pointer-events:none}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) .tabs{left:124px;top:166px}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #sbar{left:124px;top:256px;width:1672px}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #list{left:116px;top:360px;width:1688px;height:650px;box-sizing:border-box;padding:14px 18px;border-radius:18px;
+  background:var(--well,#e6d5ae);border:3px solid var(--well-line,#c9ac76);box-shadow:inset 0 5px 8px rgba(90,60,25,.22);overflow-y:auto}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #sum{color:#6b4a2a;text-shadow:none;font:700 30px var(--font-body)}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #q{background:#fbf4de;border:3px solid #b79a64;border-radius:16px;color:#3b2411;font:600 32px var(--font-body);box-shadow:inset 0 4px 6px rgba(90,60,25,.2)}
+#stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #q::placeholder{color:#9a8560}
+
+/* sub-tab garis bawah */
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i{color:#8a6a3a;text-shadow:none;font-family:var(--font-title);font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i:hover{color:#3b2411}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i.on{color:#3b2411}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i.on::after{border-color:#2a190c;background:linear-gradient(#9bb653,#5c7430);box-shadow:0 3px 0 #2a190c}
+
+/* tombol */
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-y,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-g{--b1:#aac85a;--b2:#97b64d;--b3:#7a9a3a;--b4:#5e7b2c;--gl-line:#243a10}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-d,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-b{--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl{font-family:var(--font-title);font-weight:700}
+
+/* kartu baris (teman / surat): krem berbingkai kayu; surat belum dibaca = emas */
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc.fc,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc.mr{
+  border:4px solid #2a190c;border-radius:16px;color:#3b2411;font-family:var(--font-title);
+  background:linear-gradient(#fbf4de 0 50%,#eddfb8 50%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -5px 0 rgba(120,80,30,.14),0 4px 0 rgba(42,25,12,.45)}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc.mr.me{background:linear-gradient(#f7d86e 0 50%,#e6b840 50%)}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc :is(.ut-pc-t,.ut-pc-no,.ut-pc-nm,.ut-pc-sub,.ut-pc-pct,.ut-pc-val){text-shadow:none}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) :is(.fc,.mr) .nm{color:#3b2411;font-weight:700;text-shadow:none}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) :is(.fc,.mr) .sb,#pane:is([data-tab="teman"],[data-tab="pesan"]) .mr .tm{color:#6b4a2a;font-family:var(--font-body);font-weight:600;text-shadow:none}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .cell b{color:#3b2411;font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .cell small{color:#6b4a2a;font-family:var(--font-body)}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat,#pane:is([data-tab="teman"],[data-tab="pesan"]) .rw span{background:rgba(120,80,30,.16);border:2px solid rgba(120,80,30,.28);color:#3b2411}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat b,#pane:is([data-tab="teman"],[data-tab="pesan"]) .rw span{color:#3b2411;text-shadow:none;font-family:var(--font-title);font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat.lk.gold{background:rgba(214,169,58,.35);box-shadow:inset 0 0 0 2px #d6a93a}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat.lk.gold b{color:#8a5a00}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .empty{color:#8a6a3a;font-family:var(--font-title)}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) #mx .tmx{color:#8a6a3a}
