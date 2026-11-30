@@ -71,30 +71,6 @@ def blob_sizes(object_ids):
     }
 
 
-def dist_files():
-    """Scan dist/ directory for built assets (hashed filenames)."""
-    selected = []
-    dist_root = ROOT / "dist"
-    if not dist_root.is_dir():
-        return selected
-    for p in dist_root.rglob("*"):
-        if not p.is_file():
-            continue
-        rel = p.relative_to(dist_root).as_posix()
-        parts = rel.split("/")
-        if any(part in SKIP_PARTS for part in parts):
-            continue
-        if Path(rel).suffix.lower() not in EXT:
-            continue
-        if rel in ("assets/preload-manifest.json", "assets/media-hash.json"):
-            continue
-        # Content hash for media-hash (sha1 hex first 12, same format as git blob hash)
-        data = p.read_bytes()
-        h = hashlib.sha1(("blob %d\0" % len(data)).encode("ascii") + data).hexdigest()[:12]
-        selected.append((rel, h, p.stat().st_size))
-    return selected
-
-
 def write_manifests(base_dir, entries, media_entries):
     """entries: list of (path, size_or_hash). media_entries: list of (path, hash)."""
     manifest = {}
@@ -120,7 +96,7 @@ def write_manifests(base_dir, entries, media_entries):
 
 
 def main():
-    # Development mode: generate from git index
+    # Dibangun dari git index (tanpa langkah build)
     files = index_files()
     sizes = blob_sizes(object_id for _, object_id in files)
     manifest = {path: sizes[object_id] for path, object_id in files}
@@ -130,14 +106,6 @@ def main():
         if Path(path).suffix.lower() in MEDIA_EXT
     }
     write_manifests(ROOT, [(p, sizes[oid]) for p, oid in files], [(p, oid[:12]) for p, oid in files if Path(p).suffix.lower() in MEDIA_EXT])
-
-    # Build mode: generate from dist/ directory
-    dist_entries = dist_files()
-    if dist_entries:
-        manifest_d = {p: s for p, _, s in dist_entries}
-        media_d = {p: h for p, h, _ in dist_entries if Path(p).suffix.lower() in MEDIA_EXT}
-        write_manifests(ROOT / "dist", [(p, s) for p, _, s in dist_entries], [(p, h) for p, h, _ in dist_entries if Path(p).suffix.lower() in MEDIA_EXT])
-        print("dist: %d file, %d media-hash" % (len(manifest_d), len(media_d)))
 
     print("%d file, %.2f MB; %d media-hash" % (len(manifest), round(sum(manifest.values()) / 1048576, 2), len(media)))
 

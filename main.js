@@ -26,10 +26,10 @@ function createWindow() {
 
   if (isDev) {
     win.loadURL('http://localhost:5173/').catch(() => {
-      win.loadFile(path.join(__dirname, 'dist', 'index.html'));
+      win.loadFile(path.join(__dirname, 'index.html'));
     });
   } else {
-    win.loadFile(path.join(__dirname, 'dist', 'index.html'));
+    win.loadFile(path.join(__dirname, 'index.html'));
   }
 }
 
