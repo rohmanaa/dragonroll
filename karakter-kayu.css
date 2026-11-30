@@ -54,7 +54,7 @@ body.kr #g1{left:84px}body.kr #g2{left:178px}
 body.kr .kw-gd.on{border-color:#a8cc55;color:#fff;box-shadow:0 0 0 5px rgba(168,204,85,.35),0 5px 8px rgba(0,0,0,.4)}
 
 /* ===== SALDO EMERALD & KOIN: gaya komponen asli (kredit.css), di kiri bawah tanpa papan kayu ===== */
-body.kr #stage #cur-em,body.kr #stage #cur-co{top:auto !important;right:auto !important;top:24px !important;bottom:auto !important;z-index:3}
+body.kr #stage #cur-em,body.kr #stage #cur-co{top:auto !important;right:auto !important;bottom:8px !important;z-index:3}
 body.kr #stage #cur-em{left:60px !important}
 body.kr #stage #cur-co{left:370px !important}
 
