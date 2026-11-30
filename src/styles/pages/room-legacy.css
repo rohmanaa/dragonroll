@@ -142,4 +142,4 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 body.dm::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
 
 /* kartu status panjang di bawah (card-panel-new + komponen status-bar): nyawa, Coin, Emerald, level + bar level, rata kiri */
-#statbar{position:absolute;left:0;right:0;bottom:0;--sc-h:86px;z-index:2}
+#statbar{position:absolute;left:40px;right:45px;bottom:0;--sc-h:86px;z-index:2}

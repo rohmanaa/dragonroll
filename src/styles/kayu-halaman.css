@@ -75,7 +75,7 @@ html:has(#board) body #rows{height:690px}
 html:has(#board) body #th{color:var(--kw-ink)}
 html:has(#board) body #rows .empty{color:var(--kw-ink)}
 html:has(#board) body #rows .empty small{color:#7a5a38}
-html:has(#board) body #statbar{right:0;width:auto}
+html:has(#board) body #statbar{right:45px;width:auto}
 html:has(#board) body #th{top:130px}
 html:has(#board) body #rows{top:180px;height:780px}
 
