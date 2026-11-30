@@ -1,0 +1,12 @@
+/* Dragon Roll — src/components/slot-strip/slot-strip.css
+   Slot Strip reusable: papan krem datar untuk deretan slot perlengkapan (dua kelompok dipisah garis titik-titik).
+   CSS saja; slotnya sendiri memakai komponen slot (.ut-slot / .eq). Posisi & ukuran SELALU milik halaman.
+   Pemakaian:  <div class="ut-sstrip"><div class="ut-sstrip-div"></div></div>   (letakkan di belakang kelompok slot)
+   Variabel: --ss-bg, --ss-line, --ss-rim, --ss-div-x (posisi pembatas dari kiri, bawaan 50%). */
+.ut-sstrip {
+  --ss-bg: #e9dcc0; --ss-line: #cdb58a; --ss-rim: #f8eed7; --ss-div: #a98e62; --ss-div-x: 50%;
+  position: absolute; box-sizing: border-box; pointer-events: none;
+  background: var(--ss-bg); border: .15em solid var(--ss-line); border-radius: .75em; font-size: 20px;
+  box-shadow: inset 0 0 0 .1em var(--ss-rim), 0 .2em .35em rgba(70, 45, 20, .25);
+}
+.ut-sstrip-div { position: absolute; left: var(--ss-div-x); top: 14%; bottom: 14%; border-left: .2em dotted var(--ss-div); transform: translateX(-50%); }

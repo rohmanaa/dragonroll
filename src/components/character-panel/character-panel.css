@@ -1,0 +1,47 @@
+/* Dragon Roll — src/components/character-panel/character-panel.css
+   Panel karakter reusable: panggung amber dengan sinar lampu dari atas + cincin cahaya di lantai, tombol gender di atas,
+   dan area tampilan (.ut-cpanel-view) tempat canvas/preview karakter ditaruh.
+   Selector berawalan .ut-cpanel*. Ukuran/posisi (left/top/width/height) SELALU milik halaman.
+   Variabel: --cp-ring-y (posisi cincin dari bawah, bawaan 11%), --cp-beam (warna sinar), --cp-ring (warna cincin).
+   Pemakaian:
+     <div class="ut-cpanel" data-cpanel>
+       <div class="ut-cpanel-gds"><button class="ut-cpanel-gd on" id="g1">♂</button><button class="ut-cpanel-gd" id="g2">♀</button></div>
+       <div class="ut-cpanel-view" id="show"><canvas id="gl"></canvas></div>
+     </div>
+   atau UT.Hud.create('character-panel', { gender:'m', onGender:fn(g), ids:{ m:'g1', f:'g2', view:'show' } }). */
+.ut-cpanel {
+  --cp-beam: rgba(255, 226, 160, .28);
+  --cp-ring: rgba(255, 214, 140, .85);
+  --cp-ring-y: 11%; --cp-fs: 20px;
+  position: relative; box-sizing: border-box; overflow: hidden; isolation: isolate;
+  border: .2em solid #d9c49a; border-radius: .9em; font-size: var(--cp-fs);
+  background: radial-gradient(ellipse at 50% 38%, #b98b4e 0%, #8a6234 45%, #5f4020 100%);
+  box-shadow: inset 0 0 2.2em rgba(0, 0, 0, .45), 0 .3em .5em rgba(0, 0, 0, .35);
+}
+/* sinar lampu */
+.ut-cpanel::before {
+  content: ""; position: absolute; z-index: 0; left: 12%; top: 0; width: 76%; height: 78%; pointer-events: none;
+  background: linear-gradient(180deg, var(--cp-beam), rgba(255, 226, 160, .05));
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+/* cincin cahaya di lantai */
+.ut-cpanel::after {
+  content: ""; position: absolute; z-index: 0; left: 4%; bottom: var(--cp-ring-y); width: 92%; height: 15%; box-sizing: border-box;
+  border: .2em solid var(--cp-ring); border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 1.1em rgba(255, 200, 110, .75), inset 0 0 1.3em rgba(255, 200, 110, .55);
+}
+.ut-cpanel-view { position: absolute; z-index: 1; inset: 0; }
+.ut-cpanel-view > canvas { display: block; width: 100%; height: 100%; background: none; }
+/* tombol gender */
+.ut-cpanel-gds { position: absolute; z-index: 3; left: 0; right: 0; top: .7em; display: flex; justify-content: center; gap: 1.3em; pointer-events: none; }
+.ut-cpanel-gd {
+  pointer-events: auto; box-sizing: border-box; width: calc(var(--cp-fs) * 3.7); height: calc(var(--cp-fs) * 3.7); margin: 0; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  border: calc(var(--cp-fs) * .2) solid #9a6a2c; background: radial-gradient(circle at 40% 35%, #5a3f26, #35230f); color: #e2b95a;
+  font: 700 calc(var(--cp-fs) * 2.3)/1 var(--font-title, Georgia, serif); box-shadow: 0 calc(var(--cp-fs) * .25) calc(var(--cp-fs) * .4) rgba(0, 0, 0, .4);
+  transition: transform .08s ease, filter .12s ease;
+}
+.ut-cpanel-gd:active { transform: translateY(calc(var(--cp-fs) * .1)); }
+@media (hover: hover) { .ut-cpanel-gd:hover { filter: brightness(1.1); } }
+.ut-cpanel-gd.on, .ut-cpanel-gd[aria-pressed="true"] { border-color: #8aa63a; color: #fff; box-shadow: 0 0 0 calc(var(--cp-fs) * .17) rgba(138, 166, 58, .4), 0 calc(var(--cp-fs) * .25) calc(var(--cp-fs) * .4) rgba(0, 0, 0, .4); }
+.ut-cpanel-gd:focus-visible { outline: .15em solid #fff; outline-offset: .1em; }

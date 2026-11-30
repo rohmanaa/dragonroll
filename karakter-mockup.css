@@ -1,0 +1,43 @@
+/* =====================================================
+   DRAGON ROLL — KARAKTER: MOCKUP "Penampilan" (layout referensi)
+   Dimuat PALING AKHIR. Hanya tata letak/skin; logika karakter.js tidak diubah.
+   Komponen reusable yang dipakai (jangan disalin CSS-nya):
+   - Panel karakter  : src/components/character-panel  (.ut-cpanel)
+   - Strip slot      : src/components/slot-strip       (.ut-sstrip)
+   - Tombol          : src/components/button           (.ut-gl .ut-c-g/b/n)
+   - Saldo           : src/components/resource-bar     (#cur-em, #cur-co)
+   Stage 1920x1080. Panel kayu kanan: x 700-1860, y 118-1004.
+===================================================== */
+
+/* ===== PANEL KARAKTER (kiri) ===== */
+body.kr #left::before{display:none}
+body.kr #cpanel{left:62px;top:124px;width:600px;height:880px;--cp-fs:21px;z-index:2;--cp-ring-y:7%}
+body.kr #cpanel .ut-cpanel-gds{top:18px}
+body.kr #cpanel #show{position:absolute;inset:112px 0 0 0;left:0;top:112px;width:auto;height:auto;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:hidden}
+body.kr #cpanel #show canvas{background:none;border-radius:0}
+
+/* ===== STRIP PERLENGKAPAN ===== */
+body.kr #eqStrip{left:721px;top:735px;width:1118px;height:156px;z-index:2}
+body.kr #eqL,body.kr #eqR{top:715px}
+body.kr #extraAcc{top:761px}
+
+/* ===== TOMBOL BAWAH: komponen tombol reusable (ut-gl), hanya posisi & ukuran milik halaman ===== */
+body.kr .kw-act{
+  position:absolute;top:912px;height:69px;box-sizing:border-box;margin:0;padding:0 20px;z-index:4;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;--gl-r:18px;--gl-bw:5px;
+  font:700 30px/1 var(--font-title);
+}
+body.kr .kw-act span{display:inline-block;margin:0;line-height:1;font-size:30px}
+body.kr #bReset{left:727px;width:150px}
+body.kr #bRand{left:891px;width:196px}
+body.kr #bSpin{left:1101px;width:69px;padding:0;--gl-r:50%;font-size:38px}
+body.kr #bSave{left:1257px;width:272px}
+body.kr #act{left:1543px;right:auto;width:290px}
+body.kr #act:disabled{filter:grayscale(.55) brightness(.9)}
+
+/* ===== SALDO: Resource Bar reusable (Emerald lalu Coin) di dok bawah, menggantikan Coin/Emerald kartu status ===== */
+body.kr #stage.has-sb #cur-em,body.kr #stage.has-sb #cur-co{display:flex!important;position:absolute;top:auto!important;bottom:6px!important;right:auto!important;z-index:8;--rb-fs:24px;--rb-w:260px;width:260px}
+body.kr #stage.has-sb #cur-em{left:60px!important}
+body.kr #stage.has-sb #cur-co{left:340px!important}
+body.kr #statbar .sc-res{display:none}
+body.kr #statbar{padding-left:630px!important}

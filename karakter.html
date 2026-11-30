@@ -14,20 +14,26 @@
 <link rel="stylesheet" href="./karakter-improve.css">
 <link rel="stylesheet" href="./karakter-kayu.css"><link rel="stylesheet" href="./karakter-polish.css">
 <link rel="stylesheet" href="src/components/status-bar/status-bar.css">
+<link rel="stylesheet" href="src/components/character-panel/character-panel.css">
+<link rel="stylesheet" href="src/components/slot-strip/slot-strip.css">
+<link rel="stylesheet" href="./karakter-mockup.css">
 </head>
 <body class="kr">
 <div id="wrap"><div id="stage">
   <div id="pmodal" aria-hidden="true"></div>
   <div id="kw-lcard" aria-hidden="true"></div><div id="kw-lpanel" aria-hidden="true"></div><div id="kw-card" aria-hidden="true"></div><div id="kw-panel" aria-hidden="true"></div>
   <button id="back" class="ut-gl ut-c-r" aria-label="Tutup"><img src="assets/images/ui/buttons-and-controls/tombol-tutup-bulat.webp" alt=""></button>
-  <button id="g1" class="kw-gd" type="button" aria-label="Laki-laki">♂</button><button id="g2" class="kw-gd" type="button" aria-label="Perempuan">♀</button>
+  <div id="cpanel" class="ut-cpanel" data-cpanel>
+    <div class="ut-cpanel-gds"><button id="g1" class="ut-cpanel-gd" type="button" data-g="m" aria-label="Laki-laki">♂</button><button id="g2" class="ut-cpanel-gd" type="button" data-g="f" aria-label="Perempuan">♀</button></div>
+    <div id="show" class="ut-cpanel-view"><canvas id="gl"></canvas></div>
+  </div>
+  <div id="eqStrip" class="ut-sstrip" aria-hidden="true"><div class="ut-sstrip-div"></div></div>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co"></div>
   <div id="statbar" data-statbar class="card-panel-new deep sb-bottom sb-low"></div>
   <nav id="ltabs" aria-label="Pintasan penampilan"></nav>
 
   <section id="left">
-    <div id="show"><canvas id="gl"></canvas></div>
     <div id="eqL" aria-label="Perlengkapan sisi kiri"></div><div id="eqR" aria-label="Perlengkapan sisi kanan"></div>
     <section id="info" class="card-panel-new popover"><span class="badge" id="irar"></span><div id="iname"></div><div id="idesc"></div><div id="panelActions"><button class="bt ut-gl ut-c-b" id="rnd">🎲 Acak</button><button class="bt ut-gl ut-c-d" id="shp">🛒 Toko</button></div></section>
   </section>
@@ -42,11 +48,11 @@
     <div id="extraAcc" aria-label="Aksesori tambahan"></div>
   </section>
 
-  <button class="kw-btn kw-g" id="bReset" type="button">Reset</button>
-  <button class="kw-btn kw-bl" id="bRand" type="button"><span>🎲</span>Acak</button>
-  <button class="kw-rd" id="bSpin" type="button" aria-label="Putar karakter">⟳</button>
-  <button class="kw-btn kw-bl" id="bSave" type="button">Simpan &amp; Keluar</button>
-  <button class="kw-btn kw-gc bt ut-gl ut-c-y" id="act" type="button" aria-label="Aksi item terpilih"><span></span></button>
+  <button class="kw-act ut-gl ut-c-g" id="bReset" type="button">Reset</button>
+  <button class="kw-act ut-gl ut-c-b" id="bRand" type="button"><span>🎲</span>Acak</button>
+  <button class="kw-act kw-round ut-gl ut-c-n" id="bSpin" type="button" aria-label="Putar karakter">⟳</button>
+  <button class="kw-act ut-gl ut-c-b" id="bSave" type="button">Simpan &amp; Keluar</button>
+  <button class="kw-act ut-gl ut-c-y" id="act" type="button" aria-label="Aksi item terpilih"><span></span></button>
 
   <div class="ov" id="modal"><div class="box ut-mk" id="box" role="dialog" aria-modal="true" aria-label="Dialog karakter"><button class="x ut-mk-x ut-gl ut-c-r" id="mx" type="button" aria-label="Tutup"></button><div id="mb"></div></div></div>
   <div id="toast"></div>
@@ -61,7 +67,7 @@
 <script src="src/services/appearance-service.js"></script>
 <script src="src/core/app.js"></script>
 <script>UT.App.init({page:'karakter'});</script>
-<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
+<script src="src/components/ui-core.js"></script><script src="src/components/character-panel/character-panel.js"></script><script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/tabs/tabs.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
