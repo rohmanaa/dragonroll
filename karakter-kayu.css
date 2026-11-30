@@ -24,7 +24,7 @@ body.kr{
 }
 
 /* ===== LATAR ===== */
-html{background:linear-gradient(rgba(6,12,8,.62),rgba(6,12,8,.62)),url(assets/images/background/karakter-hutan.svg) center/cover no-repeat fixed #0c1510 !important}
+html{background:linear-gradient(to top,#1b1009 0%,#2a1a0e 45%,#3d2816 100%) fixed #2a1a0e !important}
 html body.kr{background:none !important}
 body.kr #pmodal{border:0;border-radius:0;box-shadow:none}
 body.kr #pmodal::before{background:rgba(14,30,18,.10)}

@@ -5,7 +5,7 @@
   src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
 
 html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])),html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) body{
-  background:linear-gradient(rgba(10,18,12,.18),rgba(10,18,12,.18)),url(../../assets/images/background/karakter-hutan.svg) center/cover no-repeat fixed #1a2a1e !important}
+  background:linear-gradient(to top,#1b1009 0%,#2a1a0e 45%,#3d2816 100%) fixed #2a1a0e !important}
 
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])){
   --wd-lt:linear-gradient(#7d5836,#47301d);--wd-line:#2a190c;--ink:#3b2411;--ink2:#6b4a2a;--zone:#f6ecd0;--zone-line:#b79a64;--well:#e6d5ae;--well-line:#c9ac76;
