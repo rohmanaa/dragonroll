@@ -1473,16 +1473,14 @@ function slider(label,key,min,max){
 }
 /* Tab bergaya NewGUI; subkategori tetap tersedia untuk editor yang punya banyak bagian. */
 const GROUPS=[
-  {id:'hair',name:'Rambut',ico:'💇',keys:['hair'],zone:'top'},
+  {id:'set',name:'Set',ico:'🎭',keys:['preset'],zone:'top'},
+  {id:'look',name:'Penampilan',ico:'🧍',keys:['skin','body','face','eyes','hair'],zone:'top'},
   {id:'cloth',name:'Pakaian',ico:'👕',keys:['top','legs','boots'],zone:'top'},
   {id:'armor',name:'Zirah',ico:'🛡️',keys:['chest','shoulder','cape'],zone:'top'},
   {id:'head',name:'Kepala',ico:'⛑️',keys:['helm'],zone:'top'},
-  {id:'acc',name:'Aksesori',ico:'🎒',keys:['accessories'],zone:'top'},
-  {id:'set',name:'Set',ico:'🎭',keys:['preset'],zone:'left'},
-  {id:'body',name:'Tubuh',ico:'🧍',keys:['skin','body'],zone:'left'},
-  {id:'face',name:'Wajah',ico:'😊',keys:['face','eyes'],zone:'left'},
-  {id:'weapon',name:'Senjata',ico:'⚔️',keys:['weapon'],zone:'left'}
-];   /* tab atas (5) = gaya utama; tab kiri (4) = Set/Tubuh/Wajah/Senjata. Gender = tombol ♂/♀ di atas karakter. Subkategori (seg) hanya untuk grup berkunci >1 */
+  {id:'weapon',name:'Senjata',ico:'⚔️',keys:['weapon'],zone:'top'},
+  {id:'acc',name:'Aksesori',ico:'🎒',keys:['accessories'],zone:'top'}
+];   /* semua tab di kanan (7); Penampilan = Kulit/Tubuh/Wajah/Mata/Rambut sebagai sub-tab. Gender = tombol ♂/♀ di panel kiri. Subkategori (seg) hanya untuk grup berkunci >1 */
 const subsEl=$('#subs');
 /* ---- Kerangka tema kayu: pintasan kiri, tombol gender, tombol bawah (tata letak meniru desain "Sesuaikan Petualangmu") ---- */
 function syncChrome(){
@@ -1503,7 +1501,7 @@ const grpOf=k=>GROUPS.findIndex(g=>g.keys.includes(k));
 function goCat(k,keepSel){const i=CATS.findIndex(x=>x.key===k);if(i<0)return;endPreview();selectedActionKey=null;if(!keepSel)eqSel=null;cat=i;renderTabs();renderOpts();}
 /* tab = komponen UT.Hud 'tabs' (src/components/tabs/tabs.js): atas kind 'top', kiri & sub kind 'seg'; emoji ditambahkan di depan label */
 function mkTabs(host,kind,items,active,onPick){
-  host.innerHTML='';
+  host.innerHTML='';if(!items.length)return null;
   const t=UT.Hud.create('tabs',{kind:kind,items:items.map(x=>({id:x.id,label:x.name})),active:active==null?items[0].id:active,onChange:onPick});
   [].forEach.call(t.el.children,(b,i)=>{if(items[i].ico){const e=document.createElement('span');e.className='ce';e.textContent=items[i].ico;b.insertBefore(e,b.firstChild);}});
   if(active==null)[].forEach.call(t.el.children,b=>{b.classList.remove('on');b.setAttribute('aria-selected','false');});
