@@ -5,7 +5,7 @@
    - Panel karakter  : src/components/character-panel  (.ut-cpanel)
    - Strip slot      : src/components/slot-strip       (.ut-sstrip)
    - Tombol          : src/components/button           (.ut-gl .ut-c-g/b/n)
-   - Saldo           : src/components/resource-bar     (#cur-em, #cur-co)
+   - Saldo/level     : src/components/status-bar       (#statbar, bawaan semua halaman; tidak diubah di sini)
    Stage 1920x1080. Panel kayu kanan: x 700-1860, y 118-1004.
 ===================================================== */
 
@@ -34,10 +34,3 @@ body.kr #bSpin{left:1101px;width:69px;padding:0;--gl-r:50%;font-size:38px}
 body.kr #bSave{left:1257px;width:272px}
 body.kr #act{left:1543px;right:auto;width:290px}
 body.kr #act:disabled{filter:grayscale(.55) brightness(.9)}
-
-/* ===== SALDO: Resource Bar reusable (Emerald lalu Coin) di dok bawah, menggantikan Coin/Emerald kartu status ===== */
-body.kr #stage.has-sb #cur-em,body.kr #stage.has-sb #cur-co{display:flex!important;position:absolute;top:auto!important;bottom:6px!important;right:auto!important;z-index:8;--rb-fs:24px;--rb-w:260px;width:260px}
-body.kr #stage.has-sb #cur-em{left:60px!important}
-body.kr #stage.has-sb #cur-co{left:340px!important}
-body.kr #statbar .sc-res{display:none}
-body.kr #statbar{padding-left:630px!important}
