@@ -34,3 +34,72 @@ body.kr #bSpin{left:1101px;width:69px;padding:0;--gl-r:50%;font-size:38px}
 body.kr #bSave{left:1257px;width:272px}
 body.kr #act{left:1543px;right:auto;width:290px}
 body.kr #act:disabled{filter:grayscale(.55) brightness(.9)}
+
+/* =====================================================
+   WARNA MOCKUP (referensi "Penampilan"): hanya mengganti variabel/warna komponen reusable
+   (ut-gl, tabs, ut-ci, ut-slot, ut-cpanel, ut-sstrip); struktur komponen tidak disalin.
+===================================================== */
+html{background:linear-gradient(180deg,#4a3120,#2c1c11) fixed #2c1c11 !important}
+body.kr{--ink:#3f2c1a;--zone:#f1e6cd;--zone-line:#cdb58a;--well:#ebdcbe;--well-line:#cdb58a;--wd-line:#1b1109}
+
+/* papan utama krem (bukan kayu) */
+body.kr #kw-card{
+  border:6px solid #8a6a40;background:linear-gradient(180deg,#e6d6b2,#d3bf94);
+  box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5);border-radius:32px;
+}
+body.kr #kw-panel{display:none}
+body.kr #gpanel{background:#f1e6cd;border:3px solid #cdb58a;box-shadow:inset 0 0 0 2px #fbf3df;border-radius:18px}
+body.kr #gwrap{background:#ebdcbe;border:2px solid #cdb58a;box-shadow:inset 0 3px 6px rgba(120,90,50,.25)}
+
+/* tab atas */
+body.kr #tabs .ut-tab{
+  --t1:#4f3622;--t2:#46301f;--t3:#38250f;--t4:#31200f;--tb:#1b1109;--tl:#1b1109;
+  color:#f3e6c4;box-shadow:inset 0 0 0 2px #6a4c30;text-shadow:0 2px 0 rgba(0,0,0,.55);
+}
+body.kr #tabs .ut-tab.on{
+  --t1:#7fae3a;--t2:#73a032;--t3:#4f7a22;--t4:#3f6a1a;--tb:#1f3a0a;--tl:#1f3a0a;
+  color:#f3e6c4;box-shadow:inset 0 0 0 2px #98c050;
+}
+/* sub-tab */
+body.kr #subs .ut-seg-i{
+  background:linear-gradient(180deg,#4a3320,#2f1f12);border-color:#1a1009;color:#f3e6c4;
+  box-shadow:inset 0 0 0 1px #6a4c30,0 3px 0 rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.55);
+}
+body.kr #subs .ut-seg-i.on{
+  background:linear-gradient(180deg,#7aa536,#4d7a1e);border-color:#26440c;
+  box-shadow:inset 0 0 0 2px #a2c85a,0 3px 0 rgba(0,0,0,.35);
+}
+
+/* kartu opsi */
+body.kr #grid .kcard{
+  background:linear-gradient(180deg,#f5ecd6,#e4d4b0);border-color:#b99d70;
+  box-shadow:inset 0 0 0 2px #fbf4e0,0 3px 0 rgba(120,90,50,.35);
+}
+body.kr #grid .kcard.gray{--top:#8a8a8a;--bot:#626262;--edge:#4a4a4a}
+body.kr #grid .kcard.gold{--top:#f0b84a;--bot:#d78e1c;--edge:#8a5a0a}
+body.kr #grid .kcard .ut-ci-nm{border:0}
+body.kr #grid .kcard .ut-ci-ft{
+  background:linear-gradient(180deg,#7ea53a,#55801f);border:2px solid #3c5a14;box-shadow:inset 0 0 0 1px #9cc254;
+}
+body.kr #grid .kcard.st-used .ut-ci-ft{background:linear-gradient(180deg,#3f78c6,#24509a);border-color:#17335f;box-shadow:inset 0 0 0 1px #6c9ce0}
+body.kr #grid .kcard.st-lock .ut-ci-ft{background:linear-gradient(180deg,#3b3532,#24201e);border-color:#14110f;box-shadow:none;color:#eee}
+body.kr #grid .kcard.lk{filter:grayscale(.55) brightness(.82)}
+body.kr #grid .kcard.sel{border-color:#8aa63a;box-shadow:0 0 0 .16em rgba(138,166,58,.6),inset 0 0 0 2px #fbf4e0,0 3px 0 rgba(120,90,50,.35)}
+
+/* warna & slot */
+body.kr #dyes .lbl{color:#3f2c1a}
+body.kr #dyes .sw{border-color:#5a4028}
+body.kr #dyes .sw.on{outline-color:#8aa63a}
+body.kr .eq{
+  --slot-bg:linear-gradient(180deg,#f1e7d0,#e0d0ac);--slot-rim:#fbf3df;--slot-ink:#3f2c1a;
+  border-color:#8a6e48;box-shadow:inset 0 0 0 2px var(--slot-rim),0 2px 0 rgba(0,0,0,.2);
+}
+body.kr .eq.sel,body.kr .eq[aria-current="true"]{--slot-rim:#8aa63a;box-shadow:inset 0 0 0 2px var(--slot-rim),0 0 0 3px rgba(138,166,58,.4)}
+body.kr .eq .en{color:#3f2c1a}
+
+/* tombol bawah (ut-gl): hanya variabel warna */
+body.kr .kw-act{color:#f6eccd;text-shadow:0 2px 0 rgba(0,0,0,.55)}
+body.kr .kw-act.ut-c-g,body.kr #act.ut-gl{--b1:#8fb544;--b2:#7ea53a;--b3:#68922c;--b4:#4f7a1c;--gl-line:#35520f}
+body.kr .kw-act.ut-c-b{--b1:#4f88d2;--b2:#3f78c6;--b3:#2d62ae;--b4:#214a90;--gl-line:#13305e}
+body.kr .kw-act.ut-c-n{--b1:#5a3f26;--b2:#4a321e;--b3:#3d2916;--b4:#33220f;--gl-line:#8a5a2a;color:#e2b95a}
+body.kr #bSpin{--gl-bw:4px}
