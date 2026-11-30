@@ -34,9 +34,9 @@ body.kr #kw-card{
   position:absolute;border:8px solid var(--wd-line);background:var(--wd-grain),var(--wd-lt);
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
-body.kr #kw-card{left:40px;top:103px;width:1835px;height:956px;border-radius:34px}
+body.kr #kw-card{left:40px;top:103px;width:1835px;height:916px;border-radius:34px}
 body.kr #kw-panel{
-  position:absolute;left:700px;top:118px;width:1160px;height:818px;box-sizing:border-box;
+  position:absolute;left:700px;top:118px;width:1160px;height:886px;box-sizing:border-box;
   border:5px solid #7a5a35;border-radius:23px;background:linear-gradient(#dcc9a0,#d1bc90);
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
 }
@@ -76,10 +76,10 @@ body.kr #ltabs .ut-seg-i.on .ce{filter:none}
 /* ===== PREVIEW KARAKTER: berdiri di panggung kayu bundar ===== */
 body.kr #left{left:0;width:1920px}
 body.kr #left::before{
-  content:"";position:absolute;left:76px;top:222px;width:588px;height:696px;box-sizing:border-box;pointer-events:none;border:4px solid #b79a64;border-radius:20px;background:linear-gradient(#efe1bd,#d9c593);box-shadow:inset 0 6px 12px rgba(90,60,25,.28);
+  content:"";position:absolute;left:76px;top:222px;width:588px;height:764px;box-sizing:border-box;pointer-events:none;border:4px solid #b79a64;border-radius:20px;background:linear-gradient(#efe1bd,#d9c593);box-shadow:inset 0 6px 12px rgba(90,60,25,.28);
 }
 body.kr #show{
-  left:86px;top:230px;width:568px;height:680px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:hidden;z-index:1;
+  left:86px;top:230px;width:568px;height:748px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:hidden;z-index:1;
 }
 body.kr #show canvas{background:none;border-radius:0}
 
@@ -186,7 +186,7 @@ body.kr .eq.compact .th .em{font-size:24px}
 
 /* ===== TOMBOL BAWAH ===== */
 body.kr .kw-btn{
-  position:absolute;top:964px;height:69px;box-sizing:border-box;padding:0;z-index:4;cursor:pointer;
+  position:absolute;top:922px;height:69px;box-sizing:border-box;padding:0;z-index:4;cursor:pointer;
   border:5px solid #243a10;border-radius:21px;color:#fff;font:700 30px/1 var(--font-title);
   display:flex;align-items:center;justify-content:center;gap:10px;text-shadow:0 2px 0 rgba(0,0,0,.4);
   box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -7px 0 rgba(0,0,0,.25),0 10px 13px rgba(0,0,0,.45);
@@ -200,13 +200,13 @@ body.kr #bSave{left:1272px;width:270px}
 body.kr #act{left:1558px;right:auto;width:290px;font:700 30px/1 var(--font-title)}
 body.kr #act span{margin:0;font-size:30px}
 body.kr #act:disabled{filter:grayscale(.55) brightness(.9)}
-body.kr .kw-btn,body.kr #act{top:964px;height:69px}
+body.kr .kw-btn,body.kr #act{top:922px;height:69px}
 body.kr .kw-rd{
   position:absolute;border-radius:50%;padding:0;z-index:4;cursor:pointer;border:5px solid #8a6a3a;
   background:linear-gradient(#5a3f28,#38261a);color:#e9dcae;display:flex;align-items:center;justify-content:center;
   box-shadow:0 5px 8px rgba(0,0,0,.4);font:700 38px/1 var(--font-title);
 }
-body.kr #bSpin{left:1090px;top:966px;width:73px;height:73px}
+body.kr #bSpin{left:1090px;top:924px;width:73px;height:73px}
 body.kr .kw-rd:active{transform:translateY(3px)}
 
 /* ===== KARTU ITEM: krem, rarity lewat pita nama ===== */
@@ -254,7 +254,7 @@ body.kr #kw-lcard{
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
 body.kr #kw-lpanel{
-  position:absolute;left:56px;top:118px;width:628px;height:818px;box-sizing:border-box;
+  position:absolute;left:56px;top:118px;width:628px;height:886px;box-sizing:border-box;
   border:5px solid #9a7545;border-radius:23px;
   background:radial-gradient(ellipse at 50% 55%,#f3e6c2,#e3d0a0 70%);
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
@@ -262,3 +262,8 @@ body.kr #kw-lpanel{
 body.kr #kw-lpanel::before{
   content:"Karakter";position:absolute;left:250px;top:26px;font:700 40px/1 var(--font-title);color:var(--ink);
 }
+
+
+/* ===== PANEL PERLENGKAPAN & SENJATA/AKSESORI DIHAPUS: slot tetap, kotak panel + judulnya tidak ada ===== */
+body.kr #eqL,body.kr #eqR{background:none;border:0;box-shadow:none;border-radius:0}
+body.kr #eqL::before,body.kr #eqR::before{content:none}
