@@ -119,9 +119,9 @@ t("empat slot outfit di kiri dan empat slot equipment/aksesori di kanan memakai 
 t("tab memakai komponen HUD (ut-tabs/ut-tab) dan tetap mengelompokkan semua kategori editor", () => {
   const m = html.match(/const GROUPS=\[([\s\S]*?)\n\];/); assert.ok(m);
   const names = [...m[1].matchAll(/name:'([^']+)'/g)].map(x => x[1]);
-  assert.deepStrictEqual(names, ["Rambut", "Pakaian", "Zirah", "Kepala", "Aksesori", "Set", "Tubuh", "Wajah", "Senjata"]);
+  assert.deepStrictEqual(names, ["Set", "Penampilan", "Pakaian", "Zirah", "Kepala", "Senjata", "Aksesori"]);
   const keys = [...m[1].matchAll(/keys:\[([^\]]*)\]/g)].map(x => x[1].replace(/'/g, "").split(","));
-  assert.deepStrictEqual(keys, [["hair"], ["top", "legs", "boots"], ["chest", "shoulder", "cape"], ["helm"], ["accessories"], ["preset"], ["skin", "body"], ["face", "eyes"], ["weapon"]]);
+  assert.deepStrictEqual(keys, [["preset"], ["skin", "body", "face", "eyes", "hair"], ["top", "legs", "boots"], ["chest", "shoulder", "cape"], ["helm"], ["weapon"], ["accessories"]]);
   const allKeys = [].concat(...keys).sort(), cats = [...regBlock("CATS").matchAll(/key:'(\w+)'/g)].map(x => x[1]).sort();
   assert.deepStrictEqual(allKeys, cats, "semua kategori editor (gender = tombol, bukan tab) tercakup oleh tab atas/kiri");
   assert.ok(/<nav id="tabs"/.test(html) && /<nav id="subs"/.test(html) && /<nav id="ltabs"/.test(html));

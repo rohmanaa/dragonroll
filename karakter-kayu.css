@@ -34,7 +34,7 @@ body.kr #kw-card{
   position:absolute;border:8px solid var(--wd-line);background:var(--wd-grain),var(--wd-lt);
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
-body.kr #kw-card{left:684px;top:103px;width:1191px;height:956px;border-radius:34px}
+body.kr #kw-card{left:40px;top:103px;width:1835px;height:842px;border-radius:34px}
 body.kr #kw-panel{
   position:absolute;left:700px;top:118px;width:1160px;height:818px;box-sizing:border-box;
   border:5px solid #7a5a35;border-radius:23px;background:linear-gradient(#dcc9a0,#d1bc90);
@@ -76,11 +76,11 @@ body.kr #ltabs .ut-seg-i.on .ce{filter:none}
 /* ===== PREVIEW KARAKTER: berdiri di panggung kayu bundar ===== */
 body.kr #left{left:0;width:1920px}
 body.kr #left::before{
-  content:"";position:absolute;left:75px;top:760px;width:540px;height:168px;pointer-events:none;
+  content:"";position:absolute;left:130px;top:770px;width:480px;height:150px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 132'%3E%3Cellipse cx='212' cy='104' rx='206' ry='24' fill='%232a1a0e' opacity='.55'/%3E%3Cpath d='M8 62V90A204 40 0 0 0 416 90V62Z' fill='%237a4d26'/%3E%3Cpath d='M8 62V90A204 40 0 0 0 416 90V62' fill='none' stroke='%233b2411' stroke-width='5'/%3E%3Cg stroke='%234a2c14' stroke-opacity='.5' stroke-width='3'%3E%3Cpath d='M60 76v32M120 84v34M180 88v36M244 88v36M304 84v34M364 76v32'/%3E%3C/g%3E%3Cellipse cx='212' cy='62' rx='204' ry='40' fill='%23b67f45' stroke='%233b2411' stroke-width='5'/%3E%3Cellipse cx='212' cy='62' rx='178' ry='33' fill='none' stroke='%237a4d26' stroke-width='4'/%3E%3Cellipse cx='212' cy='62' rx='128' ry='24' fill='none' stroke='%238a5a2f' stroke-width='3' opacity='.8'/%3E%3Cg stroke='%238a5a2f' stroke-width='3' opacity='.7'%3E%3Cpath d='M110 56l120-4M150 72l160 2M190 44l96 2'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 body.kr #show{
-  left:60px;top:60px;width:570px;height:1000px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;z-index:1;
+  left:130px;top:140px;width:480px;height:740px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:hidden;z-index:1;
 }
 body.kr #show canvas{background:none;border-radius:0}
 
@@ -250,16 +250,16 @@ body.kr #toast{
 
 /* ===== PANEL KAYU KIRI (karakter) — satu baris dengan kw-card, panel perkamen berbeda ===== */
 body.kr #kw-lcard{
-  position:absolute;left:40px;top:103px;width:610px;height:956px;border-radius:34px;
+  display:none;position:absolute;left:40px;top:103px;width:610px;height:956px;border-radius:34px;
   border:8px solid var(--wd-line);background:var(--wd-grain),var(--wd-lt);
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
 body.kr #kw-lpanel{
-  position:absolute;left:56px;top:118px;width:578px;height:926px;box-sizing:border-box;
+  position:absolute;left:56px;top:118px;width:628px;height:818px;box-sizing:border-box;
   border:5px solid #9a7545;border-radius:23px;
   background:radial-gradient(ellipse at 50% 55%,#f3e6c2,#e3d0a0 70%);
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
 }
 body.kr #kw-lpanel::before{
-  content:"Karakter";position:absolute;left:218px;top:26px;font:700 40px/1 var(--font-title);color:var(--ink);
+  content:"Karakter";position:absolute;left:250px;top:26px;font:700 40px/1 var(--font-title);color:var(--ink);
 }
