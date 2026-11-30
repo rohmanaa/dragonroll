@@ -1,0 +1,97 @@
+/* =====================================================
+   DRAGON ROLL — TEMA KAYU UNTUK HALAMAN SUB (Toko, Misi, Peringkat, Dadu, Efek, Pet, Inventory, Power-up)
+   Meniru halaman Karakter/Profil: latar cokelat gelap, kartu kayu besar (#pmodal), tab kayu (aktif = hijau),
+   zona isi perkamen. Dimuat PALING AKHIR di tiap halaman; hanya kulit, tata letak isi tidak diubah.
+   Statbar bawah dikayukan oleh src/components/status-bar/status-bar.css.
+===================================================== */
+@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  --kw-font:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --kw-grain:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px);
+  --kw-lt:linear-gradient(#7d5836,#47301d);
+  --kw-line:#2a190c;
+  --kw-ink:#5b3d22;
+  --kw-zone:#f6ecd0;--kw-zone-line:#b79a64;--kw-well:#e6d5ae;--kw-well-line:#c9ac76;
+}
+
+/* ===== LATAR ===== */
+html,html body,html:has(#pmodal),html:has(#pmodal) body,:root:not(.kw-a):not(.kw-b):has(#pmodal),:root:not(.kw-a):not(.kw-b):has(#pmodal) body{background:linear-gradient(to top,#1b1009 0%,#2a1a0e 45%,#3d2816 100%) fixed #2a1a0e !important;font-family:var(--kw-font)}
+html body::before,html body::after{background:none !important}
+html body :is(#bg,.sbg,.scene-bg){display:none !important}
+
+/* ===== KARTU KAYU BESAR (menggantikan bingkai batu layar penuh) ===== */
+html body #pmodal{
+  position:absolute;left:40px;top:103px;width:1835px;height:913px;box-sizing:border-box;
+  border:8px solid var(--kw-line);border-image:none;border-radius:34px 34px 0 0;
+  background:var(--kw-grain),var(--kw-lt);
+  box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
+}
+html body #pmodal::before{content:none}
+html body #stage:has(#pmodal){overflow:visible}
+
+/* ===== JUDUL ===== */
+html body #title.ttl{font-family:var(--kw-font);color:#f3e4aa;text-shadow:0 3px 0 #24160b}
+
+/* ===== TAB KAYU (aktif = hijau) ===== */
+html body :is(#tabs,#ltabs){top:36px;--tab-h:77px}
+html body :is(#tabs,#ltabs) .ut-tab{
+  height:77px;border-width:5px;border-radius:23px 23px 0 0;
+  --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
+  color:#f0e0b8;font:700 21px/1 var(--kw-font);text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25);
+}
+html body :is(#tabs,#ltabs) .ut-tab.on{
+  --t1:#9bb653;--t2:#86a043;--t3:#6f8a38;--t4:#5c7430;--tb:#3b4f1b;--tl:#2e3d12;
+  color:#fff;box-shadow:inset 0 4px 0 rgba(255,255,255,.3);
+}
+
+/* ===== ZONA ISI PERKAMEN ===== */
+html body :is(#cards,#body){
+  box-sizing:border-box;border:4px solid var(--kw-zone-line);border-radius:21px;background:var(--kw-zone);color:var(--kw-ink);
+  box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
+}
+
+/* ===== KARTU: bingkai kayu (menggantikan abu-abu glossy) ===== */
+html body :is(#cards,#body,#right,#dl,#board,#podium) .card-panel-new:not(.popover){
+  border-color:var(--kw-line);background:linear-gradient(#8a6238 0 50%,#6a4a2a 50%);
+  box-shadow:inset 0 0 0 2px rgba(255,225,170,.22),inset 0 4px 0 rgba(255,225,170,.3),inset 0 -5px 0 rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.45);
+}
+html body .ut-sc:not(.hp):not(.gold){
+  border-color:var(--kw-line);background:linear-gradient(#8a6238 0 50%,#6a4a2a 50%);color:#f3e4aa;
+  box-shadow:inset 0 0 0 .07em rgba(255,225,170,.22),inset 0 .14em 0 rgba(255,225,170,.3),inset 0 -.18em 0 rgba(0,0,0,.28),0 .11em 0 rgba(0,0,0,.45);
+}
+html body .ut-sc:not(.hp):not(.gold) .ut-sc-ico{border-color:var(--kw-line);background:#3d2817;box-shadow:inset 0 .1em 0 rgba(0,0,0,.35)}
+
+/* ===== PERINGKAT: tab bergeser agar tidak menimpa tombol tutup; papan peringkat = zona perkamen ===== */
+html:has(#board) body #ltabs{left:1010px;width:730px;height:77px}
+html:has(#board) body #title.ttl{font-size:56px;top:22px}
+html:has(#board) body #board::before{
+  content:"";position:absolute;left:0;top:114px;width:840px;height:860px;box-sizing:border-box;
+  border:4px solid var(--kw-zone-line);border-radius:21px;background:var(--kw-zone);
+  box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
+}
+html:has(#board) body #rows{height:690px}
+html:has(#board) body #th{color:var(--kw-ink)}
+html:has(#board) body #rows .empty{color:var(--kw-ink)}
+html:has(#board) body #rows .empty small{color:#7a5a38}
+html:has(#board) body #statbar{right:0;width:auto}
+html:has(#board) body #th{top:130px}
+html:has(#board) body #rows{top:180px;height:780px}
+
+/* ===== INVENTORY: bingkai layar penuh (#pframe, koordinat viewport) -> kartu kayu yang sama dengan #pmodal ===== */
+html body #pframe{
+  inset:auto;left:2.083%;top:9.537%;width:95.57%;height:84.54%;
+  border:8px solid var(--kw-line);border-radius:34px 34px 0 0;
+  background:var(--kw-grain),var(--kw-lt);
+  box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
+}
+html body #pframe::before{content:none}
+
+/* ===== PILIH MODE: kartu peta & kartu Quick Start / Create Room berbingkai kayu (ubin pilihan tetap berwarna) ===== */
+html:has(#maps) body :is(#maps,.card){
+  border-color:var(--kw-line) !important;background:linear-gradient(#8a6238 0 50%,#6a4a2a 50%);
+  box-shadow:inset 0 0 0 2px rgba(255,225,170,.22),inset 0 4px 0 rgba(255,225,170,.3),inset 0 -5px 0 rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.45);
+}
+html:has(#maps) body :is(#maps,.card)::before{background:var(--kw-grain),linear-gradient(#5d3f26,#3d2817)}
+html:has(#maps) body #title.ttl{font-family:var(--kw-font);color:#f3e4aa;text-shadow:0 3px 0 #24160b;font-weight:700}
