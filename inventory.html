@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="src/styles/pages/inventory.css?v=215">
 <link rel="stylesheet" href="src/styles/components/chest-reveal.css">
 
-<link rel="stylesheet" href="src/components/item-icon/item-icon.css"></head>
+<link rel="stylesheet" href="src/components/item-icon/item-icon.css"><link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css"><link rel="stylesheet" href="src/components/status-bar/status-bar.css">
+</head>
 <body>
 <div id="pframe" aria-hidden="true"></div>
 <div id="views"><div id="view-loading" role="status" aria-live="polite"><span></span><strong>Memuat kategori...</strong></div>
@@ -25,6 +26,7 @@
   <div id="title" class="ttl t-title">Inventory</div>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em" role="button" tabindex="0" aria-label="Emerald, buka Tambang"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co" role="button" tabindex="0" aria-label="Coin, buka Toko"></div>
+  <div id="statbar" data-statbar class="card-panel-new deep sb-bottom"></div>
   <nav id="tabs" class="ut-tabs" aria-label="Kategori inventory"></nav>
 </div></div>
 <div id="invToast" role="status" aria-live="polite"></div>
@@ -34,7 +36,7 @@
 <script src="src/services/wallet-service.js"></script>
 <script src="src/core/app.js"></script>
 <script>UT.App.init({page:'inventory'});</script>
-<script src="src/components/ui-core.js"></script>
+<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
 <script src="src/core/chest-reveal.js"></script>

@@ -13,6 +13,7 @@
 <script src="src/systems/ambience.js"></script>
 <link rel="stylesheet" href="./karakter-improve.css">
 <link rel="stylesheet" href="./karakter-kayu.css">
+<link rel="stylesheet" href="src/components/status-bar/status-bar.css">
 </head>
 <body class="kr">
 <div id="wrap"><div id="stage">
@@ -22,6 +23,7 @@
   <button id="g1" class="kw-gd" type="button" aria-label="Laki-laki">♂</button><button id="g2" class="kw-gd" type="button" aria-label="Perempuan">♀</button>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co"></div>
+  <div id="statbar" data-statbar class="card-panel-new deep sb-bottom sb-low"></div>
   <nav id="ltabs" aria-label="Pintasan penampilan"></nav>
 
   <section id="left">
@@ -59,7 +61,7 @@
 <script src="src/services/appearance-service.js"></script>
 <script src="src/core/app.js"></script>
 <script>UT.App.init({page:'karakter'});</script>
-<script src="src/components/ui-core.js"></script>
+<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/tabs/tabs.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>

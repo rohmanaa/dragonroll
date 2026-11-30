@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="src/styles/page.css"><link rel="stylesheet" href="src/styles/sub.css"><link rel="stylesheet" href="src/components/button/button.css"><link rel="stylesheet" href="src/components/modal/modal-kit.css"><link rel="stylesheet" href="src/components/tabs/tabs.css"><link rel="stylesheet" href="src/components/player-card/player-card.css"><link rel="stylesheet" href="src/styles/mail.css"><link rel="stylesheet" href="src/styles/bg.css">
 
+<link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css"><link rel="stylesheet" href="src/components/status-bar/status-bar.css">
 </head>
 <body class="dm">
 <div id="wrap"><div id="stage">
@@ -16,6 +17,7 @@
   <div id="title" class="ttl">Mail</div>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em" role="button" aria-label="Tambah gem, buka Tambang"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co" role="button" aria-label="Tambah coin, buka Toko"></div>
+  <div id="statbar" data-statbar class="card-panel-new deep sb-bottom"></div>
   <button id="home" aria-label="Lobby"><img src="assets/images/ui/navigation-icons/ikon-home.webp" alt=""></button>
   <div class="tabs ut-ul" id="tabs"></div>
   <div id="sbar"><div id="sum" aria-live="polite"></div><button class="btn ut-gl ut-c-d" id="readAll"><img src="assets/images/buttons/tombol-ungu-polos.webp" alt=""><span>BACA SEMUA</span></button><button class="btn ut-gl ut-c-y" id="claimAll"><img src="assets/images/ui/buttons-and-controls/tombol-hijau-polos.webp" alt=""><span>KLAIM SEMUA</span></button></div>
@@ -35,7 +37,7 @@
 <script src="src/services/wallet-service.js"></script>
 <script src="src/services/mail-service.js"></script>
 <script src="src/core/app.js"></script>
-<script src="src/components/ui-core.js"></script>
+<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
 <script>UT.App.init({page:'mail'});</script>

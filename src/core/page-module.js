@@ -138,6 +138,11 @@
           env._kill();
           throw e;
         }
+        /* kartu status bawah (komponen status-bar): halaman cukup menaruh <div data-statbar>; dipasang & dilepas bersama modul */
+        try {
+          var sb = G && G.UT && G.UT.StatusBar, el = sb && G.document && G.document.querySelector('[data-statbar]');
+          if (el && !el._sb) { var h = sb.mount(el); env.own(function () { h.destroy(); }); }
+        } catch (e) { /* tidak fatal */ }
         return inst;
       },
 

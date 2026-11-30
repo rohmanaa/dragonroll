@@ -10,12 +10,23 @@
   function mmss(s) { s = Math.max(0, s | 0); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
   function mount(host) {
     if (!host) return { destroy: function () {}, refresh: function () {} };
+    if (host._sb) return host._sb;
     host.classList.add('ut-statbar');
+    var stage = host.closest('#stage') || host.parentNode; if (stage && stage.classList) stage.classList.add('has-sb');
     host.innerHTML = '<div class="sc-hrt" role="status" aria-label="Nyawa" hidden></div>'
       + '<div class="sc-res" data-k="coin" aria-label="Coin"><img src="' + IC + 'hud/ikon-koin-emas.webp" alt="" draggable="false"><b>—</b></div>'
       + '<div class="sc-res" data-k="gem" aria-label="Emerald"><img src="' + IC + 'gem-medal-icons/berlian-hijau.webp" alt="" draggable="false"><b>—</b></div>'
       + '<div class="sc-lv" aria-label="Level"><div class="sc-sh">' + SHIELD + '<b class="t-title">1</b></div><div class="sc-bar" role="progressbar" aria-label="Progres level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><em></em></div></div>';
     var q = function (s) { return host.querySelector(s); }, PD = win.PlayerData, off = [], key = '';
+    /* klik Coin/Emerald diteruskan ke tombol lama halaman (#cur-co / #cur-em) bila ada: perilakunya (buka Toko/Tambang/tab) tidak berubah */
+    var ORIG = { coin: '#cur-co', gem: '#cur-em' };
+    function onClick(e) {
+      var r = e.target.closest && e.target.closest('.sc-res'); if (!r) return;
+      var o = doc.querySelector(ORIG[r.dataset.k]); if (o) o.click();
+    }
+    host.addEventListener('click', onClick);
+    [].forEach.call(host.querySelectorAll('.sc-res'), function (r) { if (doc.querySelector(ORIG[r.dataset.k] + '[role="button"],' + ORIG[r.dataset.k] + '[data-act]')) { r.setAttribute('data-go', '1'); r.setAttribute('role', 'button'); r.tabIndex = 0; } });
+    host.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.sc-res[data-go]')) { e.preventDefault(); onClick(e); } });
     var hrt = q('.sc-hrt'), co = q('[data-k=coin] b'), em = q('[data-k=gem] b'), lvn = q('.sc-sh b'), bar = q('.sc-bar'), fill = q('.sc-bar i'), txt = q('.sc-bar em');
     function paintRes() {
       var ok = PD && PD.walletReady && PD.walletReady();
@@ -40,7 +51,8 @@
     try { if (PD && PD.subscribe) { var u = PD.subscribe(refresh); if (typeof u === 'function') off.push(u); } } catch (e) {}
     try { if (H && H.onChange) { var u2 = H.onChange(paintHrt); if (typeof u2 === 'function') off.push(u2); if (H.enabled()) H.get(); } } catch (e) {}
     var iv = win.setInterval(paintHrt, 1000);
-    return { refresh: refresh, destroy: function () { win.clearInterval(iv); off.forEach(function (f) { try { f(); } catch (e) {} }); host.innerHTML = ''; } };
+    var api = { refresh: refresh, destroy: function () { win.clearInterval(iv); off.forEach(function (f) { try { f(); } catch (e) {} }); host.removeEventListener('click', onClick); host.innerHTML = ''; host._sb = null; if (stage && stage.classList) stage.classList.remove('has-sb'); } };
+    host._sb = api; return api;
   }
   UT.StatusBar = { mount: mount };
 })(window, document);

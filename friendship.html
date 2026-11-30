@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="src/styles/bg.css">
 
 
+<link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css"><link rel="stylesheet" href="src/components/status-bar/status-bar.css">
 </head>
 <body class="dm">
 <div id="wrap"><div id="stage">
@@ -30,6 +31,7 @@
   <div id="title" class="ttl">Teman</div>
   <div id="cur-em" data-rbar="gem" data-value-id="v-em" role="button" tabindex="0" aria-label="Emerald, buka Tambang"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co" role="button" tabindex="0" aria-label="Coin, buka Toko"></div>
+  <div id="statbar" data-statbar class="card-panel-new deep sb-bottom"></div>
 
   <nav class="tabs ut-ul" id="tabs" role="tablist" aria-label="Daftar teman"></nav>
   <div id="sum"></div>
@@ -65,7 +67,7 @@
 <script src="src/services/appearance-service.js"></script>
 <script src="src/services/hearts-service.js"></script>
 <script src="src/core/app.js"></script>
-<script src="src/components/ui-core.js"></script>
+<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
 <script src="src/core/live-sync.js"></script>
