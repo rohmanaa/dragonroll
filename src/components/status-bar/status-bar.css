@@ -22,7 +22,7 @@
 .ut-statbar .sc-bar em{position:absolute;inset:0;display:grid;place-items:center;font:400 15px/1 var(--font-title,'Lilita One',sans-serif);font-style:normal;text-shadow:0 1px 0 #000,0 0 3px #000}
 
 /* posisi standar halaman non-room: kartu panjang di dasar stage (menggantikan baris Coin/Emerald kiri-bawah lama) */
-.ut-statbar.sb-bottom{position:absolute;left:40px;right:40px;bottom:20px;--sc-h:64px;z-index:7}
+.ut-statbar.sb-bottom{position:absolute;left:0;right:0;bottom:0;--sc-h:64px;z-index:7}   /* menempel ke dasar layar */
 .ut-statbar.sb-bottom .sc-hrt img{width:30px;height:26px}
 .ut-statbar.sb-bottom .sc-res{height:40px}
 .ut-statbar.sb-bottom .sc-res b{font-size:25px}
@@ -32,9 +32,32 @@
 .ut-statbar .sc-res[data-go]{cursor:pointer}
 @media (hover:hover){.ut-statbar .sc-res[data-go]:hover{filter:brightness(1.15)}}
 /* variasi posisi untuk halaman yang punya elemen di dasar layar */
-.ut-statbar.sb-bottom.sb-left{right:auto;width:940px;gap:16px;padding:0 16px}   /* Peringkat: panel board di kanan */
+.ut-statbar.sb-bottom.sb-left{right:auto;width:940px;gap:16px;padding:0 16px 0 56px}   /* Peringkat: panel board di kanan */
 .ut-statbar.sb-bottom.sb-left .sc-lv{min-width:190px}
 .ut-statbar.sb-bottom.sb-mid{right:auto;width:1480px}                            /* Frame: tombol aksi di kanan bawah */
-.ut-statbar.sb-bottom.sb-low{bottom:12px}                                         /* Karakter: panel turun sampai y≈1004 */
+.ut-statbar.sb-bottom.sb-low{bottom:0}
 /* rbar lama disembunyikan (tetap ada di DOM supaya skrip halaman & klik-nya tidak rusak) */
 .has-sb #cur-em,.has-sb #cur-co{display:none!important}
+
+/* ===== TEMA KAYU (semua halaman): bingkai & isi kayu, resource gaya lobby + tombol plus, menempel ke dasar layar ===== */
+.ut-statbar.card-panel-new{
+  padding-left:56px;
+  border:6px solid #2a190c;border-bottom:0;border-radius:22px 22px 0 0;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#7d5836,#47301d);
+  box-shadow:inset 0 4px 0 rgba(255,225,170,.35),inset 0 -6px 0 rgba(0,0,0,.3),0 -6px 16px rgba(0,0,0,.4);
+}
+.ut-statbar.card-panel-new.deep::before{
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#5d3f26,#3d2817);
+  border-radius:14px 14px 0 0;bottom:0;box-shadow:inset 0 4px 8px rgba(0,0,0,.4);
+}
+.ut-statbar .sc-res{
+  box-sizing:border-box;min-width:176px;padding-left:4px;border:3px solid rgba(0,0,0,.75);border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0 50%,rgba(70,70,70,.5) 50% 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 3px 0 rgba(0,0,0,.25);
+}
+.ut-statbar .sc-res::before{
+  content:"";flex:none;width:28px;height:28px;box-sizing:border-box;border:3px solid #1f4d12;border-radius:9px;
+  background:linear-gradient(#fff,#fff) center/12px 4px no-repeat,linear-gradient(#fff,#fff) center/4px 12px no-repeat,linear-gradient(180deg,#9be86a 0 50%,#4fb82e 50% 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.35);
+}
+.ut-statbar .sc-bar{border-color:#2a190c;background:rgba(30,16,6,.6)}
