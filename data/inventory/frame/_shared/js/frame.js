@@ -1,6 +1,7 @@
 /* frame.js — dipindah dari <script> inline (frame.html). Modul 'frame': mandiri/embed = mount otomatis saat skrip dimuat; di shell (play.html) = view sendiri
    (tanpa iframe): bar tab Inventory dipasang di sini, navigasi lewat UT.Spa.go, timer/listener/langganan dilepas lewat env saat unmount. */
 UT.PageModule.define('frame',function(env){
+if(window.UT&&UT.KoleksiTabs)UT.KoleksiTabs.mount(env,'frame');
 const $=s=>document.querySelector(s);
 const PD=window.PlayerData,IC=window.ItemCatalog,AR=window.ItemArt;
 const SV=()=>PD.serverMode(),WS=()=>window.UT&&UT.WalletService&&UT.WalletService.get();
@@ -134,7 +135,6 @@ if(SV()&&WS())WS().refresh().then(r=>{if(r&&r.ok){showWallet();draw()}});
 /* skala kanvas 1920x1080 */
 function fit(){$('#stage').style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
 env.addEventListener('resize',fit);fit();
-if(MANAGED&&UT.InvTabs)UT.InvTabs.mountChrome(env,'frame',nav,snd);
 draw();
 document.documentElement.classList.add('ut-ready');
 });

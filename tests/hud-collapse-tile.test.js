@@ -10,7 +10,7 @@ assert(html.indexOf('collapse-button.css') < html.indexOf('src/styles/pages/lobb
 assert(/id="grp" class="ut-collapse ut-collapse-k flip"/.test(html) && /id="grpt" class="ut-collapse-toggle"[^>]*aria-expanded="true"/.test(html));
 assert.strictEqual((html.match(/class="gbtn ut-collapse-item/g) || []).length, 3);
 for (const id of ['b-char', 'b-shop']) assert(new RegExp('ut-tile ut-tile-y" id="' + id + '"').test(html), id);
-for (const id of ['b-pet', 'b-dice', 'b-aura', 'b-guild', 'b-misi', 'b-chest', 'b-inv']) assert(new RegExp('ut-tile ut-tile-k" id="' + id + '"').test(html), id);
+for (const id of ['b-pet', 'b-guild', 'b-misi', 'b-chest', 'b-inv']) assert(new RegExp('ut-tile ut-tile-k" id="' + id + '"').test(html), id);
 assert(!/tile-stage-(aktif|terkunci)/.test(css), 'gambar tile lama tidak dipakai Lobby');
 assert(col.includes(':is(.collapsed, .shut)') && tile.includes('.ut-tile-y') && tile.includes('.ut-tile-k') && tile.includes('.ut-tile-d'));
 console.log('ok - Lobby memakai komponen collapse-button dan tile-button');

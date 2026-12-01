@@ -1,0 +1,13 @@
+/* koleksi-tabs.css — bar tab Koleksi (Pet/Dadu/Frame/Aura) di posisi judul; gaya tab kayu = hub Profil & Toko. Kanvas 1920x1080. */
+html body #ktabs{position:absolute;left:140px;top:36px;width:900px;height:77px;display:flex;gap:10px;z-index:7}
+html body #ktabs .ut-tab{flex:1;min-width:0;height:77px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;padding:0;cursor:pointer;
+  border-width:5px;border-radius:23px 23px 0 0;--t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
+  color:#f0e0b8;font:400 26px/1 'Lilita One','Baloo 2',Impact,sans-serif;text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25)}
+html body #ktabs .ut-tab.on{--t1:#9bb653;--t2:#86a043;--t3:#6f8a38;--t4:#5c7430;--tb:#3b4f1b;--tl:#2e3d12;color:#fff;cursor:default;box-shadow:inset 0 4px 0 rgba(255,255,255,.3)}
+html body #ktabs .ut-tab img.ic{height:44px;width:auto;max-width:52px;object-fit:contain}
+/* judul digantikan tab (tetap ada untuk pembaca layar) */
+html body:has(#ktabs) #stage #title#title{position:absolute;width:1px!important;height:1px!important;min-width:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* tab Frame: masuk ke kartu kayu (grid & tombol di dalam panel, teks tinta gelap, statbar selebar halaman lain) */
+html body:has(#ktabs [data-k="frame"].on) #stage :is(#nm,#rar,#ds){color:#5b3d22!important;text-shadow:none!important;-webkit-text-stroke:0}
+html body:has(#ktabs [data-k="frame"].on) #stage #right#right{translate:-110px 0}
+html body:has(#ktabs [data-k="frame"].on) #stage #act#act{left:316px!important;right:auto!important;top:880px!important;bottom:auto!important;width:340px}

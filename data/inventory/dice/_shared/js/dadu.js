@@ -3,6 +3,7 @@
    timer/listener/langganan dilepas lewat env.
    Tampilan = layout ala Line Get Rich: kiri info + pratinjau 3D inline (#fpv) + tombol JUAL/BELI-PAKAI; kanan tab Lihat Semua/Memiliki + slot kotak (terkunci / hijau dimiliki / biru dipakai). */
 UT.PageModule.define('dadu',function(env){
+if(window.UT&&UT.KoleksiTabs)UT.KoleksiTabs.mount(env,'dadu');
 const $=s=>document.querySelector(s);
 const PD=window.PlayerData,IC=window.ItemCatalog,AR=window.ItemArt;
 const SV=()=>PD.serverMode(),WS=()=>window.UT&&UT.WalletService&&UT.WalletService.get();

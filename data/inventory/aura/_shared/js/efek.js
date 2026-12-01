@@ -3,6 +3,7 @@
    navigasi lewat UT.Spa.go, timer/listener/langganan/rAF dilepas lewat env.
    Tampilan = sama dengan halaman Pet (tanpa tab): baris kartu .pc (nama, thumbnail, bar aksi harga/GUNAKAN/LEPAS), ikon mata / badan kartu = pratinjau 3D di modal #pv. */
 UT.PageModule.define('efek',function(env){
+if(window.UT&&UT.KoleksiTabs)UT.KoleksiTabs.mount(env,'aura');
 const $=s=>document.querySelector(s);
 const PD=window.PlayerData,IC=window.ItemCatalog,AR=window.ItemArt;
 const SV=()=>PD.serverMode(),WS=()=>window.UT&&UT.WalletService&&UT.WalletService.get();

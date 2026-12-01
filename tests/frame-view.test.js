@@ -20,7 +20,7 @@ t('frame.js = modul "frame"; timer/listener/langganan lewat env', () => {
 t('frame.js: di shell nav lewat UT.Spa.go; location.href hanya cadangan mandiri; chrome tab dipasang', () => {
   assert(/MANAGED&&UT\.Spa&&UT\.Spa\.go\)\{UT\.Spa\.go\(u\)/.test(js));
   assert.strictEqual((js.match(/location\.href/g) || []).length, 1);
-  assert(/UT\.InvTabs\.mountChrome\(env,'frame',nav,snd\)/.test(js));
+  assert(/UT\.KoleksiTabs\.mount\(env,'frame'\)/.test(js));
 });
 t('frame.html: page-module.js + inv-tabs.js sebelum frame.js; CSS bar tab', () => {
   const i = s => html.indexOf(s);

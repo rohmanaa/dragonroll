@@ -1,6 +1,7 @@
 /* Modul 'pet' (halaman Pet = grup tab sendiri, bukan tab inventory.html). Mandiri/embed room: mount otomatis seperti sebelumnya. Di shell (play.html): view sendiri — mount/unmount oleh UT.Spa,
    bar tab Inventory dipasang di sini, navigasi lewat UT.Spa.go, listener/timer dilepas lewat env saat unmount. */
 UT.PageModule.define('pet', function (env) {
+if(window.UT&&UT.KoleksiTabs)UT.KoleksiTabs.mount(env,'pet');
   'use strict';
 
   const $ = (selector) => document.querySelector(selector);

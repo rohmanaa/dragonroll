@@ -5,8 +5,8 @@
    - Dibuka langsung (bukan embed, bukan dari room): alihkan ke inventory.html?tab=... agar tetap satu halaman. */
 (function () {
   'use strict';
-  var TABS = { 'frame.html': 'frame', 'dadu.html': 'dadu', 'powerup.html': 'power' };
-  var OWN_VIEW = { 'dadu.html': 1, 'efek.html': 1, 'pet.html': 1 };   // halaman mandiri di shell (bukan tab Inventory)
+  var TABS = { 'powerup.html': 'power' };
+  var OWN_VIEW = { 'frame.html': 1, 'dadu.html': 1, 'efek.html': 1, 'pet.html': 1 };   // halaman mandiri di shell (bukan tab Inventory)
   var q = new URLSearchParams(location.search), page = (window.UT && window.UT.PrettyUrl) ? window.UT.PrettyUrl.getGoFromUrl() : location.pathname.split('/').pop();
   if (q.get('from') === 'room') return;                 // dipakai room.html: ditangani room-modal-bridge.js
   if (OWN_VIEW[page]) {   // mode ?embed=inv sudah usang untuk Dadu/Efek/Pet; iframe (cadangan shell) tidak dialihkan lagi agar tak berputar
