@@ -14,19 +14,19 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 
 /* ===== kartu kayu besar (menggantikan bingkai batu layar penuh) ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal{
-  left:70px;top:120px;width:1780px;height:920px;border:8px solid #2a190c;border-radius:34px;box-sizing:border-box;border-image:none;
-  background:url(../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418;
-  box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5)}
+  left:70px;top:120px;width:1780px;height:920px;border:6px solid #8a6a40;border-radius:32px;box-sizing:border-box;border-image:none;
+  background:linear-gradient(180deg,#e6d6b2,#d3bf94);
+  box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5)}   /* = papan krem Karakter (#kw-card) */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal::before{content:none}
 
 /* ===== tab kayu (aktif = perkamen, menyatu dengan panel) ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:136px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{
   height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
-  --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
-  color:#f0e0b8;font:700 28px/1 var(--font-title);text-shadow:0 2px 0 #24160b;box-shadow:inset 0 3px 0 rgba(255,220,170,.25)}
+  --t1:#4f3622;--t2:#46301f;--t3:#38250f;--t4:#31200f;--tb:#1b1109;--tl:#1b1109;
+  color:#f3e6c4;font:700 28px/1 var(--font-title);text-shadow:0 2px 0 rgba(0,0,0,.55);box-shadow:inset 0 0 0 2px #6a4c30}
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab.on{
-  --t1:#f6ecd0;--t2:#f3e7c8;--t3:#efe1bd;--t4:#ebdcb4;--tb:#2a190c;color:#5b3d22;text-shadow:none;box-shadow:none}
+  --t1:#7fae3a;--t2:#73a032;--t3:#4f7a22;--t4:#3f6a1a;--tb:#1f3a0a;--tl:#1f3a0a;color:#f3e6c4;box-shadow:inset 0 0 0 2px #98c050}   /* tab aktif hijau, sama dengan Karakter */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab img.ic{height:44px}
 
 /* ===== tombol tutup kayu ===== */

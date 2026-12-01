@@ -103,3 +103,8 @@ body.kr .kw-act.ut-c-g,body.kr #act.ut-gl{--b1:#8fb544;--b2:#7ea53a;--b3:#68922c
 body.kr .kw-act.ut-c-b{--b1:#4f88d2;--b2:#3f78c6;--b3:#2d62ae;--b4:#214a90;--gl-line:#13305e}
 body.kr .kw-act.ut-c-n{--b1:#5a3f26;--b2:#4a321e;--b3:#3d2916;--b4:#33220f;--gl-line:#8a5a2a;color:#e2b95a}
 body.kr #bSpin{--gl-bw:4px}
+
+
+/* ===== MERGE: Karakter memakai tema yang sama dengan halaman lain (kayu-halaman.css / profile-kayu.css) ===== */
+html{background:linear-gradient(to top,#1b1009 0%,#2a1a0e 45%,#3d2816 100%) fixed #2a1a0e !important}   /* latar oak gelap, sama */
+body.kr #gpanel{background:url(assets/images/ui/panel-dialog/panel-kertas.webp) center/cover no-repeat,#f1e6cd}   /* zona isi = gambar panel-kertas */
