@@ -43,11 +43,11 @@
 .ut-statbar.card-panel-new{
   padding-left:28px;
   border:6px solid #2a190c;border-bottom:0;border-radius:22px 22px 0 0;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#7d5836,#47301d);
+  background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-gelap.webp) center/cover no-repeat #1e140c;
   box-shadow:inset 0 4px 0 rgba(255,225,170,.35),inset 0 -6px 0 rgba(0,0,0,.3),0 -6px 16px rgba(0,0,0,.4);
 }
 .ut-statbar.card-panel-new.deep::before{
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px),linear-gradient(#5d3f26,#3d2817);
+  background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-gelap.webp) center/cover no-repeat #1e140c;
   border-radius:14px 14px 0 0;bottom:0;box-shadow:inset 0 4px 8px rgba(0,0,0,.4);
 }
 .ut-statbar .sc-res{
