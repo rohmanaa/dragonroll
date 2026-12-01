@@ -149,3 +149,16 @@ html:has(#maps) body #title.ttl{font-family:var(--kw-font);color:#f3e4aa;text-sh
    Sebelumnya: Kembali 80px di y=46 (menimpa kartu 23px, terlihat menempel) dan tab di y=55..132 (kontainer 96px) di Shop/Hadiah/Inventory. */
 html:has(#pmodal,#pframe) body #back{left:40px !important;right:auto !important;top:36px !important;width:77px !important;height:77px !important;z-index:7}
 html:has(#pmodal,#pframe) body :is(#tabs,#ltabs){top:36px;height:77px}
+
+/* ===== PRESISI (v661): label tab & judul seragam, jarak 10px antara kartu kayu dan statbar ===== */
+html:not(:has(#petTitle,#maps)):has(#pmodal,#pframe) body:not(:has(#sex)) :is(#tabs,#ltabs) .ut-tab{font-size:26px}
+html:has(#board) body #title.ttl{font-size:72px;top:38px;line-height:1}
+html:has(#pmodal) body:has(#statbar) #title.ttl:not(#x){top:38px;line-height:1}
+html body:has(#statbar):not(:has(#sex)) #pmodal{height:903px}
+html body:has(#statbar) #pframe{height:calc(903px*var(--invs,1))}
+/* Hadiah harian: ruang kosong bekas baris saldo dipakai daftar */
+html body.ms .dlist{bottom:12px}
+/* pesan kosong / gagal: di tengah panel */
+html:has(#board) body #rows .empty{margin:auto;text-align:center}
+/* pesan status Pet terbaca di atas panel krem */
+html body #petStatus{color:#5b3d22;text-shadow:none}

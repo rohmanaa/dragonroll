@@ -179,3 +179,10 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 /* ===== KARTU SERAGAM: kartu hub kini sama dengan Karakter (#kw-card): left 40, top 103, 1835x916.
    Isi hub (koordinat lama untuk kartu top 120) digeser naik 17px agar jarak ke tepi kartu tetap sama. ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pane{top:-17px}
+
+/* ===== PRESISI (v661): Kembali & tab sejajar halaman lain (y=36, tinggi 77); kartu berjarak 10px dari statbar ===== */
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:140px;top:36px;height:77px;--tab-h:77px;--tab-fs:26px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{height:77px;font-size:26px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose{left:40px;top:36px;width:77px;height:77px;--b1:#ff8070;--b2:#ea4030;--b3:#d22d1f;--b4:#a81c12;background:linear-gradient(#ff8070 0 8%,#ea4030 8% 52%,#d22d1f 52% 90%,#a81c12 90%)}
+#phub#phub:has(#pane:is([data-tab="teman"],[data-tab="pesan"])) #pmodal{height:903px}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .empty{margin-top:200px}
