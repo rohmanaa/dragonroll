@@ -1,82 +1,670 @@
+
 <!doctype html>
-<html lang="id"><head><base href="../"><script src="src/core/pages.js"></script><script src="src/multiplayer/room-modal-bridge.js"></script><script src="src/stores/inventory-bridge.js"></script><meta charset="utf-8">
+<html lang="id">
+<head>
+<base href="../">
+
+<script src="src/core/pages.js"></script>
+<script src="src/multiplayer/room-modal-bridge.js"></script>
+<script src="src/stores/inventory-bridge.js"></script>
+
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <script src="src/core/page-shell.js"></script>
 <script>UT.PageShell.renderBase();</script>
-<title>Dragon Roll — Dadu</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 
-<link rel="stylesheet" href="src/styles/page.css"><link rel="stylesheet" href="src/styles/item-mats.css"><link rel="stylesheet" href="src/components/item-icon/item-icon.css"><link rel="stylesheet" href="src/components/button/button.css"><link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css"><link rel="stylesheet" href="src/components/modal/modal-kit.css"><link rel="stylesheet" href="src/components/card-item/card-item.css"><link rel="stylesheet" href="src/components/tabs/tabs.css"><link rel="stylesheet" href="data/inventory/character/_shared/css/karakter.css"><link rel="stylesheet" href="data/inventory/frame/_shared/css/frame.css"><link rel="stylesheet" href="src/styles/efek.css"><link rel="stylesheet" href="data/inventory/pet/_shared/css/pet.css"><link rel="stylesheet" href="data/inventory/pet/_shared/css/pet-page.css?v=224"><link rel="stylesheet" href="data/inventory/dice/_shared/css/dadu.css?v=222"><link rel="stylesheet" href="src/styles/bg.css">
+<title>Dragon Roll — Dadu</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+
+<!-- =====================================
+     STYLESHEETS
+===================================== -->
+
+<link rel="stylesheet" href="src/styles/page.css">
+<link rel="stylesheet" href="src/styles/item-mats.css">
+<link rel="stylesheet" href="src/components/item-icon/item-icon.css">
+<link rel="stylesheet" href="src/components/button/button.css">
+<link rel="stylesheet" href="src/components/card-panel-new/card-panel-new.css">
+<link rel="stylesheet" href="src/components/modal/modal-kit.css">
+<link rel="stylesheet" href="src/components/card-item/card-item.css">
+<link rel="stylesheet" href="src/components/tabs/tabs.css">
+<link rel="stylesheet" href="data/inventory/character/_shared/css/karakter.css">
+<link rel="stylesheet" href="data/inventory/frame/_shared/css/frame.css">
+<link rel="stylesheet" href="src/styles/efek.css">
+<link rel="stylesheet" href="data/inventory/pet/_shared/css/pet.css">
+<link rel="stylesheet" href="data/inventory/pet/_shared/css/pet-page.css?v=224">
+<link rel="stylesheet" href="data/inventory/dice/_shared/css/dadu.css?v=222">
+<link rel="stylesheet" href="src/styles/bg.css">
+
 <script src="src/systems/ambience.js"></script>
+
 <link rel="stylesheet" href="src/components/status-bar/status-bar.css">
-<link rel="stylesheet" href="src/styles/kayu-halaman.css"></head>
+<link rel="stylesheet" href="src/styles/kayu-halaman.css">
+
+<!-- =====================================
+     FINAL DICE PAGE OVERRIDES
+===================================== -->
+
+<style>
+
+/* =========================================
+   1. DICE PREVIEW
+========================================= */
+
+#dview {
+  position: relative;
+  height: clamp(280px, 34vh, 350px);
+  min-height: 280px;
+
+  background: linear-gradient(
+    145deg,
+    #b9aaa0 0%,
+    #c5b7ac 45%,
+    #ad9e93 100%
+  ) !important;
+
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Three.js container */
+
+#fpv {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: transparent !important;
+}
+
+/* Three.js canvas */
+
+#fpv canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  background: transparent !important;
+}
+
+
+/* =========================================
+   2. DICE HEADER
+========================================= */
+
+.dhead {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: visible;
+}
+
+.dname-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  position: relative;
+  min-width: 0;
+}
+
+
+/* =========================================
+   3. DESCRIPTION POPOVER BUTTON
+========================================= */
+
+.d-desc {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.d-desc summary {
+  list-style: none;
+  cursor: pointer;
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1px solid #7894b2;
+
+  background: linear-gradient(
+    180deg,
+    #52769f 0%,
+    #35577e 55%,
+    #294666 100%
+  );
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.25),
+    0 2px 3px rgba(0,0,0,.2);
+
+  transition:
+    transform .15s ease,
+    filter .15s ease;
+}
+
+.d-desc summary::-webkit-details-marker {
+  display: none;
+}
+
+.d-desc summary:hover {
+  filter: brightness(1.12);
+}
+
+.d-desc summary:active {
+  transform: scale(.92);
+}
+
+.d-desc[open] summary {
+  background: linear-gradient(
+    180deg,
+    #35577e,
+    #203b5b
+  );
+}
+
+
+/* =========================================
+   4. DESCRIPTION POPOVER CONTENT
+========================================= */
+
+.d-desc-popover {
+  position: absolute;
+  z-index: 999;
+
+  top: calc(100% + 10px);
+  left: 0;
+
+  width: 260px;
+  max-width: min(260px, 75vw);
+
+  padding: 13px 15px;
+
+  background: linear-gradient(
+    145deg,
+    #f4eadb 0%,
+    #e9dccb 55%,
+    #dfd0bf 100%
+  );
+
+  border: 2px solid #9b8269;
+  border-radius: 10px;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.6),
+    0 5px 16px rgba(0,0,0,.3);
+
+  animation: dicePopoverIn .16s ease-out;
+}
+
+.d-desc-popover p {
+  margin: 0;
+
+  color: #3d342d;
+
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* Popover animation */
+
+@keyframes dicePopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   5. BONUS & SPECIAL EFFECT PANELS
+========================================= */
+
+.dsec {
+  background: #cfc0b5;
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   6. SECTION HEADINGS
+========================================= */
+
+.dsec > b {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: max-content;
+
+  padding: 5px 14px !important;
+  margin: 0 0 8px 0 !important;
+
+  background: linear-gradient(
+    180deg,
+    #52769f 0%,
+    #35577e 55%,
+    #294666 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  border: 1px solid #7894b2;
+  border-radius: 8px;
+
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.25),
+    0 2px 3px rgba(0,0,0,.18);
+}
+
+
+/* =========================================
+   7. BONUS ROWS
+========================================= */
+
+.drow {
+  display: flex;
+  align-items: center;
+}
+
+.drow em,
+.dsoon {
+  color: #776b63;
+  font-style: normal;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   8. RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  #dview {
+    height: clamp(260px, 34vh, 320px);
+    min-height: 260px;
+  }
+
+  .dsec > b {
+    font-size: 15px;
+    padding: 4px 11px !important;
+  }
+
+  .d-desc-popover {
+    width: 230px;
+  }
+
+}
+
+</style>
+
+</head>
+
 <body class="fm notabs">
-<div id="wrap"><div id="stage">
+
+<div id="wrap">
+<div id="stage">
+
   <div id="pmodal" aria-hidden="true"></div>
-  <button id="back" class="ut-gl ut-c-r" aria-label="Tutup"><img src="assets/images/ui/buttons-and-controls/tombol-tutup-bulat.webp" alt=""></button>
+
+  <button id="back" class="ut-gl ut-c-r" aria-label="Tutup">
+    <img src="assets/images/ui/buttons-and-controls/tombol-tutup-bulat.webp" alt="">
+  </button>
+
   <div id="title" class="ttl">Dadu</div>
+
   <div id="cur-em" data-rbar="gem" data-value-id="v-em"></div>
   <div id="cur-co" data-rbar="coin" data-value-id="v-co"></div>
+
   <div id="statbar" data-statbar class="card-panel-new deep sb-bottom"></div>
 
-  <!-- kiri: satu panel (nama + pratinjau 3D + bonus/efek) & tombol (bawah); kanan: tab + grid slot kotak -->
+
+  <!-- =====================================
+       LEFT: DICE DETAIL
+  ====================================== -->
+
   <section id="dl" aria-label="Detail dadu">
+
     <div id="dinfo" class="dpanel card-panel-new popover deep">
-      <div class="dhead"><div id="nm" class="ttl"></div><div id="rar"></div></div>
-      <div id="dview"><div id="fpv" title="Ketuk untuk melempar dadu"></div></div>
-      <p id="ds"></p>
-      <div class="dsec"><b>Bonus Dadu</b>
-        <div class="drow"><img src="assets/images/ui/gem-medal-icons/semanggi.webp" alt=""><span>Keberuntungan</span><em>Soon</em></div>
-        <div class="drow"><img src="assets/images/ui/item-icons/perisai-kayu.webp" alt=""><span>Pertahanan</span><em>Soon</em></div>
-        <div class="drow"><img src="assets/images/ui/item-icons/koin-tumpuk.webp" alt=""><span>Ekonomi</span><em>Soon</em></div>
+
+      <!-- DICE NAME + DESCRIPTION POPOVER -->
+
+      <div class="dhead">
+
+        <div class="dname-wrap">
+
+          <div id="nm" class="ttl"></div>
+
+          <details class="d-desc">
+
+            <summary
+              aria-label="Lihat deskripsi dadu"
+              title="Lihat deskripsi"
+            >!</summary>
+
+            <div class="d-desc-popover">
+              <p id="ds"></p>
+            </div>
+
+          </details>
+
+        </div>
+
+        <div id="rar"></div>
+
       </div>
-      <div class="dsec"><b>Efek Khusus</b><em class="dsoon">Soon</em></div>
+
+
+      <!-- THREE.JS DICE PREVIEW -->
+
+      <div id="dview">
+        <div id="fpv" title="Ketuk untuk melempar dadu"></div>
+      </div>
+
+
+      <!-- DICE BONUS -->
+
+      <div class="dsec">
+
+        <b>Bonus Dadu</b>
+
+        <div class="drow">
+          <img src="assets/images/ui/gem-medal-icons/semanggi.webp" alt="">
+          <span>Keberuntungan</span>
+          <em>Soon</em>
+        </div>
+
+        <div class="drow">
+          <img src="assets/images/ui/item-icons/perisai-kayu.webp" alt="">
+          <span>Pertahanan</span>
+          <em>Soon</em>
+        </div>
+
+        <div class="drow">
+          <img src="assets/images/ui/item-icons/koin-tumpuk.webp" alt="">
+          <span>Ekonomi</span>
+          <em>Soon</em>
+        </div>
+
+      </div>
+
+
+      <!-- SPECIAL EFFECT -->
+
+      <div class="dsec">
+
+        <b>Efek Khusus</b>
+        <em class="dsoon">Soon</em>
+
+      </div>
+
     </div>
+
+
+    <!-- DICE ACTION BUTTONS -->
+
     <div id="dbtns">
-      <button class="btn ut-gl ut-c-r" id="b-sell" type="button"><img src="assets/images/ui/buttons-and-controls/tombol-merah-polos.webp" alt=""><span>JUAL</span></button>
-      <button class="btn ut-gl ut-c-g" id="b-buy" type="button"><img src="assets/images/ui/buttons-and-controls/tombol-hijau-polos.webp" alt=""><span>BELI</span></button>
+
+      <button class="btn ut-gl ut-c-r" id="b-sell" type="button">
+        <img src="assets/images/ui/buttons-and-controls/tombol-merah-polos.webp" alt="">
+        <span>JUAL</span>
+      </button>
+
+      <button class="btn ut-gl ut-c-g" id="b-buy" type="button">
+        <img src="assets/images/ui/buttons-and-controls/tombol-hijau-polos.webp" alt="">
+        <span>BELI</span>
+      </button>
+
     </div>
+
   </section>
 
-  <section id="dr" class="dpanel card-panel-new popover" aria-label="Koleksi dadu">
+
+  <!-- =====================================
+       RIGHT: DICE COLLECTION
+  ====================================== -->
+
+  <section
+    id="dr"
+    class="dpanel card-panel-new popover"
+    aria-label="Koleksi dadu"
+  >
+
     <div id="dtabs" class="ut-seg" role="tablist">
-      <button type="button" role="tab" class="ut-seg-i on" data-tab="all" aria-selected="true">Lihat Semua</button>
-      <button type="button" role="tab" class="ut-seg-i" data-tab="own" aria-selected="false">Memiliki</button>
+
+      <button
+        type="button"
+        role="tab"
+        class="ut-seg-i on"
+        data-tab="all"
+        aria-selected="true"
+      >Lihat Semua</button>
+
+      <button
+        type="button"
+        role="tab"
+        class="ut-seg-i"
+        data-tab="own"
+        aria-selected="false"
+      >Memiliki</button>
+
     </div>
+
     <div id="dgrid"></div>
+
   </section>
 
-  <!-- modal konfirmasi beli / coin kurang -->
-  <div id="md"><div class="panel ut-mk" id="box" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h3 id="mt" class="ut-mk-t"></h3><p id="mx"></p>
-    <div id="mbtns">
-      <button class="btn ut-gl ut-c-r" id="m-no" type="button"><span></span></button>
-      <button class="btn ut-gl ut-c-g" id="m-ok" type="button"><span></span></button>
+
+  <!-- =====================================
+       BUY CONFIRMATION MODAL
+  ====================================== -->
+
+  <div id="md">
+
+    <div
+      class="panel ut-mk"
+      id="box"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mt"
+    >
+
+      <h3 id="mt" class="ut-mk-t"></h3>
+
+      <p id="mx"></p>
+
+      <div id="mbtns">
+
+        <button class="btn ut-gl ut-c-r" id="m-no" type="button">
+          <span></span>
+        </button>
+
+        <button class="btn ut-gl ut-c-g" id="m-ok" type="button">
+          <span></span>
+        </button>
+
+      </div>
+
     </div>
-  </div></div>
+
+  </div>
+
 
   <div id="toast" role="status" aria-live="polite"></div>
-</div></div>
+
+</div>
+</div>
+
 <div id="fade"></div>
-<script src="src/core/item-registry.js"></script><script src="data/inventory/dice/klasik/manifest.js"></script><script src="data/inventory/dice/rumput/manifest.js"></script><script src="data/inventory/dice/tnt/manifest.js"></script><script src="data/inventory/dice/wood/manifest.js"></script><script src="data/inventory/dice/stone/manifest.js"></script><script src="data/inventory/dice/copper/manifest.js"></script><script src="data/inventory/dice/iron/manifest.js"></script><script src="data/inventory/dice/emas/manifest.js"></script><script src="data/inventory/dice/diamond/manifest.js"></script><script src="data/inventory/dice/emerald/manifest.js"></script><script src="data/inventory/dice/lapis/manifest.js"></script><script src="data/inventory/dice/amethyst/manifest.js"></script><script src="data/inventory/dice/redstone/manifest.js"></script><script src="data/inventory/dice/obsidian/manifest.js"></script><script src="data/inventory/dice/magma/manifest.js"></script><script src="data/inventory/dice/frost/manifest.js"></script><script src="data/inventory/dice/prismarine/manifest.js"></script><script src="data/inventory/dice/quartz/manifest.js"></script><script src="data/inventory/dice/void/manifest.js"></script><script src="data/inventory/dice/netherite/manifest.js"></script><script src="data/inventory/dice/sculk/manifest.js"></script><script src="data/inventory/dice/ender/manifest.js"></script><script src="data/inventory/dice/dragon/manifest.js"></script><script src="data/inventory/dice/matrix/manifest.js"></script><script src="data/inventory/dice/index.js"></script><script src="src/stores/item-catalog.js"></script>
+
+
+<!-- =====================================
+     DICE REGISTRY & MANIFESTS
+===================================== -->
+
+<script src="src/core/item-registry.js"></script>
+
+<script src="data/inventory/dice/klasik/manifest.js"></script>
+<script src="data/inventory/dice/rumput/manifest.js"></script>
+<script src="data/inventory/dice/tnt/manifest.js"></script>
+<script src="data/inventory/dice/wood/manifest.js"></script>
+<script src="data/inventory/dice/stone/manifest.js"></script>
+<script src="data/inventory/dice/copper/manifest.js"></script>
+<script src="data/inventory/dice/iron/manifest.js"></script>
+<script src="data/inventory/dice/emas/manifest.js"></script>
+<script src="data/inventory/dice/diamond/manifest.js"></script>
+<script src="data/inventory/dice/emerald/manifest.js"></script>
+<script src="data/inventory/dice/lapis/manifest.js"></script>
+<script src="data/inventory/dice/amethyst/manifest.js"></script>
+<script src="data/inventory/dice/redstone/manifest.js"></script>
+<script src="data/inventory/dice/obsidian/manifest.js"></script>
+<script src="data/inventory/dice/magma/manifest.js"></script>
+<script src="data/inventory/dice/frost/manifest.js"></script>
+<script src="data/inventory/dice/prismarine/manifest.js"></script>
+<script src="data/inventory/dice/quartz/manifest.js"></script>
+<script src="data/inventory/dice/void/manifest.js"></script>
+<script src="data/inventory/dice/netherite/manifest.js"></script>
+<script src="data/inventory/dice/sculk/manifest.js"></script>
+<script src="data/inventory/dice/ender/manifest.js"></script>
+<script src="data/inventory/dice/dragon/manifest.js"></script>
+<script src="data/inventory/dice/matrix/manifest.js"></script>
+
+<script src="data/inventory/dice/index.js"></script>
+<script src="src/stores/item-catalog.js"></script>
+
+
+<!-- =====================================
+     CHARACTER DATA
+===================================== -->
+
 <script src="data/inventory/character/_shared/js/character-data.js"></script>
+
+
+<!-- =====================================
+     CORE SYSTEMS
+===================================== -->
+
 <script src="src/renderers/item-art.js"></script>
 <script src="src/stores/player-data.js"></script>
 <script src="src/services/wallet-service.js"></script>
+
 <script src="src/core/app.js"></script>
 <script src="src/core/page-module.js"></script>
 <script src="src/core/inv-tabs.js"></script>
-<script src="src/components/ui-core.js"></script><script src="src/components/status-bar/status-bar.js"></script>
+
+<script src="src/components/ui-core.js"></script>
+<script src="src/components/status-bar/status-bar.js"></script>
 <script src="src/components/plus-button/plus-button.js"></script>
 <script src="src/components/resource-bar/resource-bar.js"></script>
+
 <script src="src/core/live-sync.js"></script>
-<script>UT.App.init({page:'dadu'});</script>
+
+
+<!-- =====================================
+     APPLICATION INITIALIZATION
+===================================== -->
+
+<script>
+UT.App.init({
+  page: 'dadu'
+});
+</script>
+
+
+<!-- =====================================
+     THREE.JS
+===================================== -->
+
 <script src="src/vendor/three.min.js"></script>
 <script src="src/core/shared-gl.js"></script>
+
 <script type="module" src="src/renderers/dice-kit/index.js"></script>
-<script src="src/core/item-mats.js"></script><script src="src/components/item-icon/item-icon.js"></script><script src="src/tambang/js/tambang-service.js"></script><script>UT.ItemMats.load()</script>
+
+
+<!-- =====================================
+     ITEM MATERIALS
+===================================== -->
+
+<script src="src/core/item-mats.js"></script>
+<script src="src/components/item-icon/item-icon.js"></script>
+<script src="src/tambang/js/tambang-service.js"></script>
+
+<script>
+UT.ItemMats.load();
+</script>
+
+
+<!-- =====================================
+     DICE PAGE LOGIC
+===================================== -->
+
 <script src="data/inventory/dice/_shared/js/dadu.js"></script>
-<script src="src/core/modal-kit.js"></script><script>(function(){try{var m=document.getElementById("md");if(m&&window.UT&&UT.ModalKit)UT.ModalKit.watch(m,{labelledBy:"mt",initialFocus:"#m-ok"});}catch(e){}})();</script>
-</body></html>
 
 
+<!-- =====================================
+     MODAL SYSTEM
+===================================== -->
+
+<script src="src/core/modal-kit.js"></script>
+
+<script>
+(function() {
+  try {
+    var m = document.getElementById("md");
+
+    if (m && window.UT && UT.ModalKit) {
+      UT.ModalKit.watch(m, {
+        labelledBy: "mt",
+        initialFocus: "#m-ok"
+      });
+    }
+
+  } catch(e) {
+    console.error("Dice modal initialization error:", e);
+  }
+})();
+</script>
+
+</body>
+</html>
