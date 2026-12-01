@@ -10,7 +10,7 @@
 :root{
   --kw-font:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
   --kw-grain:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px);
-  --kw-lt:linear-gradient(#7d5836,#47301d);
+  --kw-lt:linear-gradient(#7d5836,#47301d);   /* dipakai elemen lain; kartu besar (#pmodal/#pframe) kini memakai tekstur foto kayu */
   --kw-line:#2a190c;
   --kw-ink:#5b3d22;
   --kw-zone:#f6ecd0;--kw-zone-line:#b79a64;--kw-well:#e6d5ae;--kw-well-line:#c9ac76;
@@ -25,7 +25,7 @@ html body :is(#bg,.sbg,.scene-bg){display:none !important}
 html body #pmodal{
   position:absolute;left:40px;top:103px;width:1835px;height:913px;box-sizing:border-box;
   border:8px solid var(--kw-line);border-image:none;border-radius:34px 34px 0 0;
-  background:var(--kw-grain),var(--kw-lt);
+  background:url(../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418;
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
 html body #pmodal::before{content:none}
@@ -83,7 +83,7 @@ html:has(#board) body #rows{top:180px;height:780px}
 html body #pframe{
   inset:auto;left:2.083%;top:9.537%;width:95.57%;height:84.54%;
   border:8px solid var(--kw-line);border-radius:34px 34px 0 0;
-  background:var(--kw-grain),var(--kw-lt);
+  background:url(../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418;
   box-shadow:inset 0 5px 0 rgba(255,225,170,.35),inset 0 -8px 0 rgba(0,0,0,.3),0 13px 26px rgba(0,0,0,.5);
 }
 html body #pframe::before{content:none}
