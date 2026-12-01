@@ -2,7 +2,7 @@
    saat berjalan di shell); aturan sama dengan inventory.css (posisi/gaya tab) dan inventory-bridge.js (latar voxel tas, grid mulai y=250). */
 #invtabs{position:absolute;left:985px;top:130px;width:900px;height:96px;z-index:6;--tab-h:76px;--tab-fs:24px}
 html:has(body.inv-view),body.inv-view{background:linear-gradient(rgba(30,30,30,.65),rgba(30,30,30,.65)) fixed,#1e1e1e!important}
-body.inv-view.notabs #grid{top:250px!important;max-height:500px!important}
+body.inv-view.notabs #grid{top:250px!important;max-height:430px!important}
 #invtabs .tab.ut-tab{flex:1;min-width:0;flex-direction:row;gap:10px;padding:0}
 #invtabs .tab.ut-tab.on{cursor:default}
 #invtabs .tab.ut-tab img.ic{height:44px;width:auto;max-width:52px;flex:none}

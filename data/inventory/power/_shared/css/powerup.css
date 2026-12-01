@@ -53,7 +53,7 @@
 .tab.on .ul{display:block}
 /* slot diperbesar 1.25x (5 kolom, ~162px): di HP layar lebar (20:9) stage 1920x1080 tampil di tinggi penuh jadi slot 130px terlalu kecil.
    zoom menskalakan slot + isi (ikon, harga, tag) bersama; left/top/ukuran di bawah sudah dibagi 1.25. Grid bisa di-scroll bila item > 4 baris. */
-#grid{position:absolute;left:4px;top:210px;width:740px;max-height:636px;display:grid;grid-template-columns:repeat(5,130px);grid-auto-rows:130px;gap:20px;zoom:1.25;overflow-y:auto;overflow-x:hidden;padding:6px 4px;box-sizing:content-box;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6d6590 transparent}
+#grid{position:absolute;left:4px;top:210px;width:740px;max-height:580px;display:grid;scroll-snap-type:y mandatory;scroll-padding-top:6px;grid-template-columns:repeat(5,130px);grid-auto-rows:130px;gap:20px;zoom:1.25;overflow-y:auto;overflow-x:hidden;padding:6px 4px;box-sizing:content-box;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6d6590 transparent}
 .slot{position:relative;width:130px;height:130px;background:#59544c;box-shadow:inset 0 0 0 4px #000,inset 0 8px 0 rgba(0,0,0,.2);border-radius:18px;transition:transform .1s,filter .1s}
 .slot:hover{filter:brightness(1.15)}
 .slot:active{transform:scale(.95)}
@@ -110,7 +110,7 @@
 #mbtns .btn{width:330px;height:100px}
 #mbtns .btn span{font-size:32px}
 /* tanpa tab kategori (frame, dadu): grid naik ke atas */
-body.notabs #grid{top:120px;max-height:728px}
+body.notabs #grid{top:120px;max-height:730px}
 /* efek.html — memakai karakter.css + frame.css + dadu.css (kartu .fslot, tombol aksi, modal). Bagian khusus aura di sini. */
 #fpv{left:300px;top:170px;width:360px;height:360px}
 .dice{position:relative;width:100%;height:100%;animation:bob2 2.4s ease-in-out infinite;filter:drop-shadow(0 14px 10px rgba(0,0,0,.45))}
@@ -152,3 +152,4 @@ body.notabs #grid{top:120px;max-height:728px}
 #mx .qt{display:flex;justify-content:center;align-items:center;gap:12px;font:400 46px/1 var(--font-title);margin-bottom:6px}
 #mx .qt img{width:52px;height:52px;object-fit:contain}
 
+#grid>*{scroll-snap-align:start}
