@@ -155,12 +155,16 @@
     if (window.UT && UT.Spa && UT.Spa.viewActive) return;
     var w; try { w = f.contentWindow; w.document; } catch (e) { return; }
     var name = (w.location.pathname.split('/').pop() || 'index.html');
-    if (name !== 'blank') reveal();   /* halaman iframe selesai dimuat */
+    /* about:blank (blankFrame() milik spa-host saat masuk view) bukan halaman tujuan: abaikan total. Sebelumnya load kosong ini jatuh ke cabang
+       "bukan gameplay" di bawah -> setGp(false) mematikan layar muat tepat setelah dinyalakan (gameplay tampil duluan, layar muat baru muncul
+       saat gameplay selesai dimuat lalu langsung "Siap?"/hilang = tampak rusak). */
+    if (name === 'blank' || String(w.location.href) === 'about:blank') return;
+    reveal();   /* halaman iframe selesai dimuat */
     var shown = !document.hidden;
     if (name === 'gameplay.html') { setWant(false); }
     if (name === 'gameplay.html' && shown) setGp(true);
     else if (name === 'splash.html') { setWant(false); setGp(false); }
-    else if (!/^(play|index)\.html$/.test(name)) { setWant(true); setGp(false); }
+    else if (!/^(play|index)\.html$/.test(name)) { setWant(true); if (!(gpHold || gpMax || gpPoll)) setGp(false); }   /* layar muat gameplay yang masih berjalan tidak dimatikan oleh load halaman lain */
     if (name === 'gameplay.html' && shown) gpWatch(w);
     try { w.focus(); } catch (e) {}
     try { w.document.addEventListener('click', afterTap, true); } catch (e) {}

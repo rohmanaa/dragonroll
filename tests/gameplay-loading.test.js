@@ -70,6 +70,11 @@ function fakeDoc() {
     assert.ok(/GL\.ready\(\)/.test(js) && /GL\.stop\(\)/.test(js));
     const css = rd('src/styles/pages/gameplay-loading.css'); assert.ok(/#ov\.gp \.ld\{display:none/.test(css), 'ring berputar umum disembunyikan di mode gameplay');
   });
+  await t('play.js: load about:blank iframe diabaikan & tidak mematikan layar muat gameplay yang sedang berjalan', () => {
+    const js = rd('src/views/play.js');
+    assert.ok(/name === 'blank'[^\n]*return;/.test(js), 'load about:blank harus di-return sebelum cabang setGp');
+    assert.ok(/gpHold \|\| gpMax \|\| gpPoll\)\) setGp\(false\)/.test(js));
+  });
   console.log(n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });
 
