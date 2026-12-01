@@ -26,8 +26,8 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #tambang-sum{position:absolute;left:142px;top:116px;font:800 32px var(--tambang-font-body);color:#ebe6ff;z-index:5;text-shadow:0 2px 0 rgba(10,6,24,.9),0 0 8px rgba(10,6,24,.9);white-space:nowrap}
 #tambang-sum b{color:#6be04a;font:400 40px var(--tambang-font-title)}
 /* Emerald & Coin = komponen bersama .ut-rbar (src/components/resource-bar), seperti Lobby; posisi milik halaman */
-#tambang-cur-em,#tambang-cur-co{position:absolute;top:26px;width:290px;height:56px;--rb-fs:28px;z-index:5}
-#tambang-cur-em{left:1100px}#tambang-cur-co{left:1420px}
+#tambang-cur-em,#tambang-cur-co{position:absolute;width:330px;height:56px;--rb-fs:32px;z-index:5}   /* sama dengan Lobby: ditumpuk di kanan atas */
+#tambang-cur-em{left:1560px;top:30px}#tambang-cur-co{left:1560px;top:102px}
 #tambang-cur-em.bump,#tambang-cur-co.bump{animation:tambang-bump .4s}
 @keyframes tambang-bump{40%{transform:scale(1.07)}}
 
@@ -268,7 +268,7 @@ button:focus-visible{outline:4px solid #7fd0ff;outline-offset:2px}
 .tambang-bigbtn[data-sellall]{width:640px;font-size:30px;white-space:nowrap}
 /* layout v3: home dihapus, mata uang ke kanan, tombol aksi di bawah */
 #tambang-home{display:none!important}
-#tambang-cur-em{left:calc(1290px + var(--ex,0px))}#tambang-cur-co{left:calc(1590px + var(--ex,0px))}
+#tambang-cur-em,#tambang-cur-co{left:calc(1560px + var(--ex,0px))}
 #tambang-tools{left:50%;top:auto;bottom:26px;transform:translateX(-50%)}
 #tambang-tools2{left:50%;top:auto;bottom:112px;transform:translateX(-50%)}
 #tambang-toast{bottom:240px}
