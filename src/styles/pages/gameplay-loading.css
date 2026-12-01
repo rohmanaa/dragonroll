@@ -27,7 +27,7 @@
 #gl .gl-bot{align-self:start;display:grid;justify-items:center;gap:2.6vmin;padding-top:4vmin}
 #gl .gl-time{display:flex;align-items:center;gap:2.4vmin;font:400 14vmin/1 'Lilita One',system-ui,sans-serif;letter-spacing:.6vmin;text-shadow:0 .6vmin 0 rgba(10,6,24,.55);font-variant-numeric:tabular-nums}
 #gl .gl-time b{font-weight:400;min-width:2ch;text-align:center}
-#gl .gl-c{display:grid;gap:2.4vmin}
+#gl .gl-c{display:grid;justify-items:center;gap:2.4vmin}
 #gl .gl-c::before,#gl .gl-c::after{content:'';width:1.3vmin;height:1.3vmin;background:#fff;border-radius:.3vmin;transform:rotate(45deg)}
 #gl .gl-net{display:flex;align-items:center;gap:1.8vmin;padding:1.4vmin 4vmin;background:rgba(22,16,36,.9);font:400 3.4vmin/1 'Lilita One',system-ui,sans-serif;letter-spacing:.2vmin;
   clip-path:polygon(2.2vmin 0,calc(100% - 2.2vmin) 0,100% 50%,calc(100% - 2.2vmin) 100%,2.2vmin 100%,0 50%)}

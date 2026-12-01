@@ -119,16 +119,38 @@
 
   /* ================= Pasang pada setiap halaman yang dimuat di iframe (gameplay, tambang, splash) ================= */
   var GL = window.UT && UT.GameLoading;
+  /* Layar muat gameplay: tampil -> timer mulai (GL.start) -> adegan gameplay memasang kelas .gp-ready di <html>-nya (main.js)
+     -> "Siap?" sebentar (GL.ready) -> layar ditutup + timer berhenti (GL.stop). GP_MAX = pengaman agar layar tidak pernah macet. */
+  var GP_MAX = 25000, GP_HOLD = 700, gpPoll = 0, gpMax = 0, gpHold = 0;
+  function gpClear() { clearInterval(gpPoll); clearTimeout(gpMax); clearTimeout(gpHold); gpPoll = gpMax = gpHold = 0; }
   function setGp(show) {
     var ov = document.getElementById('ov');
     if (!ov) return;
-    if (show) { ov.hidden = false; ov.classList.add('gp'); GL && GL.ready(); }
-    else { ov.hidden = true; ov.classList.remove('gp'); GL && GL.stop(); }
+    if (show) {
+      var was = !ov.hidden && ov.classList.contains('gp');
+      ov.hidden = false; ov.classList.add('gp');
+      if (!was) { clearTimeout(gpHold); gpHold = 0; clearTimeout(gpMax); gpMax = setTimeout(gpOpen, GP_MAX + 20000); GL && GL.start(); }   /* pengaman total bila iframe tak kunjung selesai dimuat */   /* sudah tampil (mis. dari tombol Main) = jangan reset timer */
+    } else {
+      gpClear(); ov.hidden = true; ov.classList.remove('gp'); GL && GL.stop();
+    }
+  }
+  function gpOpen() {   /* adegan siap (atau pengaman habis): "Siap?" sebentar, lalu buka layar */
+    if (gpHold) return;
+    clearInterval(gpPoll); clearTimeout(gpMax); gpPoll = gpMax = 0;
+    GL && GL.ready();
+    gpHold = setTimeout(function () { gpHold = 0; setGp(false); }, GP_HOLD);
+  }
+  function gpWatch(w) {   /* pantau .gp-ready di dokumen gameplay (iframe) */
+    clearInterval(gpPoll); clearTimeout(gpMax);
+    var check = function () {
+      try { if (w.document.documentElement.classList.contains('gp-ready')) gpOpen(); } catch (e) { gpOpen(); }
+    };
+    check();
+    if (!gpHold) { gpPoll = setInterval(check, 100); gpMax = setTimeout(gpOpen, GP_MAX); }
   }
   var heavy = sessionStorage.getItem('ut:nav-heavy') === '1';
   var toGp = heavy;
   if (toGp) setGp(true);
-  if (heavy) setGp(true);
   f.addEventListener('load', function () {
     if (window.UT && UT.Spa && UT.Spa.viewActive) return;
     var w; try { w = f.contentWindow; w.document; } catch (e) { return; }
@@ -138,6 +160,7 @@
     if (name === 'gameplay.html' && shown) setGp(true);
     else if (name === 'splash.html') { setWant(false); setGp(false); }
     else if (!/^(play|index)\.html$/.test(name)) { setWant(true); setGp(false); }
+    if (name === 'gameplay.html' && shown) gpWatch(w);
     try { w.focus(); } catch (e) {}
     try { w.document.addEventListener('click', afterTap, true); } catch (e) {}
     prefetchNext(name);
@@ -175,9 +198,11 @@
         leave: function (kind) {
           var heavy = sessionStorage.getItem('ut:nav-heavy') === '1';
           sessionStorage.removeItem('ut:nav-heavy');
+          if (heavy) setGp(true);   /* jalur SPA: layar muat tampil segera sebelum iframe gameplay dimuat */
           return (kind === 'now' || heavy) ? 'now' : 'delay';
         },
         ready: function (name) {
+          setGp(false);   /* halaman view aktif = sudah keluar dari gameplay */
           setWant(true);
           prefetchNext(UT.Spa.page || name + '.html');
           if (!NESTED && UT.GraphicsAuto) UT.GraphicsAuto.afterReady();
