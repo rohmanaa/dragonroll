@@ -17,7 +17,7 @@
 }
 
 /* ===== LATAR ===== */
-html,html body,html:has(#pmodal),html:has(#pmodal) body,:root:not(.kw-a):not(.kw-b):has(#pmodal),:root:not(.kw-a):not(.kw-b):has(#pmodal) body{background:linear-gradient(to top,#1b1009 0%,#2a1a0e 45%,#3d2816 100%) fixed #2a1a0e !important;font-family:var(--kw-font)}
+html,html body,html:has(#pmodal),html:has(#pmodal) body,:root:not(.kw-a):not(.kw-b):has(#pmodal),:root:not(.kw-a):not(.kw-b):has(#pmodal) body{background:linear-gradient(to top,rgba(27,16,9,.88),rgba(52,33,18,.74)) fixed,url(../../assets/images/background/lobby-bg.webp) center/cover no-repeat fixed #2a1a0e !important;font-family:var(--kw-font)}
 html body::before,html body::after{background:none !important}
 html body :is(#bg,.sbg,.scene-bg){display:none !important}
 
