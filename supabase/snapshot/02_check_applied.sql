@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 64 migrasi (202611050001 s/d 202611540001); 179 fungsi, 34 tabel, 22 kolom tambahan.
+-- Cakupan: 65 migrasi (202611050001 s/d 202612010001); 179 fungsi, 34 tabel, 22 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -172,13 +172,13 @@ with fn(name, md5) as (values
   ('tambang_get', '8f1997ec6b72531a60e20640233471ec'),
   ('tambang_gudang_upgrade', 'd8e94c024729e7fd81f214fe014e08fb'),
   ('tambang_hire', '1baa53445363ffa0a68efaedc63880bd'),
-  ('tambang_lift_upgrade', 'ea46ccaf07657cd4ebd80d2dea945e6e'),
+  ('tambang_lift_upgrade', 'a163fdf094bd4d402384584a0fd56dd1'),
   ('tambang_manager', '580825bd9d0076fc0b7315448cea3823'),
   ('tambang_sell', 'b71948d8f178f8e1014ec521db7013b8'),
   ('tambang_sell_all', 'd66020be8f0931aa1f4a4df4dd1c6b94'),
   ('tambang_sweep', 'bd44b326bc0ced229a1a2199c7f03ad8'),
-  ('tambang_unlock', '670add73a770cc446d97be8139a4668e'),
-  ('tambang_upgrade', 'af24cc0598d2fd7029e778fde07082da'),
+  ('tambang_unlock', '14154455b33c8e4fa758c24dca252ccb'),
+  ('tambang_upgrade', 'f046ffce1d860136b6b5b4c79c9cec20'),
   ('tambang_work', 'd4ce0a7261d50d20be8e74dbaaa1271e'),
   ('tos_accept', 'a07ff8772221600361e91d31f32c20f6'),
   ('tos_status', 'c17a6642846fbd7f5c072d0297841ff5'),
