@@ -14,13 +14,6 @@
   var TEMPLATE = "<canvas id=\"du2-c\"></canvas>\n<div id=\"du2-vig\"></div><div id=\"du2-hurt\"></div>\n<div class=\"lb\" id=\"du2-lb1\"></div><div class=\"lb\" id=\"du2-lb2\"></div>\n<div id=\"du2-top\" class=\"hud\">\n  <div class=\"pcard\"><div class=\"port\"><canvas id=\"du2-pgL\" width=\"16\" height=\"16\"></canvas></div><div class=\"pinfo\"><div class=\"pname me\" id=\"du2-nl\">KAMU</div><div class=\"hpb\"><u id=\"du2-hl2\"></u><i id=\"du2-hl\"></i></div><div class=\"hexes\" id=\"du2-el\"><b></b><b></b><b></b></div></div></div>\n  <div id=\"du2-mid\"><div id=\"du2-plaque\"><b>DADU DUEL</b><small id=\"du2-rnd\">GILIRAN 1/3</small></div></div>\n  <div class=\"pcard r\"><div class=\"port\"><canvas id=\"du2-pgR\" width=\"16\" height=\"16\"></canvas></div><div class=\"pinfo\"><div class=\"pname ai\" id=\"du2-nr\">LAWAN</div><div class=\"hpb\"><u id=\"du2-hr2\"></u><i id=\"du2-hr\"></i></div><div class=\"hexes\" id=\"du2-er\"><b></b><b></b><b></b></div></div></div>\n</div>\n<div class=\"die\" id=\"du2-dieL\"><div class=\"cube\" id=\"du2-cL\"></div></div><div class=\"die\" id=\"du2-dieR\"><div class=\"cube\" id=\"du2-cR\"></div></div>\n<div class=\"abox hud fade\" id=\"du2-aL\"><div class=\"v\" id=\"du2-vL\">—</div><div class=\"s\"><b id=\"du2-sL\">SIAP</b></div></div>\n<div class=\"abox hud fade\" id=\"du2-aR\"><div class=\"v\" id=\"du2-vR\">—</div><div class=\"s\"><b id=\"du2-sR\">SIAP</b></div></div>\n<div id=\"du2-hint\" class=\"hud fade\">Tekan ROLL untuk memulai ronde.</div>\n<button id=\"du2-roll\" class=\"hud fade\"><span class=\"ic\">🎲</span>ROLL<small>SPASI</small></button>\n<div id=\"du2-vs\">VS</div><div id=\"du2-banner\"><b id=\"du2-bt\"></b><small id=\"du2-bs\"></small></div>\n<div id=\"du2-result\"><div class=\"box\"><h2 id=\"du2-rh\"></h2><div id=\"du2-rdl\"></div></div></div>\n<div id=\"du2-choose\" hidden></div>\n<div id=\"du2-rot\"><i></i><b>Putar ponsel ke mode landscape</b></div>";
   var inner = null, bootFailed = false;
 
-  function loadFonts() {
-    if (document.getElementById('du2-fonts')) return;
-    var l = document.createElement('link'); l.id = 'du2-fonts'; l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap';
-    document.head.appendChild(l);
-  }
-
   function boot() {
     var T = window.THREE;
     if (!T || !T.WebGLRenderer) throw new Error('Three.js tidak tersedia');
@@ -28,7 +21,6 @@
     RT.id = 'du2'; RT.hidden = true; RT.setAttribute('aria-live', 'polite');
     RT.innerHTML = TEMPLATE;
     document.body.appendChild(RT);
-    loadFonts();
     return (function (THREE, RT) {
 /* ===== Karakter: Pemanah voxel (Shuri) + rig ===== */
 const S=1/16, V3=THREE.Vector3;

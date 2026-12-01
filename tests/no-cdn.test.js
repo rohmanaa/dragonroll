@@ -7,6 +7,17 @@ const htmls = fs.readdirSync(root).filter(f => f.endsWith(".html")).concat(fs.re
 t("halaman tidak memuat Google Fonts (fonts.googleapis/gstatic)", () => {
   htmls.forEach(f => assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(path.join(root, f), "utf8")), f));
 });
+const walk = (d, out = []) => { fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+  const f = path.join(d, e.name);
+  if (e.isDirectory()) { if (!/^(vendor|components)$/.test(e.name)) walk(f, out); }
+  else if (/\.(js|mjs|css)$/.test(e.name) && !/\.min\./.test(e.name)) out.push(f);
+}); return out; };
+t("kode runtime (.js/.css di src/) tidak memuat Google Fonts", () => {
+  walk(path.join(root, "src")).forEach(f => {
+    const txt = fs.readFileSync(f, "utf8");
+    assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(txt), path.relative(root, f));
+  });
+});
 t("semua halaman yang memakai font lokal memuat src/styles/fonts.css", () => {
   ["pages/splash.html", "play.html", "pages/lobby.html", "pages/karakter.html"].forEach(f => {
     const html = fs.readFileSync(path.join(root, f), "utf8");
