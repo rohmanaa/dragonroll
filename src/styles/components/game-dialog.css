@@ -28,3 +28,19 @@
 .gd-x::before,.gd-x::after{left:calc(17*var(--gd-k));right:calc(17*var(--gd-k));height:calc(9*var(--gd-k));margin-top:calc(-4.5*var(--gd-k));border-radius:calc(5*var(--gd-k))}
 .gd-x[hidden]{display:none}
 .gd-btn{--gl-bw:calc(4*var(--gd-k));--gl-r:calc(16*var(--gd-k));--gl-ledge:calc(6*var(--gd-k));flex:0 1 calc(22*var(--gd-u));height:calc(7*var(--gd-u));padding:0;cursor:pointer;font:400 calc(2.75*var(--gd-u))/1 var(--font-title,inherit)}
+
+/* ---- TEKSTUR: bingkai = kartu-kayu-tekstur.webp, isi = panel-kertas.webp (sama dengan Karakter/halaman lain) ---- */
+.gd-ov .gd-dlg.ut-mk{
+  background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418;
+  box-shadow:inset 0 calc(5*var(--gd-k)) 0 rgba(255,225,170,.35),inset 0 calc(-8*var(--gd-k)) 0 rgba(0,0,0,.3),0 calc(14*var(--gd-k)) calc(44*var(--gd-k)) rgba(0,0,0,.7)}
+.gd-ov .gd-dlg.ut-mk::before{background:none}
+.gd-ov .gd-dlg .gd-body{
+  margin:calc(9*var(--gd-u)) calc(2.2*var(--gd-u)) calc(2.2*var(--gd-u));padding:calc(2.6*var(--gd-u)) calc(2.6*var(--gd-u)) calc(2.4*var(--gd-u));
+  border:calc(.5*var(--gd-u)) solid #b79a64;border-radius:calc(1.9*var(--gd-u));
+  background:url(../../../assets/images/ui/panel-dialog/panel-kertas.webp) center/cover no-repeat #f1e6cd;
+  box-shadow:inset 0 calc(.5*var(--gd-u)) calc(.9*var(--gd-u)) rgba(90,60,25,.25)}
+.gd-ov .gd-dlg .gd-msg{color:#3b2411;text-shadow:none}
+.gd-ov .gd-dlg .gd-sub{color:#7a4a10;text-shadow:none}
+.gd-ov .gd-dlg .gd-badge{background:rgba(120,80,30,.18);color:#3b2411;text-shadow:none}
+.gd-ov .gd-dlg .gd-bar{background:rgba(60,40,20,.4);box-shadow:inset 0 calc(.2*var(--gd-u)) calc(.4*var(--gd-u)) rgba(0,0,0,.45)}
+.gd-ov .gd-dlg .gd-bar>i{background:linear-gradient(#9bb653,#5c7430)}
