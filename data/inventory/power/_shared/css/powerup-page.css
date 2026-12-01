@@ -12,7 +12,7 @@
 /* ===== Tab Power-up di Inventory (tata letak Toko/Pet): hanya Power yang dimiliki, grid selebar panel,
    pratinjau + deskripsi di modal (#pv) — tanpa panel kiri, tanpa tombol PUTAR EFEK, tanpa tombol beli ===== */
 #right{left:0;top:0;width:1920px;height:1080px}
-html body.notabs #grid{left:40px;top:122px;width:1200px;max-height:520px;grid-template-columns:repeat(auto-fill,130px);justify-content:start;zoom:1.5;padding:6px 4px}
+html body.notabs #grid{left:40px;top:122px;width:1200px;max-height:430px;grid-template-columns:repeat(auto-fill,130px);justify-content:start;zoom:1.5;padding:6px 4px}
 #empty{position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff}
 #empty[hidden]{display:none}
 #empty strong{font:400 52px/1.1 var(--font-title);text-shadow:0 3px 0 rgba(10,6,24,.55)}

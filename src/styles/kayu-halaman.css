@@ -102,3 +102,8 @@ html:has(#maps) body :is(#maps,.card){
 }
 html:has(#maps) body :is(#maps,.card)::before{background:var(--kw-grain),linear-gradient(#5d3f26,#3d2817)}
 html:has(#maps) body #title.ttl{font-family:var(--kw-font);color:#f3e4aa;text-shadow:0 3px 0 #24160b;font-weight:700}
+
+/* ===== HEADER SERAGAM (acuan: Karakter) — tombol Kembali & tab sejajar y=36..113, hanya menimpa kartu 10px =====
+   Sebelumnya: Kembali 80px di y=46 (menimpa kartu 23px, terlihat menempel) dan tab di y=55..132 (kontainer 96px) di Shop/Hadiah/Inventory. */
+html:has(#pmodal,#pframe) body #back{left:40px !important;right:auto !important;top:36px !important;width:77px !important;height:77px !important;z-index:7}
+html:has(#pmodal,#pframe) body :is(#tabs,#ltabs){top:36px;height:77px}
