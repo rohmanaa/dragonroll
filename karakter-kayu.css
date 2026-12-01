@@ -37,7 +37,7 @@ body.kr #kw-card{
 body.kr #kw-card{left:40px;top:103px;width:1835px;height:916px;border-radius:34px}
 body.kr #kw-panel{
   position:absolute;left:700px;top:118px;width:1160px;height:886px;box-sizing:border-box;
-  border:5px solid #7a5a35;border-radius:23px;background:linear-gradient(#dcc9a0,#d1bc90);
+  border:5px solid #7a5a35;border-radius:23px;background:url(assets/images/ui/panel-dialog/panel-kertas.webp) center/cover no-repeat,#e8d9b4;
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
 }
 
@@ -256,7 +256,7 @@ body.kr #kw-lcard{
 body.kr #kw-lpanel{
   position:absolute;left:56px;top:118px;width:628px;height:886px;box-sizing:border-box;
   border:5px solid #9a7545;border-radius:23px;
-  background:radial-gradient(ellipse at 50% 55%,#f3e6c2,#e3d0a0 70%);
+  background:url(assets/images/ui/panel-dialog/panel-kertas.webp) center/cover no-repeat,#e8d9b4;
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
 }
 body.kr #kw-lpanel::before{
