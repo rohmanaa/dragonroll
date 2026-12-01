@@ -50,6 +50,15 @@ html body :is(#cards,#body){
   box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
 }
 
+/* ===== PANEL DADU (.card-panel-new.popover): zona perkamen = panel-kertas.webp + sudut membulat, sama seperti Karakter/halaman sub lain =====
+   border 4px + padding 29px = tinggi isi sama dengan sebelumnya (3px + 30px), jadi grid 3 baris tetap pas. */
+html body .dpanel.card-panel-new.popover{
+  box-sizing:border-box;border:4px solid var(--kw-zone-line);border-radius:21px;background:var(--kw-paper);color:var(--kw-ink);
+  box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
+}
+html body .dpanel.card-panel-new.popover::before{display:none}
+html body #dr.dpanel.popover{padding:29px 33px}
+
 /* ===== KARTU: bingkai kayu (menggantikan abu-abu glossy) ===== */
 html body :is(#cards,#body,#right,#dl,#board,#podium) .card-panel-new:not(.popover){
   border-color:var(--kw-line);background:linear-gradient(#8a6238 0 50%,#6a4a2a 50%);
