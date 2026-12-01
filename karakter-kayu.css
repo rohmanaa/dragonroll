@@ -6,13 +6,11 @@
    Logika/inventory/JS item tidak diubah oleh file ini.
 ===================================================== */
 
-@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
-  src:url(assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
 
 body.kr{
-  --font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
-  --font-body:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
-  --ut-font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --font-title:'Lilita One','Baloo 2',Impact,sans-serif;
+  --font-body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --ut-font-title:'Lilita One','Baloo 2',Impact,sans-serif;
   --wd-grain:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px);
   --wd-lt:linear-gradient(#7d5836,#47301d);
   --wd-dk:linear-gradient(#5d3f26,#3d2817);
@@ -47,7 +45,7 @@ body.kr #back{left:40px;right:auto;top:30px;width:76px;height:76px;z-index:4}
 /* ===== GENDER ♂ ♀ ===== */
 body.kr .kw-gd{
   position:absolute;z-index:3;top:131px;width:78px;height:78px;border-radius:50%;padding:0;cursor:pointer;
-  background:#3b2a1b;border:5px solid #8a6a3a;color:#e9dcae;font:700 44px/1 var(--font-title);
+  background:#3b2a1b;border:5px solid #8a6a3a;color:#e9dcae;font:400 44px/1 var(--font-title);
   display:flex;align-items:center;justify-content:center;box-shadow:0 5px 8px rgba(0,0,0,.4);
 }
 body.kr #g1{left:84px}body.kr #g2{left:178px}
@@ -67,7 +65,7 @@ body.kr #ltabs{display:none !important;
 body.kr #ltabs .ut-seg{display:flex;flex-direction:column;gap:3px;width:100%;height:100%}
 body.kr #ltabs .ut-seg-i{
   flex:1;height:auto;border:0;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  background:none;box-shadow:none;color:#e6d6a8;font:700 22px/1 var(--font-title);padding:0;text-shadow:none;cursor:pointer;transform:none;
+  background:none;box-shadow:none;color:#e6d6a8;font:400 22px/1 var(--font-title);padding:0;text-shadow:none;cursor:pointer;transform:none;
 }
 body.kr #ltabs .ut-seg-i .ce{font-style:normal;font-size:42px;line-height:1;filter:grayscale(.55) brightness(1.1)}
 body.kr #ltabs .ut-seg-i.on{background:linear-gradient(#85704a,#6a5a3a);box-shadow:inset 0 0 0 4px #a9c85a;color:#fff}
@@ -90,7 +88,7 @@ body.kr #gpanel,body.kr #info,body.kr #eqL,body.kr #eqR{
 }
 body.kr #gpanel::before,body.kr #info::before,body.kr #eqL::before,body.kr #eqR::before{
   position:absolute;inset:auto;left:24px;top:14px;border:0;border-radius:0;background:none;z-index:auto;
-  font:700 27px/1 var(--font-title);color:var(--ink);letter-spacing:.2px;pointer-events:none;
+  font:400 27px/1 var(--font-title);color:var(--ink);letter-spacing:.2px;pointer-events:none;
 }
 body.kr #gpanel::before{content:attr(data-t)}
 body.kr #info::before{content:"Detail"}
@@ -106,7 +104,7 @@ body.kr #tabs{left:21px;top:36px;width:1050px;height:77px;gap:10px;align-items:f
 body.kr #tabs .ut-tab{
   flex:1 1 0;min-width:0;height:77px;margin:0;padding:0 8px;flex-direction:row;gap:8px;
   --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
-  color:#f0e0b8;font:700 21px/1 var(--font-title);border-width:5px;border-radius:23px 23px 0 0;
+  color:#f0e0b8;font:400 21px/1 var(--font-title);border-width:5px;border-radius:23px 23px 0 0;
   text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25);
 }
 body.kr #tabs .ut-tab.on{
@@ -122,7 +120,7 @@ body.kr #subs{left:35px;top:184px;width:1090px;z-index:2;--tab-h:52px;--tab-fs:2
 body.kr #subs .ut-seg{display:flex;width:100%;gap:6px}
 body.kr #subs .ut-seg-i{
   flex:1 1 0;min-width:0;justify-content:center;height:52px;padding:0 4px;border-radius:15px;
-  background:linear-gradient(#7d5836,#4a301d);border:4px solid var(--wd-line);color:#f0e0b8;font:700 22px/1 var(--font-title);
+  background:linear-gradient(#7d5836,#4a301d);border:4px solid var(--wd-line);color:#f0e0b8;font:400 22px/1 var(--font-title);
   text-shadow:0 2px 0 #24160b;box-shadow:inset 0 3px 0 rgba(255,220,170,.25),0 4px 0 #1a0f07;
 }
 body.kr #subs .ut-seg-i.on{background:linear-gradient(#9bb653,#5c7430);border-color:#3b4f1b;color:#fff;text-shadow:0 2px 0 #2e3d12;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 #26330f}
@@ -153,7 +151,7 @@ body.kr #dyes{
   left:45px;top:644px;width:1070px;min-height:0;box-sizing:border-box;padding:0;gap:0 12px;flex-wrap:nowrap;
   background:none;border:0;box-shadow:none;color:var(--ink);align-items:center;z-index:3;
 }
-body.kr #dyes .lbl{flex:none;margin:0 6px 0 0;font:700 27px/1 var(--font-title);color:var(--ink);text-shadow:none}
+body.kr #dyes .lbl{flex:none;margin:0 6px 0 0;font:400 27px/1 var(--font-title);color:var(--ink);text-shadow:none}
 body.kr #dyes .sw{width:44px;height:44px;flex:none;border-radius:50%;border:4px solid #3b2a1b;box-shadow:inset 0 3px 3px rgba(255,255,255,.3)}
 body.kr #dyes .sw.on{outline:4px solid #7fa53a;outline-offset:3px;transform:none}
 
@@ -177,7 +175,7 @@ body.kr .eq.sel,body.kr .eq[aria-current="true"]{
 }
 body.kr .eq .th{left:6px;right:6px;top:4px;bottom:22px}
 body.kr .eq .th .em{font-size:36px}
-body.kr .eq .en{color:var(--ink);text-shadow:none;font:700 13px/1 var(--font-title);bottom:4px}
+body.kr .eq .en{color:var(--ink);text-shadow:none;font:400 13px/1 var(--font-title);bottom:4px}
 body.kr .eq.empty .en{color:#8a6a3a}
 body.kr .eq.empty .th .em{filter:grayscale(1) brightness(0);opacity:.28;font-size:36px}
 body.kr .eq.more .count{background:#5c7430;border-color:#a8cc55}
@@ -187,7 +185,7 @@ body.kr .eq.compact .th .em{font-size:24px}
 /* ===== TOMBOL BAWAH ===== */
 body.kr .kw-btn{
   position:absolute;top:922px;height:69px;box-sizing:border-box;padding:0;z-index:4;cursor:pointer;
-  border:5px solid #243a10;border-radius:21px;color:#fff;font:700 30px/1 var(--font-title);
+  border:5px solid #243a10;border-radius:21px;color:#fff;font:400 30px/1 var(--font-title);
   display:flex;align-items:center;justify-content:center;gap:10px;text-shadow:0 2px 0 rgba(0,0,0,.4);
   box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -7px 0 rgba(0,0,0,.25),0 10px 13px rgba(0,0,0,.45);
 }
@@ -197,14 +195,14 @@ body.kr .kw-bl{background:linear-gradient(#538fc9,#2e6098);border-color:#1d4268}
 body.kr #bReset{left:716px;width:150px}
 body.kr #bRand{left:880px;width:196px}
 body.kr #bSave{left:1272px;width:270px}
-body.kr #act{left:1558px;right:auto;width:290px;font:700 30px/1 var(--font-title)}
+body.kr #act{left:1558px;right:auto;width:290px;font:400 30px/1 var(--font-title)}
 body.kr #act span{margin:0;font-size:30px}
 body.kr #act:disabled{filter:grayscale(.55) brightness(.9)}
 body.kr .kw-btn,body.kr #act{top:922px;height:69px}
 body.kr .kw-rd{
   position:absolute;border-radius:50%;padding:0;z-index:4;cursor:pointer;border:5px solid #8a6a3a;
   background:linear-gradient(#5a3f28,#38261a);color:#e9dcae;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 5px 8px rgba(0,0,0,.4);font:700 38px/1 var(--font-title);
+  box-shadow:0 5px 8px rgba(0,0,0,.4);font:400 38px/1 var(--font-title);
 }
 body.kr #bSpin{left:1090px;top:924px;width:73px;height:73px}
 body.kr .kw-rd:active{transform:translateY(3px)}
@@ -238,12 +236,12 @@ body.kr .slrow{background:#f6ecd0;border:3px solid #b79a64;color:var(--ink);box-
 body.kr .ut-gl.ut-c-y,body.kr .ut-gl.ut-c-g{--b1:#aac85a;--b2:#97b64d;--b3:#7a9a3a;--b4:#5e7b2c;--gl-line:#243a10}
 body.kr .ut-gl.ut-c-b{--b1:#6aa6dc;--b2:#538fc9;--b3:#3f78b2;--b4:#2e6098;--gl-line:#1b3a5e}
 body.kr .ut-gl.ut-c-d{--b1:#6a4a30;--b2:#5a3f28;--b3:#4a3322;--b4:#38261a;--gl-line:#24160b}
-body.kr .ut-gl{text-shadow:0 2px 0 rgba(0,0,0,.45);font-family:var(--font-title);font-weight:700}
+body.kr .ut-gl{text-shadow:0 2px 0 rgba(0,0,0,.45);font-family:var(--font-title);font-weight:400}
 
 /* ===== TOAST ===== */
 body.kr #toast{
   background:rgba(45,30,18,.94);color:var(--gold);border:3px solid #8a6a3a;border-radius:20px;
-  font-family:var(--font-title);font-weight:700;
+  font-family:var(--font-title);font-weight:400;
 }
 
 
@@ -260,7 +258,7 @@ body.kr #kw-lpanel{
   box-shadow:inset 0 8px 16px rgba(70,45,20,.28);
 }
 body.kr #kw-lpanel::before{
-  content:"Karakter";position:absolute;left:250px;top:26px;font:700 40px/1 var(--font-title);color:var(--ink);
+  content:"Karakter";position:absolute;left:250px;top:26px;font:400 40px/1 var(--font-title);color:var(--ink);
 }
 
 

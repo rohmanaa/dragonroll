@@ -4,11 +4,9 @@
    zona isi perkamen. Dimuat PALING AKHIR di tiap halaman; hanya kulit, tata letak isi tidak diubah.
    Statbar bawah dikayukan oleh src/components/status-bar/status-bar.css.
 ===================================================== */
-@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
-  src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
 
 :root{
-  --kw-font:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --kw-font:'Lilita One','Baloo 2',Impact,sans-serif;
   --kw-grain:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 8px,transparent 8px 21px);
   --kw-lt:linear-gradient(#7d5836,#47301d);   /* dipakai elemen lain; kartu besar (#pmodal/#pframe) kini memakai tekstur foto kayu */
   --kw-line:#2a190c;
@@ -39,7 +37,7 @@ html body :is(#tabs,#ltabs){top:36px;--tab-h:77px}
 html body :is(#tabs,#ltabs) .ut-tab{
   height:77px;border-width:5px;border-radius:23px 23px 0 0;
   --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
-  color:#f0e0b8;font:700 21px/1 var(--kw-font);text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25);
+  color:#f0e0b8;font:400 21px/1 var(--kw-font);text-shadow:0 2px 0 var(--tl);box-shadow:inset 0 3px 0 rgba(255,220,170,.25);
 }
 html body :is(#tabs,#ltabs) .ut-tab.on{
   --t1:#9bb653;--t2:#86a043;--t3:#6f8a38;--t4:#5c7430;--tb:#3b4f1b;--tl:#2e3d12;

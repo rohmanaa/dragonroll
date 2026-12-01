@@ -1,15 +1,13 @@
 /* profile-kayu.css — TEMA KAYU untuk semua tab hub (Profil, Teman, Pesan, Pengaturan) (meniru desain referensi "Profil petualang").
    Dimuat PALING AKHIR di profile.html. Hanya aktif saat tab Profil: #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) / #pane[data-tab="profil"].
    Tata letak (koordinat) tidak diubah; hanya kulit: kartu kayu besar, panel perkamen, tab kayu, kotak statistik/koleksi. */
-@font-face{font-family:'Lora DR';font-style:normal;font-weight:400 900;font-display:swap;
-  src:url(../../assets/fonts/lora-latin-700-normal.woff2) format('woff2')}
 
 html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])),html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) body{
   background:linear-gradient(to top,rgba(27,16,9,.88),rgba(52,33,18,.74)) fixed,url(../../assets/images/background/lobby-bg.webp) center/cover no-repeat fixed #2a1a0e !important}
 
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])){
   --wd-lt:linear-gradient(#7d5836,#47301d);--wd-line:#2a190c;--ink:#3b2411;--ink2:#6b4a2a;--zone:#f6ecd0;--zone-line:#b79a64;--well:#e6d5ae;--well-line:#c9ac76;
-  --font-title:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;--font-body:'Lora DR','Lora',Georgia,'Palatino Linotype',serif;
+  --font-title:'Lilita One','Baloo 2',Impact,sans-serif;--font-body:'Nunito','Segoe UI',system-ui,sans-serif;
 }
 
 /* ===== kartu kayu besar (menggantikan bingkai batu layar penuh) ===== */
@@ -24,7 +22,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{
   height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
   --t1:#4f3622;--t2:#46301f;--t3:#38250f;--t4:#31200f;--tb:#1b1109;--tl:#1b1109;
-  color:#f3e6c4;font:700 28px/1 var(--font-title);text-shadow:0 2px 0 rgba(0,0,0,.55);box-shadow:inset 0 0 0 2px #6a4c30}
+  color:#f3e6c4;font:400 28px/1 var(--font-title);text-shadow:0 2px 0 rgba(0,0,0,.55);box-shadow:inset 0 0 0 2px #6a4c30}
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab.on{
   --t1:#7fae3a;--t2:#73a032;--t3:#4f7a22;--t4:#3f6a1a;--tb:#1f3a0a;--tl:#1f3a0a;color:#f3e6c4;box-shadow:inset 0 0 0 2px #98c050}   /* tab aktif hijau, sama dengan Karakter */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab img.ic{height:44px}
@@ -40,14 +38,14 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
   box-shadow:inset 0 8px 14px rgba(120,80,30,.16),0 4px 8px rgba(70,45,20,.3)}
 #pane[data-tab="profil"] #hero::before,#pane[data-tab="profil"] #statc::before,#pane[data-tab="profil"] #kolc::before{content:none}
 #pane[data-tab="profil"] #hero{overflow:visible}
-#pane[data-tab="profil"] .ph{font:700 44px/1 var(--font-title);color:var(--ink);text-shadow:none}
+#pane[data-tab="profil"] .ph{font:400 44px/1 var(--font-title);color:var(--ink);text-shadow:none}
 
 /* kartu atas */
-#pane[data-tab="profil"] #hero #hnm{color:var(--ink);font-family:var(--font-title);font-weight:700}
+#pane[data-tab="profil"] #hero #hnm{color:var(--ink);font-family:var(--font-title);font-weight:400}
 #pane[data-tab="profil"] #hero #hid{color:var(--ink2);font-family:var(--font-body);font-weight:600}
 #pane[data-tab="profil"] #hero .dv{background:linear-gradient(90deg,transparent,rgba(120,80,30,.35) 16%,rgba(120,80,30,.35) 84%,transparent)}
 #pane[data-tab="profil"] #hero #mid::after{background:linear-gradient(transparent,rgba(120,80,30,.3),transparent)}
-#pane[data-tab="profil"] #hero .prow b{color:var(--ink);font-family:var(--font-title);font-weight:700;font-size:38px}
+#pane[data-tab="profil"] #hero .prow b{color:var(--ink);font-family:var(--font-title);font-weight:400;font-size:38px}
 #pane[data-tab="profil"] #hero .prow small{color:var(--ink2);font-family:var(--font-body)}
 #pane[data-tab="profil"] #hero .prow .rp{background:#d8cdb4;border:3px solid #b79a64;box-shadow:inset 0 3px 0 rgba(0,0,0,.08)}
 #pane[data-tab="profil"] #hero .prow .rp b{color:#b86e00;font-size:44px}
@@ -56,12 +54,12 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
   content:"";position:absolute;left:22px;top:22px;width:430px;height:426px;border-radius:14px;
   background:linear-gradient(#efe3c4,#dccaa0);box-shadow:inset 0 5px 10px rgba(90,60,25,.25)}
 #pane[data-tab="profil"] #hero #pet{border-radius:14px;background:linear-gradient(#cfdadd,#aebfc4);box-shadow:inset 0 5px 10px rgba(40,60,70,.3)}
-#pane[data-tab="profil"] #hero #pet .pnm{background:none;color:#fff;font:700 38px/1 var(--font-title);text-shadow:-2px -2px 0 #1b2a33,2px -2px 0 #1b2a33,-2px 2px 0 #1b2a33,2px 2px 0 #1b2a33}
+#pane[data-tab="profil"] #hero #pet .pnm{background:none;color:#fff;font:400 38px/1 var(--font-title);text-shadow:-2px -2px 0 #1b2a33,2px -2px 0 #1b2a33,-2px 2px 0 #1b2a33,2px 2px 0 #1b2a33}
 
 /* tombol Frame / Pose / Guild / emoji = kayu */
 #pane[data-tab="profil"] .ut-gl.ut-c-b,#pane[data-tab="profil"] .ut-gl.ut-c-d,#pane[data-tab="profil"] .ut-gl.ut-c-g{
   --b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
-#pane[data-tab="profil"] #frbtn,#pane[data-tab="profil"] #pobtn,#pane[data-tab="profil"] #gbtn{color:#f3e4aa;font-family:var(--font-title);font-weight:700}
+#pane[data-tab="profil"] #frbtn,#pane[data-tab="profil"] #pobtn,#pane[data-tab="profil"] #gbtn{color:#f3e4aa;font-family:var(--font-title);font-weight:400}
 #pane[data-tab="profil"] #frbtn span,#pane[data-tab="profil"] #pobtn span,#pane[data-tab="profil"] #gbtn{color:#f3e4aa;text-shadow:0 2px 0 #24160b}
 #pane[data-tab="profil"] #gbtn:disabled{filter:none;opacity:1}
 
@@ -74,7 +72,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #pane[data-tab="profil"] .ps.ut-sc.hp{background:linear-gradient(#97b64d 0 50%,#6f8f35 50%)}
 #pane[data-tab="profil"] .pk.ut-sc.gold{background:linear-gradient(#f3cf6a 0 50%,#e0b23f 50%)}
 #pane[data-tab="profil"] .ps :is(.ut-sc-l,.ut-sc-v),#pane[data-tab="profil"] .pk :is(.ut-sc-l,.ut-sc-v){
-  color:var(--ink);text-shadow:none;font-family:var(--font-title);font-weight:700}
+  color:var(--ink);text-shadow:none;font-family:var(--font-title);font-weight:400}
 #pane[data-tab="profil"] .ps .ut-sc-v small{color:#3b2411}
 #pane[data-tab="profil"] .ps .ut-sc-bar{border-color:#3b2a1b;background:rgba(0,0,0,.2)}
 
@@ -89,16 +87,16 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
   box-shadow:inset 0 8px 16px rgba(120,80,30,.2),0 4px 8px rgba(70,45,20,.3);pointer-events:none}
 #stage.has-hub #pane[data-tab="setelan"] #line{display:none}
 #stage.has-hub #pane[data-tab="setelan"] #rows{left:150px;top:210px;width:850px}
-#stage.has-hub #pane[data-tab="setelan"] #rows::before{content:"PENGATURAN";position:absolute;left:0;top:-48px;font:700 32px/1 var(--font-title);color:var(--ink);letter-spacing:1px}
+#stage.has-hub #pane[data-tab="setelan"] #rows::before{content:"PENGATURAN";position:absolute;left:0;top:-48px;font:400 32px/1 var(--font-title);color:var(--ink);letter-spacing:1px}
 #stage.has-hub #pane[data-tab="setelan"] #opts{left:1040px;top:172px;width:740px;gap:26px}
 #stage.has-hub #pane[data-tab="setelan"] #logout{right:100px;top:866px;width:340px;height:108px}
 #stage.has-hub #pane[data-tab="setelan"] #appver{left:130px;top:906px}
 
-#pane[data-tab="setelan"] .row{border-bottom:0;color:var(--ink);font:700 38px var(--font-title)}
+#pane[data-tab="setelan"] .row{border-bottom:0;color:var(--ink);font:400 38px var(--font-title)}
 #pane[data-tab="setelan"] .row .ic{filter:brightness(0) opacity(.55);opacity:1}
 #pane[data-tab="setelan"] .row em.sm{font-size:30px}
-#pane[data-tab="setelan"] .row .val{color:var(--ink);font:700 30px var(--font-title)}
-#pane[data-tab="setelan"] .cap{color:var(--ink);font:700 32px var(--font-title);letter-spacing:1px}
+#pane[data-tab="setelan"] .row .val{color:var(--ink);font:400 30px var(--font-title)}
+#pane[data-tab="setelan"] .cap{color:var(--ink);font:400 32px var(--font-title);letter-spacing:1px}
 
 /* slider: jalur kayu + kenop batu krem */
 #pane[data-tab="setelan"] input[type=range]{height:24px;border-radius:12px;background:linear-gradient(#5b3d22,#7a5430);border:3px solid #3b2a1b;box-shadow:inset 0 4px 4px rgba(0,0,0,.4)}
@@ -109,10 +107,10 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #pane[data-tab="setelan"] .tg{position:relative;width:140px;height:62px;border:4px solid #2a3a14;border-radius:34px;box-sizing:border-box;
   background:linear-gradient(#6a7a4a,#4a5a30);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 4px 0 rgba(42,25,12,.4)}
 #pane[data-tab="setelan"] .tg.on{background:linear-gradient(#6b8a35,#4a6a22)}
-#pane[data-tab="setelan"] .tg::before{content:"OFF";position:absolute;left:50%;right:8px;top:0;bottom:0;display:grid;place-items:center;font:700 28px var(--font-title);color:#d9d2b4;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#pane[data-tab="setelan"] .tg::before{content:"OFF";position:absolute;left:50%;right:8px;top:0;bottom:0;display:grid;place-items:center;font:400 28px var(--font-title);color:#d9d2b4;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #pane[data-tab="setelan"] .tg.on::before{content:"ON";left:8px;right:50%;color:#fff}
 #pane[data-tab="setelan"] .tg::after{content:"";position:absolute;left:3px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:3px solid #6a5a3a;background:radial-gradient(circle at 40% 35%,#fbf5e2,#cdbf98);box-shadow:0 3px 0 rgba(0,0,0,.35)}
-#pane[data-tab="setelan"] .tg.on::after{content:"\2713";left:auto;right:3px;display:grid;place-items:center;font:700 30px/1 var(--font-title);color:#fff;border-color:#2a3a14;background:radial-gradient(circle at 40% 35%,#9bc24a,#5f8a28)}
+#pane[data-tab="setelan"] .tg.on::after{content:"\2713";left:auto;right:3px;display:grid;place-items:center;font:400 30px/1 var(--font-title);color:#fff;border-color:#2a3a14;background:radial-gradient(circle at 40% 35%,#9bc24a,#5f8a28)}
 
 /* kotak Grafik (cokelat tua) */
 #pane[data-tab="setelan"] .gbox{padding:14px 16px 10px;border-radius:20px;background:#5b3d2a;border:4px solid #3b2a1b;box-shadow:inset 0 5px 8px rgba(0,0,0,.3)}
@@ -120,17 +118,17 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 
 /* segmen (Grafik, Tampilan): tombol krem-abu, terpilih = garis hijau */
 #pane[data-tab="setelan"] #opts .ut-seg{--tab-h:68px;--tab-fs:27px;gap:10px}
-#pane[data-tab="setelan"] #opts .ut-seg-i{height:68px;border:4px solid #8a8272;border-radius:14px;color:#3b2411;font:700 27px var(--font-title);text-shadow:none;
+#pane[data-tab="setelan"] #opts .ut-seg-i{height:68px;border:4px solid #8a8272;border-radius:14px;color:#3b2411;font:400 27px var(--font-title);text-shadow:none;
   background:linear-gradient(#e9e3d3,#c9c1ae);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 4px 0 rgba(42,25,12,.4)}
 #pane[data-tab="setelan"] #opts .ut-seg-i.on{border-color:#5f7a2a;background:linear-gradient(#f4eedc,#ddd5bf);box-shadow:inset 0 0 0 3px #8fb04a,0 4px 0 rgba(42,25,12,.4)}
 #pane[data-tab="setelan"] #seg-display .ut-seg-i{height:76px;font-size:30px}
 
 /* Bahasa = tombol hijau; Keluar Akun = merah berbingkai emas */
 #pane[data-tab="setelan"] #langBtn{--b1:#aac85a;--b2:#97b64d;--b3:#7a9a3a;--b4:#5e7b2c;--gl-line:#2e4416}
-#pane[data-tab="setelan"] #langBtn span{font:700 34px/1 var(--font-title)}
+#pane[data-tab="setelan"] #langBtn span{font:400 34px/1 var(--font-title)}
 #pane[data-tab="setelan"] #logout{box-shadow:0 0 0 5px #d6a93a,0 8px 0 5px #7a5a10}
-#pane[data-tab="setelan"] #logout span{font:700 36px/1 var(--font-title);text-shadow:-2px -2px 0 #5a0a0a,2px -2px 0 #5a0a0a,-2px 2px 0 #5a0a0a,2px 2px 0 #5a0a0a}
-#pane[data-tab="setelan"] #appver{color:rgba(243,228,170,.7);font:700 32px var(--font-title)}
+#pane[data-tab="setelan"] #logout span{font:400 36px/1 var(--font-title);text-shadow:-2px -2px 0 #5a0a0a,2px -2px 0 #5a0a0a,-2px 2px 0 #5a0a0a,2px 2px 0 #5a0a0a}
+#pane[data-tab="setelan"] #appver{color:rgba(243,228,170,.7);font:400 32px var(--font-title)}
 
 
 /* =====================================================================
@@ -149,7 +147,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #stage.has-hub #pane:is([data-tab="teman"],[data-tab="pesan"]) #q::placeholder{color:#9a8560}
 
 /* sub-tab garis bawah */
-#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i{color:#8a6a3a;text-shadow:none;font-family:var(--font-title);font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i{color:#8a6a3a;text-shadow:none;font-family:var(--font-title);font-weight:400}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i:hover{color:#3b2411}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i.on{color:#3b2411}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-ul-i.on::after{border-color:#2a190c;background:linear-gradient(#9bb653,#5c7430);box-shadow:0 3px 0 #2a190c}
@@ -157,7 +155,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 /* tombol */
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-y,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-g{--b1:#aac85a;--b2:#97b64d;--b3:#7a9a3a;--b4:#5e7b2c;--gl-line:#243a10}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-d,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl.ut-c-b{--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
-#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl{font-family:var(--font-title);font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-gl{font-family:var(--font-title);font-weight:400}
 
 /* kartu baris (teman / surat): krem berbingkai kayu; surat belum dibaca = emas */
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc.fc,#pane:is([data-tab="teman"],[data-tab="pesan"]) .ut-pc.mr{
@@ -171,7 +169,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .cell b{color:#3b2411;font-weight:700}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .cell small{color:#6b4a2a;font-family:var(--font-body)}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .stat,#pane:is([data-tab="teman"],[data-tab="pesan"]) .rw span{background:rgba(120,80,30,.16);border:2px solid rgba(120,80,30,.28);color:#3b2411}
-#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat b,#pane:is([data-tab="teman"],[data-tab="pesan"]) .rw span{color:#3b2411;text-shadow:none;font-family:var(--font-title);font-weight:700}
+#pane:is([data-tab="teman"],[data-tab="pesan"]) .stat b,#pane:is([data-tab="teman"],[data-tab="pesan"]) .rw span{color:#3b2411;text-shadow:none;font-family:var(--font-title);font-weight:400}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .stat.lk.gold{background:rgba(214,169,58,.35);box-shadow:inset 0 0 0 2px #d6a93a}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .stat.lk.gold b{color:#8a5a00}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .empty{color:#8a6a3a;font-family:var(--font-title)}
