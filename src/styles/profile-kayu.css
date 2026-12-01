@@ -14,13 +14,13 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 
 /* ===== kartu kayu besar (menggantikan bingkai batu layar penuh) ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal{
-  left:70px;top:120px;width:1780px;height:920px;border:6px solid #8a6a40;border-radius:32px;box-sizing:border-box;border-image:none;
+  left:40px;top:103px;width:1835px;height:916px;border:6px solid #8a6a40;border-radius:32px;box-sizing:border-box;border-image:none;
   background:linear-gradient(180deg,#e6d6b2,#d3bf94);
   box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5)}   /* = papan krem Karakter (#kw-card) */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal::before{content:none}
 
 /* ===== tab kayu (aktif = perkamen, menyatu dengan panel) ===== */
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:136px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:136px;top:30px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{
   height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
   --t1:#4f3622;--t2:#46301f;--t3:#38250f;--t4:#31200f;--tb:#1b1109;--tl:#1b1109;
@@ -31,7 +31,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 
 /* ===== tombol tutup kayu ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose{
-  left:40px;right:auto;top:40px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
+  left:40px;right:auto;top:33px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
   background:linear-gradient(#8a6238,#4a301d);box-shadow:inset 0 3px 0 rgba(255,220,170,.3),0 5px 0 #1a0f07;--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
 
 /* ===== panel perkamen (kartu atas, Statistik, Koleksi) ===== */
@@ -176,3 +176,8 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .stat.lk.gold b{color:#8a5a00}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) .empty{color:#8a6a3a;font-family:var(--font-title)}
 #pane:is([data-tab="teman"],[data-tab="pesan"]) #mx .tmx{color:#8a6a3a}
+
+
+/* ===== KARTU SERAGAM: kartu hub kini sama dengan Karakter (#kw-card): left 40, top 103, 1835x916.
+   Isi hub (koordinat lama untuk kartu top 120) digeser naik 17px agar jarak ke tepi kartu tetap sama. ===== */
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pane{top:-17px}
