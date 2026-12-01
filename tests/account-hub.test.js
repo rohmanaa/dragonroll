@@ -47,9 +47,9 @@ t('hub = halaman penuh (bukan modal): tanpa role=dialog/aria-modal/inert/focus t
   assert(/'role', 'tablist'/.test(hub) && /'role', 'tab'/.test(hub) && /'role', 'tabpanel'/.test(hub) && /aria-selected/.test(hub) && /aria-controls/.test(hub));
   assert(/e\.key === 'Escape'/.test(hub) && /dialogOpen\(\)/.test(hub));
   assert(/ArrowRight/.test(hub) && /ArrowLeft/.test(hub) && /'Home'/.test(hub) && /'End'/.test(hub));
-  assert(/tombol-tutup-bulat\.webp/.test(hub) && /'pclose'/.test(hub) && !/panah-kembali/.test(hub));
+  assert(/panah-kembali\.webp/.test(hub) && /'pclose'/.test(hub) && !/tombol-tutup-bulat/.test(hub));
 });
-t('CSS hub: latar halaman standar (tanpa lapisan gelap/embed), tombol Tutup #pclose', () => {
+t('CSS hub: latar halaman standar (tanpa lapisan gelap/embed), tombol Kembali #pclose (kiri atas)', () => {
   const css = rd('src/styles/account-hub.css');
   assert(!/pbackdrop|ut-hub-embed|has-hub\)\{?\s*background|rgba\(10,8,24,\.66\)/.test(css), 'tidak ada lapisan gelap/embed');
   assert(/#pclose\{/.test(css) && !/#pback/.test(css));

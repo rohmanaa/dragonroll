@@ -19,9 +19,9 @@ html,body{background:linear-gradient(rgba(30,30,30,.65),rgba(30,30,30,.65)) fixe
 .view.on.ready{opacity:1}
 #stage #back,#stage #title,#tabs,#cur-em,#cur-co{pointer-events:auto}
 #stage{pointer-events:none}
-#back{position:absolute;left:auto;right:100px;top:46px;width:80px;height:80px;z-index:7;padding:0}
+#back{position:absolute;left:40px;right:auto;top:46px;width:80px;height:80px;z-index:7;padding:0;display:grid;place-items:center}
 /* tab: baris penuh di tengah atas, antara judul dan tombol Tutup (tata letak Toko) */
-#tabs{position:absolute;left:100px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
+#tabs{position:absolute;left:140px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:60}
 #fade.on{opacity:1;pointer-events:all}
 @media (prefers-reduced-motion:reduce){.view{transition:none}#view-loading span{animation:none}}
@@ -86,10 +86,8 @@ html,body{background:linear-gradient(rgba(30,30,30,.65),rgba(30,30,30,.65)) fixe
 .tab.ut-tab img.ic{height:44px;width:auto;max-width:52px;flex:none}
 /* judul digantikan tab (sama dengan Hadiah & Misi): tetap ada untuk pembaca layar */
 #title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* tombol Tutup: .ut-gl .ut-c-r; X digambar CSS */
-#back img{display:none}
-#back::before,#back::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
-#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
+/* tombol Kembali: .ut-gl .ut-c-r + panah kembali */
+#back img.bg{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
 /* tombol: tampilan dari .ut-gl; gambar bingkai lama disembunyikan */
 .btn.ut-gl>img{display:none}
 .btn.ut-gl span{text-shadow:inherit;margin-top:0}

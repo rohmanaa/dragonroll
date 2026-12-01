@@ -13,8 +13,8 @@ body.kr #tabs .ut-tabs{gap:10px}
 body.kr #tabs .ut-tab{flex:1 1 auto;justify-content:center;align-items:center;gap:8px;padding:0 14px;white-space:nowrap;text-align:center}
 body.kr #tabs .ut-tab .ce{flex:none;display:grid;place-items:center;width:30px;height:30px;font-size:26px}
 body.kr #tabs .ut-tab .ic{flex:none}
-/* tombol tutup sejajar dengan deret tab (tinggi sama) dan rata kanan dengan panel kayu */
-body.kr #back{left:1783px;top:36px;width:77px;height:77px}
+/* tombol kembali sejajar dengan deret tab (tinggi sama), rata kiri dengan panel kayu */
+body.kr #back{left:40px;top:36px;width:77px;height:77px}
 
 /* ----- panel preview karakter: gender di tengah, preview terpusat di dalam kayu ----- */
 body.kr #left::before{left:80px;top:222px;width:588px;height:756px}

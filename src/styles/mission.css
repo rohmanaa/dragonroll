@@ -7,7 +7,7 @@
 #cur-em{left:1100px}#cur-co{left:1420px}
 
 /* ---- tab atas: tampilan dari komponen .ut-tabs/.ut-tab (tabs.css), tata letak sama dengan tab hub (#ptabs di account-hub.css) ---- */
-#tabs{position:absolute;left:100px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
+#tabs{position:absolute;left:140px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
 .tab{position:relative;flex:1;min-width:0;flex-direction:row;gap:10px;padding:0}
 .tab.on{cursor:default}
 .tab .ic{height:44px;width:auto;max-width:52px;flex:none}
@@ -70,12 +70,9 @@
 #pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
 #stage:has(#pmodal){overflow:visible!important}
 html:has(#pmodal),html:has(#pmodal) body{background:#2e293c!important}
-#back{left:auto;right:100px;top:46px;width:80px;height:80px;z-index:7}
-/* tombol Tutup: .ut-gl .ut-c-r; X digambar CSS (cara sama dengan #pclose di hub) */
+#back{left:40px;right:auto;top:46px;width:80px;height:80px;z-index:7}
+/* tombol Kembali di kiri atas: .ut-gl .ut-c-r + panah (img.bg, gaya dari page.css) */
 #back{padding:0}
-#back img{display:none}
-#back::before,#back::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
-#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
 /* judul digantikan tab (sama dengan hub): tetap ada untuk pembaca layar, diisi render() */
 #title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #stage #cur-em,#stage #cur-co{top:auto!important;right:auto!important;bottom:28px;z-index:6}   /* satu baris kiri bawah, sama dengan Shop/Pet/Aura */

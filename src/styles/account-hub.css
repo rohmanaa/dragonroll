@@ -30,7 +30,7 @@ body.hub::before,body.hub::after{content:none!important;display:none!important}
 #pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
 
 /* tab: ikon di KIRI teks (satu baris). Tampilan tab = komponen .ut-tabs/.ut-tab (tabs.css); di sini hanya tata letak */
-#ptabs{position:absolute;left:110px;top:44px;width:900px;height:96px;z-index:20;--tab-h:76px;--tab-fs:24px}
+#ptabs{position:absolute;left:150px;top:44px;width:900px;height:96px;z-index:20;--tab-h:76px;--tab-fs:24px}
 #ptabs .ptab{flex:1;min-width:0;flex-direction:row;gap:10px;padding:0}
 #ptabs .ptab.on{cursor:default}
 #ptabs .ptab img.ic{height:44px;width:auto;max-width:52px;flex:none;object-fit:contain}
@@ -38,10 +38,8 @@ body.hub::before,body.hub::after{content:none!important;display:none!important}
 
 /* tombol Tutup (kanan atas, sejajar dengan tab): tampilan = komponen .ut-gl .ut-c-r (button.css).
    Ikon X dulu menyatu di gambar bulat, jadi gambar disembunyikan dan X digambar CSS (cara sama dengan .tambang-x di Tambang) */
-#pclose{position:absolute;right:76px;top:46px;width:80px;height:80px;padding:0;cursor:pointer;z-index:21}
-#pclose img{display:none}
-#pclose::before,#pclose::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
-#pclose::before{transform:rotate(45deg)}#pclose::after{transform:rotate(-45deg)}
+#pclose{position:absolute;left:40px;top:46px;width:80px;height:80px;padding:0;cursor:pointer;z-index:21;display:grid;place-items:center}   /* tombol Kembali di kiri atas: .ut-gl .ut-c-r + panah */
+#pclose img.bg{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
 
 /* fokus keyboard terlihat (halaman harus bisa dipakai tanpa mouse) */
 #phub button:focus-visible,#phub input:focus-visible,#phub select:focus-visible,#phub [tabindex]:focus-visible{outline:4px solid #ffd45a;outline-offset:3px;border-radius:10px}

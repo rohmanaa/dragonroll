@@ -20,7 +20,7 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pmodal::before{content:none}
 
 /* ===== tab kayu (aktif = perkamen, menyatu dengan panel) ===== */
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:86px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
+#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs{left:136px;top:42px;width:960px;height:84px;--tab-h:84px;--tab-fs:28px;gap:10px}
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #ptabs .ptab{
   height:84px;border-width:5px;border-radius:23px 23px 0 0;gap:12px;
   --t1:#8a6238;--t2:#74502e;--t3:#5e4026;--t4:#4a301d;--tb:#2a190c;--tl:#24160b;
@@ -31,9 +31,8 @@ html:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[d
 
 /* ===== tombol tutup kayu ===== */
 #phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose{
-  right:74px;top:40px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
+  left:40px;right:auto;top:40px;width:76px;height:76px;border:5px solid #2a190c;border-radius:20px;box-sizing:border-box;
   background:linear-gradient(#8a6238,#4a301d);box-shadow:inset 0 3px 0 rgba(255,220,170,.3),0 5px 0 #1a0f07;--b1:#8a6238;--b2:#74502e;--b3:#5e4026;--b4:#4a301d;--gl-line:#24160b}
-#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose::before,#phub:has(#pane:is([data-tab="profil"],[data-tab="setelan"],[data-tab="teman"],[data-tab="pesan"])) #pclose::after{background:#f3e4aa;box-shadow:0 2px 0 #24160b;left:18px;right:18px;height:9px}
 
 /* ===== panel perkamen (kartu atas, Statistik, Koleksi) ===== */
 #pane[data-tab="profil"] #hero,#pane[data-tab="profil"] #statc,#pane[data-tab="profil"] #kolc{

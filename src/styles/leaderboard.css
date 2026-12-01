@@ -70,12 +70,9 @@
 #pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
 #stage:has(#pmodal){overflow:visible!important}
 html:has(#pmodal),html:has(#pmodal) body{background:#2e293c!important}
-#back{left:auto;right:76px;top:40px;width:80px;height:80px;z-index:7}
-#back{padding:0}   /* tampilan: .ut-gl .ut-c-r (button.css); gambar bingkai lama disembunyikan, X digambar CSS */
-#back img,#back svg{display:none}
-#back::before,#back::after{content:'';position:absolute;left:20px;right:20px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
-#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
-#title{left:100px;top:34px}
+#back{left:40px;right:auto;top:40px;width:80px;height:80px;z-index:7}
+#back{padding:0}   /* tampilan: .ut-gl .ut-c-r (button.css) + panah kembali (img.bg, gaya dari page.css) */
+#title{left:140px;top:34px}
 #stage #cur-em,#stage #cur-co{top:auto!important;right:auto!important;bottom:28px;z-index:6}
 #stage #cur-em{left:60px!important}#stage #cur-co{left:370px!important}
 /* isi di dalam bingkai (area isi x 72..1848, y 130..1058) */

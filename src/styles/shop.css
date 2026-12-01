@@ -182,8 +182,8 @@ body.dm::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 #pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
 html.ut-inv-embed #pmodal,html.ut-room-embed #pmodal{display:none}
 #stage:has(#pmodal){overflow:visible!important}
-#back{left:auto;right:76px;top:40px;width:80px;height:80px;z-index:7}
-#title{left:100px;top:34px}
+#back{left:40px;right:auto;top:40px;width:80px;height:80px;z-index:7}
+#title{left:140px;top:34px}
 #stage #cur-em,#stage #cur-co{top:auto!important;right:auto!important;bottom:28px;z-index:2}
 #stage #cur-em{left:60px!important}
 #stage #cur-co{left:370px!important}
@@ -241,18 +241,15 @@ html.ut-inv-embed #pmodal,html.ut-room-embed #pmodal{display:none}
 
 /* ===== Tab & tombol dari komponen HUD (button.css / tabs.css): di sini hanya ukuran & tata letak ===== */
 /* tab atas: tampilan .ut-tabs/.ut-tab; tata letak sama dengan Hadiah & Misi. Kelas .tabb tetap untuk JS; aturan .tabb di sub.css dinetralkan. */
-#tabs{position:absolute;left:100px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
+#tabs{position:absolute;left:140px;top:44px;width:900px;height:96px;z-index:7;--tab-h:76px;--tab-fs:24px}
 .tabb.ut-tab{position:relative;flex:1;min-width:0;flex-direction:row;gap:10px;padding:0;font-size:var(--tab-fs);color:#fff}
 .tabb.ut-tab.on{cursor:default;color:#fff}
 .tabb.ut-tab.on::after{content:none}
 .tabb.ut-tab .ic{height:44px;width:auto;max-width:52px;flex:none;transform:none}
 /* judul digantikan tab (sama dengan Hadiah & Misi): tetap ada untuk pembaca layar */
 #title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* tombol Tutup: .ut-gl .ut-c-r; X digambar CSS (cara sama dengan Hadiah & Misi) */
-#back{right:100px;top:46px;padding:0}
-#back img{display:none}
-#back::before,#back::after{content:'';position:absolute;left:16px;right:16px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#fff;box-shadow:0 2px 0 #0d0a18}
-#back::before{transform:rotate(45deg)}#back::after{transform:rotate(-45deg)}
+/* tombol Kembali di kiri atas: .ut-gl .ut-c-r + panah (img.bg, gaya dari page.css) */
+#back{left:40px;right:auto;top:46px;padding:0}
 /* margin kiri = kanan = 100px: tab, kartu, saldo, tombol Tutup */
 #stage #cur-em{left:100px!important}#stage #cur-co{left:410px!important}
 #cards{left:100px;width:1720px;padding-left:0;padding-right:0}

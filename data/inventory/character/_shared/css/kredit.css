@@ -103,8 +103,8 @@ body.kr #info{position:absolute;left:70px;top:760px;width:820px;height:240px;pad
 #pmodal::before{content:"";position:absolute;inset:0;background:rgba(38,38,38,var(--panel-a,.84))}
 html.ut-inv-embed #pmodal,html.ut-room-embed #pmodal{display:none}
 #stage:has(#pmodal){overflow:visible!important}
-#back{left:auto;right:76px;top:40px;width:80px;height:80px;z-index:7}
-#title{left:100px;top:34px}
+#back{left:40px;right:auto;top:40px;width:80px;height:80px;z-index:7}
+#title{left:140px;top:34px}
 /* slot kiri/kanan dirapatkan agar kartu + info + saldo muat tanpa tabrakan */
 #eqL,#eqR{top:128px;grid-template-rows:repeat(4,124px);gap:12px}
 /* kartu karakter = CSS, tetap POTRET (rasio asli 506x747, tidak jadi kotak): tinggi = kolom slot (y 128-660), lebar 360, di tengah antara slot kiri & kanan */

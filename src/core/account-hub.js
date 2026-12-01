@@ -172,8 +172,8 @@
     var title = el('h2', 'phub-title', 'sr-only');
     var tabs = el('nav', 'ptabs', 'ut-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Profil, Teman, Pesan, Pengaturan');
     var pane = el('div', 'pane'); pane.setAttribute('role', 'tabpanel'); pane.tabIndex = -1;
-    var xbtn = el('button', 'pclose', 'ut-gl ut-c-r'); xbtn.type = 'button'; xbtn.setAttribute('aria-label', 'Tutup');
-    var xi = D.createElement('img'); xi.src = 'assets/images/ui/buttons-and-controls/tombol-tutup-bulat.webp'; xi.alt = ''; xbtn.appendChild(xi);
+    var xbtn = el('button', 'pclose', 'ut-gl ut-c-r'); xbtn.type = 'button'; xbtn.setAttribute('aria-label', 'Kembali');
+    var xi = D.createElement('img'); xi.className = 'bg'; xi.src = 'assets/images/ui/navigation-icons/panah-kembali.webp'; xi.alt = ''; xbtn.appendChild(xi);
 
     var tabBtns = {};
     TABS.forEach(function (t) {
