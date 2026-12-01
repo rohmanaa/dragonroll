@@ -112,6 +112,9 @@
   });
   let wLock = 0, wLastAbs = 0, wAcc = 0;
   $('tambang-wrap').addEventListener('wheel', (e) => {
+    /* panel yang bisa di-scroll (drawer, dialog, kartu): biarkan roda menggulir isinya, jangan pindah tambang */
+    if (e.target.closest && e.target.closest('#tambang-dr, #tambang-md, #tambang-card, #tambang-slotwrap')) return;
+    if (document.getElementById('tambang-dr').classList.contains('on') || document.getElementById('tambang-md').classList.contains('on')) { e.preventDefault(); return; }   /* drawer/dialog terbuka: roda di luar panel tidak memindah tambang */
     e.preventDefault();
     const now = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1), a = Math.abs(dy);
     if (now < wLock) { if (a <= wLastAbs * 1.2) wLock = Math.max(wLock, now + 120); wLastAbs = a; return; }

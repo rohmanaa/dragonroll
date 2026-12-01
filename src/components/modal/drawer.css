@@ -29,7 +29,7 @@
 .ut-dr-x::before, .ut-dr-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.9em; height: .35em; margin: -.175em 0 0 -.95em; border-radius: .2em; background: #fff; box-shadow: 0 .12em 0 #000; transform: rotate(45deg); }
 .ut-dr-x::after { transform: rotate(-45deg); }
 .ut-dr-x:active { transform: translateY(.2em); }
-.ut-dr-list { flex: 1; min-height: 0; overflow-y: auto; padding: 1em .8em .6em; }
+.ut-dr-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1em .8em .6em; }
 .ut-dr-sec { margin: 1.2em .2em .6em; color: #eadcc0; font: 400 1.5em/1 var(--ut-font-title, 'Lilita One', sans-serif); text-shadow: 0 .1em 0 #000; letter-spacing: .02em; }
 .ut-dr-sec:first-child { margin-top: 0; }
 .ut-dr-sec small { font: 800 .75em var(--ut-font-body, 'Nunito', sans-serif); color: #cdbb97; margin-left: .5em; letter-spacing: 0; }
