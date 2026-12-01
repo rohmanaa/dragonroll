@@ -262,7 +262,7 @@ t('Aset: gambar Pet baru dan ke-21 SFX terdaftar di preload-manifest.json dengan
   });
 });
 t('SFX: pet.html memuat manifest + pet/index.js SEBELUM PetViewer', () => {
-  const s = srcs(rd('pet.html')), pv = s.indexOf(PV_PATH); assert.ok(pv > 0);
+  const s = srcs(rd('pages/pet.html')), pv = s.indexOf(PV_PATH); assert.ok(pv > 0);
   const catalog = s.indexOf('src/stores/item-catalog.js'), playerData = s.indexOf('src/stores/player-data.js');
   const three = s.indexOf('src/vendor/three.min.js'), registry = s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js');
   assert.ok(catalog >= 0 && catalog < playerData && playerData < three && three < registry && registry < pv);
@@ -272,7 +272,7 @@ t('D. pemuatan aset/visual/audio di browser: NOT TESTED (tidak diuji oleh tes in
 
 /* ---- pemuatan skrip ---- */
 t('pet.html: item-registry.js -> 7 manifest -> pet/index.js -> item-catalog.js -> skrip halaman; tepat satu kali; tanpa document.write', () => {
-  const html = rd('pet.html'), s = srcs(html), i = s.indexOf('src/stores/item-catalog.js'); assert.deepStrictEqual(s.slice(i - PET_CHAIN.length, i), PET_CHAIN);
+  const html = rd('pages/pet.html'), s = srcs(html), i = s.indexOf('src/stores/item-catalog.js'); assert.deepStrictEqual(s.slice(i - PET_CHAIN.length, i), PET_CHAIN);
   PET_CHAIN.concat(['src/stores/item-catalog.js']).forEach(f => assert.strictEqual(s.filter(x => x === f).length, 1, f)); assert.ok(s.indexOf('data/inventory/pet/_shared/js/pet-page.js') > i); assert.ok(!/document\.write/.test(html));
   assert.strictEqual(s.filter(x => x === 'data/inventory/pet/_shared/js/pet-model-registry.js').length, 1);
   assert.ok(s.indexOf('src/vendor/three.min.js') < s.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
@@ -283,11 +283,11 @@ t('pet.html: item-registry.js -> 7 manifest -> pet/index.js -> item-catalog.js -
 });
 t('pet.html: simulasi urutan tag -> petSource = registry, katalog = baseline', () => {
   const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w; const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-  srcs(rd('pet.html')).filter(f => /^src\/(?:core\/(?:item-registry|session)|stores\/item-catalog)\.js$|^data\/inventory\/pet\/(?:items\/[^/]+\/manifest\.js|index\.js)$/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
+  srcs(rd('pages/pet.html')).filter(f => /^src\/(?:core\/(?:item-registry|session)|stores\/item-catalog)\.js$|^data\/inventory\/pet\/(?:items\/[^/]+\/manifest\.js|index\.js)$/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
   assert.strictEqual(ctx.ItemCatalog.petSource(), 'registry'); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items);
 });
 t('Halaman lain tidak memuat manifest Pet; gameplay.html tidak berubah', () => {
-  fs.readdirSync(ROOT).filter(f => /\.html$/.test(f) && f !== 'pet.html').forEach(f => assert.ok(!/inventory\/pet\/items\/[^"']*manifest\.js/.test(rd(f)), f)); /* halaman lain boleh memakai CSS pet-page (dadu/frame), tapi tidak memuat manifest Pet */
+  fs.readdirSync(ROOT).filter(f => /\.html$/.test(f)).concat(fs.readdirSync(path.join(ROOT, 'pages')).filter(f => /\.html$/.test(f) && f !== 'pet.html').map(f => 'pages/' + f)).forEach(f => assert.ok(!/inventory\/pet\/items\/[^"']*manifest\.js/.test(rd(f)), f)); /* halaman lain boleh memakai CSS pet-page (dadu/frame), tapi tidak memuat manifest Pet */
 });
 t('Loader lama dibuang: tidak ada document.write di berkas Registry/manifest/index/katalog', () => {
   ['src/core/item-registry.js', 'src/stores/item-catalog.js', 'data/inventory/pet/index.js', 'data/inventory/frame/index.js'].concat(PetCat.keys.map(k => 'data/inventory/pet/items/' + k + '/manifest.js')).forEach(f => assert.ok(!/document\.write/.test(rd(f)), f));

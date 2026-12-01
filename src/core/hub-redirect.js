@@ -8,5 +8,5 @@
   var tab = TAB[page];
   if (!tab) return;
   var q = location.search.replace(/^\?/, '');
-  location.replace('profile.html?tab=' + tab + (q ? '&' + q : '') + location.hash);
+  location.replace('pages/profile.html?tab=' + tab + (q ? '&' + q : '') + location.hash);
 })();

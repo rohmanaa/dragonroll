@@ -3,13 +3,13 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/friendship-page.js'), html = rd('friendship.html');
+const js = rd('src/views/friendship-page.js'), html = rd('pages/friendship.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
 t('dibungkus UT.PageModule.define("friendship")', () => { assert(/UT\.PageModule\.define\('friendship'/.test(js)); assert(/\}\);\s*$/.test(js)); assert(!/^\(function \(\) \{/m.test(js)); });
 t('nav selalu lewat UT.Spa.go; location.href hanya fallback mandiri', () => {
-  assert(/const nav = url => \{ if \(UT\.Spa && UT\.Spa\.go\) \{ UT\.Spa\.go\(url\); return; \} location\.href = url; \};/.test(js));
+  assert(/const nav = url => \{ if \(UT\.Spa && UT\.Spa\.go\) \{ UT\.Spa\.go\(url\); return; \} location\.href = \(window\.UT&&UT\.Pages\?UT\.Pages\.url\(url\):url\); \};/.test(js));
   assert(!/canView/.test(js));
   assert((js.match(/location\.href/g) || []).length === 1, 'hanya fallback di dalam nav');
   assert(/nav\('lobby\.html'\)/.test(js) && /nav\('tambang\.html\?from=friendship\.html'\)/.test(js) && /nav\('shop\.html\?coin=1'\)/.test(js) && /nav\(`room\.html\?mode=online/.test(js));

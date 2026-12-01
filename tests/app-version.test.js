@@ -62,7 +62,7 @@ class MC { constructor() { const a = {}, b = {}; this.port1 = a; this.port2 = { 
     await w.apply(); assert.strictEqual(els2[0].hidden, true); assert.strictEqual(els2[0].textContent, '');
   });
   await t('splash & settings: elemen data-app-version + skrip dimuat; teks versi TIDAK ditulis manual di halaman', () => {
-    for (const f of ['splash.html', 'settings.html']) {
+    for (const f of ['pages/splash.html', 'pages/settings.html']) {
       const h = rd(f);
       assert(/data-app-version/.test(h) && /core\/app-version\.js/.test(h), f);
       assert(!/ut-pwa-v\d+|Versi v\d+/.test(h), f + ' tidak boleh berisi nomor versi tetap');

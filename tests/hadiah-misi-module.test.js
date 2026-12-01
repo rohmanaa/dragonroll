@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/hadiah-misi.js'), html = rd('hadiah-misi.html');
+const js = rd('src/views/hadiah-misi.js'), html = rd('pages/hadiah-misi.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 

@@ -46,7 +46,7 @@ UT.PageModule.define('friendship', function (env) {
   let retryTimer = 0;
 
   /* di shell (play.html) SEMUA target lewat UT.Spa.go (view atau iframe) agar shell tidak ditinggalkan; halaman mandiri: pindah halaman biasa */
-  const nav = url => { if (UT.Spa && UT.Spa.go) { UT.Spa.go(url); return; } location.href = url; };
+  const nav = url => { if (UT.Spa && UT.Spa.go) { UT.Spa.go(url); return; } location.href = (window.UT&&UT.Pages?UT.Pages.url(url):url); };
 
   function fit() {
     $('#stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`;

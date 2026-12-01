@@ -65,6 +65,7 @@ const ASSETS=[
   'assets/images/ui/achievement/ach-pedang.webp'
 ];
 ASSETS.unshift(dest.split("?")[0]);
+if(window.UT&&UT.Pages)ASSETS.forEach((a,i)=>{ASSETS[i]=UT.Pages.url(a)});   /* ID halaman -> pages/x.html */
 let pct=0;
 
 /* ---- SYSTEM LOG: SATU baris di atas bar loading = kategori yang sedang dimuat ("Loading gambar... 12/80 · 340/900"); pesan sistem (cek pembaruan) menggantikannya ---- */
@@ -109,7 +110,7 @@ function go(){
   try{window.parent!==window&&parent.UTShell&&parent.UTShell.enter&&parent.UTShell.enter()}catch(e){} /* musik mulai dari ketukan masuk (satu pemutar milik pembungkus) */
   $("#fade").classList.add("on");
   const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(()=>location.replace(dest),rm?150:700);
+  setTimeout(()=>location.replace((window.UT&&UT.Pages?UT.Pages.url(dest):dest)),rm?150:700);
 }
 /* TAP TO START: muncul setelah loading selesai & sudah login; sentuh layar -> tujuan */
 let tapped=false;

@@ -23,30 +23,30 @@ function t(name, fn) { fn(); n++; console.log('ok -', name); }
       'Elemen pertama di <head> harus <base href="/">, ditemukan: ' + firstTag);
   });
 
-  // Tes 2: profile.html memiliki <base href="/"> sebagai elemen pertama di <head>
-  await t('profile.html: <base href="/"> adalah elemen pertama di <head>', () => {
-    const html = fs.readFileSync(path.join(__dirname, '..', 'profile.html'), 'utf-8');
+  // Tes 2: profile.html memiliki <base href="../"> sebagai elemen pertama di <head>
+  await t('profile.html: <base href="../"> adalah elemen pertama di <head>', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pages/profile.html'), 'utf-8');
     const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
     assert.ok(headMatch, '<head> tag tidak ditemukan');
     const headContent = headMatch[1].trim();
     const firstTagMatch = headContent.match(/^(\s*<!--[\s\S]*?-->\s*)*(<[a-z][^>]*>)/i);
     assert.ok(firstTagMatch, 'Tidak ada tag di dalam <head>');
     const firstTag = firstTagMatch[2];
-    assert.ok(/<base\s+href\s*=\s*["']\/["']/i.test(firstTag),
-      'Elemen pertama di <head> harus <base href="/">, ditemukan: ' + firstTag);
+    assert.ok(/<base\s+href\s*=\s*["']\.\.\/["']/i.test(firstTag),
+      'Elemen pertama di <head> harus <base href="../">, ditemukan: ' + firstTag);
   });
 
-  // Tes 3: splash.html memiliki <base href="/"> sebagai elemen pertama di <head>
-  await t('splash.html: <base href="/"> adalah elemen pertama di <head>', () => {
-    const html = fs.readFileSync(path.join(__dirname, '..', 'splash.html'), 'utf-8');
+  // Tes 3: splash.html memiliki <base href="../"> sebagai elemen pertama di <head>
+  await t('splash.html: <base href="../"> adalah elemen pertama di <head>', () => {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'pages/splash.html'), 'utf-8');
     const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
     assert.ok(headMatch, '<head> tag tidak ditemukan');
     const headContent = headMatch[1].trim();
     const firstTagMatch = headContent.match(/^(\s*<!--[\s\S]*?-->\s*)*(<[a-z][^>]*>)/i);
     assert.ok(firstTagMatch, 'Tidak ada tag di dalam <head>');
     const firstTag = firstTagMatch[2];
-    assert.ok(/<base\s+href\s*=\s*["']\/["']/i.test(firstTag),
-      'Elemen pertama di <head> harus <base href="/">, ditemukan: ' + firstTag);
+    assert.ok(/<base\s+href\s*=\s*["']\.\.\/["']/i.test(firstTag),
+      'Elemen pertama di <head> harus <base href="../">, ditemukan: ' + firstTag);
   });
 
   // Tes 4: Verifikasi tidak ada JS yang menggunakan location.pathname untuk membangun URL aset

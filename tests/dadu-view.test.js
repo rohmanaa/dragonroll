@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('data/inventory/dice/_shared/js/dadu.js'), html = rd('dadu.html'), host = rd('src/core/spa-host.js'), dr = rd('src/renderers/dice-kit/dice-renderer.js');
+const js = rd('data/inventory/dice/_shared/js/dadu.js'), html = rd('pages/dadu.html'), host = rd('src/core/spa-host.js'), dr = rd('src/renderers/dice-kit/dice-renderer.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -27,7 +27,7 @@ t('DiceRenderer: SharedGL hanya bila diminta (opts.sharedGL); dispose melepas (t
   assert(/SGL\.acquire\(String\(opts\.sharedGL\), \{ shadows: true \}\)/.test(dr));
   assert(/else renderer = new THREE\.WebGLRenderer\(\{ antialias: this\.q\.antialias, alpha: this\.opt\.transparent, powerPreference: 'high-performance' \}\);/.test(dr), 'jalur mandiri gameplay tidak berubah');
   assert(/if \(this\._glOwner\) \{ globalThis\.UT\.SharedGL\.release\(this\._glOwner\); this\._glOwner = null; \}[^\n]*\n    else \{ this\.renderer\.dispose\(\); this\.renderer\.domElement\.remove\(\); \}/.test(dr));
-  assert(!/sharedGL/.test(rd('gameplay.html')) && !/sharedGL/.test(rd('src/renderers/dice-kit/index.js')), 'gameplay tidak meminta SharedGL');
+  assert(!/sharedGL/.test(rd('pages/gameplay.html')) && !/sharedGL/.test(rd('src/renderers/dice-kit/index.js')), 'gameplay tidak meminta SharedGL');
 });
 t('di shell nav lewat UT.Spa.go (location.href hanya cadangan); tanpa bar tab (tampilan sama dengan Pet)', () => {
   assert(/MANAGED&&UT\.Spa&&UT\.Spa\.go\)\{UT\.Spa\.go\(u\)/.test(js));

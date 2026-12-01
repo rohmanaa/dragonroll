@@ -67,7 +67,7 @@ const win = (d, extra) => Object.assign({ document: d, setTimeout: (f) => f(), a
     assert.strictEqual(await D.set(false), false); assert.deepStrictEqual(calls, [false]);
   });
   await t('settings.html memuat display-mode.js & page-module.js sebelum settings.js; settings-electron.js yang tak terpakai sudah dihapus', () => {
-    const h = rd('settings.html'), i = h.indexOf('views/settings.js');
+    const h = rd('pages/settings.html'), i = h.indexOf('views/settings.js');
     assert(h.indexOf('core/display-mode.js') > 0 && h.indexOf('core/display-mode.js') < i);
     assert(h.indexOf('core/page-module.js') > 0 && h.indexOf('core/page-module.js') < i);
     assert(!fs.existsSync(path.join(__dirname, '../src/views/settings-electron.js')));

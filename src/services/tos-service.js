@@ -13,7 +13,7 @@
   if (root) { root.UT = root.UT || {}; if (!root.UT.Tos) { root.UT.Tos = api.get(); root.UT.Tos.create = api.create; } }
 })(typeof window !== 'undefined' ? window : null, function (G) {
   'use strict';
-  var FALLBACK_CURRENT = 1, LOCAL_KEY = 'ut:tos:version', TOS_URL = 'tos.html', PRIVACY_URL = 'tos.html#privasi';
+  var FALLBACK_CURRENT = 1, LOCAL_KEY = 'ut:tos:version', TOS_URL = 'pages/tos.html', PRIVACY_URL = 'pages/tos.html#privasi';
   var SELF = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '';
 
   function create(deps) {

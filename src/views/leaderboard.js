@@ -15,7 +15,7 @@ const SET=()=>PD.settings();
 const buzz=()=>{if(SET().vibration&&navigator.vibrate)navigator.vibrate(15)};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
 /* di shell (play.html) SEMUA target lewat UT.Spa.go (view atau iframe) agar shell tidak ditinggalkan; mandiri: fade + location.href */
-const nav=u=>{if(UT.Spa&&UT.Spa.go){UT.Spa.go(u);return}const f=$('#fade');if(f)f.classList.add('on');setTimeout(()=>{location.href=u},330)};
+const nav=u=>{if(UT.Spa&&UT.Spa.go){UT.Spa.go(u);return}const f=$('#fade');if(f)f.classList.add('on');setTimeout(()=>{location.href=(window.UT&&UT.Pages?UT.Pages.url(u):u)},330)};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FA=window.FrameAvatar;
 const TABS=[['global','GLOBAL','bola-dunia-garis'],['teman','TEMAN','grup-pengguna'],['mingguan','MINGGUAN','jam-bulat']];

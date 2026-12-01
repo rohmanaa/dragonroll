@@ -3,8 +3,8 @@ const fs = require('fs');
 const PG = require("./_page");
 const path = require('path');
 const root = path.join(__dirname, '..');
-const rawLobby = fs.readFileSync(path.join(root, 'lobby.html'), 'utf8');
-const lobby = PG.readFileSync(path.join(root, 'lobby.html'), 'utf8');
+const rawLobby = fs.readFileSync(path.join(root, 'pages/lobby.html'), 'utf8');
+const lobby = PG.readFileSync(path.join(root, 'pages/lobby.html'), 'utf8');
 
 assert.ok(rawLobby.includes('src/styles/pages/lobby.css'));
 assert.ok(lobby.includes('src/styles/scene-bg.css'));

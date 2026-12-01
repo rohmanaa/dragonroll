@@ -18,7 +18,7 @@ const nav = u => {
   if (UT.Spa && UT.Spa.go) { UT.Spa.go(u); return; }
   const f = $('#fade');
   if (f) f.classList.add('on');
-  setTimeout(() => { location.href = u; }, 330);
+  setTimeout(() => { location.href = (window.UT&&UT.Pages?UT.Pages.url(u):u); }, 330);
 };
 /* halaman yang sudah ada (sama dengan BUILT di lobby); lainnya = toast */
 const BUILT = ['karakter.html', 'mode.html', 'settings.html', 'room.html', 'hadiah-misi.html', 'shop.html', 'profile.html', 'frame.html', 'dadu.html', 'efek.html', 'powerup.html', 'leaderboard.html', 'friendship.html', 'tambang.html', 'mail.html', 'pet.html', 'inventory.html'];

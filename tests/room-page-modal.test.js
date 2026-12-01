@@ -5,8 +5,8 @@ const PG = require("./_page");
 const path = require('path');
 const root = path.join(__dirname, '..');
 const read = (file) => PG.readFileSync(path.join(root, file), 'utf8');
-const room = read('room.html');
-const roomSource = fs.readFileSync(path.join(root, 'room.html'), 'utf8');
+const room = read('pages/room.html');
+const roomSource = fs.readFileSync(path.join(root, 'pages/room.html'), 'utf8');
 let count = 0;
 
 function test(name, fn) {
@@ -55,7 +55,7 @@ test('equipment modal fills the viewport with an opaque backdrop outside the Roo
 });
 
 test('embedded pages close the parent modal from their back controls', () => {
-  for (const file of ['dadu.html', 'karakter.html', 'frame.html', 'efek.html', 'powerup.html']) {
+  for (const file of ['pages/dadu.html', 'pages/karakter.html', 'pages/frame.html', 'pages/efek.html', 'pages/powerup.html']) {
     assert.ok(read(file).includes('src/multiplayer/room-modal-bridge.js'), `${file} bridge`);
   }
   const bridge = read('src/multiplayer/room-modal-bridge.js');
@@ -67,7 +67,7 @@ test('embedded pages close the parent modal from their back controls', () => {
 });
 
 test('effects page keeps its back button and removes the home button', () => {
-  const effect = read('efek.html');
+  const effect = read('pages/efek.html');
   const pageCss = read('src/styles/page.css');
   assert.ok(effect.includes('id="back"'));
   assert.ok(!effect.includes('id="home"'));

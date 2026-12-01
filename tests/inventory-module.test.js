@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/inventory.js'), html = rd('inventory.html');
+const js = rd('src/views/inventory.js'), html = rd('pages/inventory.html');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 t('dibungkus UT.PageModule.define("inventory")', () => { assert(/UT\.PageModule\.define\('inventory'/.test(js)); assert(/\}\);\s*$/.test(js)); });

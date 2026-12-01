@@ -3,17 +3,17 @@ require("./_boot-compat.js");
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."); let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("ok - " + name); };
-const htmls = fs.readdirSync(root).filter(f => f.endsWith(".html"));
+const htmls = fs.readdirSync(root).filter(f => f.endsWith(".html")).concat(fs.readdirSync(path.join(root, 'pages')).filter(f => f.endsWith(".html")).map(f => 'pages/' + f));
 t("halaman tidak memuat Google Fonts (fonts.googleapis/gstatic)", () => {
   htmls.forEach(f => assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(path.join(root, f), "utf8")), f));
 });
 t("semua halaman yang memakai font lokal memuat src/styles/fonts.css", () => {
-  ["splash.html", "play.html", "lobby.html", "karakter.html"].forEach(f => {
+  ["pages/splash.html", "play.html", "pages/lobby.html", "pages/karakter.html"].forEach(f => {
     const html = fs.readFileSync(path.join(root, f), "utf8");
     assert.ok(/src\/core\/page-shell\.js/.test(html) && /PageShell\.renderBase/.test(html), f);
   });
   assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "src/core/page-shell.js"), "utf8")));
-  assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "gameplay.html"), "utf8")), "gameplay.html");
+  assert.ok(/src\/styles\/fonts\.css/.test(fs.readFileSync(path.join(root, "pages/gameplay.html"), "utf8")), "gameplay.html");
 });
 t("fonts.css merujuk file woff2 yang ada", () => {
   const css = fs.readFileSync(path.join(root, "src/styles/fonts.css"), "utf8");

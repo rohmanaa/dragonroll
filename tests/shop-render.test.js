@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
-const html = read("shop.html");
+const html = read("pages/shop.html");
 const script = read("src/views/shop-page.js");
 
 assert.ok(/<script src="src\/views\/shop-page\.js"><\/script>/.test(html), "halaman memuat renderer Toko");

@@ -27,7 +27,7 @@
   /* Skrip yang sudah di-import src/boot/play-boot.js (ES module, tidak tercatat di document.scripts). Tanpa daftar ini loader memuatnya
      lagi sebagai skrip klasik: registry PageModule tertimpa dan modul halaman ter-mount di halaman yang salah. Ditandai dengan <script type="text/plain">
      (tidak diunduh/dijalankan) supaya semua pemuat (spa-host, account-hub) melihatnya di document.scripts. Samakan dengan play-boot.js. */
-  var SHELL_JS = ['src/core/page-shell.js','src/stores/item-catalog.js','src/stores/player-data.js','src/core/page-module.js','src/core/shared-gl.js','src/core/pretty-url.js','src/core/spa-host.js','src/views/gameplay-loading.js','src/systems/ambience.js','src/systems/graphics-auto.js','src/views/play.js'];
+  var SHELL_JS = ['src/core/page-shell.js','src/stores/item-catalog.js','src/stores/player-data.js','src/core/page-module.js','src/core/shared-gl.js','src/core/pretty-url.js','src/core/pages.js','src/core/spa-host.js','src/views/gameplay-loading.js','src/systems/ambience.js','src/systems/graphics-auto.js','src/views/play.js'];
   var keptUrl = Object.create(null);   // href gambar yang sudah dipegang/didekode di latar (diisi retain() di pemuat, dibaca settle() di host)
   function pageOf(url) {
     var m = /^([A-Za-z0-9_-]+\.html)(?:[?#]|$)/.exec(String(url || ''));
@@ -74,7 +74,7 @@
 
     function fetchPage(page) {
       if (cache[page]) return Promise.resolve(cache[page]);
-      return G.fetch(page).then(function (r) {
+      return G.fetch(G.UT && G.UT.Pages ? G.UT.Pages.url(page) : page).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + page);
         return r.text();
       }).then(function (html) { return (cache[page] = parse(html)); });
@@ -320,7 +320,7 @@
       api.viewActive = false; api.page = pageOf(url);
       showFrame(true);
       if (!frame) return;
-      var u = frameUrl ? frameUrl(url) : url;   // HP portrait: iframe memuat shell bersarang (play.html?nested=1&go=...)
+      var u = frameUrl ? frameUrl(url) : (G.UT && G.UT.Pages ? G.UT.Pages.url(url) : url);   // HP portrait: iframe memuat shell bersarang (play.html?nested=1&go=...)
       try { frame.contentWindow.location.replace(u); } catch (e) { frame.src = u; }   // replace: tidak menambah riwayat sendiri
     }
 

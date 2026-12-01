@@ -173,14 +173,14 @@ t('Aset C: berkas rujukan benar-benar ada — renderKit (DiceCatalog.js) dan sel
 
 /* ---- Halaman ---- */
 t('Halaman: dadu/room memuat rantai Dice berurutan (registry -> 24 manifest -> index -> item-catalog), tanpa skrip ganda, semua berkas ada', () => {
-  ['dadu.html', 'room.html'].forEach(h => { const s = srcs(rd(h)); assert.strictEqual(new Set(s).size, s.length, h + ' skrip ganda');
+  ['pages/dadu.html', 'pages/room.html'].forEach(h => { const s = srcs(rd(h)); assert.strictEqual(new Set(s).size, s.length, h + ' skrip ganda');
     const iReg = s.indexOf('src/core/item-registry.js'), iIdx = s.indexOf('data/inventory/dice/index.js'), iCat = s.indexOf('src/stores/item-catalog.js');
     assert.ok(iReg >= 0 && iReg < iIdx && iIdx < iCat, h);
     DiceCat.keys.forEach(k => { const i = s.indexOf('data/inventory/dice/' + k + '/manifest.js'); assert.ok(i > iReg && i < iIdx, h + ' ' + k); });
     s.filter(x => /^data\/inventory\/dice\/|^assets\/js\/item-(registry|catalog)\.js$/.test(x)).forEach(x => assert.ok(ex(x), h + ' 404: ' + x)); });   /* hanya berkas rantai Dice/Registry/Catalog (room.html punya 404 lama di luar lingkup: gameplay/particle-fx.js, lihat audit) */
 });
 t('Halaman lain tidak diubah: gameplay/shop/inventory/lobby/profile memakai jalur cadangan Dice (identik tes paritas); tidak memuat manifest Dice', () => {
-  ['gameplay.html', 'lobby.html', 'shop.html', 'inventory.html', 'mode.html', 'profile.html', 'karakter.html', 'pet.html'].forEach(h => assert.ok(rd(h).indexOf('data/inventory/dice/') < 0, h));
+  ['pages/gameplay.html', 'pages/lobby.html', 'pages/shop.html', 'pages/inventory.html', 'pages/mode.html', 'pages/profile.html', 'pages/karakter.html', 'pages/pet.html'].forEach(h => assert.ok(rd(h).indexOf('data/inventory/dice/') < 0, h));
 });
 t('Service worker: VERSION dinaikkan dan preload-manifest memuat semua aset Dice dengan ukuran benar', () => {
   assert.ok(/^ut-pwa-v\d+$/.test((/VERSION = '([^']+)'/.exec(rd('sw.js')) || [])[1] || ''));

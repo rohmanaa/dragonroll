@@ -117,7 +117,7 @@ const WIRED = ['shop', 'karakter', 'profile', 'frame'];
 const CHAIN = ['src/core/item-registry.js'].concat(FrameCat.keys.map(k => 'data/inventory/frame/' + k + '/manifest.js'), ['data/inventory/frame/index.js']);
 const srcs = h => (h.match(/<script[^>]+src="([^"]+)"/g) || []).map(x => /src="([^"]+)"/.exec(x)[1]);
 t('Halaman: registry -> 14 manifest -> index.js berurutan dan sebelum item-catalog.js', () => {
-  WIRED.forEach(p => { const s = srcs(rd(p + '.html')), i = s.indexOf('src/stores/item-catalog.js');
+  WIRED.forEach(p => { const s = srcs(rd('pages/' + p + '.html')), i = s.indexOf('src/stores/item-catalog.js');
     const indexes = CHAIN.map(f => s.indexOf(f));
     assert.ok(indexes.every(x => x >= 0 && x < i), p);
     assert.deepStrictEqual(indexes, indexes.slice().sort((a, b) => a - b), p);
@@ -126,13 +126,13 @@ t('Halaman: registry -> 14 manifest -> index.js berurutan dan sebelum item-catal
 });
 t('Halaman: semua file rantai ada di disk', () => { CHAIN.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), f)); assert.strictEqual(CHAIN.length, 31); });
 t('Halaman lain memakai jalur fallback Frame tanpa manifest Frame; Registry kategori lain tidak mengubahnya', () => {
-  fs.readdirSync(ROOT).filter(f => /\.html$/.test(f) && WIRED.concat(['pet']).indexOf(f.replace('.html', '')) < 0).forEach(f => {
+  fs.readdirSync(ROOT + '/pages').map(f => 'pages/' + f).filter(f => /\.html$/.test(f) && WIRED.concat(['pet']).indexOf(f.replace('pages/', '').replace('.html', '')) < 0).forEach(f => {
     assert.ok(!/data\/inventory\/frame\/(?!_shared\/)/.test(rd(f)), f); });
 });
 t('Simulasi urutan halaman: menjalankan skrip PERSIS menurut urutan tag di HTML -> frameSource = registry di setiap halaman terhubung', () => {
   WIRED.forEach(p => { const w = { addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w;
     const ctx = vm.createContext(Object.assign(w, { console, Date, JSON, Math }));
-    srcs(rd(p + '.html')).filter(f => /^(src\/(core\/(item-registry|session)|stores\/item-catalog)|data\/inventory\/frame\/(?!_shared\/))/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
+    srcs(rd('pages/' + p + '.html')).filter(f => /^(src\/(core\/(item-registry|session)|stores\/item-catalog)|data\/inventory\/frame\/(?!_shared\/))/.test(f)).forEach(f => vm.runInContext(rd(f), ctx));
     assert.strictEqual(ctx.ItemCatalog.frameSource(), 'registry', p); assert.deepStrictEqual(clone(ctx.ItemCatalog.items), base.items, p); });
 });
 console.log('\n' + n + ' tes lulus');

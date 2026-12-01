@@ -8,7 +8,7 @@ let tt;function toast(m){if(env.disposed)return;const t=$('#toast');t.textConten
 /* di shell (play.html) SEMUA target lewat UT.Spa.go (view atau iframe) agar shell tidak ditinggalkan, dan view langsung dilepas (tanpa fade 330 ms);
    halaman mandiri/iframe: fade lalu pindah halaman biasa */
 const inShell=()=>!!(UT.Spa&&UT.Spa.go);
-const go=url=>{if(inShell())UT.Spa.go(url);else location.href=url};
+const go=url=>{if(inShell())UT.Spa.go(url);else location.href=(window.UT&&UT.Pages?UT.Pages.url(url):url)};
 function nav(fn){if(inShell()){fn();return}$('#fade').classList.add('on');setTimeout(fn,330)}
 addEventListener('pageshow',e=>{if(e.persisted){$('#fade').classList.remove('on');closeAll();cancelMM()}});
 

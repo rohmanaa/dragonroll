@@ -70,9 +70,9 @@ t('lompat: cincin & kabut aura tetap di lantai, dekor badan ikut naik; mendarat 
 });
 t('lobby, profil, gameplay memuat skrip aura berurutan (three -> blocky -> aura-fx -> aura-view) dan memakai UT.AuraView', () => {
   const pages = [
-    { html: 'lobby.html', source: 'data/lobby/js/lobby.js', update: /AUR\.update\(motionDt\)/ },
+    { html: 'pages/lobby.html', source: 'data/lobby/js/lobby.js', update: /AUR\.update\(motionDt\)/ },
     /* profil: sejak redesign 21 Nov 2026 memakai foto karakter statis (render sekali, tanpa aura) -> tidak diuji memakai UT.AuraView */
-    { html: 'gameplay.html', source: 'src/gameplay/js/main.js', update: /PAURA\.update\(dt\)/ }
+    { html: 'pages/gameplay.html', source: 'src/gameplay/js/main.js', update: /PAURA\.update\(dt\)/ }
   ];
   pages.forEach(({ html: f, source, update }) => {
     const g = read(f), js = read(source), i = x => { const k = g.indexOf(x); assert.ok(k > 0, f + ': ' + x); return k; };
@@ -89,7 +89,7 @@ t('lobby, profil, gameplay memuat skrip aura berurutan (three -> blocky -> aura-
   assert.ok(/if\(PAURA\) PAURA\.clearAll\(\); players\.forEach/.test(gameplay), 'reset membersihkan seluruh aura');
 });
 t('karakter.html: skrip aura dimuat setelah three & player-data; aura disinkronkan di loop dan diupdate tiap frame', () => {
-  const g = read('karakter.html'), js = read('data/inventory/character/_shared/js/karakter.js'), i = x => { const k = g.indexOf(x); assert.ok(k > 0, x); return k; };
+  const g = read('pages/karakter.html'), js = read('data/inventory/character/_shared/js/karakter.js'), i = x => { const k = g.indexOf(x); assert.ok(k > 0, x); return k; };
   assert.ok(i(g.includes('three.r170.module') ? 'vendor/three.r170.module.min.js' : 'vendor/three.min.js') < i('player-data.js') && i('player-data.js') < i('src/renderers/aura-fx.js') && i('src/renderers/aura-fx.js') < i('src/renderers/aura-view.js'));
   assert.ok(/UT\.AuraView\.create\(scene,camera\)/.test(js) && /auraSync\(\)/.test(js) && /AUR\.clear\(root\)/.test(js));
   /* aura TIDAK tampil di pratinjau karakter (permintaan desain): auraSync() tetap ada tapi tidak dipanggil dan AUR.update(dt) tidak dijalankan tiap frame */

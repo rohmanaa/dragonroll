@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'profile.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'pages/profile.html'), 'utf8');
 const baseCss = 'src/styles/pages/profile-legacy.css';
 const pageCss = 'src/styles/pages/profile.css';
 

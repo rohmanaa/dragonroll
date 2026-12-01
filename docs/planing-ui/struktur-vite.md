@@ -5,7 +5,7 @@
 - DIBATALKAN: Vite. Alasan (diukur): `node_modules` 143 MB, `dist` 53 MB berisi salinan seluruh `src/` + bundel 3,2 MB yang tidak dirujuk halaman mana pun; build lama menulis ke luar repo tanpa media. Kodenya masih skrip klasik, jadi Vite belum memberi manfaat. Dibuang di commit c1ed6c6; Electron memuat `index.html` di root.
 - Penjaga pengganti: `tools/check-links.py` (referensi mati), `tools/check-modules.py` (graf ES module + importmap), `tools/fix-dead-links.py`.
 
-## Berikutnya: `index.html` di root, semua halaman lain di `pages/` (belum dikerjakan)
+## SELESAI (kode + tes Node): `index.html` di root, semua halaman lain di `pages/`\nBelum diverifikasi di browser/Electron: jalankan `tools/smoke-boot.py`, `tools/smoke-spa-pages.py` dan daftar periksa di bawah. Risiko `<base href="../">`: `url(#id)` SVG dan tautan `#anchor` perlu dicek.\n\n(Catatan rencana awal:)
 Temuan sebelum memindahkan:
 - 23 halaman, 286 string nama halaman (`'lobby.html'`) di 30 berkas JS, sekitar 60 titik navigasi (`nav()`, `go()`, `UT.Router.go`, `UT.Spa.go`, `location.href/replace`, `fetch`, iframe, `?go=`/`?from=`).
 - Nama halaman dipakai sebagai ID (kunci `VIEWS`, regex validasi `^[A-Za-z0-9_-]+\.html`, parameter `?go=`). Menambah `pages/` ke semua string otomatis akan merusak regex validasi dan kunci.

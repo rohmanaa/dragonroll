@@ -8,7 +8,7 @@ const CharacterCat = require(path.join(ROOT, 'data/inventory/character/index.js'
 const baseline = JSON.parse(rd('tests/fixtures/item-catalog-baseline.json'));
 const BASE_CHAIN = ['src/core/item-registry.js']
   .concat(CharacterCat.keys.map(k => 'data/inventory/character/' + k + '/manifest.js'), ['data/inventory/character/index.js']);
-const PAGES = ['karakter.html', 'lobby.html', 'profile.html', 'room.html', 'gameplay.html', 'mode.html', 'leaderboard.html', 'hadiah-misi.html'];
+const PAGES = ['pages/karakter.html', 'pages/lobby.html', 'pages/profile.html', 'pages/room.html', 'pages/gameplay.html', 'pages/mode.html', 'pages/leaderboard.html', 'pages/hadiah-misi.html'];
 const srcs = html => Array.from(html.matchAll(/<script[^>]+src="([^"]+)"/g), m => m[1]);
 
 function boot(chain, withPlayerData) {
@@ -158,7 +158,7 @@ test('Halaman konsumen memuat Registry, enam manifest, index, lalu ItemCatalog t
     });
     assert.ok(exists('data/inventory/character/index.js'));
   });
-  assert.ok(srcs(rd('shop.html')).indexOf('data/inventory/character/index.js') < 0, 'unrelated pages retain the legacy fallback');
+  assert.ok(srcs(rd('pages/shop.html')).indexOf('data/inventory/character/index.js') < 0, 'unrelated pages retain the legacy fallback');
 });
 
 test('Service Worker cache version naik dan preload mencatat semua manifest dengan ukuran aktual', () => {

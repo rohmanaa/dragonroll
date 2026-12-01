@@ -6,7 +6,7 @@
   if (window.top !== window && !NESTED) { try { window.top.location.replace(location.href); return; } catch (e) { } }
   if (window.top === window) window.__utOuterShell = true;
   function nestedUrl(u) { return 'play.html?nested=1&go=' + encodeURIComponent(u); }
-  function frameUrl(u) { try { if (!NESTED && window.matchMedia(ROT).matches) return nestedUrl(u); } catch (e) {} return u; }
+  function frameUrl(u) { try { if (!NESTED && window.matchMedia(ROT).matches) return nestedUrl(u); } catch (e) {} return (window.UT&&UT.Pages?UT.Pages.url(u):u); }
   var f = document.getElementById('f'), go = 'splash.html';
   try {
     if (window.UT && UT.PrettyUrl && UT.PrettyUrl.shouldUsePretty()) {
@@ -90,7 +90,7 @@
   }, warmed = {};
   function warm(page) {
     if (warmed[page]) return; warmed[page] = 1;
-    fetch(page).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+    fetch((window.UT&&UT.Pages?UT.Pages.url(page):page)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
       var re = /<(?:script[^>]+src|link[^>]+href)=["']([^"']+\.(?:js|css))["']/gi, m, n = 0;
       while ((m = re.exec(html)) && n++ < 120) { if (!/^(https?:)?\/\//i.test(m[1])) fetch(m[1]).catch(function () {}); }
     }).catch(function () {});

@@ -15,7 +15,7 @@ UT.PageModule.define('inventory', function (env) {
   addEventListener('resize', fit); fit();
 
   /* di shell (play.html) semua target lewat UT.Spa.go; halaman mandiri: fade 330 ms lalu pindah halaman biasa */
-  function nav(u) { if (window.UT && UT.Spa && UT.Spa.go) { UT.Spa.go(u); return; } $('#fade').classList.add('on'); setTimeout(function () { location.href = u; }, 330); }
+  function nav(u) { if (window.UT && UT.Spa && UT.Spa.go) { UT.Spa.go(u); return; } $('#fade').classList.add('on'); setTimeout(function () { location.href = (window.UT&&UT.Pages?UT.Pages.url(u):u); }, 330); }
   /* di shell location.search milik play.html (?go=...): ?tab= diambil dari URL rute aktif */
   function search() { var c = window.UT && UT.Spa && UT.Spa.current && UT.Spa.current(); if (c && c.name === 'inventory') { var i = c.url.indexOf('?'); return i < 0 ? '' : c.url.slice(i).split('#')[0]; } return location.search; }
   function inShell() { var c = window.UT && UT.Spa && UT.Spa.current && UT.Spa.current(); return !!(c && c.name === 'inventory'); }
@@ -107,7 +107,7 @@ UT.PageModule.define('inventory', function (env) {
       f.classList.add('ready');
       if (f.classList.contains('on')) loading.hidden = true;
     });
-    f.src = t.page + '?embed=inv';
+    f.src = (window.UT && UT.Pages ? UT.Pages.url(t.page + '?embed=inv') : t.page + '?embed=inv');
     host.appendChild(f);
     return f;
   }

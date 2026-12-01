@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('data/inventory/frame/_shared/js/frame.js'), html = rd('frame.html'), host = rd('src/core/spa-host.js');
+const js = rd('data/inventory/frame/_shared/js/frame.js'), html = rd('pages/frame.html'), host = rd('src/core/spa-host.js');
 const InvTabs = require('../src/core/inv-tabs.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }

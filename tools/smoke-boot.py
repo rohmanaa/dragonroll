@@ -41,7 +41,7 @@ import re
 def rd(path): return open(os.path.join(ROOT, path), encoding='utf-8').read()
 # statis 1: tiap id yang dipakai splash.js lewat $("#id") harus ada di splash.html (bug nyata: #fade hilang -> TAP TO START crash)
 ids = sorted(set(re.findall(r'\$\("#([A-Za-z0-9_-]+)"\)', rd('src/views/splash.js'))))
-html = rd('splash.html'); gone = [i for i in ids if not re.search(r'id=["\']?%s["\' >]' % re.escape(i), html)]
+html = rd('pages/splash.html'); gone = [i for i in ids if not re.search(r'id=["\']?%s["\' >]' % re.escape(i), html)]
 check(not gone, 'splash.html memuat semua id yang dipakai splash.js' + ('' if not gone else ' (hilang: ' + ', '.join(gone) + ')'))
 # statis 2: tiap path di CORE (precache sw.js) harus ada di disk (bug nyata: path tanpa src/ -> 404 di Cache.add)
 core = re.search(r'const CORE = \[(.*?)\];', rd('sw.js'), re.S); miss = [u for u in re.findall(r"'([^']+)'", core.group(1)) if not os.path.exists(os.path.join(ROOT, u))]

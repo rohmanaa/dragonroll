@@ -14,3 +14,9 @@
 - Setelah perubahan aset, naikkan `VERSION` di `sw.js`, jalankan `python3 tools/gen-preload-manifest.py`, lalu tes.
 - `gameplay.html` dan `gameplay/` dizinkan. tapi WAJIB HATI-HATI
 
+
+## Halaman (`pages/`)
+- Root hanya berisi `index.html` (pintu masuk) dan `play.html` (shell SPA). Semua halaman lain ada di `pages/`.
+- ID halaman tetap `lobby.html` (kunci `VIEWS`, `?go=`, regex validasi). URL fisik dihitung oleh `UT.Pages.url(id)` (`src/core/pages.js`) menjadi `pages/lobby.html`.
+- Setiap halaman di `pages/` memakai `<base href="../">` + `src/core/pages.js` sebagai dua elemen pertama `<head>`, jadi path relatif (`src/...`, `assets/...`) tetap relatif ke root repo.
+- Navigasi baru (`location.href/replace`, `fetch`, iframe) ke halaman WAJIB lewat `UT.Pages.url(...)`. Halaman baru: taruh di `pages/`, daftarkan ID-nya seperti biasa, naikkan `VERSION` di `sw.js`.

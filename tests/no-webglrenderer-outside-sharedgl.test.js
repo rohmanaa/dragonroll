@@ -50,7 +50,7 @@ assert.match(fs.readFileSync(path.join(ROOT, 'data/inventory/dice/_shared/js/dad
 /* Efek (tahap 3) sudah bersih */
 assert.ok(!hits.includes('data/inventory/aura/_shared/js/efek.js'));
 assert.match(fs.readFileSync(path.join(ROOT, 'data/inventory/aura/_shared/js/efek.js'), 'utf8'), /SharedGL\.acquire\(GL_OWNER/);
-assert.match(fs.readFileSync(path.join(ROOT, 'efek.html'), 'utf8'), /core\/shared-gl\.js/);
+assert.match(fs.readFileSync(path.join(ROOT, 'pages/efek.html'), 'utf8'), /core\/shared-gl\.js/);
 
 /* Pet (tahap 1) sudah bersih dan tidak boleh kembali */
 assert.ok(!hits.includes('data/inventory/pet/_shared/js/pet-viewer.js'));
@@ -58,7 +58,7 @@ const viewer = fs.readFileSync(path.join(ROOT, 'data/inventory/pet/_shared/js/pe
 assert.match(viewer, /SGL\.acquire\(GL_OWNER/);
 assert.match(viewer, /SharedGL\.release\(GL_OWNER/);
 assert.ok(!/forceContextLoss/.test(viewer), 'renderer bersama tidak boleh dimatikan oleh satu halaman');
-const pet = fs.readFileSync(path.join(ROOT, 'pet.html'), 'utf8');
+const pet = fs.readFileSync(path.join(ROOT, 'pages/pet.html'), 'utf8');
 assert.ok(pet.indexOf('src/core/shared-gl.js') > pet.indexOf('src/vendor/three.min.js'));
 assert.ok(pet.indexOf('src/core/shared-gl.js') < pet.indexOf('data/inventory/pet/_shared/js/pet-viewer.js'));
 

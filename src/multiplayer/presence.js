@@ -40,7 +40,7 @@ function popInvite(){
   b.append(i,l);b.onclick=fn;return b};
 
  /* di shell SPA (play.html) pindah lewat UT.Spa.go agar shell tidak ditinggalkan; di halaman biasa/iframe: location.href */
- const go=mk('GABUNG','tombol-hijau-polos.webp',()=>{const f=p.format==='team'?'team':'solo',u='room.html?mode=online&format='+f+'&count=4&role=guest&code='+p.code;clearInvite();if(window.UT&&UT.Spa&&UT.Spa.go)UT.Spa.go(u);else location.href=u});
+ const go=mk('GABUNG','tombol-hijau-polos.webp',()=>{const f=p.format==='team'?'team':'solo',u='room.html?mode=online&format='+f+'&count=4&role=guest&code='+p.code;clearInvite();if(window.UT&&UT.Spa&&UT.Spa.go)UT.Spa.go(u);else location.href=(window.UT&&UT.Pages?UT.Pages.url(u):u)});
  const no=mk('TOLAK','tombol-merah-polos.webp',()=>clearInvite());
  box.append(t,go,no);document.body.appendChild(box);invSfx();
  s.tHide=setTimeout(()=>box.remove(),INV_VISIBLE);

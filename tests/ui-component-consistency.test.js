@@ -83,8 +83,8 @@ test('card/panel containers tetap utuh', () => {
 });
 
 // 5. Service Worker version bumped
-test('sw.js: versi service worker diperbarui ke ut-pwa-v636', () => {
-  assert.ok(swJs.includes("const VERSION = 'ut-pwa-v636';"), 'SW VERSION harus v636');
+test('sw.js: versi service worker diperbarui ke ut-pwa-v637', () => {
+  assert.ok(swJs.includes("const VERSION = 'ut-pwa-v637';"), 'SW VERSION harus v637');
 });
 
 console.log(`${n} UI component consistency tests passed.`);

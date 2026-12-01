@@ -4,7 +4,7 @@ require("./_boot-compat.js");
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const PG = require("./_page");
 const root = path.join(__dirname, '..'), rd = p => PG.readFileSync(path.join(root, p), 'utf8'), ex = p => fs.existsSync(path.join(root, p));
-const gameplaySource = () => rd('gameplay.html') + rd('src/gameplay/js/main.js');
+const gameplaySource = () => rd('pages/gameplay.html') + rd('src/gameplay/js/main.js');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
 const w = { addEventListener() {} }; w.window = w; const ctx = vm.createContext(w);
@@ -87,7 +87,7 @@ t('takedown: Iron Sword & Netherite Sword off:true dengan catatan; data utuh (ka
   assert.ok(!IC.byId('diamond_sword').off);
   assert.deepStrictEqual(Array.from(pus.filter(i => i.off), i => i.gameKey).sort(), ['netherite_sword', 'sword']);
   assert.ok(rd('supabase/migrations/202611210001_power_catalog_batch2.sql').indexOf("'netherite_sword'") > 0);
-  assert.ok(/KINDS\.forEach\(k=>CI\[k\]=IC\.items\.filter\(i=>i\.kind===k&&!i\.off\)\)/.test(rd('powerup.html')) && rd('room.html').indexOf("i.kind==='powerup'&&!i.off") > 0);
+  assert.ok(/KINDS\.forEach\(k=>CI\[k\]=IC\.items\.filter\(i=>i\.kind===k&&!i\.off\)\)/.test(rd('pages/powerup.html')) && rd('pages/room.html').indexOf("i.kind==='powerup'&&!i.off") > 0);
   const g = gameplaySource(); assert.ok(g.indexOf('const puOn=') > 0 && g.indexOf('||!puAvail(k)) return false') > 0 && g.indexOf('const puAvail=k=>puOn(k)&&puMapOk(k)') > 0 && g.indexOf("if(!puOn(k)) return deny(") > 0);
 });
 t('Power per map: World = Ice Crystal/Wooden Shield/Golden Apple; Nether = Blaze Core/Fire Charge; sisanya semua map; label dan helper konsisten', () => {
@@ -101,14 +101,14 @@ t('Power per map: World = Ice Crystal/Wooden Shield/Golden Apple; Nether = Blaze
   assert.ok(/key: 'minecraft'/.test(rd('src/gameplay/js/maps/world.js')) && /key: 'nether'/.test(rd('src/gameplay/js/maps/nether.js')), 'key map berubah?');
 });
 t('Power per map terpasang di Room (kunci + auto-lepas + cfg disaring), gameplay (puAvail/puMapOk, tolak sebelum konsumsi) dan halaman Power (catatan)', () => {
-  const r = rd('room.html'), g = gameplaySource();
+  const r = rd('pages/room.html'), g = gameplaySource();
   assert.ok(r.indexOf('pOk=id=>IC.powerOnMap(id,MAPKEY)') > 0 && r.indexOf('PW.equipped.filter(pOk)') > 0 && r.indexOf('.pc.dis{') > 0 && r.indexOf('Dilepas (tidak bisa di') > 0);
   assert.ok(g.indexOf('const puMapOk=') > 0 && g.indexOf('const puAvail=') > 0 && g.indexOf('if(!puMapOk(k)) return deny(') > 0);
   assert.ok(/filter\(puAvail\)/.test(g) && g.indexOf('!p.pu[k]||!puAvail(k)') > 0);
-  assert.ok(rd('powerup.html').indexOf('IC.powerMapNote(i.id)') > 0);
+  assert.ok(rd('pages/powerup.html').indexOf('IC.powerMapNote(i.id)') > 0);
 });
 t('Room: lima slot membuka modal Power dan loadout baru disimpan saat dikonfirmasi', () => {
-  const r = rd('room.html');
+  const r = rd('pages/room.html');
   assert.ok(r.indexOf('id="prow"') > 0 && r.indexOf('id="pmL"') > 0);
   assert.ok(r.indexOf("const EFFECT_ICON='assets/images/ui/gem-medal-icons/kristal-api.webp'") > 0);
   assert.ok(r.indexOf('Array.from({length:TMAX}') > 0 && r.indexOf('function openPowerPick()') > 0);

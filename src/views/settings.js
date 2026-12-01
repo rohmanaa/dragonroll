@@ -39,7 +39,7 @@ $$('[data-gfx]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.gf
 env.own(A.on(render));
 /* kembali ke halaman asal (profil, toko, dll.); bila tidak ada, ke lobby */
 /* di shell (play.html) SEMUA target lewat UT.Spa.go (view atau iframe) agar shell tidak ditinggalkan; halaman mandiri: fade 330 ms lalu pindah halaman biasa */
-const go=u=>{if(UT.Spa&&UT.Spa.go){UT.Spa.go(u);return}$('#fade').classList.add('on');setTimeout(()=>{location.href=u},330)};
+const go=u=>{if(UT.Spa&&UT.Spa.go){UT.Spa.go(u);return}$('#fade').classList.add('on');setTimeout(()=>{location.href=(window.UT&&UT.Pages?UT.Pages.url(u):u)},330)};
 /* di shell location.search milik play.html (?go=...): ?from= diambil dari URL rute aktif */
 const search=()=>{if(UT.AccountHub&&UT.AccountHub.query&&UT.AccountHub.active&&UT.AccountHub.active())return UT.AccountHub.query();const c=UT.Spa&&UT.Spa.current&&UT.Spa.current();if(c&&c.name==='settings'){const i=c.url.indexOf('?');return i<0?'':c.url.slice(i).split('#')[0]}return location.search};
 const fromParam=()=>{const f=new URLSearchParams(search()).get('from');return f&&/^[a-z0-9_-]+\.html(\?[^#]*)?$/i.test(f)&&!/^(settings|splash|index|play)\.html/i.test(f)?f:null};

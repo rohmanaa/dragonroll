@@ -4,6 +4,7 @@ import '../stores/player-data.js';
 import '../core/page-module.js';
 import '../core/shared-gl.js';
 import '../core/pretty-url.js';
+import '../core/pages.js';
 import '../core/spa-host.js';
 import '../views/gameplay-loading.js';
 import '../systems/ambience.js';

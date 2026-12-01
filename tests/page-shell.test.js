@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const root = path.join(__dirname, '..');
-const htmls = fs.readdirSync(root).filter(name => name.endsWith('.html'));
+const htmls = fs.readdirSync(root).filter(name => name.endsWith('.html')).concat(fs.readdirSync(path.join(root, 'pages')).filter(name => name.endsWith('.html')).map(f => 'pages/' + f));
 const baseRefs = [
   'src/boot/frame-guard.js',
   'src/core/session.js',
@@ -18,7 +18,7 @@ const baseRefs = [
 const t = (name, fn) => { fn(); console.log('ok - ' + name); };
 
 t('root pages share base imports except gameplay and standalone redirects/demos', () => {
-  const standalone = new Set(['gameplay.html', 'index.html', 'floatingsample.html']);
+  const standalone = new Set(['pages/gameplay.html', 'index.html', 'pages/floatingsample.html']);
   htmls.filter(name => !standalone.has(name)).forEach(name => {
     const html = fs.readFileSync(path.join(root, name), 'utf8');
     assert.match(html, /src\/core\/page-shell\.js/, name);

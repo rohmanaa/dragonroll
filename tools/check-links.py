@@ -38,6 +38,11 @@ def check(files):
         except Exception:
             continue
         base = posixpath.dirname(rel)
+        if ext == "html":   # <base href="../"> (halaman di pages/) menggeser basis URL relatif
+            bm = re.search(r'<base\s+href\s*=\s*["\']([^"\']+)["\']', text, re.I)
+            if bm and not bm.group(1).startswith(("/", "http")):
+                base = posixpath.normpath(posixpath.join(base, bm.group(1)))
+                base = "" if base == "." else base
         cands = []  # (value, file-relative?)
         if ext == "css":
             cands += [(m, True) for m in URL_RE.findall(text) + IMPORT_CSS_RE.findall(text)]

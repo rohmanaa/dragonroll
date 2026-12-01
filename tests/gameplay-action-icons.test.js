@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'gameplay.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'pages/gameplay.html'), 'utf8');
 const main = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
 const preload = JSON.parse(fs.readFileSync(path.join(root, 'assets/preload-manifest.json'), 'utf8'));
 

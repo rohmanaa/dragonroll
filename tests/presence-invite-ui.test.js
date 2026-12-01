@@ -17,6 +17,6 @@ t('tombol tidak lagi memakai latar gradien CSS', () => {
   assert(!/b\.style\.cssText='border:0;border-radius:10px;padding:8px 14px/.test(fsrc));
 });
 t('gaya tombol inline (popup muncul di halaman tanpa page.css)', () => assert(/position:relative;display:grid;place-items:center;width:150px;height:56px/.test(fsrc) && /object-fit:fill/.test(fsrc)));
-t('GABUNG pindah lewat UT.Spa.go bila ada shell, fallback location.href', () => assert(/UT\.Spa&&UT\.Spa\.go\)UT\.Spa\.go\(u\);else location\.href=u/.test(fsrc)));
+t('GABUNG pindah lewat UT.Spa.go bila ada shell, fallback location.href', () => assert(/UT\.Spa&&UT\.Spa\.go\)UT\.Spa\.go\(u\);else location\.href=\(window\.UT&&UT\.Pages\?UT\.Pages\.url\(u\):u\)/.test(fsrc)));
 console.log(n + ' tes lulus');
 

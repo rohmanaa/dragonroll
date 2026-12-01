@@ -85,7 +85,7 @@ test('Semua manifest dan referensi aset bersama valid, tersedia di filesystem', 
 });
 
 test('Shop, Character, Lobby, Profile, Gameplay memuat Aura Registry sebelum ItemCatalog', () => {
-  ['efek.html', 'karakter.html', 'lobby.html', 'profile.html', 'gameplay.html'].forEach(file => {
+  ['pages/efek.html', 'pages/karakter.html', 'pages/lobby.html', 'pages/profile.html', 'pages/gameplay.html'].forEach(file => {
     const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' tidak boleh memuat skrip ganda');
     const registry = scripts.indexOf('src/core/item-registry.js'), index = scripts.indexOf('data/inventory/aura/index.js');
@@ -96,7 +96,7 @@ test('Shop, Character, Lobby, Profile, Gameplay memuat Aura Registry sebelum Ite
     });
     assert.ok(index < cat, file + ' Aura index sebelum ItemCatalog');
   });
-  ['lobby.html', 'profile.html', 'gameplay.html', 'karakter.html'].forEach(file => {
+  ['pages/lobby.html', 'pages/profile.html', 'pages/gameplay.html', 'pages/karakter.html'].forEach(file => {
     const scripts = srcs(rd(file));
     assert.ok(scripts.indexOf('src/renderers/aura-fx.js') >= 0 && scripts.indexOf('src/renderers/aura-fx.js') < scripts.indexOf('src/renderers/aura-view.js'), file);
   });

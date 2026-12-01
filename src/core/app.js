@@ -99,12 +99,12 @@ window.UT = window.UT || {};
   };
   UT.Router.go = function (page, params) {
     var url = UT.Router.build(page, params);
-    if (url) win.location.href = url;
+    if (url) win.location.href = (win.UT&&win.UT.Pages?win.UT.Pages.url(url):url);
     return url;
   };
   UT.Router.replace = function (page, params) {
     var url = UT.Router.build(page, params);
-    if (url) win.location.replace(url);
+    if (url) win.location.replace((win.UT&&win.UT.Pages?win.UT.Pages.url(url):url));
     return url;
   };
   UT.Router.getParams = function () {
@@ -255,7 +255,7 @@ window.UT = window.UT || {};
           if (exited === String(row.id)) return;
           var q = new win.URLSearchParams({ mode: 'online', format: row.format === 'team' ? 'team' : 'solo', count: (row.players || []).length || 4, role: 'guest', code: row.code });
           if (win.UT.Spa && win.UT.Spa.go) win.UT.Spa.go('room.html?' + q.toString(), { replace: true }); /* di shell (SPA): tetap di play.html */
-          else win.location.replace('room.html?' + q.toString());
+          else win.location.replace((win.UT&&win.UT.Pages?win.UT.Pages.url('room.html?' + q.toString()):'room.html?' + q.toString()));
         }).catch(function (e) { if (win.console) console.warn('[resume] gagal memeriksa room aktif', e); });
       } catch (e) {}
     }

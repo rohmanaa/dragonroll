@@ -14,7 +14,7 @@
     return;
   }
   if (q.get('embed') !== 'inv') {
-    if (TABS[page]) location.replace('inventory.html?tab=' + TABS[page]);
+    if (TABS[page]) location.replace((window.UT&&UT.Pages?UT.Pages.url('inventory.html?tab=' + TABS[page]):'inventory.html?tab=' + TABS[page]));
     return;
   }
   document.documentElement.classList.add('ut-inv-embed');

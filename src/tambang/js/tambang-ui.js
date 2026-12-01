@@ -53,7 +53,7 @@
   function nav(name, url) {
     D.feedback();
     const ev = new CustomEvent('tambang:' + name, { cancelable: true, detail: { url: url } });
-    if (window.dispatchEvent(ev) && window.UT) location.href = url; else if (window.UT === undefined) toast('Pratinjau: tombol ini membuka ' + url, false);
+    if (window.dispatchEvent(ev) && window.UT) location.href = (window.UT&&UT.Pages?UT.Pages.url(url):url); else if (window.UT === undefined) toast('Pratinjau: tombol ini membuka ' + url, false);
   }
   $('tambang-back').addEventListener('click', () => nav('back', FROM));
   $('tambang-home').addEventListener('click', () => nav('home', 'lobby.html'));

@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/leaderboard.js'), html = rd('leaderboard.html'), fx = rd('src/fx/podium-fx.js');
+const js = rd('src/views/leaderboard.js'), html = rd('pages/leaderboard.html'), fx = rd('src/fx/podium-fx.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 

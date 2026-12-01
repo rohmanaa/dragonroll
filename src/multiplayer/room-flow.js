@@ -12,7 +12,7 @@
 
   /* Pindah halaman. Di shell SPA (play.html, window yang sama dengan UT.Spa) lewat UT.Spa.go agar shell/musik/overlay tidak ditinggalkan
      (location.href di sana memuat ulang SELURUH play.html). Di halaman mandiri / di dalam iframe shell UT.Spa tidak ada -> location.href seperti semula. */
-  function go(url) { var S = g.UT && g.UT.Spa; if (S && S.go) S.go(url); else location.href = url; }
+  function go(url) { var S = g.UT && g.UT.Spa; if (S && S.go) S.go(url); else location.href = (g.UT && g.UT.Pages ? g.UT.Pages.url(url) : url); }
 
   function maps() { return IC.items.filter(function (i) { return i.kind === 'theme'; }); }   /* Map bukan item milik/dibeli: semua map bisa dimainkan siapa saja */
   function getMap() {

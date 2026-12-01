@@ -3,7 +3,7 @@
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const root = path.join(__dirname, ".."); let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("ok - " + name); };
-const pages = fs.readdirSync(root).filter(f => f.endsWith(".html") && f !== "gameplay.html");
+const pages = fs.readdirSync(root).filter(f => f.endsWith(".html") && f !== "gameplay.html").concat(fs.readdirSync(path.join(root, 'pages')).filter(f => f.endsWith(".html") && f !== "gameplay.html").map(f => 'pages/' + f));
 t("tidak ada <style>/<script> inline >= 300 karakter (kecuali importmap)", () => {
   pages.forEach(f => {
     const h = fs.readFileSync(path.join(root, f), "utf8");

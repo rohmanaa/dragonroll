@@ -1,8 +1,8 @@
 /* Lobi harus menampilkan tampilan/outfit AKTIF akun dari server tanpa membuka halaman Karakter dulu. Jalankan: node tests/lobby-appearance.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const PG = require("./_page");
-const h = PG.readFileSync(path.join(__dirname, '../lobby.html'), 'utf8');
-const raw = fs.readFileSync(path.join(__dirname, '../lobby.html'), 'utf8');
+const h = PG.readFileSync(path.join(__dirname, '../pages/lobby.html'), 'utf8');
+const raw = fs.readFileSync(path.join(__dirname, '../pages/lobby.html'), 'utf8');
 const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 t('lobi memuat stylesheet layout sebelum override halaman, sekali saja', () => {
@@ -33,7 +33,7 @@ t('frame profil di lobi dimuat dan di-upgrade ke animasi FrameFX', () => {
 });
 t('profil, efek, dan leaderboard juga menarik tampilan aktif dari server dan menggambar ulang', () => {
   ['profile', 'efek', 'leaderboard'].forEach(f => {
-    const x = PG.readFileSync(path.join(__dirname, '../' + f + '.html'), 'utf8');
+    const x = PG.readFileSync(path.join(__dirname, '../pages/' + f + '.html'), 'utf8');
     assert.ok(/refreshThrottled\(\)/.test(x), f + ': tidak memanggil refreshThrottled');
     assert.ok(/r==='server-appearance'\|\|r==='server-outfits'/.test(x), f + ': tidak menggambar ulang saat tampilan dari server masuk');
     assert.ok(x.indexOf('src/services/appearance-service.js') > 0, f + ': appearance-service.js tidak dimuat');

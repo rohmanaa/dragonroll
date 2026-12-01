@@ -1,7 +1,7 @@
 /* Mengekstrak data box dari modul Gameplay aktif (tanpa menjalankan game). Dipanggil oleh build.js. */
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const ROOT=path.join(__dirname,'..','..'); /* = folder game/ */
-const page=fs.readFileSync(path.join(ROOT,'gameplay.html'),'utf8');
+const page=fs.readFileSync(path.join(ROOT,'pages/gameplay.html'),'utf8');
 const boot=fs.readFileSync(path.join(ROOT,'src','boot','gameplay-boot.js'),'utf8');
 if(!page.includes('src="src/gameplay/js/main.js"') && !/import '\.\.\/gameplay\/js\/main\.js'/.test(boot)) throw new Error('gameplay.html/gameplay-boot tidak memuat src/gameplay/js/main.js');
 const src=fs.readFileSync(path.join(ROOT,'src','gameplay','js','main.js'),'utf8').replace(/\r\n/g,'\n');

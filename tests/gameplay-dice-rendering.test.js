@@ -2,7 +2,7 @@ require("./_boot-compat.js");
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const gameplay = fs.readFileSync(path.join(__dirname, '../gameplay.html'), 'utf8');
+const gameplay = fs.readFileSync(path.join(__dirname, '../pages/gameplay.html'), 'utf8');
 const hudCss = fs.readFileSync(path.join(__dirname, '../src/gameplay/css/hud-mockup.css'), 'utf8');
 const dicePadCss = fs.readFileSync(path.join(__dirname, '../src/gameplay/css/dice-pad.css'), 'utf8');
 const diceUi = fs.readFileSync(path.join(__dirname, '../src/gameplay/js/dice-ui.js'), 'utf8');

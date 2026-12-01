@@ -5,7 +5,7 @@ require("./_boot-compat.js");
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const PG = require("./_page");
 const rd = f => PG.readFileSync(path.join(__dirname, "..", f), "utf8");
-const html = rd("karakter.html"), css = rd("data/inventory/character/_shared/css/kredit.css"), kayu = rd("karakter-kayu.css");
+const html = rd("pages/karakter.html"), css = rd("data/inventory/character/_shared/css/kredit.css"), kayu = rd("karakter-kayu.css");
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok - " + name); };
 const regBlock = name => { const i = html.indexOf("const " + name + "=["); assert.ok(i > 0, name); const j = html.indexOf("\n];", i); return html.slice(i, j); };
 
@@ -147,7 +147,7 @@ t("aset slot ada", () => {
   assert.ok(fs.existsSync(path.join(__dirname, "../assets/images/ui/buttons-and-controls/tombol-merah-polos.webp")));
 });
 t("skrip halaman valid secara sintaks", () => {
-  const inline = fs.readFileSync(path.join(__dirname, "../karakter.html"), "utf8");
+  const inline = fs.readFileSync(path.join(__dirname, "../pages/karakter.html"), "utf8");
   [...inline.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(m => new Function(m[1]));
   new Function(fs.readFileSync(path.join(__dirname, "../data/inventory/character/_shared/js/karakter.js"), "utf8"));
 });

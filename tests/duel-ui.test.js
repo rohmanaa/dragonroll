@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const ui = read('src/gameplay/js/duel-ui.js'), css = read('src/gameplay/css/duel.css'), main = read('src/gameplay/js/main.js'), html = read('gameplay.html');
+const ui = read('src/gameplay/js/duel-ui.js'), css = read('src/gameplay/css/duel.css'), main = read('src/gameplay/js/main.js'), html = read('pages/gameplay.html');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
 
 t('API publik: urutan open -> intro -> waitForRoll -> revealRolls -> turn -> result -> close', () => {

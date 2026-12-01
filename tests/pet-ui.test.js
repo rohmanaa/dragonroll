@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const html = read('pet.html');
+const html = read('pages/pet.html');
 const css = read('data/inventory/pet/_shared/css/pet.css');
 const pcss = read('data/inventory/pet/_shared/css/pet-page.css');
 const page = read('data/inventory/pet/_shared/js/pet-page.js');

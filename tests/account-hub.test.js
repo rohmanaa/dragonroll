@@ -53,7 +53,7 @@ t('CSS hub: latar halaman standar (tanpa lapisan gelap/embed), tombol Tutup #pcl
   const css = rd('src/styles/account-hub.css');
   assert(!/pbackdrop|ut-hub-embed|has-hub\)\{?\s*background|rgba\(10,8,24,\.66\)/.test(css), 'tidak ada lapisan gelap/embed');
   assert(/#pclose\{/.test(css) && !/#pback/.test(css));
-  assert(!/embed=lobby|ut-hub-embed/.test(rd('profile.html')));
+  assert(!/embed=lobby|ut-hub-embed/.test(rd('pages/profile.html')));
 });
 t('Lobby membuka hub sebagai halaman (navigasi), bukan iframe overlay', () => {
   const lb = rd('data/lobby/js/lobby.js');
@@ -71,7 +71,7 @@ t('pane Teman/Pesan/Pengaturan tidak lagi memasang tab lama; Esc Pengaturan/Prof
   assert(!/Escape/.test(rd('src/views/profile.js')));
 });
 t('profile.html = host hub: #stage kosong, template Profil, managed=true sebelum modul panel, account.js lalu mount mandiri', () => {
-  const h = rd('profile.html');
+  const h = rd('pages/profile.html');
   assert(/<div id="stage"><\/div>/.test(h) && /<template id="tpl-profil"/.test(h));
   const i = s => h.indexOf(s);
   assert(i('core/modal-kit.js') > 0 && i('core/account-hub.js') > i('core/modal-kit.js'));
@@ -80,7 +80,7 @@ t('profile.html = host hub: #stage kosong, template Profil, managed=true sebelum
   assert(!/profile-tabs/.test(h));
 });
 t('friendship/mail/settings.html: dialihkan ke hub bila dibuka langsung; tab lama dibuang', () => {
-  ['friendship.html', 'mail.html', 'settings.html'].forEach(f => {
+  ['pages/friendship.html', 'pages/mail.html', 'pages/settings.html'].forEach(f => {
     const h = rd(f);
     assert(/core\/hub-redirect\.js/.test(h), f);
     assert(h.indexOf('hub-redirect.js') < h.indexOf('page-shell.js'), f + ': pengalihan harus paling awal');

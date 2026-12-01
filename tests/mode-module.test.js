@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/mode.js'), html = rd('mode.html'), css = rd('src/styles/mode.css');
+const js = rd('src/views/mode.js'), html = rd('pages/mode.html'), css = rd('src/styles/mode.css');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -20,7 +20,7 @@ t('#view milik shell play.html: area geser peta memakai #mapview (HTML, CSS, JS)
   assert(!/\$\('#view'\)/.test(js) && /\$\('#mapview'\)/.test(js));
 });
 t('semua navigasi lewat go() -> UT.Spa.go; location.href hanya fallback di dalam go()', () => {
-  assert(/const go=url=>\{if\(inShell\(\)\)UT\.Spa\.go\(url\);else location\.href=url\}/.test(js));
+  assert(/const go=url=>\{if\(inShell\(\)\)UT\.Spa\.go\(url\);else location\.href=\(window\.UT&&UT\.Pages\?UT\.Pages\.url\(url\):url\)\}/.test(js));
   assert((js.match(/location\.href/g) || []).length === 1, 'hanya fallback di dalam go()');
   assert(/go\('tambang\.html\?from=mode\.html'\)/.test(js) && /go\('shop\.html\?coin=1'\)/.test(js));
 });

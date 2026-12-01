@@ -104,7 +104,7 @@ t('Folder dan ikon: tepat 17 manifest unik, format path valid, PNG icon ada dan 
   Object.keys(PowerCat.category.assets).forEach(k => assert.ok(ex(PowerCat.category.assets[k]), k + ': ' + PowerCat.category.assets[k]));
 });
 t('Shop/Room/Gameplay/Power-up: rantai Registry selesai sebelum ItemCatalog; tidak ada script duplikat', () => {
-  ['shop.html', 'room.html', 'gameplay.html', 'powerup.html'].forEach(file => {
+  ['pages/shop.html', 'pages/room.html', 'pages/gameplay.html', 'pages/powerup.html'].forEach(file => {
     const scripts = srcs(rd(file)), cat = scripts.indexOf('src/stores/item-catalog.js');
     assert.strictEqual(new Set(scripts).size, scripts.length, file + ' script ganda');
     assert.ok(scripts.indexOf('src/core/item-registry.js') >= 0, file + ' Registry');
@@ -114,7 +114,7 @@ t('Shop/Room/Gameplay/Power-up: rantai Registry selesai sebelum ItemCatalog; tid
       assert.ok(i >= 0 && i < scripts.indexOf('data/inventory/power/index.js'), file + ' ' + k);
     });
   });
-  ['powerup.html', 'room.html'].forEach(file => {
+  ['pages/powerup.html', 'pages/room.html'].forEach(file => {
     const html = rd(file);
     assert.ok(html.includes('src/gameplay/css/particle-fx.css'), file + ' particle CSS');
     assert.ok(html.includes('src/gameplay/js/particle-fx.js'), file + ' particle engine');

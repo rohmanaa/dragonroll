@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'gameplay.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'pages/gameplay.html'), 'utf8');
 
 assert.doesNotMatch(html, /<style\b/i, 'gameplay styles should live in external stylesheets');
 const scriptTags = [...html.matchAll(/<script\b([^>]*)>/gi)].map((match) => match[1]);

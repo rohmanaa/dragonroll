@@ -5,20 +5,20 @@ const path = require("path");
 
 const read = file => PG.readFileSync(path.join(__dirname, "..", file), "utf8");
 const pages = {
-  karakter: read("karakter.html"),
-  frame: read("frame.html"),
-  dadu: read("dadu.html"),
-  powerup: read("powerup.html"),
-  efek: read("efek.html"),
-  room: read("room.html")
+  karakter: read("pages/karakter.html"),
+  frame: read("pages/frame.html"),
+  dadu: read("pages/dadu.html"),
+  powerup: read("pages/powerup.html"),
+  efek: read("pages/efek.html"),
+  room: read("pages/room.html")
 };
 const scripts = {
-  frame: read("frame.html"),
+  frame: read("pages/frame.html"),
   dadu: read("data/inventory/dice/_shared/js/dadu.js"),
   room: read("src/views/room.js"),
   powerup: read("data/inventory/power/_shared/js/powerup.js")
 };
-const headers = ["karakter.html", "frame.html", "dadu.html", "powerup.html", "shop.html", "friendship.html", "hadiah-misi.html", "tambang.html", "profile.html"];
+const headers = ["pages/karakter.html", "pages/frame.html", "pages/dadu.html", "pages/powerup.html", "pages/shop.html", "pages/friendship.html", "pages/hadiah-misi.html", "pages/tambang.html", "pages/profile.html"];
 const pageCss = read("src/styles/page.css");
 const frameCss = read("data/inventory/frame/_shared/css/frame.css");
 const powerCss = read("data/inventory/power/_shared/css/powerup.css");

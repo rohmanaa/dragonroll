@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('src/views/room.js'), html = rd('room.html'), host = rd('src/core/spa-host.js');
+const js = rd('src/views/room.js'), html = rd('pages/room.html'), host = rd('src/core/spa-host.js');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 
@@ -14,7 +14,7 @@ t('parameter room dibaca dari URL rute aktif di shell, bukan location.search mil
   assert(/new URLSearchParams\(search\(\)\)/.test(js) && !/new URLSearchParams\(location\.search\)/.test(js));
 });
 t('mode tidak valid -> mode.html lewat UT.Spa.go (replace), fallback location.replace', () => {
-  assert(/UT\.Spa\.go\('mode\.html',\{replace:true\}\)/.test(js) && /location\.replace\('mode\.html'\)/.test(js));
+  assert(/UT\.Spa\.go\('mode\.html',\{replace:true\}\)/.test(js) && /location\.replace\(\(window\.UT&&UT\.Pages\?UT\.Pages\.url\('mode\.html'\):'mode\.html'\)\)/.test(js));
 });
 t('tautan undangan memakai room.html, bukan location.pathname (di shell = play.html)', () => {
   assert(/const roomUrl=\(\)=>location\.origin \+ \(document\.baseURI \|\| \(location\.origin \+ '\/'\)\)/.test(js));

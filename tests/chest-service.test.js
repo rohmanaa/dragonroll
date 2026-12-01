@@ -57,14 +57,14 @@ t('error jaringan / AUTH_REQUIRED dipetakan, tidak melempar', async () => {
   assert.strictEqual((await f.svc.chestCollect(1)).reason, 'jaringan');
 });
 t('statis: tab Chest di Inventory memuat aset yang ada; chest.html sudah dihapus', () => {
-  const ij = fs.readFileSync(root('src/views/inventory.js'), 'utf8'), ih = fs.readFileSync(root('inventory.html'), 'utf8'), lh = fs.readFileSync(root('lobby.html'), 'utf8');
+  const ij = fs.readFileSync(root('src/views/inventory.js'), 'utf8'), ih = fs.readFileSync(root('pages/inventory.html'), 'utf8'), lh = fs.readFileSync(root('pages/lobby.html'), 'utf8');
   ['chest.html', 'src/views/chest.js', 'src/styles/chest.css'].forEach(f => assert.ok(!fs.existsSync(root(f)), f + ' harus sudah dihapus'));
   [...ij.matchAll(/im: '(chest-packs\/[\w\-]+)'/g)].map(m => m[1]).forEach(p => assert.ok(fs.existsSync(root('assets/images/ui/' + p + '.webp')), 'aset hilang: ' + p));
   [...(lh + ih).matchAll(/assets\/images\/ui\/[\w\-\/]+\.webp/g)].map(m => m[0]).forEach(p => assert.ok(fs.existsSync(root(p)), 'aset hilang: ' + p));
   assert.ok(ij.includes("diamond: { nm:") && ih.includes('data-k="chest"') && ih.includes('services/wallet-service.js'));
 });
 t('statis: Lobby = modal timeline klaim (Kayu/Silver/Gold); Inventory = slot chest yang dimiliki, ketuk untuk buka', () => {
-  const lj = fs.readFileSync(root('data/lobby/js/lobby.js'), 'utf8'), lh = fs.readFileSync(root('lobby.html'), 'utf8'), ij = fs.readFileSync(root('src/views/inventory.js'), 'utf8');
+  const lj = fs.readFileSync(root('data/lobby/js/lobby.js'), 'utf8'), lh = fs.readFileSync(root('pages/lobby.html'), 'utf8'), ij = fs.readFileSync(root('src/views/inventory.js'), 'utf8');
   assert.ok(/id="b-chest" data-act="chest"/.test(lh) && lh.indexOf('id="b-chest"') < lh.indexOf('id="b-inv"'));
   assert.ok(!/id="grp"[\s\S]*data-act="chest"[\s\S]*id="grpt"/.test(lh), 'Chest tidak di grup lipat');
   assert.ok(/id="chestMd"/.test(lh) && /act==='chest'\)\{openChest\(\)/.test(lj) && !/chest:'chest\.html'/.test(lj));

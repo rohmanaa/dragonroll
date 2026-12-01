@@ -12,7 +12,7 @@ let tt;function toast(m){if(env.disposed)return;const e=$('#toast');e.textConten
 /* di shell location.search milik play.html (?go=...): parameter room diambil dari URL rute aktif */
 const search=()=>{const c=UT.Spa&&UT.Spa.current&&UT.Spa.current();if(c&&c.name==='room'){const i=c.url.indexOf('?');return i<0?'':c.url.slice(i).split('#')[0]}return location.search};
 const q=new URLSearchParams(search()),MODE=q.get('mode');
-if(RF.MODES.indexOf(MODE)<0){if(UT.Spa&&UT.Spa.go)UT.Spa.go('mode.html',{replace:true});else location.replace('mode.html');return}
+if(RF.MODES.indexOf(MODE)<0){if(UT.Spa&&UT.Spa.go)UT.Spa.go('mode.html',{replace:true});else location.replace((window.UT&&UT.Pages?UT.Pages.url('mode.html'):'mode.html'));return}
 /* tautan undangan harus ke room.html (di shell location.pathname = play.html) */
   const roomUrl=()=>location.origin + (document.baseURI || (location.origin + '/')).replace(/\/[^/]*$/,'') + 'room.html';
 const ONLINE=MODE==='online',FORMAT=(ONLINE&&q.get('format')==='team')?'team':'solo',TEAM=ONLINE&&FORMAT==='team';
@@ -104,7 +104,7 @@ function openPageModal(key){
   pageTrigger=document.activeElement;
   $('#pageModalFrame').title=page[1];
   $('#pageModal').classList.add('on','loading');$('#pageModal').setAttribute('aria-busy','true');
-  $('#pageModalFrame').src=page[0]+'?from=room';
+  $('#pageModalFrame').src=(window.UT&&UT.Pages?UT.Pages.url(page[0]+'?from=room'):page[0]+'?from=room');
   $('#pageModal').setAttribute('aria-label',page[1]);$('#pageModal').setAttribute('aria-hidden','false');
   $('#pageModalFrame').focus();
 }

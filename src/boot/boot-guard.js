@@ -26,5 +26,5 @@
   var page = (window.UT && window.UT.PrettyUrl) ? window.UT.PrettyUrl.getGoFromUrl() : (location.pathname.split('/').pop() || 'index.html');
   if (page === 'splash.html') return;
   var next = (page === 'index.html' || page === '') ? 'lobby.html' : page + location.search;
-  location.replace('splash.html?next=' + encodeURIComponent(next));
+  location.replace('pages/splash.html?next=' + encodeURIComponent(next));
 })();

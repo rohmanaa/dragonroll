@@ -4,7 +4,7 @@ const PG = require("./_page");
 const path = require("path");
 
 const read = file => PG.readFileSync(path.join(__dirname, "..", file), "utf8");
-const html = read("hadiah-misi.html");
+const html = read("pages/hadiah-misi.html");
 const css = read("src/styles/mission.css");
 
 assert.ok(!/\.qlist[^}]*height:430px/.test(html), "tinggi list tidak lagi dibatasi 430px");

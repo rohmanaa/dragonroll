@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'gameplay.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'pages/gameplay.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'src/gameplay/css/win-screen.css'), 'utf8');
 const main = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8');
 const start = html.indexOf('<section class="overlay lm-ov win-result" id="win"');
@@ -23,8 +23,8 @@ for (const [, asset] of css.matchAll(/url\(["']?([^"')]+\.webp)["']?\)/g)) {
   assert.ok(fs.existsSync(path.resolve(root, 'src/gameplay/css', asset)), `expected result screen asset ${asset}`);
 }
 
-assert.match(require('fs').readFileSync(require('path').join(__dirname, '../gameplay.html'), 'utf8'), /id="btnToMenu"/);
-assert.match(require('fs').readFileSync(require('path').join(__dirname, '../gameplay.html'), 'utf8'), /class="lm-mode lm-blue ut-gl ut-c-b"[^>]*id="btnToMenu"/);  // tombol memakai komponen HUD (ut-gl biru), tanpa gambar bingkai
+assert.match(require('fs').readFileSync(require('path').join(__dirname, '../pages/gameplay.html'), 'utf8'), /id="btnToMenu"/);
+assert.match(require('fs').readFileSync(require('path').join(__dirname, '../pages/gameplay.html'), 'utf8'), /class="lm-mode lm-blue ut-gl ut-c-b"[^>]*id="btnToMenu"/);  // tombol memakai komponen HUD (ut-gl biru), tanpa gambar bingkai
 assert.match(css, /display:\s*contents\s*!important/);
 assert.match(css, /#win\[data-state="lose"\]\.win-result \.lm-eyebrow\s*\{[^}]*width:\s*fit-content\s*!important/s);
 assert.match(main, /setWinReward\(m\.gameId,'xp',r\.xp_gain\)/);

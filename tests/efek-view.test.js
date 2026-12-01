@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const js = rd('data/inventory/aura/_shared/js/efek.js'), html = rd('efek.html'), host = rd('src/core/spa-host.js');
+const js = rd('data/inventory/aura/_shared/js/efek.js'), html = rd('pages/efek.html'), host = rd('src/core/spa-host.js');
 let n = 0;
 t0();
 function t0() {

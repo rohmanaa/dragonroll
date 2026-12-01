@@ -84,7 +84,7 @@ t('aura menempel ke karakter blocky: mengikuti lompat & menghasilkan partikel', 
   assert.ok(air, 'aura harus mendeteksi lompat'); assert.ok(sys.stats.particles > 0);
 });
 t('efek.html terhubung: skrip dimuat berurutan setelah three, kategori Efek memakai UT.AuraFX', () => {
-  const h = read('efek.html');
+  const h = read('pages/efek.html');
   const i3 = h.indexOf('vendor/three.min.js'), ib = h.indexOf('src/renderers/blocky-character.js'), ia = h.indexOf('src/renderers/aura-fx.js');
   assert.ok(i3 > 0 && ib > i3 && ia > i3, 'urutan skrip');
   assert.ok(/UT\.AuraFX/.test(h) && !/id="fxj"/.test(h) && !/id="fxw"/.test(h)); /* tombol Lompat/Jalan sudah dihapus dari halaman */

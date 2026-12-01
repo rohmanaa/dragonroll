@@ -100,12 +100,12 @@ function setup(opts) {
     assert.ok(/r\.headers\.has\('x-ut-fresh'\)\) return/.test(sw));
   });
   await t('Lobby: skrip dimuat berurutan & modal dipanggil dari lobby.js (cadangan bila ditunda di splash)', () => {
-    const h = rd('lobby.html'), i = n => h.indexOf(n);
+    const h = rd('pages/lobby.html'), i = n => h.indexOf(n);
     assert.ok(i('systems/game-dialog.js') > 0 && i('systems/update-service.js') > i('systems/game-dialog.js') && i('services/tos-service.js') > 0);
     assert.ok(/UT\.Update/.test(rd('data/lobby/js/lobby.js')) && /promptOnLobby/.test(rd('data/lobby/js/lobby.js')));
   });
   await t('Splash: cek server DULU (sebelum mengunduh aset); modal muncul di awal, bar loading menyusul', () => {
-    const h = rd('splash.html'), j = rd('src/views/splash.js'), i = n => h.indexOf(n);
+    const h = rd('pages/splash.html'), j = rd('src/views/splash.js'), i = n => h.indexOf(n);
     assert.ok(i('systems/game-dialog.js') > 0 && i('systems/update-service.js') > i('systems/game-dialog.js') && i('systems/update-service.js') < i('views/splash.js'));
     assert.ok(/promptOnSplash\(\d+,\{/.test(j) && /progress:ev=>/.test(j), 'progres unduhan tampil di bar splash');
     assert.ok(j.indexOf('promptOnSplash') < j.indexOf('UT_Preload.runAuto(ASSETS'), 'cek pembaruan sebelum preloader mengunduh aset');

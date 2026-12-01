@@ -53,7 +53,7 @@ const mk = (reply, opts) => { const calls = [], mirrored = [];
     assert.strictEqual(fs.readFileSync(f).slice(8, 12).toString(), 'WEBP');
   });
   await t('gameplay.html memuat level-up.js dan wallet-service.js (UT.LevelUp / UT.WalletService tersedia)', async () => {
-    const h = rd('gameplay.html'); assert.ok(h.includes('src/gameplay/js/level-up.js')); assert.ok(/src\/services\/wallet-service\.js/.test(h));
+    const h = rd('pages/gameplay.html'); assert.ok(h.includes('src/gameplay/js/level-up.js')); assert.ok(/src\/services\/wallet-service\.js/.test(h));
   });
   console.log('\n' + n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });

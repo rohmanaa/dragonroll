@@ -100,7 +100,7 @@ t('pembelian pet lokal tanpa akun ditolak (harga dipegang server), koin maupun e
   assert.strictEqual(PD.purchase('pet.storm_wolf').ok, false);
 });
 t('halaman Pet aktif berada di root, memuat viewer dan metadata server tanpa dompet localStorage demo', () => {
-  const html = rd('pet.html'), page = rd('data/inventory/pet/_shared/js/pet-page.js');
+  const html = rd('pages/pet.html'), page = rd('data/inventory/pet/_shared/js/pet-page.js');
   assert.ok(html.includes('data/inventory/pet/_shared/js/pet-viewer.js'));
   assert.ok(html.includes('data/inventory/pet/_shared/js/pet-model-registry.js'));
   assert.ok(html.indexOf('src/vendor/three.min.js') < html.indexOf('data/inventory/pet/_shared/js/pet-model-registry.js'));
@@ -117,9 +117,9 @@ t('halaman Pet aktif berada di root, memuat viewer dan metadata server tanpa dom
   });
 });
 t('lobby dan profil mengarah ke halaman Pet root', () => {
-  assert.ok(rd('lobby.html').includes("pet:'pet.html'"));
-  assert.ok(rd('profile.html').includes('"Pet","pet","lobby/pet.webp"'));
-  assert.ok(!rd('lobby.html').includes('referensi/newgui/game/pet.html'));
+  assert.ok(rd('pages/lobby.html').includes("pet:'pet.html'"));
+  assert.ok(rd('pages/profile.html').includes('"Pet","pet","lobby/pet.webp"'));
+  assert.ok(!rd('pages/lobby.html').includes('referensi/newgui/game/pet.html'));
 });
 console.log(n + ' tes lulus');
 

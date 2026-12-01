@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const rd = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const html = rd('lobby.html'), css = rd('src/styles/pages/lobby.css');
+const html = rd('pages/lobby.html'), css = rd('src/styles/pages/lobby.css');
 const col = rd('src/components/collapse-button/collapse-button.css'), tile = rd('src/components/tile-button/tile-button.css');
 assert(html.includes('src/components/tile-button/tile-button.css') && html.includes('src/components/collapse-button/collapse-button.css'));
 assert(html.indexOf('collapse-button.css') < html.indexOf('src/styles/pages/lobby.css'), 'komponen dimuat sebelum CSS halaman');

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const src = fs.readFileSync(path.join(root, 'src/views/profile.js'), 'utf8');
-const html = fs.readFileSync(path.join(root, 'profile.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'pages/profile.html'), 'utf8');
 let n = 0;
 function t(name, fn) { fn(); n++; console.log('ok -', name); }
 

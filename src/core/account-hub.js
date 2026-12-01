@@ -141,7 +141,7 @@
   }
   function fetchPage(page) {
     if (pages[page]) return pages[page];
-    return (pages[page] = G.fetch(page).then(function (r) {
+    return (pages[page] = G.fetch((G.UT && G.UT.Pages ? G.UT.Pages.url(page) : page)).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + page);
       return r.text();
     }).then(parse).catch(function (e) { delete pages[page]; throw e; }));
@@ -342,7 +342,7 @@
       if (UT.Spa && UT.Spa.go) { UT.Spa.go(to); G.setTimeout(function () { closing = false; }, 1500); }
       else {
         var f = D.getElementById('fade'); if (f) f.classList.add('on');
-        G.setTimeout(function () { G.location.href = to; }, 330);
+        G.setTimeout(function () { G.location.href = (G.UT && G.UT.Pages ? G.UT.Pages.url(to) : to); }, 330);
       }
     }
     /* ---- pendengar ---- */
