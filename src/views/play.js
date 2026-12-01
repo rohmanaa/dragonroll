@@ -155,6 +155,7 @@
     if (window.UT && UT.Spa && UT.Spa.viewActive) return;
     var w; try { w = f.contentWindow; w.document; } catch (e) { return; }
     var name = (w.location.pathname.split('/').pop() || 'index.html');
+    if (name !== 'blank') reveal();   /* halaman iframe selesai dimuat */
     var shown = !document.hidden;
     if (name === 'gameplay.html') { setWant(false); }
     if (name === 'gameplay.html' && shown) setGp(true);
@@ -188,6 +189,16 @@
   }
   ov.classList.toggle('ready', shown);
 
+  /* ================= Transisi antar-halaman: gelap -> ganti halaman -> terbuka ================= */
+  var tr = document.getElementById('tr'), trTimer = 0, TR_MS = 150, TR_MAX = 4000;   /* TR_MAX = pengaman agar layar tidak pernah macet gelap */
+  function reveal() { clearTimeout(trTimer); trTimer = 0; if (tr) tr.classList.remove('on'); }
+  function cover() {
+    if (!tr) return Promise.resolve();
+    clearTimeout(trTimer); tr.classList.add('on'); trTimer = setTimeout(reveal, TR_MAX);
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return new Promise(function (r) { setTimeout(r, rm ? 0 : TR_MS); });
+  }
+
   /* ================= SPA: semua page (kecuali tambang, splash, gameplay) dirender di #view tanpa reload ================= */
   document.addEventListener('click', afterTap, true);
   if (!NESTED && window.UT && UT.GraphicsAuto) { try { UT.GraphicsAuto.boot(); } catch (e) {} }
@@ -198,9 +209,10 @@
         leave: function (kind) {
           var heavy = sessionStorage.getItem('ut:nav-heavy') === '1';
           sessionStorage.removeItem('ut:nav-heavy');
-          if (heavy) setGp(true);   /* jalur SPA: layar muat tampil segera sebelum iframe gameplay dimuat */
+          if (heavy) setGp(true);   if (heavy) reveal();   /* jalur SPA: layar muat tampil segera sebelum iframe gameplay dimuat */
           return (kind === 'now' || heavy) ? 'now' : 'delay';
         },
+        cover: cover, reveal: reveal,
         ready: function (name) {
           setGp(false);   /* halaman view aktif = sudah keluar dari gameplay */
           setWant(true);

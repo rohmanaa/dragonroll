@@ -3,7 +3,8 @@
    Halaman lain tetap berjalan di <iframe id="f"> (jalur lama) sampai tahap 3.
 
    API (UT.Spa):
-     mount({frame, view, hooks}) -> pasang shell (dipanggil play.js)          hooks: { leave(kind), ready(name, isView) }
+     mount({frame, view, hooks}) -> pasang shell (dipanggil play.js)          hooks: { leave(kind), ready(name, isView), cover(), reveal() }
+       cover() -> Promise saat layar sudah gelap (hanya bila leave() mengembalikan 'delay'); reveal() dipanggil setelah view siap. Untuk iframe, reveal diurus pemasang (event load).
      start(url)                  -> true bila url dirender sebagai view; false = pemanggil memuat url di iframe
      go(url, opts)               -> pindah rute; view atau iframe. opts: {replace, history:'none', kind}
      canView(url) · viewName(url) · viewActive · page · current()
@@ -337,7 +338,8 @@
         PM().mount(name);
         playFadeIn();
         if (hooks.ready) hooks.ready(name, true);
-        settle().then(function () { if (id === navId) hold(false); }, function () { if (id === navId) hold(false); });
+        function show() { if (id !== navId) return; hold(false); if (hooks.reveal) hooks.reveal(); }
+        settle().then(show, show);
       }).catch(function (e) {
         if (id !== navId) return;
         warn('[Spa] view gagal, pakai iframe', e);
@@ -374,11 +376,16 @@
         if (H && H.handle && H.handle(url)) return Promise.resolve(true);
       }
       var id = ++navId, name = viewName(url), toView = !!name && canView(url);
-      if (hooks.leave) hooks.leave(opts.kind || 'delay');
+      var mode = hooks.leave ? hooks.leave(opts.kind || 'delay') : '';
       pushHistory(url, opts);
-      teardown();
-      if (!toView) { enterFrame(url); return Promise.resolve(false); }
-      return enterView(name, url, id).then(function () { return true; });
+      function swap() {
+        teardown();
+        if (!toView) { enterFrame(url); return Promise.resolve(false); }
+        return enterView(name, url, id).then(function () { return true; });
+      }
+      /* transisi: gelapkan dulu, baru halaman lama dilepas. Navigasi yang lebih baru membatalkan yang ini. */
+      if (mode !== 'delay' || !hooks.cover) return swap();
+      return hooks.cover().then(function () { return id === navId ? swap() : false; });
     }
 
     function start(url) {
