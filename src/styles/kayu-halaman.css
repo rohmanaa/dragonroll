@@ -93,7 +93,36 @@ html body #pframe{
   background:var(--kw-card);
   box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5);
 }
-html body #pframe::before{content:none}
+/* zona isi perkamen Inventory: panel-kertas.webp di dalam kartu kayu (sama dengan #cards Toko: x100..1820, y175..955 pada kanvas 1920x1080) */
+html body #pframe::before{
+  content:"";position:absolute;inset:7.9% 3.3% 6.7%;box-sizing:border-box;
+  border:4px solid var(--kw-zone-line);border-radius:21px;background:var(--kw-paper);
+  box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
+}
+/* isi tab Chest/Ore dipersempit agar muat di dalam panel kertas (sebelumnya 1920px = lebih lebar dari panel) dan teks jadi tinta gelap */
+html:has(#pframe) body :is(#chestBox,#oreBox){margin-top:calc(175px*var(--invs,1))}
+html:has(#pframe) body #cbox{width:1720px;height:780px}
+html:has(#pframe) body #cbox #cr{width:1720px}
+html:has(#pframe) body #cbox #cg{left:30px;top:20px;width:1100px;max-height:340px}
+html:has(#pframe) body #cbox .oinfo{right:60px;bottom:128px;width:600px;color:var(--kw-ink);text-shadow:none}
+html:has(#pframe) body #cbox .oinfo small{color:#7a5a38}
+html:has(#pframe) body #cbox .oinfo .msg{color:#8a5a12}
+html:has(#pframe) body #cbox #cact{right:60px}
+html:has(#pframe) body #cbox #cact2{right:380px}
+html:has(#pframe) body #cbox .cempty{color:var(--kw-ink);opacity:1;top:200px}
+html:has(#pframe) body #cbox .cempty small{color:#7a5a38}
+html:has(#pframe) body .native .empty{color:var(--kw-ink)}
+html:has(#pframe) body .native .empty strong{text-shadow:none}
+html:has(#pframe) body .native .empty p{color:#7a5a38}
+html:has(#pframe) body .native .empty img{filter:drop-shadow(0 3px 2px rgba(70,45,20,.35));opacity:.7}
+
+/* ===== PET & EFEK: papan kayu (#pmodal) + zona perkamen di belakang deretan kartu; deretan kartu dipersempit ke x100..1820 ===== */
+html:has(#petTitle) body #pmodal::after{
+  content:"";position:absolute;left:60px;right:60px;top:72px;bottom:61px;box-sizing:border-box;z-index:0;pointer-events:none;
+  border:4px solid var(--kw-zone-line);border-radius:21px;background:var(--kw-paper);
+  box-shadow:inset 0 5px 8px rgba(90,60,25,.22),0 5px 8px rgba(70,45,20,.25);
+}
+html:has(#petTitle) body.fm.notabs #right #grid{left:40px !important;width:1720px !important}
 
 /* ===== PILIH MODE: kartu peta & kartu Quick Start / Create Room berbingkai kayu (ubin pilihan tetap berwarna) ===== */
 html:has(#maps) body :is(#maps,.card){
