@@ -22,7 +22,7 @@ html body :is(#bg,.sbg,.scene-bg){display:none !important}
 /* ===== KARTU KAYU BESAR (menggantikan bingkai batu layar penuh) ===== */
 html body #pmodal{
   position:absolute;left:40px;top:103px;width:1835px;height:913px;box-sizing:border-box;
-  border:6px solid var(--kw-card-line);border-image:none;border-radius:32px 32px 0 0;
+  border:6px solid var(--kw-card-line);border-image:none;border-radius:32px;
   background:var(--kw-card);
   box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5);
 }
@@ -89,7 +89,7 @@ html:has(#board) body #rows{top:180px;height:780px}
 /* ===== INVENTORY: bingkai layar penuh (#pframe, koordinat viewport) -> kartu kayu yang sama dengan #pmodal ===== */
 html body #pframe{
   inset:auto;left:2.083%;top:9.537%;width:95.57%;height:84.54%;
-  border:6px solid var(--kw-card-line);border-radius:32px 32px 0 0;
+  border:6px solid var(--kw-card-line);border-radius:32px;
   background:var(--kw-card);
   box-shadow:inset 0 0 0 3px #f0e2c0,0 6px 14px rgba(0,0,0,.5);
 }
