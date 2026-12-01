@@ -1,4 +1,5 @@
 import '../../core/page-shell.js';
+import '../../core/session.js'; /* UT.Session dibaca player-data.js & tambang-data.js saat modul dievaluasi (sebelum renderBase() menyuntiknya) */
 import '../../core/item-registry.js';
 import '../../../data/inventory/character/steve/manifest.js';
 import '../../../data/inventory/character/alex/manifest.js';
