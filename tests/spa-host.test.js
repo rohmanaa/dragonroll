@@ -21,8 +21,9 @@ function setup(o) {
   };
   const PageModule = { managed: false, mount: m => log.push('mount:' + m), unmount: m => log.push('unmount:' + m) };
   const SharedGL = { release: m => log.push('release:' + m) };
-  const loader = { enter(name) { if (o.failEnter === name) return Promise.reject(new Error('x')); log.push('enter:' + name); return Promise.resolve(() => log.push('leave:' + name)); } };
-  const view = { hidden: true }, frame = { classList: { toggle(c, on) { log.push('frame.off:' + !on); } }, contentWindow: { location: { href: 'about:blank', replace(u) { log.push('frame.go:' + u); } } } };
+  G.setTimeout = setTimeout;
+  const loader = o.loader ? o.loader(log) : { enter(name) { if (o.failEnter === name) return Promise.reject(new Error('x')); log.push('enter:' + name); return Promise.resolve(() => log.push('leave:' + name)); } };
+  const view = Object.assign({ hidden: true, classList: { add() {}, remove() {}, toggle() {} } }, o.view || {}), frame = { classList: { toggle(c, on) { log.push('frame.off:' + !on); } }, contentWindow: { location: { href: 'about:blank', replace(u) { log.push('frame.go:' + u); } } } };
   const hooks = { leave: k => log.push('hook.leave:' + k), ready: (nm, v) => log.push('hook.ready:' + nm + ':' + v) };
   const spa = Spa.create({ G, PageModule, SharedGL, loader });
   spa.mount({ frame, view, hooks });
@@ -177,6 +178,31 @@ function setup(o) {
     const b = setup({ search: '?nested=1&go=lobby.html' });
     await b.spa.go('karakter.html'); await tick();
     assert.ok(b.hist.some(h => h[0] === 'push' && h[1] === 'https://example.com/play.html?nested=1&go=karakter.html'), JSON.stringify(b.hist));
+  });
+  await t("kind 'tab': halaman lama TIDAK dibongkar di depan; before() melepas lama & membawa bar tab, baru DOM baru dipasang", async () => {
+    const bar = { id: 'ktabs' };
+    let carried;
+    const b = setup({
+      view: { querySelector: s => (s === '#ktabs' ? bar : { style: { cssText: 'transform:scale(.5)' } }) },
+      loader: log => ({ enter(name, url, view, xo) {
+        log.push('enter:' + name);
+        if (name === 'pet') { return Promise.resolve(() => {}); }   // halaman awal: tanpa xo
+        log.push('css-ready:' + name);
+        carried = xo.before(); log.push('before->' + (carried === bar ? 'bar' : String(carried)));
+        log.push('insert:' + name);
+        return Promise.resolve(() => log.push('leave:' + name));
+      } })
+    });
+    await b.spa.go('pet.html'); await tick();
+    b.log.length = 0;
+    await b.spa.go('dadu.html', { kind: 'tab', replace: true }); await new Promise(r => setTimeout(r, 160));
+    const i = k => b.log.indexOf(k);
+    assert.ok(i('enter:dadu') >= 0 && i('css-ready:dadu') > i('enter:dadu'), JSON.stringify(b.log));
+    assert.ok(i('unmount:pet') > i('css-ready:dadu'), 'unmount lama baru setelah CSS baru siap: ' + JSON.stringify(b.log));
+    assert.ok(i('unmount:pet') < i('insert:dadu') && i('release:pet') < i('insert:dadu'), 'lama lepas sebelum DOM baru: ' + JSON.stringify(b.log));
+    assert.strictEqual(carried, bar, 'bar tab dibawa');
+    assert.ok(i('mount:dadu') > i('insert:dadu'), JSON.stringify(b.log));
+    assert.ok(b.log.includes('hook.leave:now'), 'tanpa tirai');
   });
   console.log(n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });

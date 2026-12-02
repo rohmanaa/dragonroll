@@ -112,7 +112,7 @@
     }
 
     /* enter: pasang CSS (tunggu siap) -> DOM -> skrip. Hasil: fungsi leave() yang melepas CSS/DOM/kelas body/latar. */
-    function enter(name, url, view) {
+    function enter(name, url, view, xo) {
       return fetchPage(pageOf(url)).then(function (p) {
         var nodes = [], waits = [], added = [], sbg = null;
         BASE_CSS.concat(p.css).forEach(function (href) {
@@ -132,10 +132,20 @@
           nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
         }
         return Promise.all(waits).then(function () {
+          /* pindah tab (xo.before): CSS baru sudah siap -> lepas halaman lama & pasang DOM baru dalam SATU langkah sinkron, dan bawa bar tab
+             (#ktabs) ke #stage baru supaya bar tidak hilang/berkedip. before() === false = dibatalkan (navigasi lebih baru). */
+          var carry = null, oldCss = '';
+          if (xo && xo.before) {
+            carry = xo.before();
+            if (carry === false) { nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); return null; }
+            oldCss = (xo.stageCss && xo.stageCss()) || '';
+          }
           view.innerHTML = p.html;
+          if (carry) { var st = view.querySelector('#stage'); if (st) { if (oldCss) st.style.cssText = oldCss; st.appendChild(carry); } }
           (p.cls || '').split(/\s+/).filter(Boolean).forEach(function (c) { if (!D.body.classList.contains(c)) { D.body.classList.add(c); added.push(c); } });
-          return loadScripts(p.js, p.mods);
-        }).then(function () {
+          return loadScripts(p.js, p.mods).then(function () { return 1; });
+        }).then(function (go) {
+          if (go === null) return null;
           /* resource-bar.js hanya mengisi [data-rbar] saat pertama dimuat; DOM view yang dipasang sesudahnya harus diisi di sini
              sebelum modul halaman di-mount (kalau tidak #v-em / #v-co belum ada) */
           var H = G.UT && G.UT.Hud;
@@ -326,14 +336,14 @@
     }
 
     /* lepas view aktif: unmount modul -> lepas renderer bersama -> buang CSS/DOM halaman */
-    function teardown() {
+    function teardown(keepView) {
       var c = current;
       if (!c) return;
       current = null;
       try { PM().unmount(c.name); } catch (e) { warn('[Spa] unmount gagal', e); }
       try { GL().release(c.name); } catch (e) { warn('[Spa] release GL gagal', e); }
       try { c.leave(); } catch (e) { warn('[Spa] leave gagal', e); }
-      hold(false); showView(false);
+      hold(false); if (!keepView) showView(false);
     }
 
     function enterFrame(url) {
@@ -349,7 +359,18 @@
       api.viewActive = true; api.page = pageOf(url);
       blankFrame(); showFrame(false);
       if (!loader) loader = makeLoader(G);
-      return loader.enter(name, url, view).then(function (leave) {
+      var xo = null;
+      if (tabKind) xo = {
+        stageCss: function () { var st = view.querySelector('#stage'); return st ? st.style.cssText : ''; },
+        before: function () {
+          if (id !== navId) return false;
+          var bar = view.querySelector('#ktabs');   /* bar tab dibawa ke halaman baru (dilepas dari DOM lama oleh unmount/leave, referensi tetap kita pegang) */
+          teardown(true);
+          return bar || null;
+        }
+      };
+      return loader.enter(name, url, view, xo).then(function (leave) {
+        if (!leave) return;
         if (id !== navId) { leave(); return; }
         current = { name: name, url: url, leave: leave };
         if (tabKind) holdTab(true); else hold(true);
@@ -405,11 +426,11 @@
         if (!toView) { enterFrame(url); return Promise.resolve(false); }
         return enterView(name, url, id, tabKind).then(function () { return true; });
       }
-      /* pindah tab: isi lama memudar sebentar (bar tab tetap), baru ditukar; isi baru memudar masuk setelah siap */
+      /* pindah tab: isi lama memudar sebentar (bar tab tetap), lalu halaman baru dipasang di tempat yang sama (lihat loader.enter + before) */
       if (tabKind) {
         holdTab(true);
         var rm = false; try { rm = !!(G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { /* abaikan */ }
-        return new Promise(function (r) { G.setTimeout(r, rm ? 0 : 110); }).then(function () { return id === navId ? swap() : false; });
+        return new Promise(function (r) { G.setTimeout(r, rm ? 0 : 110); }).then(function () { return id === navId ? enterView(name, url, id, true).then(function () { return true; }) : false; });
       }
       /* transisi: gelapkan dulu, baru halaman lama dilepas. Navigasi yang lebih baru membatalkan yang ini. */
       if (mode !== 'delay' || !hooks.cover) return swap();
