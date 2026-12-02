@@ -93,8 +93,8 @@ html[data-ambience="night"] .sbg-sky{background:linear-gradient(180deg,rgba(5,12
 #b-pet{left:30px;top:236px}
 #b-dice{left:30px;top:346px}
 #b-aura{left:30px;top:456px}
-/* Guild: dekat Karakter di kiri bawah, tapi dinaikkan (di atas Misi, tidak sebaris dengan Karakter/Misi/grup) */
-#b-guild{left:178px;bottom:138px}
+/* Guild: tepat di atas Karakter (kolom kiri sama), dinaikkan 1,3x dari jarak sebelumnya (112px di atas baris bawah -> 146px) */
+#b-guild{left:30px;bottom:172px}
 /* kanan tengah: Shop */
 #b-shop{right:26px;top:480px}
 /* kiri bawah: Karakter, Misi, grup lipat */
