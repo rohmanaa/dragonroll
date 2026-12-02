@@ -3,10 +3,10 @@
 #dailyMd[hidden]{display:none}
 #dbox{width:1240px;padding:104px 56px 40px;zoom:var(--ls,1);animation:dmIn .3s cubic-bezier(.2,1.2,.3,1) both}
 #dm-body{position:relative}
-#dailyMd .dlist{max-height:560px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;padding:10px 6px 18px}
+#dailyMd .dlist{max-height:498px;scroll-snap-type:y mandatory;scroll-padding-top:10px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;padding:10px 6px 18px}
 #dailyMd .dlist::-webkit-scrollbar{display:none}
 #dailyMd .dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-#dailyMd .dc.ut-sc{position:relative;display:flex;align-items:stretch;height:230px;font-size:32px;padding:.12em;text-align:center;cursor:pointer;width:auto}
+#dailyMd .dc.ut-sc{scroll-snap-align:start;position:relative;display:flex;align-items:stretch;height:230px;font-size:32px;padding:.12em;text-align:center;cursor:pointer;width:auto}
 #dailyMd .dc.ut-sc.wait,#dailyMd .dc.ut-sc.done{cursor:default}
 #dailyMd .dc .ut-sc-ico{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;width:auto;height:auto;padding:1em .2em 1.45em;border-radius:.4em}
 #dailyMd .dc .di{width:auto;height:auto;max-width:88%;max-height:130px;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
