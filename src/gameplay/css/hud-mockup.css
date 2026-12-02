@@ -1593,8 +1593,7 @@ html body #utGameplayHud .ut-ghud-c:not([hidden]):not([data-awakening="true"]) .
   background: var(--pop-art) center / 100% 100% no-repeat !important;
   filter: drop-shadow(0 8px 0 rgba(10, 6, 25, .45));
 }
-#readyScreen .rk-b::before { content: ""; position: absolute; inset: 14% 12%; border-radius: 12px; background: rgba(10, 6, 24, .62); }
 #readyScreen .rk-b > * { position: relative; }
 #readyScreen .rk-q { display: none !important; }
 #readyScreen .rk.picked .rk-f { box-shadow: none !important; filter: drop-shadow(0 0 14px var(--pc, #ffd45a)) drop-shadow(0 8px 0 rgba(10, 6, 25, .45)); }
-#readyScreen .rk-who { position: relative; padding: 8px 10px; border-radius: 12px; background: rgba(10, 6, 24, .7); }
+#readyScreen .rk-who { position: relative; padding: 8px 10px; }

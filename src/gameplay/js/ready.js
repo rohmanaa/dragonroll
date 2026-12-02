@@ -10,7 +10,7 @@
        2. Pemain memilih bergantian sesuai urutan kursi awal (pemain 1 dulu). Kartu yang sudah dipilih terkunci dan sedikit terangkat.
           Komputer memilih sendiri. Bila hanya tersisa satu kartu, kartu itu otomatis jadi milik pemain terakhir (tanpa menunggu).
           Pemain manusia yang diam sampai waktu habis dipilihkan kartu acak (tidak pernah stuck).
-       3. Setelah semua kartu terpilih, semua kartu ter-flip menampilkan angka (besar) + nama pemain.
+       3. Setelah semua kartu terpilih, kartu pemain manusia zoom ("GILIRAN KE N"), lalu semua kartu ter-flip menampilkan angka (besar) + nama pemain.
        4. Layar ditutup; resolve(array pemain berurutan sesuai giliran). p.turnOrder ditulis dari angka kartu yang sama.
      UT.GameplayReady.cancel() — tutup + bersihkan semua timer (restart/unload). */
 (function (win, doc) {
@@ -26,7 +26,6 @@
     'box-shadow:inset 0 0 0 3px #6b5440;font-family:var(--font-display,inherit)}' +
     '#readyScreen .rk-pop{position:fixed;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;transform-origin:center;will-change:transform;' +
     'background:var(--pop-art,none) center/100% 100% no-repeat;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px var(--pc,#ffd45a))}' +
-    '#readyScreen .rk-pop::before{content:"";position:absolute;inset:14% 12%;border-radius:12px;background:rgba(10,6,24,.62)}' +
     '#readyScreen .rk-pop>*{position:relative;color:#ffd45a;text-shadow:0 3px 0 rgba(10,6,24,.8);font-family:var(--gh-title,inherit)}' +
     '#readyScreen .rk-pop-t{font-size:15px;font-weight:800;letter-spacing:.08em}#readyScreen .rk-pop-n{font-size:72px;line-height:1}' +
     '#readyScreen .rk-pop-nm{max-width:78%;font-size:15px;font-weight:800;color:#fff3d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
@@ -208,14 +207,17 @@
         if (!auto) sfx('pop'); else sfx('shuffleTick');
         renderRoster(null, false);
         turn++;
-        var zoomed = !p.cpu && popCard(s, p);
-        A().start(reg('pick-next'), zoomed ? 1900 : 450, nextPicker); /* jeda singkat: kartu terangkat terlihat dulu */
+        A().start(reg('pick-next'), 450, nextPicker); /* jeda singkat: kartu terangkat terlihat dulu (zoom baru setelah SEMUA kartu terpilih) */
       }
 
       function allPicked() {
         if (finished) return; finished = true; setAvail(false); time.classList.remove('active'); renderRoster(null, true);
         setMessage('Membuka kartu…');
-        A().start(reg('pick-flip'), 600, function () {
+        /* Setelah SEMUA kartu terpilih: kartu tiap pemain manusia (urutan kursi) zoom ke depan layar & menampilkan "GILIRAN KE N",
+           baru semua kartu di-flip. Pemain komputer tidak di-zoom. */
+        var queue = [];
+        players.forEach(function (p) { if (p.cpu) return; slots.forEach(function (s) { if (s.owner === p) queue.push(s); }); });
+        function reveal() {
           if (ctx.cancelled) return;
           var ordered = players.slice().sort(function (a, b) { return a.turnOrder - b.turnOrder; });
           slots.forEach(function (s) { /* flip berurutan menurut angka: 1, 2, 3, ... */
@@ -227,7 +229,15 @@
           setMessage('Urutan giliran sudah ditentukan!');
           renderRoster(null, true);
           A().start(reg('pick-done'), (n - 1) * 140 + 500 + 1400, function () { if (ctx.cancelled) return; cancel(); resolve(ordered); });
-        });
+        }
+        function zoomNext() {
+          if (ctx.cancelled) return;
+          var s = queue.shift();
+          if (!s) { A().start(reg('pick-flip'), 350, reveal); return; }
+          if (popCard(s, s.owner)) A().start(reg('pick-zoom'), 1900, zoomNext);
+          else zoomNext();
+        }
+        A().start(reg('pick-zoom0'), 500, zoomNext);
       }
 
       doc.body.appendChild(root);

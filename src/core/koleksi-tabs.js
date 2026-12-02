@@ -1,5 +1,5 @@
 /* koleksi-tabs.js — satu halaman "Koleksi": tab Pet · Dadu · Frame · Aura (pola sama dengan hub Profil). Tiap tab tetap view sendiri;
-   pindah tab langsung (tanpa tirai transisi, tanpa menambah riwayat). Dipanggil dari modul halaman: UT.KoleksiTabs.mount(env, 'pet'). */
+   pindah tab memudar halus (kind 'tab': isi memudar, bar tetap; tanpa tirai, tanpa menambah riwayat). Dipanggil dari modul halaman: UT.KoleksiTabs.mount(env, 'pet'). */
 (function (root) {
   'use strict';
   var TABS = [
@@ -23,7 +23,9 @@
       if (!b || b.getAttribute('data-k') === active) return;
       var t = TABS.filter(function (x) { return x.k === b.getAttribute('data-k'); })[0], UT = root.UT || {};
       try { if (root.PlayerData && root.PlayerData.settings().sound) UT.Audio.play('button'); } catch (x) {}
-      if (UT.Spa && UT.Spa.go) { UT.Spa.go(t.page, { kind: 'now', replace: true }); return; }
+      /* umpan balik instan: tab yang diketuk langsung tampil aktif; isi halaman memudar (kind 'tab'), bar tab tidak berkedip */
+      bar.querySelectorAll('.ut-tab').forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (UT.Spa && UT.Spa.go) { UT.Spa.go(t.page, { kind: 'tab', replace: true }); return; }
       root.location.replace(UT.Pages ? UT.Pages.url(t.page) : t.page);
     });
     if (env && env.own) env.own(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); });

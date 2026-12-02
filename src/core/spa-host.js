@@ -6,7 +6,7 @@
      mount({frame, view, hooks}) -> pasang shell (dipanggil play.js)          hooks: { leave(kind), ready(name, isView), cover(), reveal() }
        cover() -> Promise saat layar sudah gelap (hanya bila leave() mengembalikan 'delay'); reveal() dipanggil setelah view siap. Untuk iframe, reveal diurus pemasang (event load).
      start(url)                  -> true bila url dirender sebagai view; false = pemanggil memuat url di iframe
-     go(url, opts)               -> pindah rute; view atau iframe. opts: {replace, history:'none', kind}
+     go(url, opts)               -> pindah rute; view atau iframe. opts: {replace, history:'none', kind}   kind: 'now' (tanpa tirai) | 'quiet' | 'tab' (pindah tab satu halaman bertab: isi memudar, bar tab tetap)
      canView(url) · viewName(url) · viewActive · page · current()
    Syarat view: halaman terdaftar (VIEWS), sudah lewat splash + login (sama dengan boot-guard), bukan ?noframe=1, bukan ?from=room,
    dan viewport tidak sedang diputar (HP portrait: play.html memutar iframe 90°, trik itu tidak bisa dipakai untuk view -> tetap iframe).
@@ -293,6 +293,17 @@
       return new Promise(function (r) { (G.requestAnimationFrame || G.setTimeout)(function () { r(); }, 16); }).then(function () { return F.status === 'loading' ? F.ready : null; }).then(function () {}, function () {});
     }
     function hold(on) { try { if (view && view.classList) view.classList.toggle('pending', !!on); } catch (e) { /* abaikan */ } }
+    /* Pindah tab dalam satu halaman bertab (kind 'tab', mis. Koleksi): bar tab tidak ikut disembunyikan; hanya isi halaman yang memudar keluar/masuk. */
+    var tabTimer = 0;
+    function holdTab(on) {
+      try {
+        if (!view || !view.classList) return;
+        G.clearTimeout(tabTimer);
+        if (on) { view.classList.add('kt', 'kt-hold'); return; }
+        view.classList.remove('kt-hold');
+        tabTimer = G.setTimeout(function () { view.classList.remove('kt'); }, 400);
+      } catch (e) { /* abaikan */ }
+    }
 
     function pushHistory(url, opts) {
       if (opts.history === 'none') return;
@@ -327,26 +338,28 @@
 
     function enterFrame(url) {
       api.viewActive = false; api.page = pageOf(url);
+      holdTab(false);
       showFrame(true);
       if (!frame) return;
       var u = frameUrl ? frameUrl(url) : (G.UT && G.UT.Pages ? G.UT.Pages.url(url) : url);   // HP portrait: iframe memuat shell bersarang (play.html?nested=1&go=...)
       try { frame.contentWindow.location.replace(u); } catch (e) { frame.src = u; }   // replace: tidak menambah riwayat sendiri
     }
 
-    function enterView(name, url, id) {
+    function enterView(name, url, id, tabKind) {
       api.viewActive = true; api.page = pageOf(url);
       blankFrame(); showFrame(false);
       if (!loader) loader = makeLoader(G);
       return loader.enter(name, url, view).then(function (leave) {
         if (id !== navId) { leave(); return; }
         current = { name: name, url: url, leave: leave };
-        hold(true); showView(true);
+        if (tabKind) holdTab(true); else hold(true);
+        showView(true);
         var A = UT().App;
         if (A) { if (!A.ready) A.init({ page: name }); else if (A.setPage) A.setPage(name); }
         PM().mount(name);
         playFadeIn();
         if (hooks.ready) hooks.ready(name, true);
-        function show() { if (id !== navId) return; hold(false); if (hooks.reveal) hooks.reveal(); }
+        function show() { if (id !== navId) return; hold(false); holdTab(false); if (hooks.reveal) hooks.reveal(); }
         settle().then(show, show);
       }).catch(function (e) {
         if (id !== navId) return;
@@ -384,12 +397,19 @@
         if (H && H.handle && H.handle(url)) return Promise.resolve(true);
       }
       var id = ++navId, name = viewName(url), toView = !!name && canView(url);
-      var mode = hooks.leave ? hooks.leave(opts.kind || 'delay') : '';
+      var tabKind = opts.kind === 'tab' && toView && !!current;
+      var mode = hooks.leave ? hooks.leave(tabKind ? 'now' : (opts.kind || 'delay')) : '';
       pushHistory(url, opts);
       function swap() {
         teardown();
         if (!toView) { enterFrame(url); return Promise.resolve(false); }
-        return enterView(name, url, id).then(function () { return true; });
+        return enterView(name, url, id, tabKind).then(function () { return true; });
+      }
+      /* pindah tab: isi lama memudar sebentar (bar tab tetap), baru ditukar; isi baru memudar masuk setelah siap */
+      if (tabKind) {
+        holdTab(true);
+        var rm = false; try { rm = !!(G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { /* abaikan */ }
+        return new Promise(function (r) { G.setTimeout(r, rm ? 0 : 110); }).then(function () { return id === navId ? swap() : false; });
       }
       /* transisi: gelapkan dulu, baru halaman lama dilepas. Navigasi yang lebih baru membatalkan yang ini. */
       if (mode !== 'delay' || !hooks.cover) return swap();
