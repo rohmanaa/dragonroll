@@ -89,11 +89,12 @@ html[data-ambience="night"] .sbg-sky{background:linear-gradient(180deg,rgba(5,12
 .lbt.sm .ico img{max-height:54px;max-width:64px}
 .lbt.sm .lb{font-size:17px}
 
-/* kiri: Pet tepat di bawah profil, Dadu + Aura di bawah Pet, Guild di posisi bekas Chest (Chest dihapus sementara) */
+/* kiri: Pet tepat di bawah profil, Dadu + Aura di bawah Pet (Guild dipindah ke kiri bawah, di atas Misi) */
 #b-pet{left:30px;top:236px}
 #b-dice{left:30px;top:346px}
 #b-aura{left:30px;top:456px}
-#b-guild{left:30px;top:346px}
+/* Guild: dekat Karakter di kiri bawah, tapi dinaikkan (di atas Misi, tidak sebaris dengan Karakter/Misi/grup) */
+#b-guild{left:178px;bottom:138px}
 /* kanan tengah: Shop */
 #b-shop{right:26px;top:480px}
 /* kiri bawah: Karakter, Misi, grup lipat */
