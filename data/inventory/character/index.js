@@ -7,7 +7,7 @@
 })(typeof window !== 'undefined' ? window : null, function (req) {
   'use strict';
 
-  var KEYS = ['steve', 'alex', 'creeper', 'zombie', 'skeleton', 'ender'];
+  var KEYS = ['steve', 'alex', 'creeper', 'zombie', 'skeleton', 'ender', 'shuri', 'rajablok'];   /* 6 skin palet + 2 karakter duel (rig prosedural) */
   var CATEGORY = {
     key: 'skin',
     kind: 'skin',

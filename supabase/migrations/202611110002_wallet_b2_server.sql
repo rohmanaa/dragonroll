@@ -199,6 +199,8 @@ insert into public.item_catalog(id, kind, price_coins, starter, stackable) value
   ('skin.alex', 'skin', null, true, false),
   ('skin.creeper', 'skin', null, true, false),
   ('skin.ender', 'skin', 700, false, false),
+  ('skin.rajablok', 'skin', 700, false, false),
+  ('skin.shuri', 'skin', 700, false, false),
   ('skin.skeleton', 'skin', 300, false, false),
   ('skin.steve', 'skin', null, true, false),
   ('skin.zombie', 'skin', null, true, false),

@@ -23,7 +23,7 @@
     { key: 'lainnya',  label: 'Lainnya' }
   ];
 
-  var SKIN_GROUPS = ['Default', 'Adventure', 'Fantasy', 'Rare', 'Epic', 'Legendary'];
+  var SKIN_GROUPS = ['Default', 'Adventure', 'Fantasy', 'Rare', 'Epic', 'Legendary', 'Duel'];
 
   /* kind: skin -> bidak karakter | dice -> skin dadu | theme -> tema papan | powerup -> power-up gameplay
      slot powerup = null: consumable (quantity), BUKAN equipment — tidak masuk defaultEquipped. */
@@ -132,6 +132,12 @@
     skin('zombie',   'Zombie',   'Adventure', 'common', 0,   'Berjalan lambat tapi pantang menyerah sampai petak 100.'),
     skin('skeleton', 'Skeleton', 'Rare',      'rare',   300, 'Tulang-belulang pemanah dari gua gelap. Dingin dan tajam.'),
     skin('ender',    'Enderman', 'Epic',      'epic',   700, 'Makhluk tinggi dari dimensi lain dengan mata ungu menyala.', { featured: true }),
+    /* Karakter duel PVP (rig prosedural src/renderers/duel-rigs.js, bukan palet CharacterData). Dipakai di Duel bila dipasang sebagai skin;
+       di papan/lobby sementara tampil sebagai model dasar. previewImage/faceImage = gambar kartu (data/inventory/character/<key>/). */
+    skin('shuri',    'Shuri',    'Duel',      'epic',   700, 'Pemanah lincah berbusur hijau. Di arena duel, panahnya menghujani lawan dari jauh.',
+         { renderer: 'duel-rig', previewImage: 'data/inventory/character/shuri/preview.webp', faceImage: 'data/inventory/character/shuri/face.webp' }),
+    skin('rajablok', 'Raja Blok', 'Duel',      'epic',   700, 'Ksatria bermahkota bermata merah dengan pedang menyala. Menebas lawan di arena duel.',
+         { renderer: 'duel-rig', previewImage: 'data/inventory/character/rajablok/preview.webp', faceImage: 'data/inventory/character/rajablok/face.webp' }),
 
     /* ---- Skin dadu (Aksesori) ---- */
     /* legacyIds = metadata migrasi Tahap 3 (ID lama yang dipetakan eksplisit ke ID canonical ini).
@@ -441,6 +447,7 @@
   function skinFromManifest(m) {
     var extra = { starter: !!m.starter, gems: m.gems == null ? null : m.gems };
     if (m.featured) extra.featured = true;
+    if (m.visual && m.visual.renderer === 'duel-rig') { extra.renderer = 'duel-rig'; extra.previewImage = m.assets.previewImage; extra.faceImage = m.assets.faceImage; }
     return skin(m.gameKey, m.name, m.group, m.rarity, m.price, m.desc, extra);
   }
   function frameFromManifest(m) {

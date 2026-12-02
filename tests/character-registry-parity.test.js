@@ -34,9 +34,10 @@ const legacy = boot([]), integrated = boot(BASE_CHAIN);
 let passed = 0;
 const test = (name, fn) => { fn(); passed++; console.log('ok - ' + name); };
 
-test('Registry mendaftarkan tepat enam ID skin lama dengan kind, gameKey, dan fallback lama', () => {
+const DUEL = ['shuri', 'rajablok'];   /* karakter duel (rig prosedural duel-rigs.js), bukan palet CharacterData */
+test('Registry mendaftarkan tepat delapan ID skin (6 palet lama + 2 karakter duel) dengan kind, gameKey, dan fallback lama', () => {
   assert.strictEqual(result.ok, true); assert.deepStrictEqual(result.rejected, []);
-  assert.strictEqual(result.registered, 6); assert.deepStrictEqual(reg.rejected(), []);
+  assert.strictEqual(result.registered, 8); assert.deepStrictEqual(reg.rejected(), []);
   assert.strictEqual(reg.getCategory('skin').label, 'Karakter');
   assert.strictEqual(reg.getCategory('skin').fallbackId, 'skin.steve');
   assert.deepStrictEqual(manifests.map(m => m.id), oldSkins.map(i => i.id));
@@ -46,7 +47,7 @@ test('Registry mendaftarkan tepat enam ID skin lama dengan kind, gameKey, dan fa
 });
 
 test('Manifest mempertahankan metadata ItemCatalog, harga, rarity, starter, dan featured', () => {
-  assert.strictEqual(oldSkins.length, 6);
+  assert.strictEqual(oldSkins.length, 8);
   oldSkins.forEach(item => {
     const m = byKey[item.gameKey];
     assert.ok(m, item.id);
@@ -56,11 +57,13 @@ test('Manifest mempertahankan metadata ItemCatalog, harga, rarity, starter, dan 
     assert.strictEqual(m.gems, null, item.id + '.gems');
     assert.strictEqual(!!m.featured, !!item.featured, item.id + '.featured');
     assert.strictEqual(m.canonicalId, 'character.' + item.gameKey, item.id + '.canonicalId');
-    assert.strictEqual(m.visual.renderer, 'palette', item.id + '.renderer');
+    assert.strictEqual(m.visual.renderer, DUEL.indexOf(item.gameKey) >= 0 ? 'duel-rig' : 'palette', item.id + '.renderer');
+    if (DUEL.indexOf(item.gameKey) >= 0) { assert.strictEqual(item.renderer, 'duel-rig'); assert.strictEqual(m.assets.previewImage, item.previewImage); assert.strictEqual(m.assets.faceImage, item.faceImage); assert.ok(exists(item.previewImage) && exists(item.faceImage), item.id + '.gambar'); }
     assert.strictEqual(m.visual.baseModelKey, item.gameKey, item.id + '.baseModelKey');
     assert.ok(!Object.keys(m).some(k => /^(owned|owns|inventory|equipped|balance|wallet|coins|transaction)$/i.test(k)), item.id);
   });
   assert.deepStrictEqual(CharacterCat.keys.filter(k => byKey[k].starter), ['steve', 'alex', 'creeper', 'zombie']);
+  assert.deepStrictEqual(CharacterCat.keys.filter(k => DUEL.indexOf(k) >= 0), DUEL);
   assert.strictEqual(CharacterCat.category.fallbackId, 'skin.steve');
   assert.strictEqual(byKey.ender.featured, true);
   assert.ok(oldSkins.every(i => !Object.prototype.hasOwnProperty.call(i, 'tier')), 'tier belum ada di sumber lama');
@@ -73,7 +76,7 @@ test('Semua referensi model dasar ada di CharacterData dan jalur aset valid', ()
   manifests.forEach(m => {
     assert.deepStrictEqual(IR.validateManifest(m, CharacterCat.category), { ok: true, errors: [] }, m.id);
     assert.strictEqual(IR.validateAssetPaths(m, CharacterCat.category).ok, true, m.id);
-    assert.ok(w.UT.CharacterData.get('player', m.visual.baseModelKey), m.id + '.baseModelKey');
+    if (DUEL.indexOf(m.gameKey) < 0) assert.ok(w.UT.CharacterData.get('player', m.visual.baseModelKey), m.id + '.baseModelKey');
     assert.ok(exists('data/inventory/character/' + m.gameKey + '/manifest.js'), m.id + '.manifest');
   });
   assert.strictEqual(IR.validateAssetPaths({ assets: CharacterCat.category.assets }, null).ok, true);

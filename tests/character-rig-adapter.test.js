@@ -28,7 +28,7 @@ assert.deepStrictEqual(
   Array.from(CD.list('player')).filter(key => adapter.resolve(key).ok).sort(),
   keys.slice().sort()
 );
-assert.deepStrictEqual(Array.from(require('../data/inventory/character/index.js').keys), keys);
+assert.deepStrictEqual(Array.from(require('../data/inventory/character/index.js').keys), keys.concat(['shuri', 'rajablok']));   /* 6 rig palet + 2 karakter duel (UT.DuelRigs) */
 assert.strictEqual(CD.get('player', 'villager').rig, null);
 assert.strictEqual(adapter.resolve('villager').reason, 'rig-unavailable');
 console.log('ok - CharacterData menyediakan definisi rig untuk enam karakter katalog; Villager tetap NPC');

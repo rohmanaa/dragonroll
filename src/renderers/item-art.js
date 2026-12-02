@@ -87,9 +87,13 @@
     var o = { label: label || it.name }, out = headOnly ? CD.face('player', it.gameKey, o) : CD.svg('player', it.gameKey, { view: 'front', label: o.label });
     return out ? out.replace('class="ut-char"', 'class="' + (headOnly ? 'art-face' : 'art-char') + ' ut-char"') : '';
   }
+  function imgArt(src, cls, label) {
+    return '<img class="' + cls + '" src="' + src + '" alt="' + String(label || '').replace(/"/g, '&quot;') + '" draggable="false" style="object-fit:contain">';
+  }
   function character(skinId, label) {
     var it = C.byId(skinId); if (!it || it.kind !== 'skin') return '';
     var shared = sharedSvg(it, label, false); if (shared) return shared;
+    if (it.previewImage) return imgArt(it.previewImage, 'art-char', label || it.name); /* skin rig prosedural (Shuri/Raja Blok): gambar, bukan voxel palet */
     var d = faceData(it); if (!d) return '';
     var s = bodyRects(d, isPng(it) && it.arms === 'slim') + faceRects(d, 4);
     s += rect(4, 0, 8, 1, 'rgba(255,255,255,.18)') + rect(4, 7, 8, 1, 'rgba(0,0,0,.18)');
@@ -101,6 +105,7 @@
   function face(skinId, label) {
     var it = C.byId(skinId); if (!it || it.kind !== 'skin') return '';
     var shared = sharedSvg(it, label, true); if (shared) return shared;
+    if (it.faceImage) return imgArt(it.faceImage, 'art-face', label || it.name);
     var d = faceData(it); if (!d) return '';
     var s = faceRects(d, 0);
     if (pngReady(it)) s += pngFaceLayers(it.texture, 0, 0);

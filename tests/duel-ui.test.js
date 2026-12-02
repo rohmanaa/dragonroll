@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-const ui = read('src/gameplay/js/duel-ui.js'), css = read('src/gameplay/css/duel.css'), main = read('src/gameplay/js/main.js'), html = read('pages/gameplay.html');
+const rigs = read('src/renderers/duel-rigs.js'), ui = read('src/gameplay/js/duel-ui.js'), css = read('src/gameplay/css/duel.css'), main = read('src/gameplay/js/main.js'), html = read('pages/gameplay.html');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok -', name); };
 
 t('API publik: urutan open -> intro -> waitForRoll -> revealRolls -> turn -> result -> close', () => {
@@ -26,7 +26,8 @@ t('tanpa Three.js/WebGL: open() = false (duel dilewati), pemanggil lain aman', a
   assert.strictEqual(typeof U.turn({}).then, 'function');
 });
 t('rig BARU (Shuri/Raja Blok) dan rig LAMA (Ksatria Mahkota, karakter asli, model bidak) sama-sama tersedia', () => {
-  ['buildArcher', 'buildKnight'].forEach(f => assert(ui.includes('function ' + f), f));
+  ['buildArcher', 'buildKnight'].forEach(f => { assert(rigs.includes('function ' + f), f + ' ada di duel-rigs.js'); assert(!ui.includes('function ' + f), f + ' tidak digandakan di duel-ui.js'); });
+  assert(/UT\.DuelRigs && UT\.DuelRigs\.toolkit\(T\)/.test(ui), 'duel-ui memakai UT.DuelRigs');
   ['ksatria', 'blocky', 'model'].forEach(k => assert(ui.includes("'" + k + "'"), 'rig lama ' + k));
   assert(/UT\.PvpKnight\.createKnight|PK\.createKnight/.test(ui), 'memakai pvp-knight-rig');
   assert(/UT\.BlockyCharacter\.create/.test(ui), 'memakai BlockyCharacter');
@@ -57,9 +58,9 @@ t('HTML duel memakai id berawalan du2- (tidak bentrok dengan #roll/#top milik ga
 t('hanya UI duel yang membuat WebGLRenderer sendiri (daftar pengecualian tes SharedGL)', () => {
   assert(/new THREE\.WebGLRenderer\(/.test(ui));
 });
-t('gameplay.html memuat duel-core, rig ksatria, lalu duel-ui', () => {
-  const a = html.indexOf('duel-core.js'), b = html.indexOf('pvp-knight-rig.js'), c = html.indexOf('duel-ui.js');
-  assert(a > 0 && b > 0 && c > b);
+t('gameplay.html memuat duel-core, duel-rigs, rig ksatria, lalu duel-ui', () => {
+  const a = html.indexOf('duel-core.js'), r = html.indexOf('duel-rigs.js'), b = html.indexOf('pvp-knight-rig.js'), c = html.indexOf('duel-ui.js');
+  assert(a > 0 && r > a && b > 0 && c > b && c > r);
   assert(/duel\.css/.test(html));
 });
 t('main.js memakai alur baru: DU.turn(r.turn) dan hasil seri/menang-kalah', () => {

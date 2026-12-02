@@ -7,6 +7,8 @@ import '../../../data/inventory/character/creeper/manifest.js';
 import '../../../data/inventory/character/zombie/manifest.js';
 import '../../../data/inventory/character/skeleton/manifest.js';
 import '../../../data/inventory/character/ender/manifest.js';
+import '../../../data/inventory/character/shuri/manifest.js';
+import '../../../data/inventory/character/rajablok/manifest.js';
 import '../../../data/inventory/character/index.js';
 import '../../stores/item-catalog.js';
 import '../../../data/inventory/character/_shared/js/character-data.js';

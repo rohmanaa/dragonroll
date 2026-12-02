@@ -146,8 +146,8 @@ t('fallback: ID frame tak dikenal/ditolak -> frame.default (starter)', () => {
 });
 
 /* ---- kompatibilitas sistem lama ---- */
-t('ItemCatalog tidak berubah: 183 item, 29 frame, byId/byGameKey/defaultEquipped utuh', () => {
-  assert.strictEqual(IC.items.length, 183);
+t('ItemCatalog tidak berubah: 185 item, 29 frame, byId/byGameKey/defaultEquipped utuh', () => {
+  assert.strictEqual(IC.items.length, 185);
   assert.strictEqual(IC.byId('frame.gold').gameKey, 'gold'); assert.strictEqual(IC.byGameKey('frame', 'gold').id, 'frame.gold');
   assert.strictEqual(IC.defaultEquipped.frame, 'frame.default'); assert.strictEqual(IC.byId('frame.gold').slot, 'frame');
 });
