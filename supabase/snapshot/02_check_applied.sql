@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 65 migrasi (202611050001 s/d 202612010001); 179 fungsi, 34 tabel, 22 kolom tambahan.
+-- Cakupan: 66 migrasi (202611050001 s/d 202612020001); 181 fungsi, 34 tabel, 22 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -104,6 +104,7 @@ with fn(name, md5) as (values
   ('claim_daily_reward', '23a9d64544f204b855489bbf7ca5cf3b'),
   ('claim_game_reward', '6ae999f56e120e4886334a3ed773685b'),
   ('claim_level_rewards', 'fbeed891deb21bb3ca3e239bcfcbef0b'),
+  ('claim_missed_room_result', 'f2e132c9f43525ce4160e8a4518bfd56'),
   ('claim_pvp_unlock', '7cd5df3fc3944eec50cd1c55b781dde0'),
   ('claim_pvp_unlocks', '59f8cbb9aa45ca87968cd916be8b3faf'),
   ('create_game_room', '8591eacc5c172494e6143f72c9a0f95f'),
@@ -167,6 +168,7 @@ with fn(name, md5) as (values
   ('start_game_room', 'e0812028f60a45a206f0a30823a37336'),
   ('submit_game_action', 'add6fd558cbe2774cc93e944bba478b3'),
   ('submit_match_result', 'a2d78cd7f8b03864b454a063c5fd6f72'),
+  ('surrender_game_room', '3662a7e923495f95c9a72c39a4f68a1c'),
   ('tambang_boost', '5e01a7476e8a6f1e0b9cb3a336ab556a'),
   ('tambang_claim', '78c28436447834f6622f54655a0c444b'),
   ('tambang_get', '8f1997ec6b72531a60e20640233471ec'),
@@ -266,6 +268,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (179 fungsi, 34 tabel, 22 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (181 fungsi, 34 tabel, 22 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;
