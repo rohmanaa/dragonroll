@@ -55,13 +55,16 @@
       (doc.head || doc.documentElement).appendChild(l);
     }
   }
-  function showReport() {
+  /* Modal laporan umum: o = {won:bool|null, title, text}; mengembalikan elemen baris hasil (.r) untuk diisi. */
+  function showReport(o) {
+    o = o || {};
     ensureStyles();
     var d = doc.getElementById('ut-mg'); if (d) d.remove();
+    var win_ = o.won === true;
     d = doc.createElement('div'); d.id = 'ut-mg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Laporan match');
-    d.innerHTML = '<div class="b"><div class="e">Laporan match</div><h2>Kamu kalah</h2>'
-      + '<p>Match melawan Computer belum selesai saat game ditutup, jadi dihitung kalah.</p>'
-      + '<div class="r" id="ut-mg-r">Mencatat hasil…</div>'
+    d.innerHTML = '<div class="b"><div class="e">Laporan match</div><h2' + (win_ ? ' style="color:#3f7a1a"' : '') + '>' + (o.title || 'Kamu kalah') + '</h2>'
+      + '<p>' + (o.text || '') + '</p>'
+      + '<div class="r" id="ut-mg-r">' + (o.result || '') + '</div>'
       + '<button type="button" class="ut-gl ut-c-g" id="ut-mg-ok">OK</button></div>';
     (doc.body || doc.documentElement).appendChild(d);
     d.querySelector('#ut-mg-ok').addEventListener('click', function () { d.remove(); });
@@ -78,7 +81,7 @@
     var PD = win.PlayerData;
     if (!PD || typeof PD.serverMode !== 'function' || !PD.serverMode()) return false; /* tanpa akun login tidak dicatat (sama seperti match normal) */
     reporting = true;
-    var out = showReport(), ms = m.ms || {};
+    var out = showReport({ won: false, title: 'Kamu kalah', text: 'Match melawan Computer belum selesai saat game ditutup, jadi dihitung kalah.', result: 'Mencatat hasil…' }), ms = m.ms || {};
     var ST = { dice: ms.dice | 0, ladders: ms.ladders | 0, snakes: ms.snakes | 0, skills: ms.skills | 0, dragon_hits: ms.dragon_hits | 0, ingame_coins: 0, ingame_xp: 0, skill_ids: [] };
     var have = UT.Multiplayer && UT.Multiplayer.RoomService && UT.Multiplayer.RoomService.submitMatchResult;
     (have ? Promise.resolve() : Promise.all([
@@ -97,5 +100,5 @@
     return true;
   }
 
-  UT.GameplayMatchGuard = { begin: begin, end: end, provide: provide, reportAbandoned: reportAbandoned, _key: KEY };
+  UT.GameplayMatchGuard = { begin: begin, end: end, provide: provide, reportAbandoned: reportAbandoned, report: showReport, _key: KEY };
 })(window, document);

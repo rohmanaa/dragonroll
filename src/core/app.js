@@ -250,7 +250,10 @@ window.UT = window.UT || {};
             return MP.RoomService.activeRoom();
           });
         }).then(function (row) {
-          if (!row || !row.code) return;
+          if (!row || !row.code) { /* tidak ada match yang berjalan: laporkan match online yang selesai saat pemain offline (jika ada) */
+            import('../multiplayer/leave-report.js').then(function () { return win.UT.Multiplayer.LeaveReport.check(); }).catch(function (e) { if (win.console) console.warn('[leave-report]', e); });
+            return;
+          }
           var exited = null; try { exited = win.sessionStorage.getItem('ut-mp-exited'); } catch (e) {}
           if (exited === String(row.id)) return;
           var q = new win.URLSearchParams({ mode: 'online', format: row.format === 'team' ? 'team' : 'solo', count: (row.players || []).length || 4, role: 'guest', code: row.code });
