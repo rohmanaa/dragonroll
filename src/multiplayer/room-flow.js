@@ -12,7 +12,15 @@
 
   /* Pindah halaman. Di shell SPA (play.html, window yang sama dengan UT.Spa) lewat UT.Spa.go agar shell/musik/overlay tidak ditinggalkan
      (location.href di sana memuat ulang SELURUH play.html). Di halaman mandiri / di dalam iframe shell UT.Spa tidak ada -> location.href seperti semula. */
-  function go(url) { var S = g.UT && g.UT.Spa; if (S && S.go) S.go(url); else location.href = (g.UT && g.UT.Pages ? g.UT.Pages.url(url) : url); }
+  /* Halaman yang berjalan sebagai iframe (mis. room.html di HP portrait / saat view gagal) tidak punya UT.Spa sendiri; bila langsung location.href,
+     shell (play.js) tidak tahu ada pindah ke gameplay sampai gameplay SELESAI dimuat -> gameplay tampil dulu, layar muat baru menyusul.
+     Jadi pindah lewat UT.Spa milik shell induk (same-origin) supaya hook leave() menyalakan layar muat lebih dulu. */
+  function shellSpa() {
+    var S = g.UT && g.UT.Spa; if (S && S.go) return S;
+    try { var P = g.parent; if (P && P !== g && P.UT && P.UT.Spa && P.UT.Spa.go) return P.UT.Spa; } catch (e) {}
+    return null;
+  }
+  function go(url) { var S = shellSpa(); if (S) S.go(url); else location.href = (g.UT && g.UT.Pages ? g.UT.Pages.url(url) : url); }
 
   function maps() { return IC.items.filter(function (i) { return i.kind === 'theme'; }); }   /* Map bukan item milik/dibeli: semua map bisa dimainkan siapa saja */
   function getMap() {

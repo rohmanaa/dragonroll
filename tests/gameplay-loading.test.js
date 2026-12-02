@@ -75,6 +75,11 @@ function fakeDoc() {
     assert.ok(/name === 'blank'[^\n]*return;/.test(js), 'load about:blank harus di-return sebelum cabang setGp');
     assert.ok(/gpHold \|\| gpMax \|\| gpPoll\)\) setGp\(false\)/.test(js));
   });
+  await t('room-flow.js: iframe tanpa UT.Spa pindah ke gameplay lewat UT.Spa shell induk (layar muat tampil sebelum gameplay dimuat)', () => {
+    const js = rd('src/multiplayer/room-flow.js');
+    assert.ok(/function shellSpa\(\)/.test(js) && /P\.UT\.Spa\.go/.test(js));
+    assert.ok(/function go\(url\) \{ var S = shellSpa\(\); if \(S\) S\.go\(url\)/.test(js));
+  });
   console.log(n + ' tes lulus');
 })().catch(e => { console.error(e); process.exit(1); });
 
