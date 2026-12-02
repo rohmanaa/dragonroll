@@ -282,7 +282,15 @@
           return new Promise(function (r) { (G.requestAnimationFrame || G.setTimeout)(function () { r(); }, 16); });
         }).then(function () { return pass(n + 1); });   // modul mungkin menambah DOM/gambar baru
       }
-      return Promise.race([pass(0), new Promise(function (r) { G.setTimeout(r, SETTLE_CAP); })]);
+      return Promise.race([pass(0).then(function () { return fontsReady(root); }), new Promise(function (r) { G.setTimeout(r, SETTLE_CAP); })]);
+    }
+    /* Font halaman (font-display:block) baru diunduh saat teks yang memakainya ditata. Tanpa menunggu ini tirai terbuka saat teks (label tombol, judul)
+       masih tak terlihat lalu muncul menyusul = tampak seperti CSS baru dimuat. Paksa layout dulu supaya font yang dipakai mulai diunduh, lalu tunggu. */
+    function fontsReady(root) {
+      var F = G.document && G.document.fonts;
+      if (!F || !F.ready) return Promise.resolve();
+      try { void root.offsetHeight; } catch (e) { /* abaikan */ }
+      return new Promise(function (r) { (G.requestAnimationFrame || G.setTimeout)(function () { r(); }, 16); }).then(function () { return F.status === 'loading' ? F.ready : null; }).then(function () {}, function () {});
     }
     function hold(on) { try { if (view && view.classList) view.classList.toggle('pending', !!on); } catch (e) { /* abaikan */ } }
 

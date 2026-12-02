@@ -159,7 +159,8 @@
        "bukan gameplay" di bawah -> setGp(false) mematikan layar muat tepat setelah dinyalakan (gameplay tampil duluan, layar muat baru muncul
        saat gameplay selesai dimuat lalu langsung "Siap?"/hilang = tampak rusak). */
     if (name === 'blank' || String(w.location.href) === 'about:blank') return;
-    reveal();   /* halaman iframe selesai dimuat */
+    /* halaman iframe selesai dimuat: buka tirai setelah font-nya siap (font-display:block -> teks tak terlihat sampai font datang), maks 1,2 dtk */
+    try { var ff = w.document.fonts; if (ff && ff.ready && ff.status === 'loading') Promise.race([ff.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(reveal, reveal); else reveal(); } catch (e) { reveal(); }
     var shown = !document.hidden;
     if (name === 'gameplay.html') { setWant(false); }
     if (name === 'gameplay.html' && shown) setGp(true);
