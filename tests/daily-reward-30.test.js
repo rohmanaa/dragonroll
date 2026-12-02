@@ -1,4 +1,4 @@
-/* Tes login harian 30 hari: tabel hadiah di SQL (_daily_reward_for) harus sama dengan label di klien (array R di hadiah-misi.js),
+/* Tes login harian 30 hari: tabel hadiah di SQL (_daily_reward_for) harus sama dengan label di klien (array R di daily-reward-modal.js),
    streak ketat tetap di server, dan lobi memakai batas 30. Tes statis. Jalankan: node tests/daily-reward-30.test.js */
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const root = p => path.join(__dirname, '..', p);
@@ -7,7 +7,7 @@ let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok - ' + name); };
 
 const sql = read('supabase/migrations/202611390001_daily_reward_30.sql');
 const rows = [...sql.matchAll(/\(\s*(\d+),'(coin|gem|box|mix|frame)',\s*(\d+),\s*(\d+)\)/g)].map(m => ({ day: +m[1], type: m[2], coins: +m[3], gems: +m[4] }));
-const js = read('src/views/hadiah-misi.js');
+const js = read('src/views/daily-reward-modal.js');
 const rBlock = js.slice(js.indexOf('const R=['), js.indexOf('function applyDaily'));
 const labels = [...rBlock.matchAll(/\{t:'([^']+)'/g)].map(m => m[1]);
 const num = s => +s.replace(/\./g, '');
@@ -44,8 +44,9 @@ t('klien: state/klaim memakai DAYS=30, bukan 7', () => {
   assert.ok(/SD\.claimed<DAYS/.test(js) && !/claimed<7/.test(js));
 });
 t('lobi: lencana login memakai batas 30', () => {
-  const lobby = read('data/lobby/js/lobby.js');
-  assert.ok(/\(\+d\.claimed\|\|0\)<30/.test(lobby) && !/claimed\|\|0\)<7/.test(lobby));
+  const lobby = read('src/views/daily-reward-modal.js'); /* hadiah harian = modal Lobby; syarat "siap klaim" ada di modulnya */
+  assert.ok(/SD\.claimed<DAYS/.test(lobby) && /const DAYS=30/.test(lobby) && !/claimed<7/.test(lobby));
+  assert.ok(/DR\.apply\(d\)/.test(read('data/lobby/js/lobby.js')), 'Lobby memberi data harian server ke modal');
 });
 t('Hari 25 memberi frame eksklusif pertama yang belum dimiliki (semua dimiliki -> 1.500 koin); urutan SQL = urutan katalog klien', () => {
   assert.strictEqual(rows[24].type, 'frame', 'Hari 25 = frame'); assert.notStrictEqual(rows[29].type, 'frame', 'Hari 30 bukan frame lagi');

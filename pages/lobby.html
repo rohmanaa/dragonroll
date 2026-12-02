@@ -5,6 +5,8 @@
 <script>UT.PageShell.renderBase();</script>
 <script src="src/renderers/scene-bg.js" data-auto data-preset="soft" data-image="assets/images/background/lobby-kastel.webp" data-lights="lobby"></script>
 <title>Lobby</title><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="icon" href="assets/icons/favicon.ico" sizes="any"><link rel="stylesheet" id="ut-vt" href="src/styles/pages/lobby-2.css"><link rel="stylesheet" href="src/components/tile-button/tile-button.css"><link rel="stylesheet" href="src/components/collapse-button/collapse-button.css"><link rel="stylesheet" href="src/styles/pages/lobby-legacy.css"><link rel="stylesheet" href="src/styles/pages/lobby.css"><link rel="stylesheet" href="src/styles/scene-bg.css"><link rel="stylesheet" href="src/components/modal/modal-kit.css">
+<link rel="stylesheet" href="src/components/stat-card/stat-card.css">
+<link rel="stylesheet" href="src/styles/pages/daily-modal.css">
 
 
 </head>
@@ -71,6 +73,13 @@
   <div id="cm-body"></div>
   <div id="cm-toast" role="status"></div>
 </div></div>
+<!-- ===== modal Hadiah Harian (kalender 30 hari): muncul otomatis sekali per hari (WIB) saat hadiah hari itu belum diklaim; logika di src/views/daily-reward-modal.js ===== -->
+<div id="dailyMd" hidden><div id="dbox" class="ut-mk" role="dialog" aria-modal="true" aria-labelledby="dm-t">
+  <h3 id="dm-t" class="ut-mk-t">Hadiah Harian</h3>
+  <button id="dm-x" class="ut-mk-x ut-gl ut-c-r" type="button" aria-label="Tutup"></button>
+  <div id="dm-body"></div>
+  <div id="dm-toast" role="status"></div>
+</div></div>
 <div id="fade"></div>
 
 <script src="src/core/item-registry.js"></script><script src="data/inventory/aura/nature/manifest.js"></script><script src="data/inventory/aura/stone/manifest.js"></script><script src="data/inventory/aura/flame/manifest.js"></script><script src="data/inventory/aura/frost/manifest.js"></script><script src="data/inventory/aura/electric/manifest.js"></script><script src="data/inventory/aura/emerald/manifest.js"></script><script src="data/inventory/aura/ender/manifest.js"></script><script src="data/inventory/aura/nether/manifest.js"></script><script src="data/inventory/aura/amethyst/manifest.js"></script><script src="data/inventory/aura/ocean/manifest.js"></script><script src="data/inventory/aura/solar/manifest.js"></script><script src="data/inventory/aura/shadow/manifest.js"></script><script src="data/inventory/aura/sculk/manifest.js"></script><script src="data/inventory/aura/dragon/manifest.js"></script><script src="data/inventory/aura/celestial/manifest.js"></script><script src="data/inventory/aura/index.js"></script><script src="data/inventory/character/steve/manifest.js"></script><script src="data/inventory/character/alex/manifest.js"></script><script src="data/inventory/character/creeper/manifest.js"></script><script src="data/inventory/character/zombie/manifest.js"></script><script src="data/inventory/character/skeleton/manifest.js"></script><script src="data/inventory/character/ender/manifest.js"></script><script src="data/inventory/character/index.js"></script><script src="src/stores/item-catalog.js"></script>
@@ -98,6 +107,7 @@
 <script>UT.App.init({page:'lobby'});</script>
 <script src="src/core/shared-gl.js"></script>
 <script src="src/core/page-module.js"></script>
+<script src="src/views/daily-reward-modal.js"></script>
 <script src="data/lobby/js/lobby.js"></script>
 </body></html>
 

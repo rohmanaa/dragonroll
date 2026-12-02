@@ -532,9 +532,10 @@ test('audio: memakai UT.GameplayAudio (sfx) yang ada, satu suara spasial per 250
 
 test('reward FX terikat pada klaim sukses dan menggunakan data rarity/reward yang tersedia', () => {
   const rewardPage = fs.readFileSync(path.join(root, 'src/views/hadiah-misi.js'), 'utf8');
-  const claimDay = rewardPage.slice(rewardPage.indexOf('async function claimDay('), rewardPage.indexOf('function vHadiah('));
+  const dailyModal = fs.readFileSync(path.join(root, 'src/views/daily-reward-modal.js'), 'utf8'); /* hadiah harian = modal Lobby */
+  const claimDay = dailyModal.slice(dailyModal.indexOf('async function claim('), dailyModal.indexOf('function openModal('));
   const claimAch = rewardPage.slice(rewardPage.indexOf('async function claimAch('), rewardPage.indexOf('function vAch('));
-  assert.ok(claimDay.indexOf('if(!r.ok)') < claimDay.indexOf('rewardBurst('), 'daily feedback harus setelah server menyetujui klaim');
+  assert.ok(claimDay.indexOf('if(!r.ok)') < claimDay.indexOf('burst('), 'daily feedback harus setelah server menyetujui klaim');
   assert.ok(/r\.type==='box'/.test(claimDay) && /r\.gems>0/.test(claimDay), 'daily FX menggunakan tipe reward server');
   assert.ok(claimAch.indexOf('if(!r||!r.ok)') < claimAch.indexOf('rewardBurst('), 'achievement feedback harus setelah klaim sukses');
   assert.ok(/def&&def\[5\]==='legendaris'/.test(claimAch), 'rarity achievement mengikuti definisi yang ada');

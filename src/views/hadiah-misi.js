@@ -40,49 +40,8 @@ const bump=()=>['#cur-em','#cur-co'].forEach(s=>{const e=$(s);e.classList.remove
 /* di shell location.search milik play.html (?go=...): parameter halaman (?tab=) diambil dari URL rute aktif */
 const search=()=>{const c=UT.Spa&&UT.Spa.current&&UT.Spa.current();if(c&&c.name==='hadiah-misi'){const i=c.url.indexOf('?');return i<0?'':c.url.slice(i).split('#')[0]}return location.search};
 const Q0=new URLSearchParams(search()).get('tab');
-let tab=(Q0==='misi'||Q0==='daily')?'misi':(Q0==='ach'||Q0==='achievement')?'ach':'hadiah';
-
-/* ---- hadiah harian (server) ---- */
-let SD=null,DRESET=0,dbusy=false,dScrolled=false;
-/* Label hadiah login 30 hari. Nominal SEBENARNYA diputuskan server (_daily_reward_for di supabase/migrations/202611390001_daily_reward_30.sql);
-   tests/daily-reward-30.test.js menjaga keduanya tetap sama. Bolos 1 hari (WIB) = ulang dari Hari 1 (streak ketat, dihitung server). */
-const DAYS=30,C1='item-icons/koin-tumpuk',C2='gem-medal-icons/kantong-koin',GM='gem-medal-icons/berlian-biru',BX='chest-packs/peti-kayu';
-const R=[
- {t:'300 Coin',ic:C1},{t:'500 Coin',ic:C2},{t:'Mystery Box ×1',ic:BX},{t:'5 Gem',ic:GM},{t:'800 Coin',ic:C1},{t:'10 Gem',ic:GM},{t:'2.000 Coin + 15 Gem',ic:C2},
- {t:'400 Coin',ic:C1},{t:'600 Coin',ic:C2},{t:'8 Gem',ic:GM},{t:'1.000 Coin',ic:C1},{t:'Mystery Box ×1',ic:BX},{t:'12 Gem',ic:GM},{t:'3.000 Coin + 20 Gem',ic:C2},
- {t:'500 Coin',ic:C1},{t:'700 Coin',ic:C2},{t:'10 Gem',ic:GM},{t:'1.200 Coin',ic:C1},{t:'Mystery Box ×1',ic:BX},{t:'15 Gem',ic:GM},{t:'4.000 Coin + 25 Gem',ic:C2},
- {t:'600 Coin',ic:C1},{t:'800 Coin',ic:C2},{t:'12 Gem',ic:GM},{t:'Frame Misteri',ic:'item-icons/frame-misteri',fm:1},{t:'Mystery Box ×1',ic:BX},{t:'18 Gem',ic:GM},{t:'3.000 Coin + 20 Gem',ic:C2},
- {t:'2.000 Coin',ic:C1},{t:'6.000 Coin + 50 Gem',ic:'chest-packs/peti-emas'}];
-function applyDaily(r){if(!r||!r.ok)return false;SD={claimed:+r.claimed||0,today:!!r.claimed_today,box:+r.box||0};DRESET=Date.now()+(+r.seconds_to_reset||0)*1000;return true}
-const dState=i=>!SD?'wait':i<SD.claimed?'done':(i===SD.claimed&&!SD.today&&SD.claimed<DAYS)?'now':'wait';
-const dayNow=()=>!!SD&&!SD.today&&SD.claimed<DAYS;
-async function reloadD(){const w=WS();if(!w)return;const d=await w.dailyGet();if(env.disposed)return;if(applyDaily(d))render()}
-async function claimDay(target){
- if(dbusy)return;if(!SV()){toast(WM['mode-lokal']);return}
- dbusy=true;
- try{const w=WS(),r=w?await w.claimDaily():{ok:false,reason:'jaringan'};
-  if(env.disposed)return;
-  if(!r.ok){toast(WM[r.reason]||'Klaim gagal.');await reloadD();return}
-  const row=R[(r.day||1)-1]||R[0];let msg=row.t;
-  if(r.type==='box')msg='Mystery Box ×1 diterima! Buka lewat halaman Hadiah Harian.';
-  else if(r.type==='powerup')msg=row.t+' diterima (Power)';
-  /* Hari 30: frame eksklusif (tidak dijual, jadi tidak ada spoiler di kalender/Toko). Baru terungkap di sini setelah diklaim. */
-  const fi=r.item&&UT.ItemCatalog&&UT.ItemCatalog.byId?UT.ItemCatalog.byId(r.item):null;
-  if(r.item)msg+='<br>+ '+(fi?fi.name:'Frame eksklusif')+' masuk ke Frame-mu!';
-  applyDaily({ok:true,claimed:r.day,claimed_today:true,box:(SD?SD.box:0)+(r.box?1:0),seconds_to_reset:r.seconds_to_reset});
-  playSound('claim');buzz();bump();render();renderCurrency();
-  modal('Hadiah Diklaim!','<img class="mi'+(row.cls?' '+row.cls:'')+'" src="'+(fi&&fi.image?fi.image:IC+row.ic+'.webp')+'" alt="">'+msg);
-  rewardBurst($('#box'),r.type==='box'?'chest':r.type==='powerup'?'item':r.gems>0?(r.coins>0?'mixed':'gem'):'coin')}
- finally{dbusy=false}}
-function vHadiah(){
- let h='';
- if(!SV())h+='<div class="msg">Masuk ke akun untuk<br>mengklaim hadiah harian.</div>';
- h+='<div class="dlist scr" id="dlist"><div class="dgrid">';
- R.forEach((d,i)=>{const n=i+1,st=dState(i),ms=n%7===0,grand=n===DAYS;
-  const vr=st==='now'?' hp':(ms||grand)?' gold':'';
-  h+='<div class="dc ut-sc'+vr+(st==='done'?' off':'')+' '+st+(ms?' ms':'')+(d.fm?' fm':'')+(grand?' grand':'')+'" data-i="'+i+'"><span class="ut-sc-l">Hari '+n+(d.x?' · '+d.x:'')+'</span><span class="ut-sc-ico"><img class="di '+(d.cls||'')+'" src="'+(d.src||IC+d.ic+'.webp')+'" alt=""></span><span class="ut-sc-v dt">'+d.t+'</span>'+(st==='done'?'<img class="ck" src="'+IC+'white-glyphs/centang.webp" alt="">':'')+'</div>'});
- h+='</div></div><div class="foot" style="bottom:20px"><div class="note">'+(SD?'Login tiap hari tanpa bolos · Reset 00.00 WIB : <span style="color:#ff6f8d" id="rs">'+resetIn(DRESET)+'</span>':'')+'</div>'+(dayNow()?'<button class="btn cl ut-gl ut-c-y" data-day="1"><img src="'+IC+'buttons-and-controls/tombol-hijau-polos.webp" alt=""><span>KLAIM</span></button>':'')+'</div>';
- return h}
+/* Hadiah Harian 30 hari kini MODAL di Lobby (src/views/daily-reward-modal.js); halaman ini = Misi + Pencapaian. ?tab=hadiah/daily lama jatuh ke Misi. */
+let tab=(Q0==='ach'||Q0==='achievement')?'ach':'misi';
 
 /* ---- misi harian (server) ---- */
 let QS=null,QRESET=0,qbusy=false;
@@ -154,18 +113,17 @@ function vAch(){
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function resetIn(at){const s=Math.max(0,Math.ceil((at-Date.now())/1000));return [s/3600|0,(s%3600)/60|0,s%60].map(v=>String(v).padStart(2,'0')).join(':')}
 const badge=n=>n?'<span class="bd"><img src="'+IC+'missions/lencana-notifikasi-merah-segi-delapan.webp" alt=""><b>'+n+'</b></span>':'';
-const cnt={misi:()=>qList().filter(q=>q.status==='ready').length+(bonusSt()==='ready'?1:0),hadiah:()=>dayNow()?1:0,ach:()=>SPS==='ok'?aList().filter(a=>a.pend>0).length:0};
+const cnt={misi:()=>qList().filter(q=>q.status==='ready').length+(bonusSt()==='ready'?1:0),ach:()=>SPS==='ok'?aList().filter(a=>a.pend>0).length:0};
 function renderCurrency(){if(env.disposed)return;{const em=$('#v-em'),co=$('#v-co');if(em)em.textContent=PD.walletReady()?fmt(PD.gems()):'—';if(co)co.textContent=PD.walletReady()?fmt(PD.coins()):'—'}}
 function render(){
  if(env.disposed)return;
- const L=[['hadiah','HADIAH','item-icons/kado-merah'],['misi','MISI','missions/ikon-tab-harian-centang'],['ach','PENCAPAIAN','missions/ikon-tab-pencapaian-medali']];
+ const L=[['misi','MISI','missions/ikon-tab-harian-centang'],['ach','PENCAPAIAN','missions/ikon-tab-pencapaian-medali']];
  $('#tabs').innerHTML=L.map(a=>'<button class="tab ut-tab'+(tab===a[0]?' on':'')+'" type="button" role="tab" data-k="'+a[0]+'" aria-selected="'+(tab===a[0])+'"><img class="ic" src="'+IC+a[2]+'.webp" alt=""><span class="lb">'+a[1]+'</span>'+badge(cnt[a[0]]())+'</button>').join('');
- const sc=($('#alist')||{}).scrollTop||0, qsc=($('#qlist')||{}).scrollTop||0, dsc=($('#dlist')||{}).scrollTop||0;
- $('#body').innerHTML=tab==='misi'?vMisi():tab==='ach'?vAch():vHadiah();
+ const sc=($('#alist')||{}).scrollTop||0, qsc=($('#qlist')||{}).scrollTop||0;
+ $('#body').innerHTML=tab==='ach'?vAch():vMisi();
  const al=$('#alist');if(al)al.scrollTop=sc;
  const ql=$('#qlist');if(ql)ql.scrollTop=qsc;
- const dl=$('#dlist');if(dl){if(!dScrolled&&SD){const cur=dl.querySelector('.dc.now')||dl.querySelector('.dc.wait');if(cur)dl.scrollTop=Math.max(0,cur.offsetTop-24);dScrolled=true}else dl.scrollTop=dsc}
- $('#title').textContent=tab==='misi'?'Misi Harian':tab==='ach'?'Pencapaian':'Hadiah Harian';
+ $('#title').textContent=tab==='ach'?'Pencapaian':'Misi Harian';
  renderCurrency()}
 
 /* ---- modal ---- */
@@ -183,11 +141,8 @@ function trackLogin(){const w=WS();if(SV()&&w)w.questTrack('login').then(()=>rel
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t&&t.dataset.k!==tab){buzz();setTab(t.dataset.k)}});
 $('#body').addEventListener('click',e=>{
  if(tab==='ach'&&SPS==='error'&&!e.target.closest('button')){SPS='loading';render();loadSP();return}
- const dc=e.target.closest('.dc');
- if(dc&&tab==='hadiah'){const st=dState(+dc.dataset.i);if(st==='now')claimDay(dc);else if(SD)toast(st==='done'?'Hadiah sudah diklaim.':+dc.dataset.i>SD.claimed?'Belum waktunya, login besok!':'Sudah klaim hari ini, kembali besok!');return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a)claimAch(b.dataset.a,b);
- else if(b.dataset.day)claimDay(b);
  else if(b.dataset.q)srvClaim(w=>w.questClaim(b.dataset.q),r=>{playSound('claim');buzz();bump();toast('+'+fmt(r.coins)+' Coin diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')});
  else if(b.dataset.qall)srvClaim(w=>w.questClaimAll(),r=>{playSound('claim');buzz();bump();toast('+'+fmt(r.coins)+' Coin diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')});
  else if(b.dataset.bonus)srvClaim(w=>w.questClaimBonus(),r=>{playSound('chest');buzz();bump();toast('Bonus +'+fmt(r.coins)+' Coin +'+fmt(r.gems||0)+' Emerald diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')})});
@@ -203,17 +158,15 @@ env.own(UT.Events.on('currencyChanged',renderCurrency));
 /* ---- hitung mundur (hari reset WIB) ---- */
 let rf=0;
 setInterval(()=>{
- const el=$('#rs'),at=tab==='misi'?QRESET:DRESET;if(el)el.textContent=resetIn(at);
- if(SD&&Date.now()>=DRESET&&!rf){rf=1;reloadD().finally(()=>setTimeout(()=>{rf=0},3000))}
+ const el=$('#rs'),at=QRESET;if(el)el.textContent=resetIn(at);
  if(QS&&Date.now()>=QRESET&&!rf){rf=1;reloadQ().finally(()=>setTimeout(()=>{rf=0},3000))}
 },1000);
-env.on(document,'visibilitychange',()=>{if(!document.hidden&&SV()&&!mOpen){reloadD();if(tab==='misi'||QS)reloadQ();loadSP()}});
+env.on(document,'visibilitychange',()=>{if(!document.hidden&&SV()&&!mOpen){if(tab==='misi'||QS)reloadQ();loadSP()}});
 
 render();
 document.documentElement.classList.add('ut-ready');
 if(SV()&&WS()){
  WS().refresh().then(()=>{if(!env.disposed)renderCurrency()});          /* saldo dari server */
- reloadD();                                     /* hadiah harian */
  if(tab==='misi'){setTab.t=1;trackLogin()}else reloadQ();
  loadSP();
  if(UT.LiveSync){UT.LiveSync.add('wallet',()=>WS().refresh());UT.LiveSync.add('ach',()=>loadSP().then(()=>({ok:SPS==='ok'})),{minGap:30000});UT.LiveSync.start({interval:20000});

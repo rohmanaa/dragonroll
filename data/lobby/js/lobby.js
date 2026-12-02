@@ -204,8 +204,12 @@ function setBadge(id,n){const el=$('#'+id);if(!el)return;n=Math.max(0,Math.floor
 /* Misi & Hadiah = login harian siap klaim + misi siap klaim + bonus misi + pencapaian yang punya bintang belum diklaim (hitungan sama dengan tab di halaman Misi & Hadiah) */
 /* lencana di tombol profil = surat berhadiah belum diklaim + permintaan teman masuk (Pesan & Teman kini ada di dalam Profil) */
 const PN={mail:0,fr:0};const paintProf=()=>setBadge('profDot',PN.mail+PN.fr);
-const QN={login:0,misi:0,ach:0};
-const paintQuestBadge=()=>setBadge('questDot',QN.login+QN.misi+QN.ach);
+const QN={misi:0,ach:0};   /* hadiah harian kini modal (muncul otomatis 1x/hari), bukan lagi bagian lencana Misi */
+const paintQuestBadge=()=>setBadge('questDot',QN.misi+QN.ach);
+/* Hadiah Harian 30 hari = modal di Lobby (src/views/daily-reward-modal.js); terbuka sendiri sekali per hari (WIB) bila hadiah hari ini belum diklaim */
+const DR=UT.DailyRewardModal&&UT.DailyRewardModal.mount(env,{toast,buzz,
+ sound:n=>{try{if(SET().sound)UT.Audio.play(n==='claim'?'power':'button')}catch(e){}},
+ onClaimed:()=>{renderCurrency()}});
 const pullXp=()=>loadProgress().then(P=>P.getMyProfile()).then(pr=>{if(env.disposed)return {ok:false};const x=pr&&+pr.xp;if(x>0&&Math.floor(x)!==SRV_XP){SRV_XP=Math.floor(x);renderXp()}
  try{const AC=UT.Achievement;if(AC&&pr&&pr.exists!==false){QN.ach=AC.info(pr).filter(a=>a.pend>0).length;paintQuestBadge()}}catch(_){}
  return {ok:true}}).catch(()=>({ok:false}));
@@ -213,7 +217,7 @@ pullXp();
 const pullQuest=()=>{const W=UT.WalletService&&UT.WalletService.get();if(!SRV||!W)return {ok:true};
  return Promise.all([W.dailyGet?W.dailyGet():null,W.questGet?W.questGet():null]).then(([d,q])=>{
   if(env.disposed)return {ok:false};
-  if(d&&d.ok)QN.login=(!d.claimed_today&&(+d.claimed||0)<30)?1:0;
+  if(d&&d.ok&&DR)DR.apply(d);
   if(q&&Array.isArray(q.quests))QN.misi=q.quests.filter(x=>x.status==='ready').length+((q.bonus&&q.bonus.status==='ready')?1:0);
   paintQuestBadge();return {ok:true}}).catch(()=>({ok:false}))};
 pullQuest();

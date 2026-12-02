@@ -29,7 +29,7 @@ t('timer & listener lewat env; visibilitychange lewat env.on', () => {
   assert(/env\.on\(document,'visibilitychange'/.test(js));
 });
 t('LiveSync (wallet + ach) dilepas dan dihentikan saat unmount', () => assert(/UT\.LiveSync\.remove\('wallet'\);UT\.LiveSync\.remove\('ach'\);UT\.LiveSync\.stop\(\)/.test(js)));
-t('callback async dijaga env.disposed', () => { assert((js.match(/env\.disposed/g) || []).length >= 14, 'env.disposed: ' + (js.match(/env\.disposed/g) || []).length); });
+t('callback async dijaga env.disposed', () => { assert((js.match(/env\.disposed/g) || []).length >= 12, 'env.disposed: ' + (js.match(/env\.disposed/g) || []).length); });
 t('hadiah-misi.html memuat page-module.js sebelum hadiah-misi.js', () => assert(html.indexOf('core/page-module.js') > 0 && html.indexOf('core/page-module.js') < html.indexOf('views/hadiah-misi.js')));
 t('halaman tidak punya id bentrok dengan shell (view, f, ov)', () => assert(!/id="(view|f|ov)"/.test(html)));
 t('spa-host dan frame-guard mengenal hadiah-misi; play.js punya prefetch', () => {
