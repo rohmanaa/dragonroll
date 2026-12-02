@@ -10,5 +10,7 @@ import '../views/gameplay-loading.js';
 import '../systems/ambience.js';
 import '../systems/graphics-auto.js';
 import '../views/play.js';
+import '../gameplay/js/match-guard.js';
+window.addEventListener('load',function(){ setTimeout(function(){ try{ window.UT.GameplayMatchGuard.reportAbandoned(); }catch(e){} },2500); });
 
 UT.PageShell.renderBase({"frameGuard":false,"bootGuard":false,"commonCss":false});

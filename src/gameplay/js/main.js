@@ -6462,6 +6462,7 @@ async function showLevelUpWithRewards(level,gid){
 let RES_GID=-1; /* Stage 4.1.24.D.1: gameId terakhir yang sudah memutar suara hasil -> 1x per game, tak bisa dobel */
 let LAST_LEVELUP_SHOWN = 0; /* hanya tampilkan modal reward sekali per level baru; untuk level yang sama, jangan dobel saat match rekam ulang */
 function finishGame(p,fromRemote){
+  try{ if(UT.GameplayMatchGuard) UT.GameplayMatchGuard.end(); }catch(e){} /* match selesai normal: hapus tanda 'aktif' (hasil dicatat recordMatchResult) */
   clearBossFx();
   gameOver=true; winnerIndex=players.indexOf(p); clearTurnTimer(); if(!fromRemote)p.score+=50; try{ syncAutoBtn(); }catch(e){} renderChips(); if(FBK) FBK.hideMarker(p); pawnOutline(p.pawn,false);
   setMsg(BOSS==='dragon'?p.name+' mengalahkan Ender Dragon!':BOSS==='wither'?p.name+' mengalahkan Wither!':p.name+' sampai di petak '+GOAL+'!'); setRoll(false);
@@ -6491,7 +6492,7 @@ function finishGame(p,fromRemote){
 function startGame(m,keys){
   if(UT.GameplayDuelUI) UT.GameplayDuelUI.close();
   DUEL.turn=0; DUEL.rev={};
-  mode=m; gameId++; MATCH_TOKEN=Date.now().toString(36)+Math.random().toString(36).slice(2,8); msReset(); busy=false; gameOver=false; winnerIndex=-1; hud('reset');
+  mode=m; gameId++; MATCH_TOKEN=Date.now().toString(36)+Math.random().toString(36).slice(2,8); msReset(); try{ const MG=UT.GameplayMatchGuard; if(MG){ if(!ONLINE_ROOM&&m==='cpu'){ MG.provide(()=>{ const lp=players.find(q=>!q.cpu); return {moved:DUEL.turn>0||players.some(q=>q.pos>0||(q.ms&&q.ms.dice>0)),players:players.length,ms:lp&&lp.ms?{dice:lp.ms.dice|0,ladders:lp.ms.ladders|0,snakes:lp.ms.snakes|0,skills:lp.ms.skills|0,dragon_hits:lp.ms.dragon_hits|0}:null}; }); MG.begin(MATCH_TOKEN); } else MG.end(); } }catch(e){ console.error('[match-guard]',e); } busy=false; gameOver=false; winnerIndex=-1; hud('reset');
   try{ if(UT.GameplayAFK) UT.GameplayAFK.clearAll(); if(UT.GameplayReady) UT.GameplayReady.cancel(); }catch(e){} /* 4.1.15: bersihkan timer Ready/AFK saat (re)start */
   if(FX&&typeof FX.stopAll==='function') FX.stopAll({scope:'visual'});
   else{ clearConfetti(); if(UT.ParticleFX&&typeof UT.ParticleFX.clear==='function') UT.ParticleFX.clear(); }

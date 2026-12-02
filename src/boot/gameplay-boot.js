@@ -89,6 +89,7 @@ import '../../data/power/power-fx.js';
 import '../gameplay/js/skin-uv.js';
 import '../gameplay/js/feedback.js';
 import '../gameplay/js/afk.js';
+import '../gameplay/js/match-guard.js';
 import '../gameplay/js/ready.js';
 import '../gameplay/js/pause.js';
 import '../systems/graphics-auto.js';
