@@ -735,14 +735,22 @@ const ACCS=[
 ];
 
 /* ================================================================
-   Set PVP: Ksatria Mahkota & Ksatria Rival (dari referensi/pvp/Ksatria Mahkota PVP.html)
+   Set PVP: Ksatria Mahkota, Ksatria Rival (dari referensi/pvp/Ksatria Mahkota PVP.html), Raja Blok & Shuri (karakter duel, rig di src/renderers/duel-rigs.js)
    Wajah (eyes) + rambut + baju + celana + sepatu + mahkota + zirah + bahu + jubah + pedang. Warna set TETAP (tanpa dye, kecuali
    iris mata & rambut karena server mewajibkan dye di tampilan). Item ini ada di katalog sebagai 'gear.<bagian>.<mahkota|rival>'
    (src/stores/item-catalog.js, PVP_SETS) dan terkunci sampai server membukanya lewat kemenangan PVP.
    ================================================================ */
 const KN={
   mahkota:{armor:0x3a3d4a,armorD:0x23252f,cloth:0x2b2d37,gold:0xe8b830,leather:0x5a3a22,red:0xb02a2a,redD:0x7e1d22,blade:0xffd34a,gem:0x4aa8ff,brow:0x2a2230},
-  rival:{armor:0x56464e,armorD:0x2a2226,cloth:0x3a2428,gold:0xc42f2f,leather:0x3a2a2a,red:0x9b2226,redD:0x5e1216,blade:0xe0403a,gem:0xffb04a,brow:0x1b1218}
+  rival:{armor:0x56464e,armorD:0x2a2226,cloth:0x3a2428,gold:0xc42f2f,leather:0x3a2a2a,red:0x9b2226,redD:0x5e1216,blade:0xe0403a,gem:0xffb04a,brow:0x1b1218},
+  /* Raja Blok (rig duel): mantel biru, bahu baja (steel), mahkota emas permata merah, jubah merah tua, pedang cahaya biru-es */
+  rajablok:{armor:0x3a74d8,armorD:0x23489a,steel:0xdfe6f2,cloth:0x2a5bb0,gold:0xf0c040,leather:0x4a3322,red:0x9a1c1c,redD:0x5a0e10,blade:0x9be8ff,gem:0xff3a2a,brow:0x24262e}
+};
+/* Nama bagian per set ksatria (HARUS sama dengan nama item di katalog: src/stores/item-catalog.js, PVP_SETS) */
+const KN_NAMES={
+  mahkota:{nm:'Ksatria',eyes:'Mata Ksatria',hair:'Rambut Putih Ksatria',helm:'Mahkota Emas',chest:'Zirah Ksatria',shoulder:'Bahu Ksatria',cape:'Jubah Ksatria Merah',weapon:'Pedang Emas'},
+  rival:{nm:'Rival',eyes:'Mata Rival',hair:'Rambut Rival',helm:'Mahkota Rival',chest:'Zirah Rival',shoulder:'Bahu Rival',cape:'Jubah Rival',weapon:'Pedang Rival'},
+  rajablok:{nm:'Raja Blok',eyes:'Mata Raja Blok',hair:'Rambut Raja Blok',helm:'Mahkota Raja Blok',chest:'Zirah Raja Blok',shoulder:'Bahu Raja Blok',cape:'Jubah Raja Blok',weapon:'Pedang Cahaya'}
 };
 const knCrown=c=>()=>{
   add('helm',head,box(10,1.6,10,phong(c.gold),0,7.2,0));
@@ -763,7 +771,7 @@ const knChest=c=>()=>{
   add('chest',upper,box(2.2,1.6,0.5,phong(c.gold),0,1.5,2.5));
 };
 const knShoulder=c=>(p,R)=>{
-  add('shoulder',R.sh,box(5.8,2.8,5.8,phong(c.armor),R.side*0.3,2.4,0));
+  add('shoulder',R.sh,box(5.8,2.8,5.8,phong(c.steel||c.armor),R.side*0.3,2.4,0));
   add('shoulder',R.sh,box(6,0.7,6,phong(c.gold),R.side*0.3,3.9,0));
 };
 const knCape=c=>()=>{
@@ -785,7 +793,7 @@ const knHair=spikes=>H=>{
   if(spikes)[[-2.6,2.4],[0,3.2],[2.6,2.4]].forEach(q=>H(1.8,q[1],1.8,q[0],8.9+q[1]/2,-0.5));
 };
 const knGear=(key,c)=>{
-  const nm=key==='mahkota'?'Ksatria':'Rival';
+  const nm=KN_NAMES[key].nm;
   return{
     top:{id:key,n:'Tunik '+nm,dyes:null,paint:()=>({
       torso:(x,y)=>y===0?c.armorD:(y===11?c.gold:c.cloth),
@@ -795,19 +803,74 @@ const knGear=(key,c)=>{
     boots:{id:key,n:'Bot '+nm,dyes:null,from:6,paint:()=>(x,y)=>y===6?c.gold:(y<=10?c.leather:shade(c.leather,0.45)),sole:()=>shade(c.leather,0.45)}
   };
 };
-['mahkota','rival'].forEach(key=>{
-  const c=KN[key],g=knGear(key,c),rv=key==='rival';
-  EYES.push({id:key,n:rv?'Mata Rival':'Mata Ksatria',dyes:'eye',def:rv?'red':'blue',brow:null,
+['mahkota','rival','rajablok'].forEach(key=>{
+  const c=KN[key],g=knGear(key,c),rv=key!=='mahkota',N=KN_NAMES[key];
+  EYES.push({id:key,n:N.eyes,dyes:'eye',def:rv?'red':'blue',brow:null,
     px:rv?((m,y,ic)=>y===3?(m===2?c.brow:undefined):(y===4?(m===1?ic:0xffffff):undefined))
          :((m,y,ic)=>y===3?c.brow:(y===4?(m===1?0xffffff:ic):undefined))});
-  HAIRS.push({id:key,n:rv?'Rambut Rival':'Rambut Putih Ksatria',dyes:'hair',def:rv?'black':'silver',f:knHair(rv)});
+  HAIRS.push({id:key,n:N.hair,dyes:'hair',def:rv?'black':'silver',f:knHair(rv)});
   TOPS.push(g.top);LEGS.push(g.legs);BOOTS.push(g.boots);
-  HELMS.push({id:key,n:rv?'Mahkota Rival':'Mahkota Emas',dyes:null,build:knCrown(c)});
-  CHESTS.push({id:key,n:rv?'Zirah Rival':'Zirah Ksatria',dyes:null,build:knChest(c)});
-  SHOULDERS.push({id:key,n:rv?'Bahu Rival':'Bahu Ksatria',dyes:null,build:knShoulder(c)});
-  CAPES.push({id:key,n:rv?'Jubah Rival':'Jubah Ksatria Merah',dyes:null,build:knCape(c)});
-  WEAPONS.push({id:key,n:rv?'Pedang Rival':'Pedang Emas',dyes:null,base:1.9,build:knSword(c)});
+  HELMS.push({id:key,n:N.helm,dyes:null,build:knCrown(c)});
+  CHESTS.push({id:key,n:N.chest,dyes:null,build:knChest(c)});
+  SHOULDERS.push({id:key,n:N.shoulder,dyes:null,build:knShoulder(c)});
+  CAPES.push({id:key,n:N.cape,dyes:null,build:knCape(c)});
+  WEAPONS.push({id:key,n:N.weapon,dyes:null,base:1.9,build:knSword(c)});
 });
+
+/* ---- Set Shuri (pemanah rig duel): rambut pirang berjambul, syal oranye, rompi hutan, quiver di punggung, busur hijau ----
+   Warna set TETAP (tanpa dye) kecuali iris mata & rambut (server mewajibkan dye di tampilan). */
+const SH={leaf:0x6d8248,leafD:0x4a5c34,leafL:0x8fa65c,scarf:0xff6a1f,scarfD:0xd4480e,strap:0x7a5030,pants:0x4a3d4e,boot:0x6a4560,guard:0x6a4a66,
+  cloak:0xc8501a,cloakD:0x8a3210,bow:0x6aff8a,string:0xf5f5e8,arrowA:0xff7ab8,arrowB:0xffa030,arrowC:0xfff070,brow:0x9a6a18};
+const shHair=H=>{
+  H(8.8,1.4,8.8,0,8.2,0);H(8.8,6.5,1.6,0,4.7,-4.4);H(0.8,5,8.8,4.4,5.2,0);H(0.8,5,8.8,-4.4,5.2,0);
+  H(2.2,1.8,1,-2.8,6.5,4.3);H(2.2,1.8,1,2.8,6.5,4.3);H(1.6,1.2,1,0,6.9,4.3);
+  [[-3.2,3],[-1.1,4.2],[1.1,4.2],[3.2,3]].forEach(q=>H(1.7,q[1],1.7,q[0],8.9+q[1]/2,-0.4));
+  [[-2.2,5.5],[0,7],[2.2,5.5]].forEach(q=>H(1.8,q[1],1.8,q[0],2.2,-5.6-q[1]*0.12));
+};
+const shBand=()=>{
+  add('helm',head,box(8.9,1.3,8.9,solid(SH.scarf),0,5.4,0));
+  add('helm',head,box(2.2,2.2,1.4,solid(SH.scarfD),0,5.4,-4.8));
+  [-1,1].forEach(sd=>{const t=box(1.2,3.4,0.6,solid(SH.scarf),sd*1.2,3.4,-5.1);t.rotation.z=sd*0.22;add('helm',head,t)});
+  const f=box(0.8,4.4,0.5,solid(SH.arrowC),4.9,7.4,-0.5);f.rotation.z=-0.35;add('helm',head,f);
+};
+const shVest=()=>{
+  add('chest',upper,box(8.9,6,4.9,solid(SH.leaf),0,8.5,0));
+  const st=box(1.5,9.4,0.5,solid(SH.strap),-1.2,8.2,2.6);st.rotation.z=0.5;add('chest',upper,st);
+  add('chest',upper,box(1.8,1.8,0.6,phong(0xf0c040),0.4,9.6,2.85));
+  add('chest',upper,box(9.5,2.2,5.4,solid(SH.scarf),0,12.3,0));
+  add('chest',upper,box(3.6,6.4,0.8,solid(SH.scarfD),0.6,9.3,2.75));
+  add('chest',upper,box(8.9,1.4,4.9,solid(SH.strap),0,1.6,0));
+};
+const shShoulder=(p,R)=>{
+  add('shoulder',R.sh,box(5.8,2.8,5.8,solid(SH.leafD),R.side*0.3,2.4,0));
+  add('shoulder',R.sh,box(6,0.7,6,solid(SH.leaf),R.side*0.3,3.9,0));
+};
+const shCape=()=>{
+  add('cape',cape1,box(8.4,5,0.8,solid(SH.cloak),0,-2.5,-0.4));
+  add('cape',cape1,box(10,1.1,1.3,solid(SH.cloakD),0,0.2,-0.3));
+  add('cape',cape2,box(8.4,4,0.8,solid(SH.cloakD),0,-2,-0.4));
+  const q=box(2.8,8.5,2.8,solid(SH.strap),-2.4,-0.5,-2.2);q.rotation.z=0.22;add('cape',cape1,q);
+  [[-4.1,SH.arrowA],[-3,SH.arrowB],[-1.9,SH.arrowC]].forEach(a=>{const r=box(0.8,3.4,0.8,solid(a[1]),a[0],5.2,-2.2);r.rotation.z=0.22;add('cape',cape1,r)});
+};
+const shBow=(p,g)=>{
+  g.add(box(1.1,3.6,1.1,solid(SH.strap),0,0,0));
+  const up=box(1.2,9,1.2,glow(SH.bow),-1.4,6.2,0);up.rotation.z=-0.32;g.add(up);
+  const dn=box(1.2,9,1.2,glow(SH.bow),-1.4,-6.2,0);dn.rotation.z=0.32;g.add(dn);
+  g.add(box(0.3,17,0.3,solid(SH.string),-3.3,0,0));
+};
+EYES.push({id:'shuri',n:'Mata Shuri',dyes:'eye',def:'green',brow:null,px:(m,y,ic)=>y===3?SH.brow:(y===4?(m===1?0xffffff:ic):undefined)});
+HAIRS.push({id:'shuri',n:'Rambut Pirang Shuri',dyes:'hair',def:'blonde',f:shHair});
+TOPS.push({id:'shuri',n:'Tunik Hutan Shuri',dyes:null,paint:()=>({
+  torso:(x,y)=>y===0?SH.leafD:(y===10?SH.strap:SH.leafL),
+  arm:(x,y)=>y<=3?SH.leaf:(y===4?SH.leafD:(y<=9?SH.guard:null))
+})});
+LEGS.push({id:'shuri',n:'Celana Pemanah Shuri',dyes:null,paint:()=>(x,y)=>y===5?SH.strap:SH.pants});
+BOOTS.push({id:'shuri',n:'Bot Pemanah Shuri',dyes:null,from:6,paint:()=>(x,y)=>y===6?SH.strap:(y<=10?SH.boot:shade(SH.boot,0.45)),sole:()=>shade(SH.boot,0.45)});
+HELMS.push({id:'shuri',n:'Ikat Kepala Shuri',dyes:null,build:shBand});
+CHESTS.push({id:'shuri',n:'Rompi & Syal Shuri',dyes:null,build:shVest});
+SHOULDERS.push({id:'shuri',n:'Bahu Pemanah Shuri',dyes:null,build:shShoulder});
+CAPES.push({id:'shuri',n:'Quiver & Jubah Shuri',dyes:null,build:shCape});
+WEAPONS.push({id:'shuri',n:'Busur Hijau Shuri',dyes:null,base:1.9,build:shBow});
 
 const REG={eyes:EYES,face:FACES,hair:HAIRS,top:TOPS,legs:LEGS,boots:BOOTS,helm:HELMS,chest:CHESTS,shoulder:SHOULDERS,cape:CAPES,weapon:WEAPONS,acc:ACCS};
 const find=(key,id)=>REG[key].find(i=>i.id===id)||REG[key][0];

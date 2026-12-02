@@ -326,7 +326,7 @@
   ];
   ITEMS = ITEMS.concat(GEAR);
 
-  /* ---- Set PVP: Ksatria Mahkota & Ksatria Rival (referensi/pvp/Ksatria Mahkota PVP.html) ----
+  /* ---- Set PVP: Ksatria Mahkota, Ksatria Rival (referensi/pvp/Ksatria Mahkota PVP.html), Raja Blok & Shuri ----
      Tiap set = wajah (eyes) + rambut + baju + celana + sepatu + mahkota + zirah + bahu + jubah + pedang. TIDAK dijual (price null,
      source 'event'): dibuka server lewat kemenangan PVP (tabel pvp_unlocks, RPC claim_pvp_unlocks). `unlock.wins` hanya info UI;
      angka asli ada di server (supabase/migrations/202611350001_pvp_knight_gear.sql). Ubah keduanya bersamaan. */
@@ -338,7 +338,16 @@
     { key: 'rival', wins: 20, label: 'Ksatria Rival', items: [
       ['eyes', 'Mata Rival'], ['hair', 'Rambut Rival'], ['top', 'Tunik Rival'], ['legs', 'Pelindung Kaki Rival'],
       ['boots', 'Bot Rival'], ['helm', 'Mahkota Rival'], ['chest', 'Zirah Rival'], ['shoulder', 'Bahu Rival'],
-      ['cape', 'Jubah Rival'], ['weapon', 'Pedang Rival']] }
+      ['cape', 'Jubah Rival'], ['weapon', 'Pedang Rival']] },
+    /* Karakter duel (rig prosedural src/renderers/duel-rigs.js). Angka wins di sini = info UI; server: supabase/migrations/202612030001_pvp_duel_gear.sql */
+    { key: 'rajablok', wins: 40, label: 'Raja Blok', items: [
+      ['eyes', 'Mata Raja Blok'], ['hair', 'Rambut Raja Blok'], ['top', 'Tunik Raja Blok'], ['legs', 'Pelindung Kaki Raja Blok'],
+      ['boots', 'Bot Raja Blok'], ['helm', 'Mahkota Raja Blok'], ['chest', 'Zirah Raja Blok'], ['shoulder', 'Bahu Raja Blok'],
+      ['cape', 'Jubah Raja Blok'], ['weapon', 'Pedang Cahaya']] },
+    { key: 'shuri', wins: 30, label: 'Shuri', items: [
+      ['eyes', 'Mata Shuri'], ['hair', 'Rambut Pirang Shuri'], ['top', 'Tunik Hutan Shuri'], ['legs', 'Celana Pemanah Shuri'],
+      ['boots', 'Bot Pemanah Shuri'], ['helm', 'Ikat Kepala Shuri'], ['chest', 'Rompi & Syal Shuri'], ['shoulder', 'Bahu Pemanah Shuri'],
+      ['cape', 'Quiver & Jubah Shuri'], ['weapon', 'Busur Hijau Shuri']] }
   ];
   var PVP_GEAR = [];
   PVP_SETS.forEach(function (set) {
