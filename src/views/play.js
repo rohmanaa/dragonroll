@@ -172,27 +172,6 @@
     if (!NESTED && window.UT && UT.GraphicsAuto) UT.GraphicsAuto.afterReady();
   });
 
-  /* ================= Tirai awan antar-halaman (navigation curtain) ================= */
-  var ov = document.getElementById('ov'), armed = false, showT = 0, shown = false, timer = 0;
-  var im = new Image(), all = [], w = null, d = null;
-  function finish() { clearTimeout(timer); timer = 0; hideOv(); }
-  function settle(wait, done) { w = wait; d = done; if (w && d) hideOv(); }
-  function doShow(s) { shown = s; ov.hidden = !s; ov.classList.toggle('pending', s); }
-  function showOv(kind) {
-    doShow(true); ov.classList.add('pending');
-    showT = setTimeout(function () {
-      im.addEventListener('error', finish);
-      timer = setTimeout(finish, 1500);
-      doShow(false);
-    }, 330);
-    Promise.all(all).then(function () { settle(w, d); });
-  }
-  function hideOv() {
-    if (armed) { armed = false; clearTimeout(showT); }
-    if (!shown) return;
-  }
-  ov.classList.toggle('ready', shown);
-
   /* ================= Transisi antar-halaman: gelap -> ganti halaman -> terbuka ================= */
   var tr = document.getElementById('tr'), trTimer = 0, TR_MS = 150, TR_MAX = 4000;   /* TR_MAX = pengaman agar layar tidak pernah macet gelap */
   function reveal() { clearTimeout(trTimer); trTimer = 0; if (tr) tr.classList.remove('on'); }
