@@ -6,16 +6,34 @@
 -- Pola: fungsi lama diganti nama jadi *_core, pembungkus baru memotong kayu dalam transaksi yang sama;
 -- bila kayu kurang, seluruh potongan Koin ikut dibatalkan (subtransaksi).
 
-alter function public._tb_cfg() rename to _tb_cfg_base;
+-- Ganti nama fungsi asli -> *_base / *_core, IDEMPOTEN (aman diputar ulang, mis. lewat 01_update_to_latest.sql):
+--  - bila fungsi sekarang sudah pembungkus (isinya memanggil nama baru) -> lewati
+--  - bila migrasi lama baru saja membuat ulang versi asli sementara nama baru sudah ada -> hapus yang lama, lalu rename
+do $wrap$
+declare r record;
+begin
+  for r in select * from (values
+    ('_tb_cfg', '', '_tb_cfg_base'),
+    ('tambang_unlock', 'int', '_tb_unlock_core'),
+    ('tambang_upgrade', 'int, text', '_tb_upgrade_core'),
+    ('tambang_lift_upgrade', 'text', '_tb_lift_upgrade_core')
+  ) as t(fname, fargs, newname)
+  loop
+    if to_regprocedure(format('public.%I(%s)', r.fname, r.fargs)) is not null
+       and position(r.newname in pg_get_functiondef(to_regprocedure(format('public.%I(%s)', r.fname, r.fargs)))) = 0 then
+      if to_regprocedure(format('public.%I(%s)', r.newname, r.fargs)) is not null then
+        execute format('drop function public.%I(%s)', r.newname, r.fargs);
+      end if;
+      execute format('alter function public.%I(%s) rename to %I', r.fname, r.fargs, r.newname);
+    end if;
+  end loop;
+end $wrap$;
 create or replace function public._tb_cfg() returns jsonb
 language sql immutable as $$
   select jsonb_set(public._tb_cfg_base() || jsonb_build_object('wood_ratio', 0.15), '{sell,wood,wood}', '0.25'::jsonb)
 $$;
 revoke all on function public._tb_cfg_base() from public, anon, authenticated;
 
-alter function public.tambang_unlock(int) rename to _tb_unlock_core;
-alter function public.tambang_upgrade(int, text) rename to _tb_upgrade_core;
-alter function public.tambang_lift_upgrade(text) rename to _tb_lift_upgrade_core;
 revoke all on function public._tb_unlock_core(int), public._tb_upgrade_core(int, text), public._tb_lift_upgrade_core(text) from public, anon, authenticated;
 
 create or replace function public._tb_wood_need(p_coin numeric) returns bigint
