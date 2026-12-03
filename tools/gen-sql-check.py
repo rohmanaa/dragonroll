@@ -35,7 +35,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'supabase/migrations/*.sql'))):
         if not d: pos = i; continue
         tag = d.group(0); end = s.find(tag, d.end())
         if end < 0: pos = i; continue
-        ev.append((m.start(), 'create', (m.group(1).lower(), arity(args)), hashlib.md5(s[d.end():end].encode('utf-8')).hexdigest()))
+        ev.append((m.start(), 'create', (m.group(1).lower(), arity(args)), hashlib.md5(s[d.end():end].replace('\r', '').encode('utf-8')).hexdigest()))
         body_spans.append((d.end(), end)); pos = end + len(tag)
     inbody = lambda x: any(a <= x < b for a, b in body_spans)
     for m in DF.finditer(s):
@@ -100,7 +100,7 @@ with fn(name, md5) as (values
 ), problems as (
   select 'fungsi' as jenis, fn.name as nama, 'belum ada / isinya masih versi lama' as ket
     from fn where not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-                               where n.nspname = 'public' and p.proname = fn.name and md5(p.prosrc) = fn.md5)
+                               where n.nspname = 'public' and p.proname = fn.name and md5(replace(p.prosrc, chr(13), '')) = fn.md5)
   union all select 'tabel', tb.name, 'tidak ada' from tb where to_regclass('public.' || tb.name) is null
   union all select 'kolom', col.tbl || '.' || col.col, 'tidak ada'
     from col where not exists (select 1 from information_schema.columns c
