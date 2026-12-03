@@ -23,7 +23,11 @@ t('root pages share base imports except gameplay and standalone redirects/demos'
     const html = fs.readFileSync(path.join(root, name), 'utf8');
     assert.match(html, /src\/core\/page-shell\.js/, name);
     assert.match(html, /PageShell\.renderBase/, name);
-    baseRefs.forEach(ref => assert.ok(!html.includes(ref), name + ' still duplicates ' + ref));
+    baseRefs.forEach(ref => {
+      /* pengecualian terdokumentasi: tambang-boot.js mengimpor session.js lebih dulu (UT.Session dibaca player-data.js saat modul dievaluasi, sebelum renderBase()) */
+      if (name === 'pages/tambang.html' && ref === 'src/core/session.js') return;
+      assert.ok(!html.includes(ref), name + ' still duplicates ' + ref);
+    });
   });
 });
 
