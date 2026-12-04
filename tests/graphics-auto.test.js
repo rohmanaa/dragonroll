@@ -24,14 +24,16 @@ t('detect: HP lemah -> low, HP menengah -> normal, HP kuat -> high, desktop kuat
   assert.strictEqual(GA.detect({ cores: 4, mem: 2, mobile: true }), 'low');
   assert.strictEqual(GA.detect({ cores: 2, mem: 0, mobile: true }), 'low');
   assert.strictEqual(GA.detect({ cores: 4, mem: 4, mobile: true }), 'normal');
-  assert.strictEqual(GA.detect({ cores: 6, mem: 4, mobile: true }), 'high');
+  assert.strictEqual(GA.detect({ cores: 6, mem: 4, mobile: true }), 'normal');
+  assert.strictEqual(GA.detect({ cores: 8, mem: 8, mobile: true }), 'high');
+  assert.strictEqual(GA.detect({ cores: 8, mem: 4, mobile: true }), 'normal');
   assert.strictEqual(GA.detect({ cores: 8, mem: 8, mobile: false }), 'ultra');
   assert.strictEqual(GA.detect({ cores: 4, mem: 8, mobile: false }), 'high');
   assert.strictEqual(GA.detect({ cores: 2, mem: 8, mobile: false }), 'normal');
 });
 t('detect: Save-Data selalu low; memori tak diketahui (Safari) tidak membuat turun', () => {
   assert.strictEqual(GA.detect({ cores: 8, mem: 8, saveData: true }), 'low');
-  assert.strictEqual(GA.detect({ cores: 6, mem: 0, mobile: true }), 'high');
+  assert.strictEqual(GA.detect({ cores: 6, mem: 0, mobile: true }), 'normal');
 });
 t('Auto mati secara bawaan dan apply() tidak menulis apa pun', () => {
   const s = setup(); assert.strictEqual(s.ga.enabled(), false); assert.strictEqual(s.ga.apply(), null); assert.deepStrictEqual(s.writes, []);

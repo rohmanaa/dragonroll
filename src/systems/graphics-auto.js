@@ -27,8 +27,9 @@
     if (mobile) {
       if ((mem && mem <= 2) || cores <= 2) t = 0;
       else if (cores <= 4 || (mem && mem <= 3)) t = 1;
-      else if (cores >= 8 && mem >= 8) t = 3;
-      else t = 2;
+      /* HP: tidak pernah 'ultra' (core/RAM besar tidak berarti GPU kuat, mis. Helio G88). 'high' hanya untuk RAM >= 6 GB. */
+      else if (cores >= 6 && mem >= 6) t = 2;
+      else t = 1;
     } else {
       if (cores <= 2 || (mem && mem <= 2)) t = 1;
       else if (cores >= 8 && (mem === 0 || mem >= 8)) t = 3;
