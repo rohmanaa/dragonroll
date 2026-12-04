@@ -74,6 +74,6 @@ html,body{background:#0e0b1c!important} /* latar lobby = scene-bg.js (lobby-kast
 /* Grafik "low" (Pengaturan): tanpa animasi tak berujung, tanpa filter bayangan (drop-shadow) */
 html[data-graphics="low"] #go{animation:none;will-change:auto}
 html[data-graphics="low"] #go .shc{display:none}
-html[data-graphics="low"] #lvl,html[data-graphics="low"] .cur,html[data-graphics="low"] .cur img,
+html[data-graphics="low"] .cur,html[data-graphics="low"] .cur img,
 html[data-graphics="low"] .lbt .ico img,html[data-graphics="low"] .gbtn .gi,
 html[data-graphics="low"] #go img,html[data-graphics="low"] #go:hover img,html[data-graphics="low"] .lbt .lk{filter:none!important}

@@ -17,10 +17,8 @@ function applyFrame(){const f=window.ItemCatalog.byId(PD.equippedId('frame')),im
 function setNum(id,txt){const e=$(id);if(!e||e.textContent===txt)return;const had=e.textContent&&e.textContent!=='—';e.textContent=txt;if(had){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 function renderCurrency(){const ok=PD.walletReady();setNum('#v-em',ok?fmt(PD.gems()):'—');setNum('#v-co',ok?fmt(PD.coins()):'—')}
 function renderName(){const n=(PD.profile()&&PD.profile().name)||'Pemain';const h=$('#ht-name');if(h)h.textContent=n}
-function renderXp(){const i=lvInfo(Math.max(PD.xp?PD.xp():0,SRV_XP)),pct=Math.min(100,i.xpIn/i.xpMax*100);
- const lv=$('#lvnum');lv.textContent=i.level;lv.classList.toggle('w3',String(i.level).length>=3);
- const l=$('#ht-lv'),p=$('#ht-pct'),f=$('#ht-fill');if(l)l.textContent=i.level;if(p)p.textContent=pct.toFixed(1)+'%';if(f)f.setAttribute('width',Math.max(0,326*pct/100));
- const lb=$('#lvbar'),lf=$('#lvfill');if(lf)lf.style.width=pct+'%';if(lb)lb.setAttribute('aria-valuenow',Math.round(pct))}
+function renderXp(){const i=lvInfo(Math.max(PD.xp?PD.xp():0,SRV_XP));
+ const l=$('#ht-lev'),x=$('#ht-xp');if(l)l.textContent='Lev '+i.level;if(x)x.textContent=i.xpIn+'/'+i.xpMax}
 /* event: UI ikut berubah tanpa reload halaman */
 env.own(UT.Events.on('currencyChanged',()=>{renderCurrency();renderXp()}));
 if(PD.subscribe)env.own(PD.subscribe(()=>{renderName();renderXp();renderCurrency()}));
