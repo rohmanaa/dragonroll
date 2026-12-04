@@ -305,3 +305,20 @@ button:focus-visible{outline:4px solid #7fd0ff;outline-offset:2px}
 .tambang-rst .ut-ic,.tambang-bst .ut-ic,#tambang-lock-btn .ut-ic{width:1.4em;height:1.4em;margin:-.2em .1em}
 .tambang-bub.b .ut-ic{width:70%;height:70%}
 
+
+/* Ringkasan + titik status tab layer */
+.tambang-tile .sd{position:absolute;right:2px;bottom:2px;width:15px;height:15px;border-radius:50%;border:3px solid #120d22;box-sizing:border-box;inset:auto 2px 2px auto;object-fit:initial;z-index:2}
+.tambang-tile .sd.none{display:none}.tambang-tile .sd.work{background:#4be06a}.tambang-tile .sd.rest{background:#69a8ff}
+.tambang-tile .sd.full{background:#ff7a2e;animation:tambang-sd 1s ease-in-out infinite}
+@keyframes tambang-sd{50%{transform:scale(1.45)}}
+.ut-ov-flow{display:flex;align-items:stretch;gap:.2em;margin:0 0 .6em}
+.ut-ov-st{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5em .2em .6em;border:.25em solid #000;border-radius:.7em;background:linear-gradient(180deg,#8d7352 0 50%,#6f5a40 50% 100%);line-height:1.15}
+.ut-ov-st .ic .ut-ic{width:2.4em;height:2.4em}.ut-ov-st b{font:400 1.5em var(--ut-font-title,'Lilita One',sans-serif);text-shadow:0 .08em 0 #000}
+.ut-ov-st span{font-weight:800;font-size:.85em}.ut-ov-st small{font-size:.62em;opacity:.85;margin-top:.15em}
+.ut-ov-st.warn{background:linear-gradient(180deg,#e07a5a 0 50%,#b8402a 50% 100%)}.ut-ov-st.off{filter:grayscale(.7);opacity:.8}
+.ut-ov-ar{align-self:center;font:400 1.6em var(--ut-font-title,'Lilita One',sans-serif);color:#ffd24d;text-shadow:0 .08em 0 #000}
+.ut-ov-tag{display:inline-block;padding:.05em .5em;margin-right:.4em;border-radius:1em;border:.12em solid #000;font-weight:800;font-size:.9em;background:#4aa417}
+.ut-ov-tag.rest{background:#4a7fd8}.ut-ov-tag.full{background:#e0643a}.ut-ov-tag.lk{background:#6a6475}
+.ut-ov-mb{display:block;height:.7em;margin-top:.35em;border:.14em solid #000;border-radius:.4em;background:#2a1f14;overflow:hidden}.ut-ov-mb>i{display:block;height:100%;background:linear-gradient(180deg,#a8ee55 0 50%,#4aa417 50% 100%)}
+.ut-ov-mb.warn>i{background:linear-gradient(180deg,#ff8a7a 0 50%,#d22d1f 50% 100%)}
+.ut-ov-rt{display:block;font-size:.8em;opacity:.9;text-align:right}

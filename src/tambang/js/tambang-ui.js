@@ -56,6 +56,7 @@
     if (window.dispatchEvent(ev) && window.UT) location.href = (window.UT&&UT.Pages?UT.Pages.url(url):url); else if (window.UT === undefined) toast('Pratinjau: tombol ini membuka ' + url, false);
   }
   $('tambang-back').addEventListener('click', () => nav('back', FROM));
+  $('tambang-title').addEventListener('click', () => { D.feedback(); openDrawer('ov'); }); $('tambang-title').style.cursor = 'pointer';
   $('tambang-home').addEventListener('click', () => nav('home', 'lobby.html'));
   $('tambang-cur-co').addEventListener('click', () => nav('shop', 'shop.html?coin=1'));
 
@@ -414,7 +415,18 @@
   }, 1000);
   window.addEventListener('pagehide', () => D.save()); document.addEventListener('visibilitychange', () => { if (document.hidden) D.save(); });
   function syncLift() { const l = D.lift(); Wd.lift.setLocked(!l.on); Wd.lift.speedMul = l.spd; if (!trip) Wd.lift.goTo(0); if (!l.on) Wd.lift.setLoad(0, 1, null); }
-  setInterval(() => { if (!document.hidden) tickCard(); }, 500);
+  /* titik status di tab layer: terlihat tanpa pindah tambang */
+  /* ringkasan menggambar ulang tiap detik; jangan saat jari/kursor sedang menekan (klik bisa hilang) */
+  let drPress = false;
+  const DOT = { work: 'work', cheer: 'work', rest: 'rest', full: 'full' };
+  function paintDots() {
+    tiles.forEach((t) => {
+      const i = +t.dataset.i; if (i < 1) return; let d = t.querySelector('.sd'); if (!d) { d = document.createElement('i'); d.className = 'sd'; t.appendChild(d); }
+      const st = D.status(i), s = D.slots[i - 1]; d.className = 'sd ' + (DOT[st] || 'none');
+      t.title = st === 'locked' || !s ? 'Tambang ' + i + ' · terkunci' : 'Tambang ' + i + ' · ' + (STAT[st] || STAT.work)[0] + ' · ' + fmt(Math.floor(D.est(i))) + '/' + fmt(s.cap);
+    });
+  }
+  setInterval(() => { if (document.hidden) return; tickCard(); if (D.ready) { paintDots(); if (drTab === 'ov' && dr.classList.contains('on') && !drPress) drRender(); } }, 1000);
   setInterval(() => { if (!document.hidden && D.ready) D.load().then(buildCard); }, 30000);
   D.load().then((r) => { if (r && r.ok === false) toast(D.MSG[r.reason] || 'Gagal memuat tambang.', true); buildCard(); });
 
@@ -425,7 +437,7 @@
   const IC = { gem: 'assets/images/ui/gem-medal-icons/berlian-hijau.webp', coin: 'assets/images/ui/hud/ikon-koin-emas.webp' };
   const GOODN = { copper: 'Batang Copper', iron: 'Batang Iron', gold: 'Batang Emas', lapis: 'Lapis Lazuli', amethyst: 'Amethyst', diamond: 'Diamond' }, GOODC = { copper: '#e0804a', iron: '#d6d0c8', gold: '#ffd24d', lapis: '#3a5fe0', amethyst: '#b06cff', diamond: '#6fe8ff' };
   $('tambang-boostall').firstElementChild.innerHTML = ico('boost') + 'BOOST SEMUA';
-  document.querySelector('[data-dt="up"] .ic').innerHTML = ico("mine"); document.querySelector('[data-dt="gd"] .ic').innerHTML = ico('bag');
+  document.querySelector('[data-dt="ov"] .ic').innerHTML = ico('chestfull'); document.querySelector('[data-dt="up"] .ic').innerHTML = ico("mine"); document.querySelector('[data-dt="gd"] .ic').innerHTML = ico('bag');
   const dr = $('tambang-dr'), drL = $('tambang-dr-l'), drT = $('tambang-dr-t');
   let drTab = 'up';
   const cost = (c, w, us) => '<span class="ut-dr-cost"><img src="' + IC.coin + '" alt="">' + fmt(c) + (us ? uwc(us) : w ? ' ' + wchip(c) : '') + '</span>';
@@ -434,6 +446,35 @@
   const itm = (ic, icCls, nm, sm, meta, z) => '<div class="ut-dr-item' + (z ? ' z' : '') + '"><div class="ut-dr-ic ' + (icCls || '') + '">' + ic + '</div><div class="ut-dr-name">' + nm + (sm ? '<small>' + sm + '</small>' : '') + '</div><div class="ut-dr-meta">' + (meta || '') + '</div></div>';
   const dot = (c) => '<i style="background:' + c + '"></i>';
   const wallet = () => '<div class="ut-dr-wal"><span><img src="' + IC.coin + '" alt="">' + fmt(D.wallet.coins()) + '</span><span><img src="' + IC.gem + '" alt="">' + fmt(D.wallet.gems()) + '</span></div>';
+
+  /* ---------- Ringkasan: apa yang sedang terjadi, hasilnya, dan di mana ---------- */
+  const STAT = { work: ['Bekerja', 'ok'], rest: ['Istirahat', 'rest'], full: ['Peti penuh · menunggu lift', 'full'], cheer: ['Semangat!', 'ok'], locked: ['Terkunci', 'lk'] };
+  const oreIc = (k) => ico(k === 'coal' ? 'coal' : 'ore-' + k);
+  function drOv() {
+    const g = D.gudang(), l = D.lift(), inv = D.bag ? D.bag() : null, bagN = g.bag || 0;
+    let stock = 0, cap = 0, perHr = 0, working = 0, fullN = 0, open = 0;
+    D.slots.forEach((s) => { if (!s.unlocked) return; open++; stock += D.est(s.slot); cap += s.cap; perHr += D.rate(s.slot); const st = D.status(s.slot); if (st === 'work' || st === 'cheer') working++; else if (st === 'full') fullN++; });
+    const stage = (ic, nm, val, sub, cls) => '<div class="ut-ov-st ' + (cls || '') + '"><div class="ic">' + ic + '</div><b>' + val + '</b><span>' + nm + '</span><small>' + sub + '</small></div>';
+    const arrow = '<div class="ut-ov-ar">›</div>';
+    const flow = '<div class="ut-ov-flow">'
+      + stage(ico('mine'), 'Tambang', fmt(Math.floor(stock)), 'dari ' + fmt(cap) + ' · ' + working + ' bekerja' + (fullN ? ' · ' + fullN + ' penuh' : ''), fullN ? 'warn' : '')
+      + arrow + stage(ico('lift'), 'Lift', l.on ? (g.transit ? fmt(g.transit) : '0') : 'OFF', l.on ? (g.transit ? 'sedang diangkut' : 'menunggu muatan') : 'belum aktif', l.on ? '' : 'off')
+      + arrow + stage(ico('gudang'), 'Gudang', fmt(g.used), 'dari ' + fmt(g.cap), g.used >= g.cap ? 'warn' : '')
+      + arrow + stage(ico('bag'), 'Inventori', fmt(bagN), g.used > 0 ? 'klaim dari Gudang' : 'siap dijual', '') + '</div>';
+    const tip = fullN ? ico('warn') + ' ' + fullN + ' tambang penuh — angkut lewat lift atau upgrade Lift.' : g.used >= g.cap ? ico('warn') + ' Peti Gudang penuh — klaim ke Inventori supaya lift lanjut.' : working ? 'Semua berjalan. Hasil: tambang → lift → Gudang → klaim ke Inventori › Ore.' : 'Belum ada tambang yang bekerja (istirahat atau belum dibuka).';
+    let rows = '';
+    for (let i = 1; i <= 5; i++) {
+      const s = D.slots[i - 1] || {}, st = D.status(i), meta = STAT[st] || STAT.locked;
+      if (!s.unlocked) { rows += itm(ico('lock'), '', 'Tambang ' + i, '<span class="ut-ov-tag lk">Terkunci</span>' + Object.keys(D.MIX[i]).map(oreIc).join(''), s.can_unlock ? '<span class="ut-dr-cost"><img src="' + IC.coin + '" alt="">' + fmt(s.unlock_cost) + '</span>' + gbtn('LIHAT', 'data-ovgo="' + i + '"', 'ut-c-b') : '<span class="ut-dr-cost">buka Tambang ' + (i - 1) + ' dulu</span>', 1); continue; }
+      const cur = D.est(i), pct = Math.min(100, cur / Math.max(1, s.cap) * 100), rs = D.restOf(i);
+      const sub = '<span class="ut-ov-tag ' + meta[1] + '">' + meta[0] + (st === 'rest' ? ' · ' + dur(rs.left / 1000) : '') + '</span>' + Object.keys(D.MIX[i]).map(oreIc).join('')
+        + '<span class="ut-ov-mb' + (st === 'full' ? ' warn' : '') + '"><i style="width:' + pct + '%"></i></span>';
+      rows += itm(ico('mine'), '', 'Tambang ' + i + ' <em>Lv ' + s.speed_lv + '</em>', sub, '<span class="ut-dr-cost">' + fmt(Math.floor(cur)) + ' / ' + fmt(s.cap) + '</span><span class="ut-ov-rt">' + f1(D.rate(i)) + ' /jam' + (D.boostLeft(i) > 0 ? ' ⚡' : '') + '</span>' + gbtn('LIHAT', 'data-ovgo="' + i + '"', 'ut-c-b'));
+    }
+    return '<div class="ut-dr-sec" style="margin-top:0">Aliran hasil <small>' + open + ' tambang dibuka · ' + f1(perHr) + ' ore/jam</small></div>' + flow + '<p class="ut-dr-note">' + tip + '</p>'
+      + '<div class="ut-dr-sec">Tiap tambang</div>' + rows
+      + '<button class="ut-gl ut-c-g ut-dr-big" data-ovtab="gd">BUKA GUDANG</button>';
+  }
   function drUp() {
     const fn = D.furnace(), f = D.forest(), l = D.lift(), rg = D.restGlobal(), act = D.smeltActive();
     const fst = fn.n < 1 ? 'Belum ada — tukang bakar datang sendiri' : rg.resting ? 'Tukang bakar ' + (rg.kind === 'sleep' ? 'tidur 😴' : 'makan 🍖') + ' · lanjut ' + dur(rg.left / 1000) : act ? 'Melebur otomatis 🔥 · antre ' + fmt(D.smeltQueue()) + ' ore' : 'Menunggu ore & bahan bakar';
@@ -471,8 +512,8 @@
   }
   function drRender() {
     if (!dr.classList.contains('on')) return;
-    const st = drL.scrollTop; drT.textContent = drTab === 'up' ? 'Upgrade' : 'Gudang';
-    drL.innerHTML = drTab === 'up' ? drUp() : drGd(); drL.scrollTop = st;
+    const st = drL.scrollTop; drT.textContent = drTab === 'up' ? 'Upgrade' : drTab === 'ov' ? 'Ringkasan' : 'Gudang';
+    drL.innerHTML = drTab === 'up' ? drUp() : drTab === 'ov' ? drOv() : drGd(); drL.scrollTop = st;
     dr.querySelectorAll('.ut-dr-tab').forEach((b) => b.classList.toggle('on', b.dataset.dt === drTab));
   }
   function openDrawer(tab, sec) {
@@ -487,7 +528,10 @@
   dr.addEventListener('click', (e) => { if (e.target === dr) closeDrawer(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dr.classList.contains('on') && !md.classList.contains('on')) closeDrawer(); });
   dr.querySelectorAll('.ut-dr-tab').forEach((b) => b.addEventListener('click', () => { D.feedback(); drTab = b.dataset.dt; drL.scrollTop = 0; drRender(); }));
+  drL.addEventListener('pointerdown', () => { drPress = true; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => drL.addEventListener(n, () => { drPress = false; }));
   drL.addEventListener('click', async (e) => {
+    const og = e.target.closest('[data-ovgo]'); if (og) { closeDrawer(); goTo(+og.dataset.ovgo); return; }
+    const ot = e.target.closest('[data-ovtab]'); if (ot) { drTab = ot.dataset.ovtab; drL.scrollTop = 0; drRender(); return; }
     if (e.target.closest('[data-boostall]')) { closeDrawer(); boostAllFlow(); return; }
     if (e.target.closest('[data-goinv]')) { nav('inventory', 'inventory.html?tab=ore'); return; }
     if (e.target.closest('[data-claim]')) {
