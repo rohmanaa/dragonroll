@@ -49,3 +49,46 @@ html body #side .rcol .pnl.tn #btnRoll::after{
 #btnRoll:not(:disabled):active #btnRollIcon{
   transform:scale(.94);
 }
+
+/* ===== Tombol Roll BULAT merah (gaya Dice Dreams): kubus putih, tulisan melengkung "HOLD FOR AUTO ROLL" (tebal), chip modifikator di kanan atas =====
+   Hanya untuk aksi Roll; aksi Hancurkan/Serang tetap memakai gambar WebP lamanya. Tombol Auto terpisah disembunyikan (diganti tahan-Roll). */
+html body #side .rcol .pnl.tn #btnAuto{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+html body #side .rcol .pnl.tn #btnRoll{position:relative!important;overflow:visible!important}
+html body #side .rcol .pnl.tn #btnRoll .rb,
+html body #side .rcol .pnl.tn #btnRoll .rb-chips{display:none}
+html body #side .rcol .pnl.tn #btnRoll:not([data-action="serang"]):not([data-action="hancurkan"]){--roll-size:176px;grid-column:1/-1!important;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html body #side .rcol .pnl.tn #btnRoll:not([data-action="serang"]):not([data-action="hancurkan"]) #btnRollIcon{display:none!important}
+html body #side .rcol .pnl.tn #btnRoll:not([data-action="serang"]):not([data-action="hancurkan"]) .rb{
+  display:block;position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 26%,#ff8f6e 0,#f4472f 38%,#d42a1f 70%,#b81c16 100%);
+  box-shadow:0 0 0 5px #fff6e2,0 0 0 9px #e3cfa2,0 10px 0 9px rgba(60,10,5,.32),inset 0 -14px 22px rgba(110,0,0,.5),inset 0 10px 16px rgba(255,255,255,.28);
+  transition:transform .1s,filter .12s}
+html body #side .rcol .pnl.tn #btnRoll:not([data-action="serang"]):not([data-action="hancurkan"]) .rb::before{content:"";position:absolute;left:16%;top:6%;width:50%;height:22%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-18deg)}
+html body #side .rcol .pnl.tn #btnRoll .rb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#btnRoll .rb-top{fill:#fff;stroke:#fff}#btnRoll .rb-lf{fill:#ece6ee;stroke:#ece6ee}#btnRoll .rb-rt{fill:#cdc3d3;stroke:#cdc3d3}
+#btnRoll .rb-top,#btnRoll .rb-lf,#btnRoll .rb-rt{stroke-width:7;stroke-linejoin:round}
+#btnRoll .rb-pip{fill:#c52a22;opacity:.9}
+#btnRoll .rb-cube{transform-origin:100px 84px;filter:drop-shadow(0 5px 3px rgba(90,5,0,.55))}
+#btnRoll .rb-t{font-family:var(--gh-title,"Lilita One",Impact,"Baloo 2",sans-serif);font-size:16.5px;font-weight:900;letter-spacing:.6px;fill:#fff;stroke:#8a120e;stroke-width:5px;stroke-linejoin:round;paint-order:stroke fill}
+#btnRoll .rb-stop{display:none}
+#btnRoll.auto-on .rb-hold{display:none}#btnRoll.auto-on .rb-stop{display:block}
+#btnRoll .rb-prog{fill:none;stroke:#ffd23f;stroke-width:7;stroke-linecap:round;stroke-dasharray:585;stroke-dashoffset:585;opacity:0}
+#btnRoll.hold-prog .rb-prog{opacity:1;animation:rbFill .65s linear forwards}
+@keyframes rbFill{to{stroke-dashoffset:0}}
+#btnRoll.auto-on .rb{box-shadow:0 0 0 5px #d6ffd9,0 0 0 9px #5ef08a,0 0 22px 10px rgba(94,240,138,.55),0 10px 0 9px rgba(60,10,5,.32),inset 0 -14px 22px rgba(110,0,0,.5),inset 0 10px 16px rgba(255,255,255,.28)!important}
+#btnRoll.auto-on .rb-cube{animation:rbPulse 1.1s ease-in-out infinite}
+@keyframes rbPulse{50%{transform:scale(1.08)}}
+#btnRoll:not(:disabled):hover .rb{filter:brightness(1.07)}
+#btnRoll:not(:disabled):active .rb{transform:translateY(5px) scale(.97)}
+#btnRoll:disabled .rb{filter:grayscale(.85) brightness(.82)}
+/* chip kanan atas (seperti chip x3): chip pertama menempel di sudut kanan atas, berikutnya menumpuk KE ATAS agar tidak menutupi tulisan HOLD */
+html body #side .rcol .pnl.tn #btnRoll:not([data-action="serang"]):not([data-action="hancurkan"]) .rb-chips{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;position:absolute;right:-22px;bottom:68%;z-index:3;pointer-events:none}
+#btnRoll .rb-chip{display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:29px;border:4px solid #fff;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:rbChipIn .3s cubic-bezier(.2,1.5,.4,1) both}
+#btnRoll .rb-chip b{display:block;font:400 25px/1 var(--gh-title,"Lilita One",Impact,sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.5);white-space:nowrap}
+#btnRoll .rb-chip small{display:block;margin-top:-3px;font:800 10px/1 var(--gh-title,"Lilita One",Impact,sans-serif);letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+#btnRoll .rb-chip.addroll{background:linear-gradient(#69ee5e,#1e9f35)}
+#btnRoll .rb-chip.lucky{background:linear-gradient(#ffd84a,#e58f0c)}
+#btnRoll .rb-chip.bonus{background:linear-gradient(#5db6ff,#2a69d8)}
+#btnRoll .rb-chip.odd,#btnRoll .rb-chip.even{background:linear-gradient(#c58bff,#7a35d0)}
+@keyframes rbChipIn{from{transform:scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#btnRoll .rb-chip,#btnRoll.auto-on .rb-cube{animation:none}#btnRoll.hold-prog .rb-prog{animation-duration:.01s}}

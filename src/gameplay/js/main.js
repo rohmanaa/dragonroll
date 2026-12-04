@@ -4929,7 +4929,7 @@ function mpFbMirrorable(k,a){ const o=a[a.length-1]; if(k==='short') return !(o&
 function fb(k,...a){ try{ if(ONLINE_ROOM&&ONLINE_HOST&&mpFbMirrorable(k,a)) mpCue({k:'fb',f:k,a:JSON.parse(JSON.stringify(a))}); }catch(e){} return fb0(k,...a); }
 function fb0(k,...a){ try{ const F=window.UT&&UT.Gameplay&&UT.Gameplay.Feedback; if(F&&typeof F[k]==='function') return F[k](...a); if(k==='event'){ hud('showEvent',...a); return true; } }catch(e){ console.error(e); } return false; }
 if(window.UT&&UT.GameplayHUD) UT.GameplayHUD.init({getGameId:()=>gameId,isPaused:()=>paused});
-function setRoll(on){ $('btnRoll').disabled=!on; }
+function setRoll(on){ $('btnRoll').disabled=!on; try{ syncRollChips(); }catch(e){} }
 function isHostPlayer(p){ try{ const h=(ROOM_CFG.players||[]).find(x=>x.kind==='host'); return !!(h&&p&&p.networkId===h.id); }catch(e){ return false; } }
 function canControlPlayer(p){return !!p&&!p.cpu&&(!ONLINE_ROOM||!!(MP_ID&&p.networkId===MP_ID));}
 function submitRoll(value){const opt=Number.isInteger(value)?{value:value}:undefined;if(!ONLINE_ROOM){ensureAudio();doRoll(opt);return;}const p=players[cur];if(!canControlPlayer(p)||busy||paused||gameOver)return;ensureAudio();if(ONLINE_HOST){doRoll(opt);return;}if(MP_SYNC)MP_SYNC.requestRoll({playerId:MP_ID,value:Number.isInteger(value)?value:null}).catch(e=>console.error('[multiplayer] roll request failed',e));}
@@ -6180,6 +6180,18 @@ function specialHint(p){
   if(BOSS==='wither') setMsg(p.dragonReady?p.name+': tahan Roll, lepas untuk memilih angka serangan ke Wither.':p.name+': tahan Roll, lepas di angka 1-6 untuk mengalahkan Skeleton bernomor sama.');
   else setMsg(p.dragonReady?'Serang Ender Dragon!':p.name+': tahan Roll, lepas di angka 1-4 untuk menghancurkan Crystal bernomor sama.');
 }
+/* Chip modifikator di kanan atas tombol Roll (gaya chip "x3"): +Roll (giliran tambahan), Pasti 6, Ganjil/Genap, Bonus langkah +N.
+   Hanya cerminan state yang sudah ada (p.extra/p.lucky/p.odd/p.even/p.bonus); tidak mengubah hasil dadu. */
+function syncRollChips(){
+  const box=$('rollChips'); if(!box) return; const p=players[cur], it=[];
+  if(p&&!gameOver){
+    if(p.extra) it.push(['addroll','+1','ROLL']);
+    if(p.lucky) it.push(['lucky','6','PASTI']); else if(p.odd) it.push(['odd','1 3 5','GANJIL']); else if(p.even) it.push(['even','2 4 6','GENAP']);
+    if(p.bonus) it.push(['bonus','+'+p.bonus,'LANGKAH']);
+  }
+  const key=it.map(x=>x.join(':')).join('|'); if(box.dataset.k===key) return; box.dataset.k=key; box.textContent='';
+  it.forEach(x=>{ const c=document.createElement('span'); c.className='rb-chip '+x[0]; const b=document.createElement('b'); b.textContent=x[1]; const s=document.createElement('small'); s.textContent=x[2]; c.appendChild(b); c.appendChild(s); box.appendChild(c); });
+}
 function syncRollLabel(){
   const b=$('btnRoll'),p=players[cur],sp=specialDiceActive(p),dragonAttack=dragonStrike(p);
   b.classList.toggle('special',sp); b.classList.toggle('boss-attack',dragonAttack); b.classList.toggle('holding',DH.on);
@@ -6187,6 +6199,7 @@ function syncRollLabel(){
   const label=DH.on?'Lepas':(dragonAttack?'Serang':(sp?'Hancurkan':'Roll'));
   b.dataset.action=action; b.setAttribute('aria-label',label);
   const icon=$('btnRollIcon'); if(icon&&icon.getAttribute('src')!==ROLL_ACTION_ICONS[action]) icon.setAttribute('src',ROLL_ACTION_ICONS[action]);
+  try{ syncRollChips(); }catch(e){}
   dmShow(sp&&!AWK.running&&canControlPlayer(players[cur])); if(sp&&!DH.on) dmDraw(0); /* bar 1-6 ikut hilang bersama Roll/Auto saat bukan giliran pemain ini */
 }
 const DM_SWEEP_MS=850; /* waktu satu sapuan kiri -> kanan */
@@ -6739,7 +6752,26 @@ function applyDice(k){
 $('btnDice').addEventListener('click',()=>applyDice(DICE[(DICE.findIndex(x=>x.key===diceKey)+1)%DICE.length].key));
 applyDice(diceKey);
 updateNightUI();
-$('btnRoll').addEventListener('click',()=>{ if(specialDiceActive(players[cur])) return; /* mode khusus ditangani pointer/keyboard hold */ submitRoll(); });
+/* Tahan tombol Roll ~0,65 dtk = nyalakan/matikan AUTO ROLL (tulisan "HOLD FOR AUTO ROLL"); ketuk saat AUTO nyala = berhenti.
+   Tidak aktif di mode dadu khusus (Hancurkan/Serang) karena tombol itu sudah memakai tahan-lepas untuk bar angka. */
+const HA={fired:false}, HOLD_AUTO_MS=650;
+(function wireHoldAuto(){
+  const b=$('btnRoll'); let t=null;
+  const clear=()=>{ if(t){ clearTimeout(t); t=null; } b.classList.remove('hold-prog'); };
+  b.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    const p=players[cur]; if(b.disabled||DH.on||!p||!isLocalPlayer(p)||specialDiceActive(p)||dragonStrike(p)) return;
+    HA.fired=false; clear(); b.classList.add('hold-prog');
+    t=setTimeout(()=>{ t=null; HA.fired=true; b.classList.remove('hold-prog'); try{ ensureAudio(); }catch(err){} setAutoRoll(!autoRoll); try{ navigator.vibrate&&navigator.vibrate(25); }catch(err){} },HOLD_AUTO_MS);
+  });
+  ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(ev=>b.addEventListener(ev,clear));
+  window.addEventListener('blur',clear);
+})();
+$('btnRoll').addEventListener('click',()=>{
+  if(HA.fired){ HA.fired=false; return; } /* klik susulan setelah tahan = bukan Roll */
+  if(autoRoll&&isLocalPlayer(players[cur])&&!specialDiceActive(players[cur])){ setAutoRoll(false); return; } /* ketuk saat AUTO nyala = berhenti */
+  if(specialDiceActive(players[cur])) return; /* mode khusus ditangani pointer/keyboard hold */ submitRoll();
+});
 /* Auto roll (4.1.25 ownership): hanya menjalankan giliran PEMAIN LOKAL lewat doRoll() yang sama dengan tombol Roll/AFK.
    Pemain lokal = pemain non-CPU dengan idx 0 (pemilik profil PlayerData; konvensi sama dengan frameOf). Sistem turn/ID tetap players[]+cur+p.idx.
    Tombol disabled (bukan dihapus, agar layout tetap) saat giliran pemain lain/CPU, jeda, busy, atau game selesai. Status ON/OFF TIDAK disimpan (selalu OFF saat game dibuka). */
@@ -6748,7 +6780,7 @@ try{ localStorage.removeItem('ut-autoroll'); }catch(e){} /* AUTO selalu mulai OF
 function localPlayerIdx(){ return ONLINE_ROOM?players.findIndex(p=>p.networkId===MP_ID):0; }
 function isLocalPlayer(p){ return !!p&&!p.cpu&&(ONLINE_ROOM?!!(MP_ID&&p.networkId===MP_ID):p.idx===localPlayerIdx()); }
 function autoCanRoll(){ const p=players[cur]; return isLocalPlayer(p)&&!busy&&!paused&&!gameOver&&!AWK.running&&!DH.on&&!$('btnRoll').disabled&&!document.getElementById('readyScreen'); }
-function syncAutoBtn(){ const b=$('btnAuto'); if(!b) return; b.setAttribute('aria-pressed',String(autoRoll)); b.disabled=!(players.length&&isLocalPlayer(players[cur])&&!gameOver); }
+function syncAutoBtn(){ const rb=$('btnRoll'); if(rb) rb.classList.toggle('auto-on',!!autoRoll); const b=$('btnAuto'); if(!b) return; b.setAttribute('aria-pressed',String(autoRoll)); b.disabled=!(players.length&&isLocalPlayer(players[cur])&&!gameOver); }
 function setAutoRoll(on){ if(!isLocalPlayer(players[cur])) return; autoRoll=!!on; autoSince=0; syncAutoBtn(); mpBroadcastAutoRoll(); try{ renderChips(); }catch(e){} try{ fb('event','info','Auto roll '+(autoRoll?'aktif':'mati'),{gid:gameId,ttl:1200,local:true}); }catch(e){} }
 $('btnAuto').addEventListener('click',()=>{ if($('btnAuto').disabled) return; ensureAudio(); setAutoRoll(!autoRoll); });
 /* ---------- Modal profil pemain (klik kartu profil di HUD) ----------
