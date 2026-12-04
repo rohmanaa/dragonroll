@@ -93,3 +93,8 @@ html body #side .rcol .pnl.tn #btnRoll .rb-chips{display:flex;flex-direction:col
 #btnRoll .rb-chip.odd,#btnRoll .rb-chip.even{background:linear-gradient(#c58bff,#7a35d0)}
 @keyframes rbChipIn{from{transform:scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){#btnRoll .rb-chip{animation:none}}
+
+/* ===== Bar angka tahan-lepas (Hancurkan) diletakkan DI BAWAH tombol Roll bulat (seperti bar energi di bawah tombol Roll Dice Dreams) ===== */
+html body #side .rcol .pnl.tn #diceMeter{grid-area:auto!important;grid-row:4!important;grid-column:1/-1!important;justify-self:center!important;align-self:start!important;width:210px!important;margin:16px 0 0!important}
+html body #side .rcol .pnl.tn #diceMeter .dm-bar{height:20px!important;border-radius:999px!important;background:rgba(0,0,0,.42)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 0 0 3px #fff6e2,0 0 0 5px #e3cfa2,0 5px 0 5px rgba(60,30,5,.3)!important}
+html body #side .rcol .pnl.tn #diceMeter .dm-bar::before{border-radius:999px}
