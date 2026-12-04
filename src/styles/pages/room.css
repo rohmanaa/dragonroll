@@ -106,3 +106,6 @@ button.pl.empty{width:100%;cursor:pointer;font:400 30px var(--font-title);color:
 #stage .pl.empty,#stage .pl.lock{background:#ddd1c6!important;border-color:#8a7c70;color:#4a423b}
 #stage button.pl.empty,#stage .pl.lock span{color:#4a423b;text-shadow:none}
 #stage .emp{color:#4a423b}
+
+/* bingkai luar panel Room memakai tekstur foto kayu (webp); border, bayangan, dan isi krem tidak diubah */
+#stage .panel{background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418}

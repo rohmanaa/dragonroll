@@ -36,6 +36,14 @@ t("client multiplayer memakai supabase-js lokal, bukan esm.sh", () => {
   assert.ok(!/esm\.sh/.test(js) && /\.\.\/vendor\/supabase-js-[\d.]+\.mjs/.test(js));
   assert.ok(fs.existsSync(path.join(root, "src/vendor/supabase-js-2.119.0.mjs")));
 });
+t("kode game (src/**/*.js|css) tidak memuat Google Fonts", () => {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === "vendor" ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
+  walk(path.join(root, "src")).filter(f => /\.(js|css)$/.test(f) && !/\.min\.js$/.test(f)).forEach(f => assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, "utf8")), path.relative(root, f)));
+});
+t("font duel (Inter, Pixelify Sans) tersedia lokal di fonts.css", () => {
+  const css = fs.readFileSync(path.join(root, "src/styles/fonts.css"), "utf8");
+  ["Inter", "Pixelify Sans"].forEach(f => assert.ok(css.includes("font-family:'" + f + "'"), f));
+});
 console.log(n + " tes lulus");
 
 
