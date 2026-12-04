@@ -10,7 +10,9 @@
        2. Pemain memilih bergantian sesuai urutan kursi awal (pemain 1 dulu). Kartu yang sudah dipilih terkunci dan sedikit terangkat.
           Komputer memilih sendiri. Bila hanya tersisa satu kartu, kartu itu otomatis jadi milik pemain terakhir (tanpa menunggu).
           Pemain manusia yang diam sampai waktu habis dipilihkan kartu acak (tidak pernah stuck).
-       3. Setelah semua kartu terpilih, kartu pemain manusia zoom ("GILIRAN KE N"), lalu semua kartu ter-flip menampilkan angka (besar) + nama pemain.
+       3. Begitu semua kartu terpilih, kartu tiap pemain manusia LANGSUNG zoom SERENTAK ("GILIRAN KE N" + angka + nama), masing-masing terbang dari
+          posisi kartunya sendiri (POV kartu masing-masing). Kartu lain TIDAK dibalik/ditampilkan (komputer tetap tertutup).
+          Cadangan bila animasi WAAPI tak tersedia: semua kartu di-flip seperti dulu.
        4. Layar ditutup; resolve(array pemain berurutan sesuai giliran). p.turnOrder ditulis dari angka kartu yang sama.
      UT.GameplayReady.cancel() — tutup + bersihkan semua timer (restart/unload). */
 (function (win, doc) {
@@ -168,17 +170,20 @@
         });
       }
 
-      /* Kartu milik pemain (POV) zoom ke depan layar, menampilkan "GILIRAN KE N", lalu kembali ke tempatnya. Murni visual (WAAPI). */
-      function popCard(s, p) {
+      /* Kartu milik pemain (POV) zoom ke depan layar, menampilkan "GILIRAN KE N", lalu kembali ke tempatnya. Murni visual (WAAPI).
+         Dipakai SERENTAK untuk semua pemain manusia: tiap kartu terbang dari posisinya sendiri ke slot tengah-layar ke-i dari h (rata kiri-kanan),
+         jadi tidak saling tumpuk. Mengembalikan durasi (ms) bila animasi jalan, 0 bila tidak. */
+      function popCard(s, p, i, h) {
         try {
-          var r = s.b.getBoundingClientRect(); if (!r.width || !s.b.animate) return false;
+          var r = s.b.getBoundingClientRect(); if (!r.width || !s.b.animate) return 0;
           var pop = el('div', 'rk-pop'); pop.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
           pop.style.setProperty('--pc', p.css || '#f1d04a');
           var tag = el('small', 'rk-pop-t', 'GILIRAN KE'), no = el('b', 'rk-pop-n', String(s.num)), nm = el('span', 'rk-pop-nm', p.name);
           pop.appendChild(tag); pop.appendChild(no); pop.appendChild(nm); root.appendChild(pop);
           s.b.style.visibility = 'hidden';
-          var vw = win.innerWidth, vh = win.innerHeight, k = Math.min(vh * 0.62 / r.height, vw * 0.6 / r.width, 2.6);
-          var dx = vw / 2 - (r.left + r.width / 2), dy = vh / 2 - (r.top + r.height / 2);
+          var vw = win.innerWidth, vh = win.innerHeight, k = Math.min(vh * 0.62 / r.height, (vw * 0.9 / h) / r.width, 2.6);
+          var tx = vw * (i + 1) / (h + 1), ty = vh / 2;
+          var dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height / 2);
           var mid = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
           var calm = false; try { calm = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
           var dur = calm ? 1 : 1500;
@@ -188,12 +193,11 @@
             { transform: 'translate(0,0) scale(1)', offset: 1 }
           ], { duration: dur, fill: 'both' });
           var txt = [tag, no, nm]; txt.forEach(function (n2) { n2.animate([{ opacity: 0 }, { opacity: 0, offset: .1 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .76 }, { opacity: 0 }], { duration: dur, fill: 'both' }); });
-          sfx('revealFirst');
           var done = function () { s.b.style.visibility = ''; if (pop.parentNode) pop.parentNode.removeChild(pop); };
           anim.onfinish = done; anim.oncancel = done;
-          reg('pop-clean'); A().start('pop-clean', dur + 200, done);
-          return true;
-        } catch (e) { return false; }
+          reg('pop-clean-' + i); A().start('pop-clean-' + i, dur + 200, done);
+          return dur;
+        } catch (e) { return 0; }
       }
 
       function take(s, p, auto) {
@@ -212,32 +216,30 @@
 
       function allPicked() {
         if (finished) return; finished = true; setAvail(false); time.classList.remove('active'); renderRoster(null, true);
-        setMessage('Membuka kartu…');
-        /* Setelah SEMUA kartu terpilih: kartu tiap pemain manusia (urutan kursi) zoom ke depan layar & menampilkan "GILIRAN KE N",
-           baru semua kartu di-flip. Pemain komputer tidak di-zoom. */
-        var queue = [];
-        players.forEach(function (p) { if (p.cpu) return; slots.forEach(function (s) { if (s.owner === p) queue.push(s); }); });
+        setMessage('Urutan giliran sudah ditentukan!');
+        var ordered = players.slice().sort(function (a, b) { return a.turnOrder - b.turnOrder; });
+        function finish(delay) { A().start(reg('pick-done'), delay, function () { if (ctx.cancelled) return; cancel(); resolve(ordered); }); }
+        /* Cadangan (tanpa WAAPI): semua kartu di-flip berurutan menurut angka, seperti sebelumnya. */
         function reveal() {
           if (ctx.cancelled) return;
-          var ordered = players.slice().sort(function (a, b) { return a.turnOrder - b.turnOrder; });
-          slots.forEach(function (s) { /* flip berurutan menurut angka: 1, 2, 3, ... */
+          slots.forEach(function (s) {
             s.b.style.setProperty('--dl', ((s.num - 1) * 140) + 'ms'); s.b.classList.add('revealed');
             if (s.num === 1) s.b.classList.add('first');
             s.b.setAttribute('aria-label', 'Giliran ' + s.num + ': ' + s.owner.name);
           });
-          sfx('revealFirst');
-          setMessage('Urutan giliran sudah ditentukan!');
-          renderRoster(null, true);
-          A().start(reg('pick-done'), (n - 1) * 140 + 500 + 1400, function () { if (ctx.cancelled) return; cancel(); resolve(ordered); });
+          sfx('revealFirst'); renderRoster(null, true);
+          finish((n - 1) * 140 + 500 + 1400);
         }
-        function zoomNext() {
+        /* Langsung setelah SEMUA terpilih: kartu tiap pemain manusia zoom SERENTAK (kiri-ke-kanan sesuai posisi kartu), kartu lain tetap tertutup. */
+        var mine = slots.filter(function (s) { return s.owner && !s.owner.cpu; });
+        A().start(reg('pick-zoom0'), 350, function () {
           if (ctx.cancelled) return;
-          var s = queue.shift();
-          if (!s) { A().start(reg('pick-flip'), 350, reveal); return; }
-          if (popCard(s, s.owner)) A().start(reg('pick-zoom'), 1900, zoomNext);
-          else zoomNext();
-        }
-        A().start(reg('pick-zoom0'), 500, zoomNext);
+          var dur = 0;
+          mine.forEach(function (s, i) { dur = Math.max(dur, popCard(s, s.owner, i, mine.length)); s.b.setAttribute('aria-label', 'Giliran ' + s.num + ': ' + s.owner.name); });
+          if (!dur) { reveal(); return; }
+          sfx('revealFirst');
+          finish(dur + 250);
+        });
       }
 
       doc.body.appendChild(root);
