@@ -30,3 +30,10 @@
 #dm-toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes dmIn{from{opacity:0;transform:scale(.85) translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#dbox{animation:none}#dm-toast{transition:none}}
+
+/* ===== TEKSTUR KAYU (hanya tekstur; ukuran, bingkai, bayangan, efek status & teks tidak berubah) =====
+   panel = kartu-kayu-tekstur.webp (sama dengan dialog lain/Karakter), kartu hari = bingkai kayu + isi kayu gelap (kartu-kayu-gelap.webp) */
+#dbox.ut-mk{background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #5a3418}
+/* rim kartu tetap terang seperti sebelumnya (dulu abu muda): kayu + lapisan krem tipis */
+#dailyMd .dc.ut-sc{background:linear-gradient(rgba(255,236,200,.62) 0 50%,rgba(255,236,200,.42) 50%),url(../../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center/cover no-repeat #a5835a}
+#dailyMd .dc .ut-sc-ico{background:url(../../../assets/images/ui/panel-dialog/kartu-kayu-gelap.webp) center/cover no-repeat #241509}
