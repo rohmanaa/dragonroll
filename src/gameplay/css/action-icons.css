@@ -50,14 +50,14 @@ html body #side .rcol .pnl.tn #btnRoll::after{
   transform:scale(.94);
 }
 
-/* ===== Tombol aksi BULAT (gaya Dice Dreams), warna menurut aksi: Roll = HIJAU (kubus), Hancurkan/crystal = ORANYE (kristal), Serang = MERAH (pedang).
-   Tulisan melengkung tebal di bawah (Roll: HOLD FOR AUTO ROLL), chip modifikator di kanan atas. Tombol Auto terpisah disembunyikan (diganti tahan-Roll). */
+/* ===== Tombol aksi BULAT (gaya Dice Dreams), warna menurut aksi: Roll = HIJAU (dadu), Hancurkan/crystal = ORANYE (kristal), Serang = MERAH (pedang silang).
+   Ikon = aset yang sudah ada (assets/images/ui/white-glyphs/*.webp), tulisan melengkung = huruf HTML yang diputar (tanpa SVG), ring tahan = conic-gradient.
+   Roll: tahan = AUTO ROLL. Chip modifikator di kanan atas. Tombol Auto terpisah disembunyikan (diganti tahan-Roll). */
+html body #side .rcol .pnl.tn #btnAuto{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 #btnRoll{--rb-a:#a8f774;--rb-b:#4fd043;--rb-c:#2b9f2e;--rb-d:#1a7522;--rb-line:#14591a;--rb-in:rgba(0,70,12,.5);--rb-sh:rgba(8,50,10,.34)}
 #btnRoll[data-action="hancurkan"]{--rb-a:#ffc872;--rb-b:#ff9d24;--rb-c:#e8730a;--rb-d:#bd520a;--rb-line:#8a3d05;--rb-in:rgba(120,45,0,.5);--rb-sh:rgba(70,30,5,.34)}
 #btnRoll[data-action="serang"]{--rb-a:#ff8f6e;--rb-b:#f4472f;--rb-c:#d42a1f;--rb-d:#b81c16;--rb-line:#8a120e;--rb-in:rgba(110,0,0,.5);--rb-sh:rgba(60,10,5,.34)}
-html body #side .rcol .pnl.tn #btnAuto{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
-html body #side .rcol .pnl.tn #btnRoll{position:relative!important;overflow:visible!important}
-html body #side .rcol .pnl.tn #btnRoll{--roll-size:176px;grid-column:1/-1!important;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html body #side .rcol .pnl.tn #btnRoll{position:relative!important;overflow:visible!important;--roll-size:176px;grid-column:1/-1!important;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html body #side .rcol .pnl.tn #btnRoll #btnRollIcon{display:none!important}
 html body #side .rcol .pnl.tn #btnRoll .rb{
   display:block;position:absolute;inset:0;border-radius:50%;
@@ -65,24 +65,35 @@ html body #side .rcol .pnl.tn #btnRoll .rb{
   box-shadow:0 0 0 5px #fff6e2,0 0 0 9px #e3cfa2,0 10px 0 9px var(--rb-sh),inset 0 -14px 22px var(--rb-in),inset 0 10px 16px rgba(255,255,255,.28);
   transition:transform .1s,filter .12s}
 html body #side .rcol .pnl.tn #btnRoll .rb::before{content:"";position:absolute;left:16%;top:6%;width:50%;height:22%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-18deg)}
-html body #side .rcol .pnl.tn #btnRoll .rb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#btnRoll .rb-top{fill:#fff;stroke:#fff}#btnRoll .rb-lf{fill:#ece6ee;stroke:#ece6ee}#btnRoll .rb-rt{fill:#cdc3d3;stroke:#cdc3d3}
-#btnRoll .rb-top,#btnRoll .rb-lf,#btnRoll .rb-rt{stroke-width:7;stroke-linejoin:round}
-#btnRoll .rb-pip{fill:var(--rb-c);opacity:.9}
-#btnRoll .rb-cube{transform-origin:100px 84px;filter:drop-shadow(0 5px 3px rgba(90,5,0,.55))}
-#btnRoll .rb-t{font-family:var(--gh-title,"Lilita One",Impact,"Baloo 2",sans-serif);font-size:16.5px;font-weight:900;letter-spacing:.6px;fill:#fff;stroke:var(--rb-line);stroke-width:5px;stroke-linejoin:round;paint-order:stroke fill}
-#btnRoll .rb-stop{display:none}
+/* ikon (aset putih) menurut aksi */
+#btnRoll .rb-ic{display:none;position:absolute;left:50%;top:40%;width:42%;height:auto;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.38))}
+#btnRoll .rb-ic-roll{display:block}
+#btnRoll[data-action="hancurkan"] .rb-ic-roll,#btnRoll[data-action="serang"] .rb-ic-roll{display:none}
+#btnRoll[data-action="hancurkan"] .rb-ic-crash{display:block}
+#btnRoll[data-action="serang"] .rb-ic-atk{display:block}
+/* tulisan melengkung di busur bawah: tiap huruf diputar --a lalu didorong ke bawah sejauh R (tebal: outline berlapis) */
+#btnRoll .rb-arc{display:none;position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;
+  --R:calc(var(--roll-size)*.37);font-family:var(--gh-title,"Lilita One",Impact,"Baloo 2",sans-serif);font-weight:900;font-size:calc(var(--roll-size)*.082);line-height:1;color:#fff;-webkit-text-stroke:.7px #fff;
+  text-shadow:-1.6px -1.6px 0 var(--rb-line),1.6px -1.6px 0 var(--rb-line),-1.6px 1.6px 0 var(--rb-line),1.6px 1.6px 0 var(--rb-line),0 -2px 0 var(--rb-line),0 2px 0 var(--rb-line),-2px 0 0 var(--rb-line),2px 0 0 var(--rb-line),0 3px 2px rgba(0,0,0,.3)}
+#btnRoll .rb-arc b{position:absolute;left:0;top:0;font-weight:inherit;transform-origin:0 0;transform:rotate(var(--a)) translateY(var(--R)) translate(-50%,-50%)}
+#btnRoll .rb-hold{display:block}
 #btnRoll.auto-on .rb-hold{display:none}#btnRoll.auto-on .rb-stop{display:block}
-#btnRoll .rb-prog{fill:none;stroke:#ffd23f;stroke-width:7;stroke-linecap:round;stroke-dasharray:585;stroke-dashoffset:585;opacity:0}
-#btnRoll.hold-prog .rb-prog{opacity:1;animation:rbFill .65s linear forwards}
-@keyframes rbFill{to{stroke-dashoffset:0}}
+#btnRoll[data-action="serang"] .rb-hold,#btnRoll[data-action="serang"] .rb-stop,#btnRoll[data-action="hancurkan"] .rb-hold,#btnRoll[data-action="hancurkan"] .rb-stop{display:none}
+#btnRoll[data-action="serang"] .rb-m-serang{display:block}
+#btnRoll[data-action="hancurkan"] .rb-m-crush{display:block}
+/* ring progres tahan (0,65 dtk) */
+@property --hp{syntax:"<angle>";inherits:false;initial-value:0deg}
+#btnRoll .rb-prog{position:absolute;inset:-9px;border-radius:50%;pointer-events:none;opacity:0;--hp:0deg;
+  background:conic-gradient(#ffd23f var(--hp),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+#btnRoll.hold-prog .rb-prog{opacity:1;animation:rbHold .65s linear forwards}
+@keyframes rbHold{to{--hp:360deg}}
 #btnRoll.auto-on .rb{box-shadow:0 0 0 5px #d6ffd9,0 0 0 9px #5ef08a,0 0 22px 10px rgba(94,240,138,.55),0 10px 0 9px var(--rb-sh),inset 0 -14px 22px var(--rb-in),inset 0 10px 16px rgba(255,255,255,.28)!important}
-#btnRoll.auto-on .rb-cube{animation:rbPulse 1.1s ease-in-out infinite}
-@keyframes rbPulse{50%{transform:scale(1.08)}}
+#btnRoll.auto-on .rb-ic-roll{animation:rbPulse 1.1s ease-in-out infinite}
+@keyframes rbPulse{50%{transform:translate(-50%,-50%) scale(1.1)}}
 #btnRoll:not(:disabled):hover .rb{filter:brightness(1.07)}
 #btnRoll:not(:disabled):active .rb{transform:translateY(5px) scale(.97)}
 #btnRoll:disabled .rb{filter:grayscale(.85) brightness(.82)}
-/* chip kanan atas (seperti chip x3): chip pertama menempel di sudut kanan atas, berikutnya menumpuk KE ATAS agar tidak menutupi tulisan HOLD */
+/* chip kanan atas (seperti chip x3): chip pertama menempel di sudut kanan atas, berikutnya menumpuk KE ATAS agar tidak menutupi tulisan */
 html body #side .rcol .pnl.tn #btnRoll .rb-chips{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;position:absolute;right:-22px;bottom:68%;z-index:3;pointer-events:none}
 #btnRoll .rb-chip{display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:29px;border:4px solid #fff;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:rbChipIn .3s cubic-bezier(.2,1.5,.4,1) both}
 #btnRoll .rb-chip b{display:block;font:400 25px/1 var(--gh-title,"Lilita One",Impact,sans-serif);text-shadow:0 2px 0 rgba(0,0,0,.5);white-space:nowrap}
@@ -92,14 +103,4 @@ html body #side .rcol .pnl.tn #btnRoll .rb-chips{display:flex;flex-direction:col
 #btnRoll .rb-chip.bonus{background:linear-gradient(#5db6ff,#2a69d8)}
 #btnRoll .rb-chip.odd,#btnRoll .rb-chip.even{background:linear-gradient(#c58bff,#7a35d0)}
 @keyframes rbChipIn{from{transform:scale(.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){#btnRoll .rb-chip,#btnRoll.auto-on .rb-cube{animation:none}#btnRoll.hold-prog .rb-prog{animation-duration:.01s}}
-
-/* ikon & tulisan menurut aksi */
-#btnRoll .rb-sword,#btnRoll .rb-crash,#btnRoll .rb-m-serang,#btnRoll .rb-m-crush{display:none}
-#btnRoll .rb-sword,#btnRoll .rb-crash{filter:drop-shadow(0 5px 3px rgba(60,10,0,.5))}
-#btnRoll[data-action="serang"] .rb-cube,#btnRoll[data-action="hancurkan"] .rb-cube{display:none}
-#btnRoll[data-action="serang"] .rb-sword{display:inline}
-#btnRoll[data-action="hancurkan"] .rb-crash{display:inline}
-#btnRoll[data-action="serang"] .rb-hold,#btnRoll[data-action="serang"] .rb-stop,#btnRoll[data-action="hancurkan"] .rb-hold,#btnRoll[data-action="hancurkan"] .rb-stop{display:none}
-#btnRoll[data-action="serang"] .rb-m-serang{display:inline}
-#btnRoll[data-action="hancurkan"] .rb-m-crush{display:inline}
+@media (prefers-reduced-motion:reduce){#btnRoll .rb-chip,#btnRoll.auto-on .rb-ic-roll{animation:none}#btnRoll.hold-prog .rb-prog{animation-duration:.01s}}
