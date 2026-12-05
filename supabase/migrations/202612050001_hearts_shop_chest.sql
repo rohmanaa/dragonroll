@@ -1,5 +1,6 @@
 -- Hati (paha) tahap 3: BELI PAHA dengan Emerald + PAHA SEBAGAI HADIAH CHEST. Terapkan SETELAH 202611440001_hearts_friends.sql.
---   * hearts_buy(): 1 paha = _hb_price() Emerald, maks _hb_daily() kali / hari (tanggal Asia/Jakarta), hanya bila stok < 5 (tidak mubazir).
+--   * hearts_buy(): harga NAIK tiap beli dalam sehari (_hb_price(n), n = beli ke-berapa hari ini: 1,3,5,7,10,15, lalu +5 tiap beli),
+--     maks _hb_daily() kali / hari (tanggal Asia/Jakarta), hanya bila stok < 5 (tidak mubazir). Harga kembali 1 Emerald besok.
 --   * Chest: _chest_roll menambah 'hearts' (Kayu 5% / Perak 15% / Emas 30% -> 1 paha; Diamond selalu 2). chest_collect & chest_buy
 --     memberikan hati lewat _hg_grant (boleh > 5, isi ulang otomatis tetap berhenti di 5) dan mengembalikan 'hearts'.
 --   * hearts_get (dan hearts_buy) memuat buy_price & buy_left.
@@ -8,9 +9,14 @@
 alter table public.player_hearts add column if not exists buy_day date;
 alter table public.player_hearts add column if not exists buy_n int not null default 0;
 
-create or replace function public._hb_price() returns int language sql immutable as $$ select 10 $$;
-create or replace function public._hb_daily() returns int language sql immutable as $$ select 5 $$;
-revoke all on function public._hb_price(), public._hb_daily() from public, anon, authenticated;
+create or replace function public._hb_daily() returns int language sql immutable as $$ select 10 $$;
+-- Harga beli ke-(p_done + 1) hari ini: 1, 3, 5, 7, 10, 15, lalu naik 5 tiap beli (20, 25, ...).
+create or replace function public._hb_price(p_done int) returns int language sql immutable as $$
+  select case when p_done < 0 then 1
+              when p_done < 6 then (array[1, 3, 5, 7, 10, 15])[p_done + 1]
+              else 15 + 5 * (p_done - 5) end
+$$;
+revoke all on function public._hb_price(int), public._hb_daily() from public, anon, authenticated;
 
 -- Tambah p_n hati ke stok (menormalkan isi ulang dulu supaya tidak hilang oleh batas 5).
 create or replace function public._hg_grant(p_user uuid, p_n int) returns void
@@ -37,7 +43,12 @@ create or replace function public._hb_left(r public.player_hearts) returns int
 language sql stable as $$
   select greatest(0, public._hb_daily() - case when r.buy_day = public._hg_today() then r.buy_n else 0 end)
 $$;
-revoke all on function public._hb_left(public.player_hearts) from public, anon, authenticated;
+-- Harga pembelian BERIKUTNYA untuk pemain ini (berdasarkan jumlah beli hari ini).
+create or replace function public._hb_next(r public.player_hearts) returns int
+language sql stable as $$
+  select public._hb_price(case when r.buy_day = public._hg_today() then r.buy_n else 0 end)
+$$;
+revoke all on function public._hb_left(public.player_hearts), public._hb_next(public.player_hearts) from public, anon, authenticated;
 
 create or replace function public.hearts_get() returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -47,7 +58,7 @@ begin
   perform public._hearts_ensure(v_uid);
   perform public._hg_touch(v_uid);
   select * into r from public.player_hearts where user_id = v_uid;
-  return public._hearts_json(r) || jsonb_build_object('buy_price', public._hb_price(), 'buy_left', public._hb_left(r));
+  return public._hearts_json(r) || jsonb_build_object('buy_price', public._hb_next(r), 'buy_left', public._hb_left(r));
 end;
 $$;
 revoke all on function public.hearts_get() from public, anon;
@@ -56,7 +67,7 @@ grant execute on function public.hearts_get() to authenticated;
 -- Beli 1 paha. Gagal -> {ok:false, reason: gem-kurang | batas-harian | sudah-penuh | sedang-diproses}.
 create or replace function public.hearts_buy() returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare v_uid uuid := auth.uid(); v_day date := public._hg_today(); v_wal public.player_wallet; r public.player_hearts; v_n int; v_w jsonb;
+declare v_uid uuid := auth.uid(); v_day date := public._hg_today(); v_wal public.player_wallet; r public.player_hearts; v_n int; v_w jsonb; v_price int;
 begin
   if v_uid is null then raise exception 'AUTH_REQUIRED'; end if;
   perform public._wallet_ensure(v_uid);
@@ -70,17 +81,18 @@ begin
   if v_n >= public._hb_daily() then
     return jsonb_build_object('ok', false, 'reason', 'batas-harian', 'buy_left', 0);
   end if;
-  if v_wal.gems < public._hb_price() then
-    return jsonb_build_object('ok', false, 'reason', 'gem-kurang', 'price', public._hb_price());
+  v_price := public._hb_price(v_n);
+  if v_wal.gems < v_price then
+    return jsonb_build_object('ok', false, 'reason', 'gem-kurang', 'price', v_price);
   end if;
 
-  v_w := public._wallet_apply(v_uid, 0, -public._hb_price(), 'heart_buy', v_day::text || ':' || (v_n + 1));
+  v_w := public._wallet_apply(v_uid, 0, -v_price, 'heart_buy', v_day::text || ':' || (v_n + 1));
   if coalesce((v_w ->> 'duplicate')::boolean, false) then return jsonb_build_object('ok', false, 'reason', 'sedang-diproses'); end if;
   perform public._hg_grant(v_uid, 1);
   update public.player_hearts set buy_day = v_day, buy_n = v_n + 1 where user_id = v_uid;
   select * into r from public.player_hearts where user_id = v_uid;
-  return public._hearts_json(r) || jsonb_build_object('buy_price', public._hb_price(), 'buy_left', public._hb_left(r),
-           'bought', 1, 'gems', v_w -> 'gems');
+  return public._hearts_json(r) || jsonb_build_object('buy_price', public._hb_next(r), 'buy_left', public._hb_left(r),
+           'bought', 1, 'paid', v_price, 'gems', v_w -> 'gems');
 end;
 $$;
 revoke all on function public.hearts_buy() from public, anon;

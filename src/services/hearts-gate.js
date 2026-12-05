@@ -68,7 +68,7 @@
     /* tombol beli: hanya bila stok < penuh dan jatah harian masih ada (buyLeft null = belum dimuat -> tampil, server yang memutuskan) */
     var left = s.buyLeft, show = n < max && (left == null || left > 0);
     b.hidden = !show; b.disabled = busy;
-    b.textContent = 'BELI 1 PAHA · ' + (s.buyPrice || 10) + ' Emerald';
+    b.textContent = 'BELI 1 PAHA · ' + (s.buyPrice || 1) + ' Emerald';
     st.textContent = note || (show && left != null ? 'Sisa beli hari ini: ' + left : (n < max && left === 0 ? 'Batas beli hari ini tercapai.' : ''));
   }
   var REASON = { 'gem-kurang': 'Emerald tidak cukup.', 'batas-harian': 'Batas beli hari ini tercapai.', 'sudah-penuh': 'Paha sudah penuh.',
@@ -78,7 +78,7 @@
     busy = true; note = ''; tick();
     H.buy().then(function (r) {
       busy = false;
-      note = (r && r.ok) ? '+1 paha! Emerald terpotong ' + (H.snapshot().buyPrice || 10) + '.' : (REASON[r && r.reason] != null ? REASON[r && r.reason] : 'Gagal membeli.');
+      note = (r && r.ok) ? '+1 paha! Emerald terpotong ' + (r.paid || 0) + '. Beli lagi hari ini lebih mahal.' : (REASON[r && r.reason] != null ? REASON[r && r.reason] : 'Gagal membeli.');
       tick();
     }, function () { busy = false; note = REASON.jaringan; tick(); });
   }

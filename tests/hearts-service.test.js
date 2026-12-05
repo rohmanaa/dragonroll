@@ -86,11 +86,11 @@ function setup(handlers, opts) {
 
   // tahap 3: beli paha dengan Emerald
   let wallet = null;
-  s = setup({ hearts_buy: async () => ({ data: { ok: true, hearts: 3, max: 5, regen_secs: 900, next_in_secs: 600, buy_price: 10, buy_left: 4, gems: 90 }, error: null }) });
-  s.svc = create({ PlayerData: { serverMode: () => true, applyServerWallet: o => { wallet = o; } }, getClient: async () => ({ rpc: async (n, a) => { s.calls.push([n, a]); return { data: { ok: true, hearts: 3, max: 5, regen_secs: 900, next_in_secs: 600, buy_price: 10, buy_left: 4, gems: 90 }, error: null }; } }), now: () => T0 });
+  s = setup({ hearts_buy: async () => ({ data: { ok: true, hearts: 3, max: 5, regen_secs: 900, next_in_secs: 600, buy_price: 3, buy_left: 4, gems: 90 }, error: null }) });
+  s.svc = create({ PlayerData: { serverMode: () => true, applyServerWallet: o => { wallet = o; } }, getClient: async () => ({ rpc: async (n, a) => { s.calls.push([n, a]); return { data: { ok: true, hearts: 3, max: 5, regen_secs: 900, next_in_secs: 600, buy_price: 3, buy_left: 4, gems: 90 }, error: null }; } }), now: () => T0 });
   r = await s.svc.buy(); assert.strictEqual(r.ok, true);
   assert.deepStrictEqual(wallet, { gems: 90 }, 'Emerald tercermin ke dompet lokal');
-  sn = s.svc.snapshot(); assert.deepStrictEqual([sn.hearts, sn.buyLeft, sn.buyPrice], [3, 4, 10]);
+  sn = s.svc.snapshot(); assert.deepStrictEqual([sn.hearts, sn.buyLeft, sn.buyPrice], [3, 4, 3]);
   s = setup({ hearts_buy: async () => ({ data: { ok: false, reason: 'batas-harian', buy_left: 0 }, error: null }) });
   r = await s.svc.buy(); assert.strictEqual(r.reason, 'batas-harian'); assert.strictEqual(s.svc.snapshot().buyLeft, 0);
   s = setup({}, { enabled: false }); assert.strictEqual((await s.svc.buy()).reason, 'mode-lokal');

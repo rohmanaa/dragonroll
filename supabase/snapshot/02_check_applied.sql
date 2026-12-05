@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 69 migrasi (202611050001 s/d 202612050001); 186 fungsi, 34 tabel, 24 kolom tambahan.
+-- Cakupan: 69 migrasi (202611050001 s/d 202612050001); 187 fungsi, 34 tabel, 24 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -22,9 +22,10 @@ with fn(name, md5) as (values
   ('_daily_effective_claimed', 'cc5e7c50fd4802f75f05d7b23fe064d9'),
   ('_daily_frame_order', '69391beae3ada1560296c1a4dde674df'),
   ('_daily_reward_for', 'be21014e7fefe930efd4baf2cf359586'),
-  ('_hb_daily', 'b90761be823335839e15261696692e76'),
+  ('_hb_daily', '68c02e318f650f5efb78cbfa1c972995'),
   ('_hb_left', '82c9f5f7466c51c36b7b065610e0fff9'),
-  ('_hb_price', '68c02e318f650f5efb78cbfa1c972995'),
+  ('_hb_next', 'dbb44c90351c0a957dbd9e6bf5349d82'),
+  ('_hb_price', '658083e5210f92abe70ad27aaaf5a618'),
   ('_hearts_ensure', '690fe04a6ef1c1eae9b0bed3eb232d83'),
   ('_hearts_json', '276a9b25876cd93111b772d8ab3cff9b'),
   ('_hearts_max', 'b90761be823335839e15261696692e76'),
@@ -122,10 +123,10 @@ with fn(name, md5) as (values
   ('get_my_prefs', '2ddaa6cf899e55c04d088a2ee8ba4813'),
   ('get_my_profile', 'f7c7ebe12cf3ac45346946d15cee6032'),
   ('heartbeat_game_room', '9c0757784f6dae9a62c02235b82a3bd0'),
-  ('hearts_buy', 'b37094f295e90f004ab787e4f59ccc8c'),
+  ('hearts_buy', '372b73ddf44edb4fc1fa6c13d7c4ae2a'),
   ('hearts_consume', 'ca6099006fb173239f47f11f6d028fad'),
   ('hearts_friends', '76f2407f6e5e1ad3d067a141b2812a0f'),
-  ('hearts_get', '5a56ac8dd3152ef772eabd5f79d7c3f7'),
+  ('hearts_get', 'b88e5be83758a6dfbfa2b7112574a92c'),
   ('hearts_send', '20b2c5fb77832830d3ef5c1f9ccb4865'),
   ('inventory_get', '4d7706e3303d41f014a4eb0dad0bed9f'),
   ('is_game_room_member', '196d32436b3461409c2277de98d37e50'),
@@ -275,6 +276,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (186 fungsi, 34 tabel, 24 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (187 fungsi, 34 tabel, 24 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;

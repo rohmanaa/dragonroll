@@ -31,7 +31,7 @@
     var PD = deps.PlayerData;
     var now = deps.now || function () { return Date.now(); };
     var inflight = false, listeners = [];
-    var state = { known: false, hearts: DEFAULT_MAX, max: DEFAULT_MAX, regenSecs: DEFAULT_REGEN, nextAt: null, buyPrice: 10, buyLeft: null };
+    var state = { known: false, hearts: DEFAULT_MAX, max: DEFAULT_MAX, regenSecs: DEFAULT_REGEN, nextAt: null, buyPrice: 1, buyLeft: null };
     var buying = false;
 
     function enabled() {

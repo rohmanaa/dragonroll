@@ -21,29 +21,32 @@ insert into out select 'b3', public.hearts_buy();
 insert into out select 'b4', public.hearts_buy();
 reset role;
 do $$ begin
-  assert (select (v->>'buy_price')::int from out where k='get') = 10 and (select (v->>'buy_left')::int from out where k='get') = 5;
+  assert (select (v->>'buy_price')::int from out where k='get') = 1 and (select (v->>'buy_left')::int from out where k='get') = 10;
   assert (select v->>'reason' from out where k='full') = 'sudah-penuh', 'stok penuh tidak bisa beli';
   assert (select (v->>'hearts')::int from out where k='b1') = 3, '2 + 1 = 3';
-  assert (select (v->>'buy_left')::int from out where k='b1') = 4;
+  assert (select (v->>'buy_left')::int from out where k='b1') = 9;
+  assert (select (v->>'paid')::int from out where k='b1') = 1 and (select (v->>'buy_price')::int from out where k='b1') = 3, 'beli 1 = 1, berikutnya 3';
+  assert (select (v->>'paid')::int from out where k='b2') = 3 and (select (v->>'paid')::int from out where k='b3') = 5, 'beli 2 = 3, beli 3 = 5';
+  assert array(select public._hb_price(i) from generate_series(0, 8) i) = array[1,3,5,7,10,15,20,25,30], 'tangga harga';
   assert (select (v->>'hearts')::int from out where k='b3') = 5;
   assert (select v->>'reason' from out where k='b4') = 'sudah-penuh';
-  assert (select gems from public.player_wallet where user_id='dddddddd-0000-0000-0000-000000000001') = 70, '3 x 10 Emerald terpotong';
+  assert (select gems from public.player_wallet where user_id='dddddddd-0000-0000-0000-000000000001') = 91, '1 + 3 + 5 Emerald terpotong';
 end $$;
 
 -- batas harian & saldo kurang
-update public.player_hearts set hearts = 0, regen_at = now(), buy_day = public._hg_today(), buy_n = 5 where user_id='dddddddd-0000-0000-0000-000000000001';
+update public.player_hearts set hearts = 0, regen_at = now(), buy_day = public._hg_today(), buy_n = 10 where user_id='dddddddd-0000-0000-0000-000000000001';
 set role authenticated; select set_config('request.jwt.claim.sub','dddddddd-0000-0000-0000-000000000001',false);
 insert into out select 'cap', public.hearts_buy();
 reset role;
 update public.player_hearts set buy_n = 0 where user_id='dddddddd-0000-0000-0000-000000000001';
-update public.player_wallet set gems = 9 where user_id='dddddddd-0000-0000-0000-000000000001';
+update public.player_wallet set gems = 0 where user_id='dddddddd-0000-0000-0000-000000000001';
 set role authenticated; select set_config('request.jwt.claim.sub','dddddddd-0000-0000-0000-000000000001',false);
 insert into out select 'poor', public.hearts_buy();
 reset role;
 do $$ begin
   assert (select v->>'reason' from out where k='cap') = 'batas-harian';
   assert (select v->>'reason' from out where k='poor') = 'gem-kurang';
-  assert (select gems from public.player_wallet where user_id='dddddddd-0000-0000-0000-000000000001') = 9, 'gagal beli tidak memotong';
+  assert (select gems from public.player_wallet where user_id='dddddddd-0000-0000-0000-000000000001') = 0, 'gagal beli tidak memotong';
 end $$;
 
 -- _hg_grant: stok penuh -> boleh > 5; sedang isi ulang -> tidak hilang
