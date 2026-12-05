@@ -14,3 +14,5 @@ import '../gameplay/js/match-guard.js';
 window.addEventListener('load',function(){ setTimeout(function(){ try{ window.UT.GameplayMatchGuard.reportAbandoned(); }catch(e){} },2500); });
 
 UT.PageShell.renderBase({"frameGuard":false,"bootGuard":false,"commonCss":false});
+
+try{ if(/[?&]perf=1/.test(location.search)) import('../core/perf-hud.js'); }catch(e){}
