@@ -23,7 +23,7 @@
   ];
 
   /* Lampu latar (menyala hanya saat malam, CSS html[data-ambience="night"]). Posisi = pecahan gambar latar (x,y 0..1); r = radius cahaya (pecahan lebar gambar);
-     t: 'brazier' (tungku batu bara: api + cahaya lebar) | 'lamp' (lentera kecil). Dipakai lewat data-lights="lobby" (gambar lobby-kastel.webp 1764x891). */
+     t: 'brazier' (tungku batu bara: api + cahaya lebar) | 'lamp' (lentera kecil). Dipakai lewat data-lights="lobby" (cocok HANYA untuk gambar kastel lama 1764x891; lobby kini memakai lobby-ular-tangga.webp tanpa lampu). */
   var LIGHTSETS = {
     lobby: { w: 1764, h: 891, items: [
       { x: .087, y: .600, r: .085, t: 'brazier', dl: 0 },

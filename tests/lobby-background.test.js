@@ -8,7 +8,7 @@ const lobby = PG.readFileSync(path.join(root, 'pages/lobby.html'), 'utf8');
 
 assert.ok(rawLobby.includes('src/styles/pages/lobby.css'));
 assert.ok(lobby.includes('src/styles/scene-bg.css'));
-assert.ok(lobby.includes('src/renderers/scene-bg.js" data-auto data-preset="soft" data-image="assets/images/background/lobby-kastel.webp" data-lights="lobby"'));
+assert.ok(lobby.includes('src/renderers/scene-bg.js" data-auto data-preset="soft" data-image="assets/images/background/lobby-ular-tangga.webp"'));
 assert.ok(lobby.includes('.sbg-clouds{display:none!important}'));
 assert.ok(lobby.includes('.sbg-stars,.sbg-moon,.sbg-fog,.sbg-rays{display:none!important}'));
 assert.ok(lobby.includes('.sbg-lights{opacity:.3}'));
@@ -27,7 +27,8 @@ assert.ok(lobby.includes('src/fx/floating-island.js'));
 assert.ok(lobby.includes('UT.FloatingIsland.contactShadow(THREE'));
 assert.ok(!lobby.includes('UT.FloatingIsland.create(THREE'));
 assert.ok(!lobby.includes('id="bdrop"'));
-assert.ok(lobby.includes('assets/images/background/lobby-kastel.webp'));
+assert.ok(lobby.includes('assets/images/background/lobby-ular-tangga.webp'));
+assert.ok(!lobby.includes('lobby-kastel.webp') && !lobby.includes('data-lights="lobby"'), 'latar kastel lama & lampu khusus kastel sudah dilepas');
 assert.ok(!lobby.includes('lobby-bg.webp'));
 /* Emerald & Coin = komponen bersama resource-bar (ikon dipecahkan oleh komponen, bukan ditulis di lobby.html) */
 assert.ok(lobby.includes('data-rbar="gem"') && lobby.includes('data-rbar="coin"'));
@@ -40,7 +41,7 @@ assert.ok(lobby.includes('bc.tick(motionDt)'));
 assert.ok(lobby.includes('const lobbyActs='));
 assert.ok(!lobby.includes("$('#md').classList"));
 
-const background = PG.readFileSync(path.join(root, 'assets/images/background/lobby-kastel.webp'));
+const background = PG.readFileSync(path.join(root, 'assets/images/background/lobby-ular-tangga.webp'));
 assert.strictEqual(background.toString('ascii', 0, 4), 'RIFF');
 assert.strictEqual(background.toString('ascii', 8, 12), 'WEBP');
 for (const icon of ['assets/images/ui/hud/ikon-koin-emas.webp']) {
