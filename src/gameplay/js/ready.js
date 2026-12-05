@@ -10,9 +10,9 @@
        2. Pemain memilih bergantian sesuai urutan kursi awal (pemain 1 dulu). Kartu yang sudah dipilih terkunci dan sedikit terangkat.
           Komputer memilih sendiri. Bila hanya tersisa satu kartu, kartu itu otomatis jadi milik pemain terakhir (tanpa menunggu).
           Pemain manusia yang diam sampai waktu habis dipilihkan kartu acak (tidak pernah stuck).
-       3. Begitu semua kartu terpilih, kartu tiap pemain manusia LANGSUNG zoom SERENTAK ("GILIRAN KE N" + angka + nama), masing-masing terbang dari
-          posisi kartunya sendiri (POV kartu masing-masing). Kartu lain TIDAK dibalik/ditampilkan (komputer tetap tertutup).
-          Cadangan bila animasi WAAPI tak tersedia: semua kartu di-flip seperti dulu.
+       3. Begitu semua kartu terpilih, SEMUA kartu ter-flip berurutan (1,2,3,...) menampilkan angka + nama pemain. Setelah semuanya terbuka,
+          kartu tiap pemain manusia zoom SINEMATIK SERENTAK (latar digelapkan, sinar, miring 3D, kilau, angka "menghantam", percikan; "GILIRAN KE N"),
+          masing-masing terbang dari posisi kartunya sendiri (POV kartu masing-masing). Komputer tidak di-zoom.
        4. Layar ditutup; resolve(array pemain berurutan sesuai giliran). p.turnOrder ditulis dari angka kartu yang sama.
      UT.GameplayReady.cancel() — tutup + bersihkan semua timer (restart/unload). */
 (function (win, doc) {
@@ -66,6 +66,15 @@
     '@keyframes rkIn{from{transform:rotateY(-90deg);visibility:visible}to{transform:rotateY(0);visibility:visible}}' +
     '@media (prefers-reduced-motion:reduce){#readyScreen .rk.revealed .rk-f,#readyScreen .rk.revealed .rk-b{animation-duration:.01s}}' +
     '@media (prefers-reduced-motion:reduce){#readyScreen .rk-in{transition:none}}' +
+    /* zoom sinematik: latar digelapkan (vinyet), sinar berputar, kartu miring 3D + kilau, angka menghantam, percikan */
+    "#readyScreen .rd-box{transition:filter .45s ease}#readyScreen.rk-focus .rd-box{filter:brightness(.5) blur(2px)}" +
+    "#readyScreen .rk-spot{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.07) 0,rgba(6,4,18,.55) 48%,rgba(3,2,10,.92) 100%)}" +
+    "#readyScreen .rk-rays{position:fixed;width:110vmax;height:110vmax;z-index:4;pointer-events:none;opacity:0;mix-blend-mode:screen;background:repeating-conic-gradient(from 0deg,rgba(255,212,90,.34) 0 5deg,transparent 5deg 16deg);background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--pc,#ffd45a) 40%,transparent) 0 5deg,transparent 5deg 16deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 56%);mask:radial-gradient(circle,#000 0,transparent 56%)}" +
+    "#readyScreen .rk-pop{backface-visibility:hidden}" +
+    "#readyScreen .rk-shine{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:var(--pop-art,none) center/100% 100% no-repeat;mask:var(--pop-art,none) center/100% 100% no-repeat}" +
+    "#readyScreen .rk-shine>i{position:absolute;top:-10%;bottom:-10%;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);mix-blend-mode:overlay;transform:translateX(-160%) skewX(-18deg)}" +
+    "#readyScreen .rk-pop-n{display:inline-block;will-change:transform}" +
+    "#readyScreen .rk-spark{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;z-index:6;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--pc,#ffd45a) 55%,transparent 72%);box-shadow:0 0 10px var(--pc,#ffd45a)}" +
     /* landscape pendek: kartu dikecilkan agar muat tanpa scroll */
     '@media (orientation:landscape) and (max-height:430px){#readyScreen .rd-box{padding:8px 10px 10px}#readyScreen .rd-sub{margin:2px 0 4px;font-size:10px}' +
     '#readyScreen .rd-time{margin:0 0 4px;padding:2px 10px;font-size:16px}#readyScreen .rk-grid{gap:8px;padding-top:10px}#readyScreen .rk{height:clamp(96px,36vh,140px)}' +
@@ -170,30 +179,59 @@
         });
       }
 
-      /* Kartu milik pemain (POV) zoom ke depan layar, menampilkan "GILIRAN KE N", lalu kembali ke tempatnya. Murni visual (WAAPI).
-         Dipakai SERENTAK untuk semua pemain manusia: tiap kartu terbang dari posisinya sendiri ke slot tengah-layar ke-i dari h (rata kiri-kanan),
-         jadi tidak saling tumpuk. Mengembalikan durasi (ms) bila animasi jalan, 0 bila tidak. */
+      /* Zoom SINEMATIK kartu milik pemain (POV), dipanggil SETELAH semua kartu terbuka. Dipakai SERENTAK untuk semua pemain manusia: tiap kartu
+         terbang dari posisinya sendiri ke slot tengah-layar ke-i dari h (rata kiri-kanan), jadi tidak saling tumpuk. Efek: sinar berputar di belakang,
+         miring 3D (overshoot lalu melayang pelan mendekat), kilau menyapu, angka "menghantam", percikan. Murni visual (WAAPI).
+         Mengembalikan durasi (ms) bila animasi jalan, 0 bila tidak. */
+      var POP_MS = 2700;
+      function popCalm() { try { return !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
       function popCard(s, p, i, h) {
         try {
           var r = s.b.getBoundingClientRect(); if (!r.width || !s.b.animate) return 0;
-          var pop = el('div', 'rk-pop'); pop.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-          pop.style.setProperty('--pc', p.css || '#f1d04a');
+          var calm = popCalm(), dur = calm ? 1 : POP_MS, pc = p.css || '#f1d04a';
+          var pop = el('div', 'rk-pop'), rays = el('div', 'rk-rays'), shine = el('div', 'rk-shine'), bar = el('i'); var nodes = [pop, rays];
+          pop.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+          pop.style.setProperty('--pc', pc); rays.style.setProperty('--pc', pc);
+          shine.appendChild(bar);
           var tag = el('small', 'rk-pop-t', 'GILIRAN KE'), no = el('b', 'rk-pop-n', String(s.num)), nm = el('span', 'rk-pop-nm', p.name);
-          pop.appendChild(tag); pop.appendChild(no); pop.appendChild(nm); root.appendChild(pop);
+          pop.appendChild(shine); pop.appendChild(tag); pop.appendChild(no); pop.appendChild(nm);
+          root.appendChild(rays); root.appendChild(pop);
           s.b.style.visibility = 'hidden';
-          var vw = win.innerWidth, vh = win.innerHeight, k = Math.min(vh * 0.62 / r.height, (vw * 0.9 / h) / r.width, 2.6);
+          var vw = win.innerWidth, vh = win.innerHeight, k = Math.min(vh * 0.72 / r.height, (vw * 0.9 / h) / r.width, 3.2);
           var tx = vw * (i + 1) / (h + 1), ty = vh / 2;
           var dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height / 2);
-          var mid = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
-          var calm = false; try { calm = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-          var dur = calm ? 1 : 1500;
+          function T(x, y, sc, ry, rx, rz) { return 'perspective(1000px) translate(' + x + 'px,' + y + 'px) scale(' + sc + ') rotateY(' + ry + 'deg) rotateX(' + rx + 'deg) rotateZ(' + rz + 'deg)'; }
           var anim = pop.animate([
-            { transform: 'translate(0,0) scale(1)', offset: 0, easing: 'cubic-bezier(.2,1.2,.4,1)' },
-            { transform: mid, offset: .28 }, { transform: mid, offset: .78, easing: 'ease-in' },
-            { transform: 'translate(0,0) scale(1)', offset: 1 }
+            { transform: T(0, 0, 1, 0, 0, 0), offset: 0, easing: 'cubic-bezier(.16,1,.3,1)' },              /* melesat ke tengah lalu melambat */
+            { transform: T(dx, dy, k * 1.1, -16, 4, -3), offset: .24, easing: 'cubic-bezier(.3,1.4,.5,1)' }, /* overshoot, miring */
+            { transform: T(dx, dy, k, 8, -2, 1), offset: .38, easing: 'ease-in-out' },                        /* mendarat */
+            { transform: T(dx, dy - 8, k * 1.07, -5, 3, 0), offset: .8, easing: 'cubic-bezier(.5,0,.9,.4)' },/* melayang pelan, kamera mendekat */
+            { transform: T(0, 0, 1, 0, 0, 0), offset: 1 }
           ], { duration: dur, fill: 'both' });
-          var txt = [tag, no, nm]; txt.forEach(function (n2) { n2.animate([{ opacity: 0 }, { opacity: 0, offset: .1 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .76 }, { opacity: 0 }], { duration: dur, fill: 'both' }); });
-          var done = function () { s.b.style.visibility = ''; if (pop.parentNode) pop.parentNode.removeChild(pop); };
+          rays.style.left = tx + 'px'; rays.style.top = ty + 'px';
+          rays.animate([
+            { transform: 'translate(-50%,-50%) rotate(0deg) scale(.35)', opacity: 0 },
+            { transform: 'translate(-50%,-50%) rotate(35deg) scale(1)', opacity: .8, offset: .3 },
+            { transform: 'translate(-50%,-50%) rotate(120deg) scale(1.1)', opacity: .8, offset: .8 },
+            { transform: 'translate(-50%,-50%) rotate(150deg) scale(1.2)', opacity: 0 }
+          ], { duration: dur, fill: 'both' });
+          bar.animate([
+            { transform: 'translateX(-160%) skewX(-18deg)' }, { transform: 'translateX(-160%) skewX(-18deg)', offset: .36 },
+            { transform: 'translateX(330%) skewX(-18deg)', offset: .62 }, { transform: 'translateX(330%) skewX(-18deg)' }
+          ], { duration: dur, fill: 'both' });
+          [tag, nm].forEach(function (n2) { n2.animate([{ opacity: 0 }, { opacity: 0, offset: .24 }, { opacity: 1, offset: .38 }, { opacity: 1, offset: .78 }, { opacity: 0 }], { duration: dur, fill: 'both' }); });
+          no.animate([
+            { transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(.3)', opacity: 0, offset: .22 },
+            { transform: 'scale(1.5)', opacity: 1, offset: .34, easing: 'cubic-bezier(.2,1.6,.4,1)' },
+            { transform: 'scale(1)', opacity: 1, offset: .46 }, { transform: 'scale(1)', opacity: 1, offset: .78 }, { transform: 'scale(1)', opacity: 0 }
+          ], { duration: dur, fill: 'both' });
+          if (!calm) for (var q = 0; q < 12; q++) { /* percikan memancar saat kartu mendarat */
+            var sp = el('div', 'rk-spark'); sp.style.setProperty('--pc', pc); sp.style.left = tx + 'px'; sp.style.top = ty + 'px'; root.appendChild(sp); nodes.push(sp);
+            var ang = (q / 12) * Math.PI * 2 + Math.random() * .4, dist = 120 + Math.random() * 180;
+            sp.animate([{ opacity: 1, transform: 'translate(0,0) scale(1.2)' }, { opacity: 0, transform: 'translate(' + Math.cos(ang) * dist + 'px,' + Math.sin(ang) * dist + 'px) scale(.2)' }],
+              { delay: dur * .3, duration: 800, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'both' });
+          }
+          var done = function () { s.b.style.visibility = ''; nodes.forEach(function (n2) { if (n2.parentNode) n2.parentNode.removeChild(n2); }); };
           anim.onfinish = done; anim.oncancel = done;
           reg('pop-clean-' + i); A().start('pop-clean-' + i, dur + 200, done);
           return dur;
@@ -216,30 +254,35 @@
 
       function allPicked() {
         if (finished) return; finished = true; setAvail(false); time.classList.remove('active'); renderRoster(null, true);
-        setMessage('Urutan giliran sudah ditentukan!');
+        setMessage('Membuka kartu…');
         var ordered = players.slice().sort(function (a, b) { return a.turnOrder - b.turnOrder; });
-        function finish(delay) { A().start(reg('pick-done'), delay, function () { if (ctx.cancelled) return; cancel(); resolve(ordered); }); }
-        /* Cadangan (tanpa WAAPI): semua kartu di-flip berurutan menurut angka, seperti sebelumnya. */
+        function finish(delay) { A().start(reg('pick-done'), delay, function () { if (ctx.cancelled) return; root.classList.remove('rk-focus'); cancel(); resolve(ordered); }); }
+        /* Alur: SEMUA kartu terpilih -> SEMUA kartu dibuka (flip berurutan 1,2,3,...) -> baru kartu tiap pemain manusia zoom sinematik SERENTAK. */
+        var mine = slots.filter(function (s) { return s.owner && !s.owner.cpu; });
+        function zoom() {
+          if (ctx.cancelled) return;
+          var spot = el('div', 'rk-spot'), dur = 0;
+          root.classList.add('rk-focus'); root.appendChild(spot);
+          mine.forEach(function (s, i) { dur = Math.max(dur, popCard(s, s.owner, i, mine.length)); });
+          if (!dur) { root.classList.remove('rk-focus'); if (spot.parentNode) spot.parentNode.removeChild(spot); finish(1400); return; }
+          try { spot.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .82 }, { opacity: 0 }], { duration: dur, fill: 'both' }); } catch (e) {}
+          A().start(reg('pick-unfocus'), dur + 200, function () { root.classList.remove('rk-focus'); if (spot.parentNode) spot.parentNode.removeChild(spot); });
+          sfx('revealFirst');
+          finish(dur + 300);
+        }
         function reveal() {
           if (ctx.cancelled) return;
-          slots.forEach(function (s) {
+          slots.forEach(function (s) { /* flip berurutan menurut angka: 1, 2, 3, ... */
             s.b.style.setProperty('--dl', ((s.num - 1) * 140) + 'ms'); s.b.classList.add('revealed');
             if (s.num === 1) s.b.classList.add('first');
             s.b.setAttribute('aria-label', 'Giliran ' + s.num + ': ' + s.owner.name);
           });
-          sfx('revealFirst'); renderRoster(null, true);
-          finish((n - 1) * 140 + 500 + 1400);
+          sfx('revealFirst'); setMessage('Urutan giliran sudah ditentukan!'); renderRoster(null, true);
+          var flipEnd = (n - 1) * 140 + 500 + 250; /* flip kartu terakhir selesai */
+          if (mine.length) A().start(reg('pick-zoom0'), flipEnd + 450, zoom); /* jeda sejenak: semua angka terlihat dulu */
+          else finish(flipEnd + 1400);
         }
-        /* Langsung setelah SEMUA terpilih: kartu tiap pemain manusia zoom SERENTAK (kiri-ke-kanan sesuai posisi kartu), kartu lain tetap tertutup. */
-        var mine = slots.filter(function (s) { return s.owner && !s.owner.cpu; });
-        A().start(reg('pick-zoom0'), 350, function () {
-          if (ctx.cancelled) return;
-          var dur = 0;
-          mine.forEach(function (s, i) { dur = Math.max(dur, popCard(s, s.owner, i, mine.length)); s.b.setAttribute('aria-label', 'Giliran ' + s.num + ': ' + s.owner.name); });
-          if (!dur) { reveal(); return; }
-          sfx('revealFirst');
-          finish(dur + 250);
-        });
+        A().start(reg('pick-flip'), 600, reveal); /* jeda singkat: semua kartu terpilih terlihat dulu */
       }
 
       doc.body.appendChild(root);
