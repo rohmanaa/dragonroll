@@ -22,5 +22,11 @@
 - Angka (harga bertingkat, batas 10/hari, peluang) hanya di `_hb_*` dan `_chest_roll` pada migrasi.
 - Tes: `supabase/tests/hearts_shop_test.sql`, `tests/hearts-service.test.js`, `tests/chest-reveal.test.js`.
 
+## Tahap 4 — paha gratis harian, bonus misi, minta paha (migrasi `202612060001_hearts_daily_ask.sql`)
+- Paha gratis: 1 / hari (tanggal Asia/Jakarta), tombol `KLAIM PAHA GRATIS` di modal Paha Ayam (ketuk deret paha). Server `hearts_daily_claim()`; boleh > 5.
+- Bonus misi harian (semua misi selesai): koin & Emerald tetap + 1 paha (`quest_claim_bonus`).
+- Minta paha: tombol `Minta` di baris teman (Pertemanan), 1 / teman / hari. Hanya penanda: tombol kirim paha teman itu menyala (`requested_me`); tidak memberi apa pun. Server `hearts_request(friend)`, `hearts_friends()` memuat `asked_today` & `requested_me`.
+- Angka di `_hd_*` pada migrasi. Tes: `supabase/tests/hearts_daily_test.sql`.
+
 ## Belum dikerjakan
-- Hadiah harian / misi memberi paha; tombol "minta paha" ke teman.
+- Gambar paha ayam asli (sementara memakai `paha-ayam.webp` = gambar ham; cukup timpa file).

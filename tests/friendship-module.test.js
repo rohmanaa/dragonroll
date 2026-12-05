@@ -43,5 +43,9 @@ t('kirim hati: tombol data-action="gift" -> UT.HeartsService.send; status dari h
   assert(/services\/hearts-service\.js/.test(html) && html.indexOf('hearts-service.js') < html.indexOf('views/friendship-page.js'));
   assert(!/<svg/i.test(js.slice(js.indexOf('function giftButton'), js.indexOf('async function loadGifts'))), 'pakai paha-ayam.webp, bukan SVG');
 });
+t('minta paha: tombol data-action="ask" -> HeartsService.request; teman yang minta menyalakan tombol kirim', () => {
+  assert(/data-action="ask"/.test(js) && /HS\(\)\.request\(id\)/.test(js) && /if \(action === 'ask'\)/.test(js));
+  assert(/requested_me/.test(js) && /g\.requested && !g\.sent \? ' req'/.test(js));
+});
 console.log(n + ' tes lulus');
 

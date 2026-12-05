@@ -29,6 +29,7 @@
     '#hgate button:disabled{opacity:.55;cursor:default;transform:none}' +
     '#hgate .hgb{display:block;margin:0 auto 10px;font-size:19px;color:#fff;background:linear-gradient(180deg,#43c978,#1f8f4d);box-shadow:0 3px 0 #0f5a2e}' +
     '#hgate .hgb[hidden]{display:none}' +
+    '#hgate .hgf{background:linear-gradient(180deg,#ffe07a,#f2b632);color:#1a1205;box-shadow:0 3px 0 #9a6a10}' +
     '#hgate .hgs{display:block;min-height:18px;margin:-4px 0 10px;font-size:13px;color:#b9aec4}' +
     '#hgate.ok img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}';
 
@@ -42,11 +43,13 @@
     el.innerHTML = '<div class="hg">' +
       '<img src="assets/images/ui/white-glyphs/paha-ayam.webp" alt="" draggable="false">' +
       '<h3 id="hgh">Hati habis</h3><p id="hgmsg">Hati berikutnya terisi dalam</p><span class="hgt" id="hgt">--:--</span>' +
+      '<button type="button" class="hgb hgf" id="hgfree" hidden>KLAIM PAHA GRATIS</button>' +
       '<button type="button" class="hgb" id="hgbuy" hidden>BELI 1 PAHA</button><span class="hgs" id="hgs" aria-live="polite"></span>' +
       '<button type="button" id="hgok">OKE</button></div>';
     document.body.appendChild(el);
     el.querySelector('#hgok').addEventListener('click', hide);
     el.querySelector('#hgbuy').addEventListener('click', buy);
+    el.querySelector('#hgfree').addEventListener('click', claimFree);
     el.addEventListener('click', function (e) { if (e.target === el) hide(); });
     return el;
   }
@@ -68,11 +71,21 @@
     /* tombol beli: hanya bila stok < penuh dan jatah harian masih ada (buyLeft null = belum dimuat -> tampil, server yang memutuskan) */
     var left = s.buyLeft, show = n < max && (left == null || left > 0);
     b.hidden = !show; b.disabled = busy;
+    var fr = el.querySelector('#hgfree'); fr.hidden = !s.dailyReady; fr.disabled = busy;
     b.textContent = 'BELI 1 PAHA · ' + (s.buyPrice || 1) + ' Emerald';
     st.textContent = note || (show && left != null ? 'Sisa beli hari ini: ' + left : (n < max && left === 0 ? 'Batas beli hari ini tercapai.' : ''));
   }
   var REASON = { 'gem-kurang': 'Emerald tidak cukup.', 'batas-harian': 'Batas beli hari ini tercapai.', 'sudah-penuh': 'Paha sudah penuh.',
     'jaringan': 'Gagal terhubung. Coba lagi.', 'belum-login': 'Masuk dulu untuk membeli.', 'mode-lokal': 'Masuk dulu untuk membeli.', 'sedang-diproses': '' };
+  function claimFree() {
+    var H = svc(); if (!H || busy) return;
+    busy = true; note = ''; tick();
+    H.dailyClaim().then(function (r) {
+      busy = false;
+      note = (r && r.ok) ? '+1 paha gratis! Datang lagi besok.' : (r && r.reason === 'sudah-klaim' ? 'Paha gratis hari ini sudah diambil.' : REASON.jaringan);
+      tick();
+    }, function () { busy = false; note = REASON.jaringan; tick(); });
+  }
   function buy() {
     var H = svc(); if (!H || busy) return;
     busy = true; note = ''; tick();

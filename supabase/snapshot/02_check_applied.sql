@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 69 migrasi (202611050001 s/d 202612050001); 187 fungsi, 34 tabel, 24 kolom tambahan.
+-- Cakupan: 70 migrasi (202611050001 s/d 202612060001); 191 fungsi, 35 tabel, 25 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -26,6 +26,8 @@ with fn(name, md5) as (values
   ('_hb_left', '82c9f5f7466c51c36b7b065610e0fff9'),
   ('_hb_next', 'dbb44c90351c0a957dbd9e6bf5349d82'),
   ('_hb_price', '658083e5210f92abe70ad27aaaf5a618'),
+  ('_hd_bonus_hearts', '6ebceba1516d1b8c52d508dc3039fc26'),
+  ('_hd_daily_hearts', '6ebceba1516d1b8c52d508dc3039fc26'),
   ('_hearts_ensure', '690fe04a6ef1c1eae9b0bed3eb232d83'),
   ('_hearts_json', '276a9b25876cd93111b772d8ab3cff9b'),
   ('_hearts_max', 'b90761be823335839e15261696692e76'),
@@ -125,8 +127,10 @@ with fn(name, md5) as (values
   ('heartbeat_game_room', '9c0757784f6dae9a62c02235b82a3bd0'),
   ('hearts_buy', '372b73ddf44edb4fc1fa6c13d7c4ae2a'),
   ('hearts_consume', 'ca6099006fb173239f47f11f6d028fad'),
-  ('hearts_friends', '76f2407f6e5e1ad3d067a141b2812a0f'),
-  ('hearts_get', 'b88e5be83758a6dfbfa2b7112574a92c'),
+  ('hearts_daily_claim', '9c67f62ff24020f04809503b59c0d325'),
+  ('hearts_friends', 'd77ad6090c180225fe788a190ffde8a5'),
+  ('hearts_get', 'b03d6b5cc5dc1aca9e762e9a08c75bb0'),
+  ('hearts_request', '5dfc82d2af62a34a38a417e53c6f39f7'),
   ('hearts_send', '20b2c5fb77832830d3ef5c1f9ccb4865'),
   ('inventory_get', '4d7706e3303d41f014a4eb0dad0bed9f'),
   ('is_game_room_member', '196d32436b3461409c2277de98d37e50'),
@@ -155,7 +159,7 @@ with fn(name, md5) as (values
   ('player_stats_enforce_name', '620cd2c33cd26909fc4099c44b703775'),
   ('quest_claim', '049ed42a7987ac9ae76ed413b1075190'),
   ('quest_claim_all', '9c804501c416e95b2f49fcadc4dd0dfb'),
-  ('quest_claim_bonus', '2d135c8f30bcbfc3c118bd7ccc930f24'),
+  ('quest_claim_bonus', '945eb1ab0d9a682a985ca886c42b96ae'),
   ('quest_get', 'b36408e9ecff49c091cb3c9d5863cbcc'),
   ('quest_track', '2e2581b4a8efa29889323ff2f9582ab7'),
   ('quick_join_game_room', '371746864bb1a8317826ce6a605c0d15'),
@@ -202,6 +206,7 @@ with fn(name, md5) as (values
   ('game_reward_claims'),
   ('game_rooms'),
   ('hearts_gifts'),
+  ('hearts_requests'),
   ('item_catalog'),
   ('player_achievement_claims'),
   ('player_appearance'),
@@ -237,6 +242,7 @@ with fn(name, md5) as (values
   ('item_catalog', 'price_mats'),
   ('player_hearts', 'buy_day'),
   ('player_hearts', 'buy_n'),
+  ('player_hearts', 'daily_day'),
   ('player_hearts', 'last_seen_at'),
   ('player_quest', 'base'),
   ('player_stats', 'best_login_streak'),
@@ -276,6 +282,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (187 fungsi, 34 tabel, 24 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (191 fungsi, 35 tabel, 25 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;

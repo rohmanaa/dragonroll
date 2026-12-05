@@ -141,9 +141,33 @@ UT.PageModule.define('friendship', function (env) {
     if (!g) return `<button class="stat lk" type="button" disabled title="Kirim hati belum tersedia" aria-label="Kirim hati belum tersedia"><img src="assets/images/ui/white-glyphs/paha-ayam.webp" alt=""><b>—</b></button>`;
     const fee = g.gold ? giftInfo.feeGold : giftInfo.fee;
     const full = giftInfo.sent >= giftInfo.limit;
-    const cls = 'stat lk' + (g.gold ? ' gold' : '') + (g.sent ? ' sent' : '');
-    const label = g.sent ? 'Hati sudah dikirim hari ini' : full ? 'Batas harian tercapai' : `Kirim hati ke ${friend.name} (+${fee} Emerald untukmu)`;
+    const cls = 'stat lk' + (g.gold ? ' gold' : '') + (g.sent ? ' sent' : '') + (g.requested && !g.sent ? ' req' : '');
+    const label = g.sent ? 'Hati sudah dikirim hari ini' : full ? 'Batas harian tercapai' : `${g.requested ? friend.name + ' minta paha! ' : ''}Kirim hati ke ${friend.name} (+${fee} Emerald untukmu)`;
     return `<button class="${cls}" type="button" data-action="gift"${g.sent || full ? ' disabled' : ''} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"><img src="assets/images/ui/white-glyphs/paha-ayam.webp" alt=""><b>${g.sent ? '✓' : '+' + fee}</b></button>`;
+  }
+
+  /* Tombol "Minta paha" (penanda ke teman; teman melihat tombol kirimnya menyala) */
+  function askButton(friend) {
+    const g = gifts[String(friend.id).toLowerCase()];
+    if (!g) return '';
+    const label = g.asked ? 'Sudah minta paha hari ini' : `Minta paha ke ${friend.name}`;
+    return `<button class="stat lk ask${g.asked ? ' sent' : ''}" type="button" data-action="ask"${g.asked ? ' disabled' : ''} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"><b>${g.asked ? '✓ Minta' : 'Minta'}</b></button>`;
+  }
+
+  async function askGift(id, name) {
+    if (giftBusy) return;
+    giftBusy = true;
+    try {
+      const r = await HS().request(id);
+      if (env.disposed) return;
+      if (r && r.ok) { (gifts[id.toLowerCase()] || (gifts[id.toLowerCase()] = {})).asked = true; toast(`Permintaan paha dikirim ke ${name}`); }
+      else {
+        const why = { 'sudah-minta': 'Hari ini kamu sudah minta paha ke teman ini.', 'batas-harian': 'Batas permintaan hari ini tercapai.', 'bukan-teman': 'Kalian belum berteman.' }[r && r.reason] || 'Gagal meminta paha. Periksa koneksi.';
+        toast(why);
+        if (r && r.reason === 'sudah-minta') (gifts[id.toLowerCase()] || (gifts[id.toLowerCase()] = {})).asked = true;
+      }
+      render();
+    } finally { giftBusy = false; }
   }
 
   async function loadGifts() {
@@ -152,7 +176,7 @@ UT.PageModule.define('friendship', function (env) {
     const r = await svc.friends();
     if (env.disposed || !r || !r.ok) return;
     Object.keys(gifts).forEach(id => delete gifts[id]);
-    (r.friends || []).forEach(row => { gifts[String(row.friend_id).toLowerCase()] = { sent: !!row.sent_today, gold: !!row.gold }; });
+    (r.friends || []).forEach(row => { gifts[String(row.friend_id).toLowerCase()] = { sent: !!row.sent_today, gold: !!row.gold, asked: !!row.asked_today, requested: !!row.requested_me }; });
     giftInfo = { limit: r.limit || 25, sent: r.sent_today | 0, fee: r.fee || 1, feeGold: r.fee_gold || 2, known: true };
     render();
   }
@@ -228,7 +252,7 @@ UT.PageModule.define('friendship', function (env) {
       const statHtml = isRequest ? '' : `<div class="cell"><b class="ut-pc-t">${stats.pos == null ? '—' : `#${fmt(stats.pos)}`}</b><small class="ut-pc-t">POSISI</small></div>
         <div class="cell"><b class="ut-pc-t">${stats.lvl == null ? '—' : fmt(stats.lvl)}</b><small class="ut-pc-t">LEVEL</small></div>
         <div class="stat tr" title="Kemenangan"><img src="assets/images/ui/white-glyphs/piala.webp" alt=""><b>${stats.wins == null ? '—' : fmt(stats.wins)}</b></div>
-        ${giftButton(friend)}`;
+        ${askButton(friend)}${giftButton(friend)}`;
       const removeButton = isRequest ? '' : `<button class="rm ut-gl ut-c-r sm" type="button" data-action="remove" aria-label="Hapus ${escapeHtml(friend.name)}"><img src="assets/images/ui/white-glyphs/tong-sampah.webp" alt=""></button>`;
       return `<article class="ut-pc fc" data-id="${escapeHtml(friend.id)}" style="animation-delay:${index * 35}ms">
         ${avatarHtml(friend)}
@@ -446,6 +470,7 @@ UT.PageModule.define('friendship', function (env) {
     const action = button.dataset.action;
 
     if (action === 'gift') { sendGift(id, friend.name); return; }
+    if (action === 'ask') { askGift(id, friend.name); return; }
     if (action === 'invite') {
       nav(`room.html?mode=online&format=solo&count=4&invite=${encodeURIComponent(id)}`);
       return;

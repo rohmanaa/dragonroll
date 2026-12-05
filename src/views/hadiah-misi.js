@@ -145,7 +145,7 @@ $('#body').addEventListener('click',e=>{
  if(b.dataset.a)claimAch(b.dataset.a,b);
  else if(b.dataset.q)srvClaim(w=>w.questClaim(b.dataset.q),r=>{playSound('claim');buzz();bump();toast('+'+fmt(r.coins)+' Coin diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')});
  else if(b.dataset.qall)srvClaim(w=>w.questClaimAll(),r=>{playSound('claim');buzz();bump();toast('+'+fmt(r.coins)+' Coin diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')});
- else if(b.dataset.bonus)srvClaim(w=>w.questClaimBonus(),r=>{playSound('chest');buzz();bump();toast('Bonus +'+fmt(r.coins)+' Coin +'+fmt(r.gems||0)+' Emerald diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')})});
+ else if(b.dataset.bonus)srvClaim(w=>w.questClaimBonus(),r=>{playSound('chest');buzz();bump();toast('Bonus +'+fmt(r.coins)+' Coin +'+fmt(r.gems||0)+' Emerald'+(r.hearts>0?' +'+r.hearts+' Paha':'')+' diterima!');rewardBurst(b,r.gems>0?'mixed':'coin')})});
 
 /* ---- navigasi + dompet ---- */
 $('#back').addEventListener('click',()=>nav('lobby.html'));

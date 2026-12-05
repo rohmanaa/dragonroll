@@ -96,6 +96,16 @@ function setup(handlers, opts) {
   s = setup({}, { enabled: false }); assert.strictEqual((await s.svc.buy()).reason, 'mode-lokal');
   s = setup({ hearts_buy: async () => { throw new Error('down'); } }); assert.strictEqual((await s.svc.buy()).reason, 'jaringan');
 
+  // tahap 4: minta paha & klaim gratis harian
+  s = setup({ hearts_request: async a => ({ data: { ok: true, asked_today: 1, limit: 25 }, error: null }),
+              hearts_daily_claim: async () => ({ data: { ok: true, hearts: 6, max: 5, regen_secs: 900, next_in_secs: null, daily_ready: false, claimed: 1 }, error: null }) });
+  r = await s.svc.request('zzz'); assert.strictEqual(r.ok, true); assert.deepStrictEqual(s.calls[0], ['hearts_request', { p_friend: 'zzz' }]);
+  r = await s.svc.dailyClaim(); assert.strictEqual(r.ok, true);
+  sn = s.svc.snapshot(); assert.deepStrictEqual([sn.hearts, sn.dailyReady], [6, false]);
+  s = setup({ hearts_daily_claim: async () => ({ data: { ok: false, reason: 'sudah-klaim' }, error: null }) });
+  r = await s.svc.dailyClaim(); assert.strictEqual(r.reason, 'sudah-klaim'); assert.strictEqual(s.svc.snapshot().dailyReady, false);
+  s = setup({}, { enabled: false }); assert.strictEqual((await s.svc.request('x')).reason, 'mode-lokal'); assert.strictEqual((await s.svc.dailyClaim()).reason, 'mode-lokal');
+
   console.log('hearts-service: semua lulus');
 })().catch(e => { console.error(e); process.exit(1); });
 

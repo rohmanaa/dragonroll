@@ -176,7 +176,12 @@
     }
     function questClaim(id) { return claimAndRefresh('quest', 'quest_claim', { p_id: String(id) }); }
     function questClaimAll() { return claimAndRefresh('quest', 'quest_claim_all'); }
-    function questClaimBonus() { return claimAndRefresh('quest', 'quest_claim_bonus'); }
+    function questClaimBonus() {
+      return claimAndRefresh('quest', 'quest_claim_bonus').then(function (r) {
+        try { if (r && r.ok && (+r.hearts || 0) > 0 && typeof window !== 'undefined' && window.UT && window.UT.HeartsService) { var H = window.UT.HeartsService.get(); if (H && H.enabled()) H.get(); } } catch (e) {}
+        return r;
+      });
+    }
 
     /* Klaim yang hanya mengembalikan nominal hadiah: ambil saldo terbaru dari server. */
     function claimAndRefresh(key, name, args) {
