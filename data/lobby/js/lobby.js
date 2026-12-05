@@ -1,5 +1,5 @@
 /* lobby.js — dipindah dari <script> inline (lobby.html). Tahap 1 SPA: dibungkus modul UT.PageModule ('lobby').
-   Halaman mandiri otomatis mount; unmount() melepas timer, rAF, listener, langganan, LiveSync, dan renderer. */
+   Halaman mandiri otomatis mount; unmount() melepas timer, listener, langganan, dan LiveSync. */
 UT.PageModule.define('lobby',function(env){
 const{setTimeout,clearTimeout,setInterval,clearInterval,requestAnimationFrame,cancelAnimationFrame,addEventListener,removeEventListener}=env;
 const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('id-ID');
@@ -22,7 +22,7 @@ function renderXp(){const i=lvInfo(Math.max(PD.xp?PD.xp():0,SRV_XP));
 /* event: UI ikut berubah tanpa reload halaman */
 env.own(UT.Events.on('currencyChanged',()=>{renderCurrency();renderXp()}));
 if(PD.subscribe)env.own(PD.subscribe(()=>{renderName();renderXp();renderCurrency()}));
-env.own(UT.Events.on('skinChanged',()=>{renderAvatar();buildHero()}));
+env.own(UT.Events.on('skinChanged',()=>{renderAvatar()}));
 env.own(UT.Events.on('frameChanged',applyFrame));
 
 /* ---------- navigasi (peta ACT) ---------- */
@@ -42,146 +42,10 @@ addEventListener('pageshow',e=>{if(e.persisted)$('#fade').classList.remove('on')
 /* grup lipat (Tambang, Mancing, Ranking): tombol < menutup/membuka */
 {const g=$('#grp'),t=$('#grpt');if(g&&t)t.addEventListener('click',()=>{buzz();const shut=g.classList.toggle('shut');t.setAttribute('aria-expanded',String(!shut));t.setAttribute('aria-label',shut?'Buka menu':'Tutup menu')})}
 
-/* ================= 3D: karakter, bayangan, aura, dan animasi lobby main ================= */
-const cv=$('#gl3d'),isLow=()=>document.documentElement.getAttribute('data-graphics')==='low';
-let G3=false,renderer=null,scene,cam,hero,bc=null,bcW=null,AUR=null,auraQ=false,contact=null,sunL=null,shLast=-1;
-/* tingkat bayangan mengikuti Pengaturan > Grafik: Rendah/Normal = tanpa peta bayangan (cukup bayangan semu di kaki); Tinggi 1024; Ultra 2048 */
-function shTier(){const g=document.documentElement.getAttribute('data-graphics');return g==='ultra'?2048:g==='high'?1024:0}
-try{
- if(typeof THREE!=='undefined'&&UT.BlockyCharacter&&UT.FloatingIsland&&cv){
-  renderer=UT.SharedGL.acquire('lobby',{canvas:cv,shadows:true}).renderer;  /* satu renderer + satu kanvas untuk seluruh sesi (state direset tiap acquire) */
-  scene=new THREE.Scene();scene.fog=new THREE.Fog(0xa8ecff,22,90);
-  const amb=new THREE.AmbientLight(0xdff6ff,.42),hemi=new THREE.HemisphereLight(0xb4eeff,0x6a9a50,.5);
-  scene.add(amb,hemi);
-  const sun=new THREE.DirectionalLight(0xffd88a,1.05);
-  sun.position.set(16,20,10);sun.castShadow=shTier()>0;sun.shadow.mapSize.set(shTier()||1024,shTier()||1024);sunL=sun;sun.shadow.normalBias=.03;
-  Object.assign(sun.shadow.camera,{left:-24,right:24,top:16,bottom:-14,near:1,far:60});
-  sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0008;scene.add(sun);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.ShadowMaterial({opacity:.34,depthWrite:false}));
-  floor.rotation.x=-Math.PI/2;floor.position.set(0,-2.62,0);floor.receiveShadow=true;scene.add(floor);
-  hero=new THREE.Group();hero.position.set(0,-2.60,0);hero.scale.setScalar(.9);hero.rotation.y=-.3;scene.add(hero);
-  contact=UT.FloatingIsland.contactShadow(THREE,3.6,2.2,.9);
-  contact.position.set(0,-2.62,.12);scene.add(contact);
-  cam=new THREE.PerspectiveCamera(36,1,.1,250);
-  cam.position.set(0,1.5,26);cam.lookAt(0,3,0);
-  const lamp=new THREE.PointLight(0xffb866,0,18,2);lamp.position.set(-4.5,2.25,6.5);scene.add(lamp);
-  const moods={
-   day:{amb:[0xdff6ff,.42],hemi:[0xb4eeff,0x6a9a50,.5],sun:[0xffd88a,1.05],fog:0xa8ecff,lamp:0},
-   night:{amb:[0x6a82d8,.36],hemi:[0x5676c8,0x1e2e52,.46],sun:[0xa9c2ff,.7],fog:0x142a66,lamp:1.9}
-  };
-  const lightState={amb:new THREE.Color(),hemi:new THREE.Color(),ground:new THREE.Color(),sun:new THREE.Color(),fog:new THREE.Color()};
-  const lightIntensity={amb:0,hemi:0,sun:0,lamp:0};
-  const moodColor=new THREE.Color();
-  let moodTarget=null,moodTime=0;
-  function applyMood(){
-   amb.color.copy(lightState.amb);amb.intensity=lightIntensity.amb;
-   hemi.color.copy(lightState.hemi);hemi.groundColor.copy(lightState.ground);hemi.intensity=lightIntensity.hemi;
-   sun.color.copy(lightState.sun);sun.intensity=lightIntensity.sun;
-   scene.fog.color.copy(lightState.fog);lamp.intensity=lightIntensity.lamp;
-  }
-  function setMood(name,instant){
-   const mood=moods[name]||moods.day;
-   moodTarget={colors:{amb:mood.amb[0],hemi:mood.hemi[0],ground:mood.hemi[1],sun:mood.sun[0],fog:mood.fog},
-    levels:{amb:mood.amb[1],hemi:mood.hemi[2],sun:mood.sun[1],lamp:mood.lamp}};
-   if(instant){
-    Object.keys(moodTarget.colors).forEach(key=>lightState[key].set(moodTarget.colors[key]));
-    Object.assign(lightIntensity,moodTarget.levels);applyMood();moodTime=0;
-   }else moodTime=1.8;
-  }
-  function stepMood(dt){
-   if(moodTime<=0||!moodTarget)return;
-   moodTime-=dt;const alpha=1-Math.exp(-dt*5);
-   Object.keys(moodTarget.colors).forEach(key=>lightState[key].lerp(moodColor.set(moodTarget.colors[key]),alpha));
-   Object.keys(moodTarget.levels).forEach(key=>{lightIntensity[key]+=(moodTarget.levels[key]-lightIntensity[key])*alpha});
-   applyMood();
-  }
-  setMood(window.UT.Ambience?window.UT.Ambience.resolved():'day',true);
-  if(window.UT.Ambience)env.own(window.UT.Ambience.on(detail=>setMood(detail.resolved,false)));
-  G3=true;
- }
-}catch(e){console.error('[lobby] gagal membuat adegan 3D',e);G3=false;try{UT.SharedGL.release('lobby')}catch(_){}renderer=null}
-/* unmount: buang geometri/material/tekstur adegan, lepas renderer bersama (renderer TIDAK dibuang; dipakai halaman berikutnya) */
-env.own(()=>{try{if(scene)scene.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})});if(AUR&&AUR.clearAll)AUR.clearAll()}catch(e){console.error('[lobby] dispose gagal',e)}try{UT.SharedGL.release('lobby')}catch(e){}renderer=null;G3=false});
-function applyLights(){
- if(!renderer)return;
- const s=shTier();if(s===shLast)return;shLast=s;
- renderer.shadowMap.enabled=s>0;
- if(sunL){sunL.castShadow=s>0;if(s>0){sunL.shadow.mapSize.set(s,s);if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null}}}
- if(scene)scene.traverse(o=>{const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(x=>{x.needsUpdate=true})});
-}
-addEventListener('ut-ambience',applyLights);applyLights();
-function fit3d(){
- if(!G3)return;
- const dpr=window.devicePixelRatio||1;
- renderer.setPixelRatio(isLow()?1:Math.min(dpr,1.25));
- renderer.setSize(innerWidth,innerHeight,false);
- cam.aspect=innerWidth/innerHeight;
- const aspect=cam.aspect,baseFov=36;
- cam.fov=aspect<16/9?2*Math.atan(Math.tan(baseFov*Math.PI/360)*(16/9)/aspect)*180/Math.PI:baseFov;
- cam.updateProjectionMatrix();
- const stage=$('#stage').getBoundingClientRect();
- cam.setViewOffset(innerWidth,innerHeight,Math.round(innerWidth/2-(stage.left+stage.width/2)),0,innerWidth,innerHeight);
- renderer.render(scene,cam);
-}
-function buildHero(){
- if(!G3)return;
- if(bcW)hero.remove(bcW);
- bc=UT.BlockyCharacter.create(THREE);bc.loadFromPlayer();bc.tick(.016);
- bc.root.traverse(o=>{if(o.isMesh)o.receiveShadow=false});
- bcW=new THREE.Group();bcW.scale.setScalar(4.8);bcW.add(bc.root);hero.add(bcW);auraQ=true;
-}
-function syncAura(){try{if(!(UT.AuraView&&UT.AuraFX))return;if(!AUR)AUR=UT.AuraView.create(scene,cam);scene.updateMatrixWorld(true);AUR.only(bc.root,UT.AuraView.equippedKey(),{facing:-hero.rotation.y})}catch(e){console.error('[lobby] gagal memasang efek aura',e)}}
-buildHero();
-const unsubHero=PD.subscribe&&PD.subscribe(r=>{if(r==='equip'||r==='pageshow'||r==='storage')buildHero();else if(r==='server-appearance'||r==='server-outfits'){renderAvatar();buildHero()}});env.own(unsubHero);
-addEventListener('pageshow',e=>{if(e.persisted)buildHero()});
-const lobbyActs=[
- [[0,()=>bc.setMode('run')],[1.5,()=>bc.act('flip')],[2.5,()=>bc.setMode('idle')]],
- [[0,()=>bc.setMode('run')],[1.3,()=>bc.jump()],[2.2,()=>bc.act('roll')],[3.1,()=>bc.setMode('idle')]],
- [[0,()=>bc.act('backflip')]],[[0,()=>bc.act('spin')]],[[0,()=>bc.act('wave')]],[[0,()=>bc.act('cheer')]]
-];
-const calmMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LOBBY_MOTION_SCALE=.72;
-let currentAct=null,actTime=0,actIndex=0,idleDelay=7,lastAct=-1;
-function lobbyBusy(){return !!currentAct||!!(bc&&(bc.acting||bc.airborne))}
-function startLobbyAct(){
- if(!bc)return;
- let index;
- do{index=Math.floor(Math.random()*lobbyActs.length)}while(index===lastAct&&lobbyActs.length>1);
- lastAct=index;currentAct=lobbyActs[index];actTime=0;actIndex=0;idleDelay=9+Math.random()*6;
-}
-function stepLobby(dt){
- if(currentAct){
-  actTime+=dt;
-  while(actIndex<currentAct.length&&actTime>=currentAct[actIndex][0])currentAct[actIndex++][1]();
-  if(actIndex>=currentAct.length&&!bc.acting&&!bc.airborne)currentAct=null;
-  return;
- }
- if(calmMotion||document.hidden||lobbyBusy())return;
- idleDelay-=dt;if(idleDelay<=0)startLobbyAct();
-}
-$('#stage').addEventListener('pointerdown',event=>{
- if(event.target!==$('#stage')||lobbyBusy())return;
- const rect=$('#stage').getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width;
- if(x>.36&&x<.64){if(Math.random()<.25)bc.jump();else startLobbyAct();buzz()}
-});
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$('#stage');st.style.transform='scale('+s+')';document.documentElement.style.setProperty('--ls',s);fit3d()}
-if(G3){
- let lastFrame=null,frameDebt=0;
- env.on(document,'visibilitychange',()=>{lastFrame=null;frameDebt=0});
- (function loop(ts){
-  requestAnimationFrame(loop);
-  if(document.hidden){lastFrame=ts;frameDebt=0;return}
-  const frameInterval=1000/(isLow()?30:60);
-  if(lastFrame===null){lastFrame=ts;frameDebt=frameInterval}
-  else{frameDebt+=Math.min(ts-lastFrame,50);lastFrame=ts}
-  if(frameDebt<frameInterval)return;
-  const dt=Math.min(frameDebt/1000,.05);frameDebt%=frameInterval;
-  const motionDt=dt*LOBBY_MOTION_SCALE;
-  stepMood(dt);bc.tick(motionDt);stepLobby(motionDt);
-  if(auraQ){auraQ=false;syncAura()}if(AUR)AUR.update(motionDt);renderer.render(scene,cam);
- })(performance.now());
-}
-addEventListener('resize',fit);addEventListener('ut-ambience',()=>{applyLights();fit()});fit();
+/* Karakter 3D di lobby DIHAPUS (kanvas, adegan 3D, aura, animasi, ketuk-karakter); latar = scene-bg.js. Avatar profil tetap (renderAvatar). */
+const unsubAppearance=PD.subscribe&&PD.subscribe(r=>{if(r==='server-appearance'||r==='server-outfits')renderAvatar()});env.own(unsubAppearance);
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$('#stage');st.style.transform='scale('+s+')';document.documentElement.style.setProperty('--ls',s)}
+addEventListener('resize',fit);fit();
 
 /* ---------- init + sinkron server ---------- */
 renderAvatar();if(UT.CharacterFace)env.own(UT.CharacterFace.watch(renderAvatar));applyFrame();renderName();renderCurrency();renderXp();

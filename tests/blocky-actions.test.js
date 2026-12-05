@@ -149,14 +149,7 @@ t('lari lalu loncat lalu berguling (urutan lobby) stabil: tinggi badan ~2 dan ti
   assert.ok(Math.abs(b.min.y) < 0.15, 'kaki di lantai ' + b.min.y);
 });
 
-t('lobby.html: semua aksi yang dijadwalkan dikenal rig, dan jadwal dipanggil di loop', () => {
-  const l = read('data/lobby/js/lobby.js'), names = new Set(); let m; const re = /bc\.act\('([a-z]+)'\)/g;
-  while ((m = re.exec(l))) names.add(m[1]);
-  assert.ok(names.size >= 6, 'aksi lobby: ' + [...names]);
-  for (const nm of names) { const c = make(); c.tick(0.016); c.act(nm); assert.strictEqual(c.acting, nm, 'aksi lobby tidak dikenal: ' + nm); }
-  assert.ok(/bc\.tick\(motionDt\);stepLobby\(motionDt\)/.test(l), 'stepLobby dipanggil tiap frame');
-  assert.ok(/startLobbyAct\(\);buzz\(\)/.test(l), 'tap karakter memicu aksi');
-});
+/* lobby: karakter 3D dihapus -> tes jadwal aksi lobby dihapus (rig tetap diuji lewat tes lain & gameplay) */
 
 const meshCount = c => { let k = 0; c.root.traverse(o => { if (o.isMesh) k++; }); return k; };
 const groupsOf = c => { const out = new Set(); c.root.traverse(o => { if (o.isGroup) out.add(o); }); return out; };

@@ -96,7 +96,8 @@ test('Shop, Character, Lobby, Profile, Gameplay memuat Aura Registry sebelum Ite
     });
     assert.ok(index < cat, file + ' Aura index sebelum ItemCatalog');
   });
-  ['pages/lobby.html', 'pages/profile.html', 'pages/gameplay.html', 'pages/karakter.html'].forEach(file => {
+  /* lobby: karakter 3D dihapus -> tidak lagi memuat aura-fx/aura-view */
+  ['pages/profile.html', 'pages/gameplay.html', 'pages/karakter.html'].forEach(file => {
     const scripts = srcs(rd(file));
     assert.ok(scripts.indexOf('src/renderers/aura-fx.js') >= 0 && scripts.indexOf('src/renderers/aura-fx.js') < scripts.indexOf('src/renderers/aura-view.js'), file);
   });

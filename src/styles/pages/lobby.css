@@ -1,7 +1,6 @@
 /* lobby.css — override halaman lobby (lobby v3). Path url() relatif ke folder ini. */
 html,body{background:#0b0d16!important}
 body{overflow:hidden}
-#gl3d{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
 #wrap{z-index:2}
 .sbg{z-index:0!important}
 .sbg-clouds{display:none!important}

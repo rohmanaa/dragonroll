@@ -39,11 +39,12 @@ t('profil, efek, dan leaderboard juga menarik tampilan aktif dari server dan men
     assert.ok(x.indexOf('src/services/appearance-service.js') > 0, f + ': appearance-service.js tidak dimuat');
   });
 });
-t('karakter & avatar dibangun ulang saat tampilan/outfit dari server masuk', () => {
-  const m = h.match(/PD\.subscribe\(r=>\{if\(r==='equip'[^\n]*\}\);/);
+t('avatar profil digambar ulang saat tampilan/outfit dari server masuk (karakter 3D lobi sudah dihapus)', () => {
+  const l = fs.readFileSync(path.join(__dirname, '../data/lobby/js/lobby.js'), 'utf8');
+  const m = l.match(/PD\.subscribe&&PD\.subscribe\(r=>\{if\(r==='server-appearance'[^\n]*\}\);/);
   assert.ok(m, 'handler subscribe tidak ditemukan');
-  assert.ok(m[0].indexOf("'server-appearance'") > 0 && m[0].indexOf("'server-outfits'") > 0);
-  assert.ok(m[0].indexOf('buildHero()') > 0 && m[0].indexOf('renderAvatar()') > 0);
+  assert.ok(m[0].indexOf("'server-outfits'") > 0 && m[0].indexOf('renderAvatar()') > 0);
+  assert.ok(!/buildHero/.test(l) && !/gl3d/.test(h), 'karakter 3D lobi sudah dihapus');
 });
 t('alasan notifikasi yang dipakai lobi benar-benar dikirim PlayerData', () => {
   const pd = PG.readFileSync(path.join(__dirname, '../src/stores/player-data.js'), 'utf8');

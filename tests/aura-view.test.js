@@ -68,9 +68,9 @@ t('lompat: cincin & kabut aura tetap di lantai, dekor badan ikut naik; mendarat 
     sys.dispose();
   }
 });
-t('lobby, profil, gameplay memuat skrip aura berurutan (three -> blocky -> aura-fx -> aura-view) dan memakai UT.AuraView', () => {
+t('gameplay memuat skrip aura berurutan (three -> blocky -> aura-fx -> aura-view) dan memakai UT.AuraView', () => {
   const pages = [
-    { html: 'pages/lobby.html', source: 'data/lobby/js/lobby.js', update: /AUR\.update\(motionDt\)/ },
+    /* lobby: karakter 3D & aura dihapus -> tidak lagi diuji memakai UT.AuraView */
     /* profil: sejak redesign 21 Nov 2026 memakai foto karakter statis (render sekali, tanpa aura) -> tidak diuji memakai UT.AuraView */
     { html: 'pages/gameplay.html', source: 'src/gameplay/js/main.js', update: /PAURA\.update\(dt\)/ }
   ];
