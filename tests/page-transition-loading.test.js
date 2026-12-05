@@ -11,7 +11,7 @@ assert.match(js, /function cover\(\)[\s\S]*?tr\.classList\.add\('on'\)[\s\S]*?tr
 assert.match(js, /function reveal\(\)[\s\S]*?tr\.classList\.remove\('on'\)/, 'reveal membuka tirai');
 assert.match(js, /cover: cover, reveal: reveal/, 'tirai dipasang ke UT.Spa');
 /* layar muat gameplay: satu-satunya overlay #ov; tidak ada sisa tirai awan lama */
-assert.doesNotMatch(js, /\b(?:showOv|hideOv|doShow|settle)\b/, 'kode tirai awan lama sudah dibuang');
+assert.doesNotMatch(js, /\b(?:showOv|hideOv|doShow)\b|(?<![.\w])settle\b/, 'kode tirai awan lama sudah dibuang');   // UT.Spa.settle (pemakai) boleh; fungsi settle lokal lama tidak
 assert.doesNotMatch(css, /ovspin|#ov\.(?:quiet|pending|hide)|#ov \.ld/, 'CSS ring/tirai lama sudah dibuang');
 assert.match(css, /#ov\[hidden\]\{display:none\}/, 'ov[hidden] mengalahkan display:flex');
 assert.doesNotMatch(js, /\b(?:pct|setP|creepRaf)\b/, 'loading antar-halaman tidak menampilkan persentase palsu');

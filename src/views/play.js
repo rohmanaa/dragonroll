@@ -160,7 +160,20 @@
        saat gameplay selesai dimuat lalu langsung "Siap?"/hilang = tampak rusak). */
     if (name === 'blank' || String(w.location.href) === 'about:blank') return;
     /* halaman iframe selesai dimuat: buka tirai setelah font-nya siap (font-display:block -> teks tak terlihat sampai font datang), maks 1,2 dtk */
-    try { var ff = w.document.fonts; if (ff && ff.ready && ff.status === 'loading') Promise.race([ff.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(reveal, reveal); else reveal(); } catch (e) { reveal(); }
+    /* Sama seperti halaman view (UT.Spa.settle): tirai baru dibuka setelah (1) modul halaman selesai merender (DOM tenang), (2) gambar <img> dan url() di CSS
+       (latar, bingkai) tiba + terdekode, (3) font siap. Sebelumnya cukup event load + font, sehingga halaman iframe (Tambang, Power-up) terbuka saat
+       kartu/gambar masih muncul satu per satu. Dibatasi IFR_MAX agar tidak macet bila halaman terus berubah (animasi/3D). */
+    try {
+      var IFR_MAX = 2000, wd = w.document;
+      var quiet = new Promise(function (res) {
+        var last = Date.now(), t0 = last, mo = null, iv = 0;
+        try { mo = new w.MutationObserver(function () { last = Date.now(); }); mo.observe(wd.documentElement, { childList: true, subtree: true }); } catch (e) { res(); return; }
+        iv = setInterval(function () { var n = Date.now(); if (n - last >= 90 || n - t0 >= 700) { clearInterval(iv); mo.disconnect(); res(); } }, 40);
+      });
+      var imgs = quiet.then(function () { return (UT.Spa && UT.Spa.settle) ? UT.Spa.settle(wd.body || wd.documentElement) : null; });
+      var fonts = imgs.then(function () { var ff = wd.fonts; return (ff && ff.ready && ff.status === 'loading') ? ff.ready : null; });
+      Promise.race([fonts, new Promise(function (r) { setTimeout(r, IFR_MAX); })]).then(reveal, reveal);
+    } catch (e) { reveal(); }
     var shown = !document.hidden;
     if (name === 'gameplay.html') { setWant(false); }
     if (name === 'gameplay.html' && shown) setGp(true);
