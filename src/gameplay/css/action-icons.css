@@ -95,17 +95,16 @@ html body #side .rcol .pnl.tn #btnRoll .rb-chips{display:flex;flex-direction:col
 @media (prefers-reduced-motion:reduce){#btnRoll .rb-chip{animation:none}}
 
 /* ===== Bar angka tahan-lepas (Hancurkan) = BUSUR SETENGAH LINGKARAN di ATAS tombol Roll bulat (mengikuti lengkung tombol) =====
-   Murni CSS: cincin dibuat dengan mask radial, isi = conic-gradient (kiri -> kanan lewat atas) mengikuti --dm-x (0..1) yang sudah ditulis JS (dmDraw),
-   jarum = kotak kecil yang diputar sesuai --dm-x. Kotak meter berukuran 0 di tengah tombol agar tidak mengubah ukuran baris grid. */
+   Murni CSS: cincin dibuat dengan mask radial, isi = gradasi kuning -> merah (conic-gradient) yang dibuka sampai --dm-x (0..1) yang sudah ditulis JS (dmDraw), jadi warna ujung berubah halus mengikuti angka;
+   tanpa garis segmen & tanpa jarum. Kotak meter berukuran 0 di tengah tombol agar tidak mengubah ukuran baris grid. */
 html body #side .rcol .pnl.tn #btnRoll{z-index:2!important}
 html body #side .rcol .pnl.tn #diceMeter{grid-area:auto!important;grid-row:3!important;grid-column:1/-1!important;justify-self:center!important;align-self:center!important;width:0!important;height:0!important;margin:0!important;position:relative;z-index:1;pointer-events:none}
 html body #side .rcol .pnl.tn #diceMeter::before{content:"";position:absolute;left:-131px;top:-131px;width:262px;height:262px;background:#fff6e2;clip-path:inset(0 0 50% 0);
   -webkit-mask:radial-gradient(circle at 50% 50%,transparent 105px,#000 105.5px,#000 131px,transparent 131.5px);mask:radial-gradient(circle at 50% 50%,transparent 105px,#000 105.5px,#000 131px,transparent 131.5px);filter:drop-shadow(0 3px 0 rgba(60,30,5,.35))}
 html body #side .rcol .pnl.tn #diceMeter .dm-bar{position:absolute!important;left:-131px!important;top:-131px!important;width:262px!important;height:262px!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;background:rgba(18,26,18,.62)!important;clip-path:inset(0 0 50% 0);
   -webkit-mask:radial-gradient(circle at 50% 50%,transparent 109px,#000 109.5px,#000 127px,transparent 127.5px);mask:radial-gradient(circle at 50% 50%,transparent 109px,#000 109.5px,#000 127px,transparent 127.5px)}
-html body #side .rcol .pnl.tn #diceMeter .dm-bar::before{content:"";position:absolute!important;inset:0!important;width:auto!important;border-radius:0!important;background:conic-gradient(from 270deg,var(--c,#ffd45a) calc(var(--dm-x,0)*180deg),transparent 0)!important}
-html body #side .rcol .pnl.tn #diceMeter .dm-bar::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 270deg,rgba(255,255,255,.6) 0 1.1deg,transparent 1.1deg 30deg);pointer-events:none}
+html body #side .rcol .pnl.tn #diceMeter .dm-bar::before{content:"";position:absolute!important;inset:0!important;width:auto!important;border-radius:0!important;background:conic-gradient(from 270deg,#ffe84a 0deg,#ffb21f 70deg,#ff6a1a 130deg,#ff2e2e 180deg)!important;-webkit-mask:conic-gradient(from 270deg,#000 calc(var(--dm-x,0)*180deg),transparent 0);mask:conic-gradient(from 270deg,#000 calc(var(--dm-x,0)*180deg),transparent 0)}
 html body #side .rcol .pnl.tn #diceMeter .dm-bar i{display:none!important}
-html body #side .rcol .pnl.tn #diceMeter .dm-needle{left:50%!important;top:50%!important;bottom:auto!important;width:6px!important;height:26px!important;margin:0 0 0 -3px!important;border-radius:3px;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9)!important;transform-origin:50% 0;transform:rotate(calc(var(--dm-x,0)*180deg + 90deg)) translateY(106px)}
+html body #side .rcol .pnl.tn #diceMeter .dm-needle{display:none!important}
 /* saat bar tampil, chip modifikator pindah ke kanan-bawah tombol supaya tidak menimpa busur */
 html body #side:has(#diceMeter:not([hidden])) #btnRoll .rb-chips{bottom:auto!important;top:56%;right:-96px;flex-direction:column}
