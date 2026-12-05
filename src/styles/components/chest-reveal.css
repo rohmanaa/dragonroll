@@ -63,7 +63,7 @@
 .crv-r:not(.pw) b::before{content:'+'}
 .crv-r span{font-size:min(4.2vmin,28px);color:#e6defa;text-shadow:0 .25vmin 0 rgba(10,6,24,.6)}
 .crv-xpb{display:grid;place-items:center;width:min(11vmin,76px);height:min(11vmin,76px);border-radius:50%;font-style:normal;font-size:min(4.8vmin,32px);background:radial-gradient(circle at 35% 30%,#ffe9a0,#e0a22a 70%);color:#5a3a00;text-shadow:none;box-shadow:inset 0 -.8vmin 0 rgba(0,0,0,.18),0 .6vmin .5vmin rgba(0,0,0,.45)}
-.crv-r.r-xp{border-color:#ffd45a}.crv-r.r-gem{border-color:#5be58f}
+.crv-r.r-xp{border-color:#ffd45a}.crv-r.r-gem{border-color:#5be58f}.crv-r.r-paha{border-color:#ff9a6b}
 .crv-r.pw{border-color:#9fe3ff;background:linear-gradient(180deg,rgba(120,220,255,.28),rgba(120,220,255,.08));box-shadow:0 0 4.5vmin rgba(120,220,255,.75),inset 0 0 2vmin rgba(255,255,255,.18);overflow:hidden;animation:crvCard .6s cubic-bezier(.2,1.8,.4,1) both,crvPw 1.4s ease-in-out .6s infinite alternate}
 .crv-r.pw::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:crvShine 1.6s ease-in-out .5s infinite}
 .crv-r.pw{position:relative}.crv-r.pw b{color:#9fe3ff}

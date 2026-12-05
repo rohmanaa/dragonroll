@@ -21,6 +21,8 @@
     /* klik Coin/Emerald diteruskan ke tombol lama halaman (#cur-co / #cur-em) bila ada: perilakunya (buka Toko/Tambang/tab) tidak berubah */
     var ORIG = { coin: '#cur-co', gem: '#cur-em' };
     function onClick(e) {
+      var hh = e.target.closest && e.target.closest('.sc-hrt');
+      if (hh && UT.HeartsGate && UT.HeartsGate.showShop) { UT.HeartsGate.showShop(); return; }
       var r = e.target.closest && e.target.closest('.sc-res'); if (!r) return;
       var o = doc.querySelector(ORIG[r.dataset.k]); if (o) o.click();
     }

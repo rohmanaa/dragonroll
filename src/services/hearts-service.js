@@ -31,7 +31,8 @@
     var PD = deps.PlayerData;
     var now = deps.now || function () { return Date.now(); };
     var inflight = false, listeners = [];
-    var state = { known: false, hearts: DEFAULT_MAX, max: DEFAULT_MAX, regenSecs: DEFAULT_REGEN, nextAt: null };
+    var state = { known: false, hearts: DEFAULT_MAX, max: DEFAULT_MAX, regenSecs: DEFAULT_REGEN, nextAt: null, buyPrice: 10, buyLeft: null };
+    var buying = false;
 
     function enabled() {
       if (typeof deps.enabled === 'function') return !!deps.enabled();
@@ -54,6 +55,8 @@
       state.hearts = Math.max(0, Math.floor(+r.hearts));
       if (r.max != null && isFinite(r.max)) state.max = Math.floor(+r.max);
       if (r.regen_secs != null && isFinite(r.regen_secs)) state.regenSecs = Math.floor(+r.regen_secs);
+      if (r.buy_price != null && isFinite(r.buy_price)) state.buyPrice = Math.floor(+r.buy_price);
+      if (r.buy_left != null && isFinite(r.buy_left)) state.buyLeft = Math.floor(+r.buy_left);
       state.nextAt = (r.next_in_secs == null || !isFinite(r.next_in_secs)) ? null : now() + Math.floor(+r.next_in_secs) * 1000;
       emit();
     }
@@ -64,7 +67,7 @@
     function snapshot() {
       if (!enabled()) return { known: false, hearts: DEFAULT_MAX, max: DEFAULT_MAX, nextInSecs: 0, full: true, enabled: false };
       var p = project(state, now());
-      p.known = state.known; p.enabled = true;
+      p.known = state.known; p.enabled = true; p.buyPrice = state.buyPrice; p.buyLeft = state.buyLeft;
       return p;
     }
 
@@ -92,10 +95,25 @@
       if (!enabled()) return { ok: false, reason: 'mode-lokal' };
       try { return await rpc('hearts_send', { p_friend: String(friendId) }); } catch (e) { return fail(e); }
     }
+    /* Beli 1 paha dengan Emerald (server memotong & membatasi). {ok:true, hearts, gems, buy_left} |
+       {ok:false, reason:'gem-kurang'|'batas-harian'|'sudah-penuh'|'sedang-diproses'|'jaringan'|'belum-login'|'mode-lokal'} */
+    async function buy() {
+      if (!enabled()) return { ok: false, reason: 'mode-lokal' };
+      if (buying) return { ok: false, reason: 'sedang-diproses' };
+      buying = true;
+      try {
+        var r = await rpc('hearts_buy');
+        if (r && r.ok) {
+          apply(r);
+          if (PD && PD.applyServerWallet && r.gems != null && isFinite(r.gems)) PD.applyServerWallet({ gems: Math.floor(+r.gems) });
+        } else if (r && r.buy_left != null) { state.buyLeft = Math.floor(+r.buy_left); emit(); }
+        return r;
+      } catch (e) { return fail(e); } finally { buying = false; }
+    }
     /* Cek cepat dari proyeksi lokal (hanya UX; server tetap memutuskan di consume). Belum dimuat/tanpa server: boleh. */
     function canPlay() { var s = snapshot(); return !s.enabled || !s.known || s.hearts > 0; }
 
-    return { enabled: enabled, get: get, consume: consume, friends: friends, send: send, snapshot: snapshot, canPlay: canPlay, onChange: onChange };
+    return { enabled: enabled, get: get, consume: consume, friends: friends, send: send, buy: buy, snapshot: snapshot, canPlay: canPlay, onChange: onChange };
   }
 
   /* Instans browser: klien Supabase dimuat malas pada RPC pertama (sama seperti mine-service). */

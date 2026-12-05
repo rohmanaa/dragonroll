@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 68 migrasi (202611050001 s/d 202612030002); 181 fungsi, 34 tabel, 22 kolom tambahan.
+-- Cakupan: 69 migrasi (202611050001 s/d 202612050001); 186 fungsi, 34 tabel, 24 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -14,7 +14,7 @@ with fn(name, md5) as (values
   ('_chest_json', '671dc3e7996f6cb5100a98d4dd61d065'),
   ('_chest_open_secs', 'e58d5ea263adcdc84a003b07a515cb50'),
   ('_chest_plays_today', '1f5cbfce5c4324b781bdebcf53135ff9'),
-  ('_chest_roll', 'cb0cafdb6792e4c94ce2dfdd86b6adc9'),
+  ('_chest_roll', '6a1b8d236b52159c945876fb87b7fada'),
   ('_chest_roll_day', 'b8a54b5df70db6c7fff291099bf804f2'),
   ('_chest_shop', '83486f2aeb7e0c29bd85229ea7f4423f'),
   ('_chest_skip_cost', 'ec421366839f8dd6c6e2877221e93182'),
@@ -22,6 +22,9 @@ with fn(name, md5) as (values
   ('_daily_effective_claimed', 'cc5e7c50fd4802f75f05d7b23fe064d9'),
   ('_daily_frame_order', '69391beae3ada1560296c1a4dde674df'),
   ('_daily_reward_for', 'be21014e7fefe930efd4baf2cf359586'),
+  ('_hb_daily', 'b90761be823335839e15261696692e76'),
+  ('_hb_left', '82c9f5f7466c51c36b7b065610e0fff9'),
+  ('_hb_price', '68c02e318f650f5efb78cbfa1c972995'),
   ('_hearts_ensure', '690fe04a6ef1c1eae9b0bed3eb232d83'),
   ('_hearts_json', '276a9b25876cd93111b772d8ab3cff9b'),
   ('_hearts_max', 'b90761be823335839e15261696692e76'),
@@ -31,6 +34,7 @@ with fn(name, md5) as (values
   ('_hg_dormant', '3050366268ff30a6bf4708ec2783cd4a'),
   ('_hg_fee', '6ebceba1516d1b8c52d508dc3039fc26'),
   ('_hg_fee_gold', '101ae94b5c6da3fa9122a65a0470e525'),
+  ('_hg_grant', '6c68502bbb2bc326e37c5f25f7c9f9e8'),
   ('_hg_is_dormant', '3cd820deb9c58b30e79d4f3d189f3866'),
   ('_hg_last_active', '44001510c36c29fd7e56d4bf5480c311'),
   ('_hg_today', 'e7e493311fd79a1f4646f0e0aa785a6c'),
@@ -91,9 +95,9 @@ with fn(name, md5) as (values
   ('buy_item', 'e293786b0b8f547cdfd67a2548abd239'),
   ('buy_powerup', 'a5bafd9fc3afee8e1b2e5b75c7011730'),
   ('buy_set', '6c9f572ac3466efdfc6fde2ad8e1e786'),
-  ('chest_buy', '9a37262ff475ce1e6ffc55de72896ae3'),
+  ('chest_buy', '0e450168abd35e5e533a56f147f3044d'),
   ('chest_claim_daily', '663f741f390cd4bcc3df43c0d7453089'),
-  ('chest_collect', '5fd3a59f1d866e05e53b8d68edfd237c'),
+  ('chest_collect', '02a99de6977b4e3c3fcbdab5f2e8ef43'),
   ('chest_get', '81f93737d68ddea1e59d8f7540cf1723'),
   ('chest_open_now', '3ccab2397c71c328abc55ca9ab556018'),
   ('chest_start', '0ddb02659fa51628bcb5443a34ebd982'),
@@ -118,9 +122,10 @@ with fn(name, md5) as (values
   ('get_my_prefs', '2ddaa6cf899e55c04d088a2ee8ba4813'),
   ('get_my_profile', 'f7c7ebe12cf3ac45346946d15cee6032'),
   ('heartbeat_game_room', '9c0757784f6dae9a62c02235b82a3bd0'),
+  ('hearts_buy', 'b37094f295e90f004ab787e4f59ccc8c'),
   ('hearts_consume', 'ca6099006fb173239f47f11f6d028fad'),
   ('hearts_friends', '76f2407f6e5e1ad3d067a141b2812a0f'),
-  ('hearts_get', '76935eb62e6bc3b11a26d73e2a574109'),
+  ('hearts_get', '5a56ac8dd3152ef772eabd5f79d7c3f7'),
   ('hearts_send', '20b2c5fb77832830d3ef5c1f9ccb4865'),
   ('inventory_get', '4d7706e3303d41f014a4eb0dad0bed9f'),
   ('is_game_room_member', '196d32436b3461409c2277de98d37e50'),
@@ -229,6 +234,8 @@ with fn(name, md5) as (values
   ('item_catalog', 'gender'),
   ('item_catalog', 'price_gems'),
   ('item_catalog', 'price_mats'),
+  ('player_hearts', 'buy_day'),
+  ('player_hearts', 'buy_n'),
   ('player_hearts', 'last_seen_at'),
   ('player_quest', 'base'),
   ('player_stats', 'best_login_streak'),
@@ -268,6 +275,6 @@ with fn(name, md5) as (values
 )
 select jenis, nama, ket from problems
 union all
-select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (181 fungsi, 34 tabel, 22 kolom diperiksa)'
+select 'OK', 'Semua cek lulus', 'database sudah versi terbaru (186 fungsi, 34 tabel, 24 kolom diperiksa)'
  where not exists (select 1 from problems)
 order by 1, 2;

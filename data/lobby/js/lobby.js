@@ -293,7 +293,8 @@ const HRT=UT.HeartsService&&UT.HeartsService.get&&UT.HeartsService.get();
   tm.textContent=n>max?'+'+(n-max):n<max?mmss(s.nextInSecs):'SIAP';tm.classList.toggle('ready',n>=max);
   chip.setAttribute('aria-label','Nyawa '+n+' dari '+max)}
  paint();if(HRT&&HRT.onChange)HRT.onChange(paint);setInterval(()=>{if(!document.hidden)paint()},1000);
- chip.addEventListener('click',()=>{buzz();toast('Nyawa +1 tiap 15 menit')});
+ chip.style.cursor='pointer';
+ chip.addEventListener('click',()=>{buzz();if(!(UT.HeartsGate&&UT.HeartsGate.showShop&&UT.HeartsGate.showShop()))toast('Nyawa +1 tiap 15 menit')});
  if(SRV&&HRT)HRT.get()})();
 
 /* ---------- LIVE: data tetap mutakhir tanpa refresh (live-sync.js: timer ~20 dtk saat tab terlihat + saat tab aktif lagi/online) ---------- */

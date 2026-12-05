@@ -16,6 +16,11 @@
 - Angka (25, fee 1/2, 30 hari) hanya di fungsi `_hg_*` pada migrasi.
 - Tes: `supabase/tests/hearts_friends_test.sql`, `tests/hearts-service.test.js`, `tests/friendship-module.test.js`.
 
-## Belum dikerjakan
-- Hati dari chest.
+## Tahap 3 — beli paha & paha dari chest (migrasi `202612050001_hearts_shop_chest.sql`)
+- Beli: ketuk deret paha di lobi (atau status bar) -> modal "Paha Ayam" -> `BELI 1 PAHA · 10 Emerald`. Server `hearts_buy()`: maks 5x/hari (tanggal Asia/Jakarta), hanya bila stok < 5, Emerald dipotong lewat `_wallet_apply('heart_buy')`.
+- Chest: `_chest_roll` menambah `hearts` — Kayu 5%, Perak 15%, Emas 30% -> 1 paha; Diamond selalu 2. `chest_collect` & `chest_buy` memberi lewat `_hg_grant` (boleh > 5) dan mengembalikan `hearts`; layar hadiah chest menampilkan "+N Paha".
+- Angka (10 Emerald, 5/hari, peluang) hanya di `_hb_*` dan `_chest_roll` pada migrasi.
+- Tes: `supabase/tests/hearts_shop_test.sql`, `tests/hearts-service.test.js`, `tests/chest-reveal.test.js`.
 
+## Belum dikerjakan
+- Hadiah harian / misi memberi paha; tombol "minta paha" ke teman.

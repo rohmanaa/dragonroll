@@ -10,6 +10,8 @@ t('urutan hadiah: Coin -> Emerald -> XP -> Power (Power selalu terakhir), nol ti
   assert.deepStrictEqual(R.plan('gold', full('gold')).rewards.map(x => x.t), ['coin', 'gem', 'xp', 'power']);
   assert.deepStrictEqual(R.plan('wood', { coins: 80, gems: 0, xp: 10, power: null }).rewards.map(x => x.t), ['coin', 'xp']);
   assert.deepStrictEqual(R.plan('wood', { coins: 80 }).rewards.map(x => x.t), ['coin']);
+  assert.deepStrictEqual(R.plan('diamond', { coins: 1000, gems: 3, xp: 0, hearts: 2, power: 'x' }).rewards.map(x => x.t), ['coin', 'gem', 'paha', 'power'], 'paha hadiah tampil sebelum power');
+  assert.strictEqual(R.plan('wood', { coins: 80, hearts: 1 }).rewards.find(x => x.t === 'paha').v, 1);
 });
 t('makin mahal jenisnya makin dramatis: antisipasi & partikel naik Kayu < Perak < Emas < Diamond', () => {
   const k = ['wood', 'silver', 'gold', 'diamond'].map(x => R.plan(x, full(x)));

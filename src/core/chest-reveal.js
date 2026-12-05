@@ -32,6 +32,7 @@
     if (num(r.coins)) out.push({ t: 'coin', v: num(r.coins), label: 'Coin', icon: IC + 'hud/ikon-koin-emas.webp' });
     if (num(r.gems)) out.push({ t: 'gem', v: num(r.gems), label: 'Emerald', icon: IC + 'gem-medal-icons/berlian-hijau.webp' });
     if (num(r.xp)) out.push({ t: 'xp', v: num(r.xp), label: 'XP', icon: null });
+    if (num(r.hearts)) out.push({ t: 'paha', v: num(r.hearts), label: 'Paha', icon: IC + 'white-glyphs/paha-ayam.webp' });
     if (r.power) {
       var it = win && win.ItemCatalog && win.ItemCatalog.byId ? win.ItemCatalog.byId(r.power) : null;
       out.push({ t: 'power', v: 1, label: it ? it.name : String(r.power), icon: it && it.icon ? it.icon : null, power: true });

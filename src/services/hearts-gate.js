@@ -25,7 +25,12 @@
     '#hgate p{margin:4px 0;font-size:16px;line-height:1.35;color:#e9e2ee}' +
     '#hgate .hgt{display:block;margin:8px 0 14px;font:400 34px/1 var(--font-title,inherit);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);letter-spacing:1px}' +
     '#hgate button{min-width:140px;padding:10px 22px;border:0;border-radius:10px;font:400 22px/1 var(--font-title,inherit);color:#1a1205;background:linear-gradient(180deg,#ffe07a,#f2b632);box-shadow:0 3px 0 #9a6a10;cursor:pointer}' +
-    '#hgate button:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6a10}';
+    '#hgate button:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6a10}' +
+    '#hgate button:disabled{opacity:.55;cursor:default;transform:none}' +
+    '#hgate .hgb{display:block;margin:0 auto 10px;font-size:19px;color:#fff;background:linear-gradient(180deg,#43c978,#1f8f4d);box-shadow:0 3px 0 #0f5a2e}' +
+    '#hgate .hgb[hidden]{display:none}' +
+    '#hgate .hgs{display:block;min-height:18px;margin:-4px 0 10px;font-size:13px;color:#b9aec4}' +
+    '#hgate.ok img{filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}';
 
   var el = null, timer = 0, offChange = null;
 
@@ -36,10 +41,12 @@
     el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Hati habis');
     el.innerHTML = '<div class="hg">' +
       '<img src="assets/images/ui/white-glyphs/paha-ayam.webp" alt="" draggable="false">' +
-      '<h3>Hati habis</h3><p id="hgmsg">Hati berikutnya terisi dalam</p><span class="hgt" id="hgt">--:--</span>' +
+      '<h3 id="hgh">Hati habis</h3><p id="hgmsg">Hati berikutnya terisi dalam</p><span class="hgt" id="hgt">--:--</span>' +
+      '<button type="button" class="hgb" id="hgbuy" hidden>BELI 1 PAHA</button><span class="hgs" id="hgs" aria-live="polite"></span>' +
       '<button type="button" id="hgok">OKE</button></div>';
     document.body.appendChild(el);
     el.querySelector('#hgok').addEventListener('click', hide);
+    el.querySelector('#hgbuy').addEventListener('click', buy);
     el.addEventListener('click', function (e) { if (e.target === el) hide(); });
     return el;
   }
@@ -48,19 +55,45 @@
     el.hidden = true; clearInterval(timer); timer = 0;
     if (offChange) { offChange(); offChange = null; }
   }
+  var mode = 'empty', busy = false, note = '';
   function tick() {
     var H = svc(); if (!H || !el) return;
-    var s = H.snapshot(), t = el.querySelector('#hgt'), m = el.querySelector('#hgmsg');
-    if (s.hearts > 0) { m.textContent = 'Hati sudah terisi! Silakan main lagi.'; t.textContent = '♥ ' + s.hearts; }
+    var s = H.snapshot(), t = el.querySelector('#hgt'), m = el.querySelector('#hgmsg'), h = el.querySelector('#hgh'),
+        b = el.querySelector('#hgbuy'), st = el.querySelector('#hgs'), max = s.max || 5, n = s.hearts | 0;
+    el.classList.toggle('ok', n > 0);
+    h.textContent = n > 0 ? 'Paha Ayam' : 'Hati habis';
+    if (n >= max) { m.textContent = n > max ? 'Stok paha melebihi batas, tidak ada isi ulang.' : 'Paha sudah penuh. Siap main!'; t.textContent = n + ' / ' + max; }
+    else if (n > 0) { m.textContent = 'Paha berikutnya terisi dalam'; t.textContent = mmss(s.nextInSecs); }
     else { m.textContent = 'Hati berikutnya terisi dalam'; t.textContent = mmss(s.nextInSecs); }
+    /* tombol beli: hanya bila stok < penuh dan jatah harian masih ada (buyLeft null = belum dimuat -> tampil, server yang memutuskan) */
+    var left = s.buyLeft, show = n < max && (left == null || left > 0);
+    b.hidden = !show; b.disabled = busy;
+    b.textContent = 'BELI 1 PAHA · ' + (s.buyPrice || 10) + ' Emerald';
+    st.textContent = note || (show && left != null ? 'Sisa beli hari ini: ' + left : (n < max && left === 0 ? 'Batas beli hari ini tercapai.' : ''));
   }
-  function showEmpty() {
+  var REASON = { 'gem-kurang': 'Emerald tidak cukup.', 'batas-harian': 'Batas beli hari ini tercapai.', 'sudah-penuh': 'Paha sudah penuh.',
+    'jaringan': 'Gagal terhubung. Coba lagi.', 'belum-login': 'Masuk dulu untuk membeli.', 'mode-lokal': 'Masuk dulu untuk membeli.', 'sedang-diproses': '' };
+  function buy() {
+    var H = svc(); if (!H || busy) return;
+    busy = true; note = ''; tick();
+    H.buy().then(function (r) {
+      busy = false;
+      note = (r && r.ok) ? '+1 paha! Emerald terpotong ' + (H.snapshot().buyPrice || 10) + '.' : (REASON[r && r.reason] != null ? REASON[r && r.reason] : 'Gagal membeli.');
+      tick();
+    }, function () { busy = false; note = REASON.jaringan; tick(); });
+  }
+  function open() {
     if (typeof document === 'undefined' || !document.body) return;
-    build(); el.hidden = false; tick();
+    note = ''; build(); el.hidden = false;
+    var H = svc(); if (H && H.get) H.get();   /* muat jatah beli terbaru */
+    tick();
     clearInterval(timer); timer = setInterval(tick, 1000);
     var H = svc(); if (H && H.onChange && !offChange) offChange = H.onChange(tick);
     var b = el.querySelector('#hgok'); if (b && b.focus) b.focus();
   }
+  function showEmpty() { open(); }
+  /* Ketuk deret paha di lobi/status bar: status stok + beli paha. */
+  function showShop() { var H = svc(); if (!H || !H.enabled()) return false; open(); return true; }
 
   /* Cek cepat dari proyeksi lokal (tanpa memotong). false = tampilkan modal. */
   function guard() {
@@ -81,6 +114,6 @@
     }, function () { return true; });
   }
 
-  UT.HeartsGate = { spend: spend, guard: guard, showEmpty: showEmpty, hide: hide, mmss: mmss };
+  UT.HeartsGate = { spend: spend, guard: guard, showEmpty: showEmpty, showShop: showShop, hide: hide, mmss: mmss };
 })(typeof window !== 'undefined' ? window : this);
 

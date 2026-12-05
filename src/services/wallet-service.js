@@ -233,7 +233,12 @@
 
 
     /* ----- chest harian (server: chest_get / chest_claim_daily / chest_start / chest_open_now / chest_collect) ----- */
-    function chestMirror(r) { if (r && r.ok !== false) mirror(r.wallet_coins, r.wallet_gems); return r; }
+    function chestMirror(r) {
+      if (r && r.ok !== false) mirror(r.wallet_coins, r.wallet_gems);
+      /* paha hadiah chest: segarkan HUD hati (server sudah menambah stok) */
+      try { if (r && r.ok !== false && (+r.hearts || 0) > 0 && typeof window !== 'undefined' && window.UT && window.UT.HeartsService && window.UT.HeartsService.get) { var H = window.UT.HeartsService.get(); if (H && H.enabled()) H.get(); } } catch (e) {}
+      return r;
+    }
     async function chestGet() {
       if (!enabled()) return { ok: false, reason: 'mode-lokal' };
       try { return Object.assign({ ok: true }, await rpc('chest_get')); } catch (e) { return fail(e); }
