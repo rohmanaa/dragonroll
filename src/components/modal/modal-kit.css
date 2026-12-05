@@ -8,7 +8,7 @@
    Spesifisitas sengaja >= .panel>h3 / .panel::before (page.css) agar menimpa gaya bingkai-gambar lama tanpa !important. */
 .ut-mk {
   position: relative; box-sizing: border-box; isolation: isolate; color: #fff;
-  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 8px, transparent 8px 21px), linear-gradient(#6a4a2a, #4a301d); border: 6px solid #2a190c; border-radius: 28px;
+  background: url(../../../assets/images/ui/panel-dialog/kartu-kayu-tekstur.webp) center / cover no-repeat #5a3418; border: 6px solid #2a190c; /* tekstur kayu foto (sama dgn dialog/Karakter); hanya tekstur, bingkai & ukuran tetap */ border-radius: 28px;
   box-shadow: inset 0 0 0 5px #8a6238, 0 14px 44px rgba(0, 0, 0, .7);
 }
 .ut-mk.ut-mk::before {
