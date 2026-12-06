@@ -3,7 +3,7 @@
 -- Dibuat otomatis oleh tools/build-update-sql.sh dari supabase/migrations/*.sql — JANGAN diedit manual.
 -- Untuk proyek Supabase yang SUDAH berjalan: tempel seluruh isi file ini di SQL Editor lalu Run (sekali). Boleh diulang kapan saja.
 -- Tidak mengubah data pemain: hanya tabel/fungsi/katalog/definisi yang disamakan ke versi terbaru.
--- Isi: 71 migrasi, urut: 202611050001 s/d 202612060001
+-- Isi: 71 migrasi, urut: 202611050001 s/d 202612060002
 -- ============================================================================
 
 -- PRA: seed harga di tiga migrasi lama (frame/dice/aura) menulis price_coins untuk item yang belakangan dipindah ke harga gem.
@@ -9661,7 +9661,7 @@ grant execute on function public.quest_claim_bonus() to authenticated;
 
 
 -- ---------------------------------------------------------------------------
--- >>> 202612060001_tambang_power_to_inventory.sql
+-- >>> 202612060002_tambang_power_to_inventory.sql
 -- ---------------------------------------------------------------------------
 -- Power-up langka hasil Tambang sebelumnya hanya dicatat di tambang_player.powers (tidak bisa dipakai di game).
 -- Sekarang tiap power yang jatuh dari sweep juga masuk player_inventory (stok Power-up yang sama dengan Toko),

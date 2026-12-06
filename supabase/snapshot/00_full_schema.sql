@@ -4,7 +4,7 @@
 -- Untuk proyek Supabase BARU/KOSONG: tempel seluruh isi file ini di SQL Editor lalu Run (sekali).
 -- Syarat dashboard: Authentication > Providers > Email aktif dan "Confirm email" DIMATIKAN.
 -- JANGAN dijalankan di proyek yang sudah memakai migrasi (tabel sudah ada) dan JANGAN ditaruh di supabase/migrations/.
--- Isi: 71 migrasi, urut: 202611050001 s/d 202612060001
+-- Isi: 71 migrasi, urut: 202611050001 s/d 202612060002
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -9645,7 +9645,7 @@ grant execute on function public.quest_claim_bonus() to authenticated;
 
 
 -- ---------------------------------------------------------------------------
--- >>> 202612060001_tambang_power_to_inventory.sql
+-- >>> 202612060002_tambang_power_to_inventory.sql
 -- ---------------------------------------------------------------------------
 -- Power-up langka hasil Tambang sebelumnya hanya dicatat di tambang_player.powers (tidak bisa dipakai di game).
 -- Sekarang tiap power yang jatuh dari sweep juga masuk player_inventory (stok Power-up yang sama dengan Toko),
