@@ -53,7 +53,7 @@ function setup(opts) {
   await t('check: versi sw.js server beda -> tersedia + daftar file + ukuran; cek selalu lewat jaringan (X-UT-Fresh)', async () => {
     const s = setup(); const info = await s.svc.check();
     assert.strictEqual(info.available, true);
-    assert.strictEqual(info.version, 'ut-pwa-v319'); assert.strictEqual(info.label, 'v3.19');
+    assert.strictEqual(info.version, 'ut-pwa-v319'); assert.strictEqual(info.label, 'v319');
     assert.deepStrictEqual(info.files.sort(), ['b.png', 'c.mp3']); assert.deepStrictEqual(info.removed, ['gone.png']);
     assert.strictEqual(info.bytes, 5 * 1048576); assert.strictEqual(info.ready, false);
     assert.ok(s.calls.length >= 3 && s.calls.every(c => c.init.headers['X-UT-Fresh'] === '1' && c.init.cache === 'no-store'));
