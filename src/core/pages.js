@@ -1,3 +1,12 @@
+/* Log performa opsional (?perf=1 sekali -> tersimpan; ?perf=0 mematikan): memuat src/core/perf-log.js di halaman mana pun yang memuat berkas ini. */
+(function () {
+  try {
+    if (typeof window === 'undefined' || !window.document || window.document.readyState !== 'loading') return;
+    var q = window.location.search, ls = window.localStorage;
+    if (/[?&]perf=0/.test(q)) ls.removeItem('ut:perf'); else if (/[?&]perf=1/.test(q)) ls.setItem('ut:perf', '1');
+    if (ls.getItem('ut:perf') === '1' && !window.__utPerfLog) window.document.write('<script src="src/core/perf-log.js"><\/script>');
+  } catch (e) { /* abaikan */ }
+})();
 /* Resolver URL halaman. ID halaman tetap 'lobby.html' (kunci VIEWS, ?go=, validasi regex); berkas fisiknya di pages/.
    UT.Pages.url('lobby.html?from=x') -> 'pages/lobby.html?from=x'. index.html & play.html tetap di root.
    Idempoten: string yang bukan ID halaman polos (sudah ber-folder, absolut, bukan .html) dikembalikan apa adanya. */

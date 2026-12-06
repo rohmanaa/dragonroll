@@ -15,4 +15,4 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ window.UT
 
 UT.PageShell.renderBase({"frameGuard":false,"bootGuard":false,"commonCss":false});
 
-try{ if(/[?&]perf=1/.test(location.search)) import('../core/perf-hud.js'); }catch(e){}
+try{ if(/[?&]perf=1/.test(location.search)||localStorage.getItem('ut:perf')==='1') import('../core/perf-hud.js'); }catch(e){}

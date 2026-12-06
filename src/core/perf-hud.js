@@ -19,7 +19,7 @@
     var h = D.createElement('div'); h.textContent = info; box.appendChild(h);
     list = D.createElement('div'); box.appendChild(list);
     var b = D.createElement('button'); b.textContent = 'Salin'; b.style.cssText = 'margin-top:4px;font:inherit';
-    b.onclick = function () { try { G.navigator.clipboard.writeText(text()); b.textContent = 'Tersalin'; } catch (e) { b.textContent = 'Gagal'; } };
+    b.onclick = function () { try { G.navigator.clipboard.writeText(G.UTPerf ? G.UTPerf.dump() + '\n\n' + text() : text()); b.textContent = 'Tersalin'; } catch (e) { b.textContent = 'Gagal'; } };
     box.appendChild(b); D.body.appendChild(box);
   }
   function measure(page) {
