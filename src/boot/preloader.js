@@ -23,13 +23,28 @@ window.UT_Preload = (function () {
     }).catch(function () {});
     return Promise.race([ready, tm]);
   }
+  /* Daftar kunci semua cache DIBACA SEKALI lalu dicocokkan di memori. Dulu: caches.match() per URL (1.183x) = puluhan detik di HP/laptop biasa
+     (terukur ~24 dtk vs ~0,3 dtk, hasil identik) dan label splash tetap "Memeriksa pembaruan…" selama itu. Semantik sama: media = URL persis,
+     kode = abaikan query. Bila gagal -> jalur lama per-URL. */
   function cachedFlags(list) {
     if (!window.caches) return Promise.resolve(list.map(function () { return false; }));
-    return Promise.all(list.map(function (u) {
-      if (isExt(u)) return false;
-      /* media DAN kode (js/css/html/json) yang sudah ada di perangkat dilewati: tidak ada lagi ratusan fetch lewat service worker tiap pembukaan */
-      return caches.match(u, { ignoreSearch: !isMedia(u) }).then(function (h) { return !!h; }, function () { return false; });
-    }));
+    var slow = function () {
+      return Promise.all(list.map(function (u) {
+        if (isExt(u)) return false;
+        return caches.match(u, { ignoreSearch: !isMedia(u) }).then(function (h) { return !!h; }, function () { return false; });
+      }));
+    };
+    return Promise.resolve().then(function () { return caches.keys(); }).then(function (names) {
+      return Promise.all(names.map(function (n) { return caches.open(n).then(function (c) { return c.keys(); }).catch(function () { return []; }); }));
+    }).then(function (all) {
+      var full = Object.create(null), bare = Object.create(null);
+      all.forEach(function (rs) { rs.forEach(function (r) { full[r.url] = 1; bare[r.url.split('?')[0]] = 1; }); });
+      return list.map(function (u) {
+        if (isExt(u)) return false;
+        var abs; try { abs = new URL(u, location.href).href; } catch (e) { return false; }
+        return isMedia(u) ? !!full[abs] : !!bare[abs.split('?')[0]];
+      });
+    }).catch(slow);
   }
   function isExt(u) { return /^https?:\/\//i.test(u) && u.indexOf(location.origin) !== 0; }
 
@@ -137,6 +152,6 @@ window.UT_Preload = (function () {
     return Promise.all(s.map(function (u) { return caches.match(u, { ignoreSearch: !isMedia(u) }).then(function (h) { return !!h; }, function () { return false; }); }))
       .then(function (r) { return r.every(Boolean); });
   }
-  api.run = run; api.runAuto = runAuto; api._sigOf = sigOf; api._warmOk = warmOk;
+  api.run = run; api.runAuto = runAuto; api._cachedFlags = cachedFlags; api._sigOf = sigOf; api._warmOk = warmOk;
   return api;
 })();

@@ -83,7 +83,7 @@ const LOG=(()=>{
     if(!t){const c=C[cur];t=c?"Loading "+cur+"... "+c.done+"/"+c.total+(total?" · "+done+"/"+total:""):""}
     line.textContent=t;
     /* satu teks saja di bar: setelah fase unduh selesai, rincian "Loading gambar… n/m" menggantikan label */
-    if(window.__lblLoad&&!window.__lblDl)$("#lbl").textContent=t||$("#lbl").textContent})}
+    if(!window.__lblDl)$("#lbl").textContent=t||$("#lbl").textContent})}
   function ev(e){
     if(e.type==="sys"){sysMsg=e.msg;return paint()}
     if(e.type==="plan"){sysMsg="";total=e.total;(e.urls||[]).forEach(u=>{const k=cat(u);urlCat[u]=k;(C[k]=C[k]||{total:0,done:0}).total++});
@@ -132,13 +132,14 @@ try{window.PlayerData&&PlayerData.snapshot()}catch(e){} /* jalankan migrasi/muat
 if(quick){document.body.classList.add("quick");afterLoad()}
 else{
   /* URUTAN: 1) cek pembaruan ke server DULU (sebelum mengunduh aset apa pun) -> 2) bila ada, modal Unduh Data (X = tunda) -> 3) baru bar loading memuat aset */
-  $("#lbl").textContent="Memeriksa pembaruan…";LOG.sys("Cek pembaruan…");
+  $("#lbl").textContent="Memeriksa pembaruan…";LOG.sys("Memeriksa pembaruan…");
   Promise.resolve(UT.Update&&UT.Update.promptOnSplash(2500,{
     /* modal hanya konfirmasi; progres unduhan pembaruan tampil di bar splash ini */
     progress:ev=>{const p=ev.total>0?Math.min(100,Math.round(ev.loaded/ev.total*100)):0;$("#fill").style.width=p+"%";
       $("#lbl").textContent="Mengunduh pembaruan… "+(ev.total>0?mb(ev.loaded)+" / "+mb(ev.total)+" MB ("+p+"%)":"")},
     status:t=>{$("#lbl").textContent=t;LOG.sys(t);if(/^Mengunduh/.test(t))$("#fill").style.width="0%";else if(/^(Menyiapkan|Memulai)/.test(t))$("#fill").style.width="100%"}
   })).catch(()=>{})
+    .then(()=>{LOG.sys("Memeriksa aset…");$("#lbl").textContent="Memeriksa aset…"}) /* cek pembaruan selesai: label jangan tertinggal di tahap ini */
     .then(()=>UT_Preload.runAuto(ASSETS,(p,k,i)=>{setPct(p,k,i)}))
     .then(()=>{setPct(100);LOG.sys("Siap ✓ cek login…");setTimeout(afterLoad,300)});
 }
