@@ -15,10 +15,13 @@
     var m = /\bVERSION\s*=\s*['"]([^'"]+)['"]/.exec(String(text || ''));
     return m ? m[1] : null;
   }
-  /* 'ut-pwa-v307' -> 'v307'; format lain dipakai apa adanya */
+  /* nomor build bulat -> tampil bergaya semver ringkas: 'ut-pwa-v699' -> 'v6.99', v700 -> 'v7.00', v1001 -> 'v10.01', v42 -> 'v0.42'
+     (naik 1 tiap rilis = naik 0.01). Format bertitik (v1.2.3) dan lainnya dipakai apa adanya. */
   function label(raw) {
     var m = /v(\d+(?:\.\d+)*)\s*$/i.exec(String(raw || ''));
-    return m ? 'v' + m[1] : String(raw || '');
+    if (!m) return String(raw || '');
+    if (/^\d+$/.test(m[1])) { var n = parseInt(m[1], 10); return 'v' + Math.floor(n / 100) + '.' + (n % 100 < 10 ? '0' : '') + (n % 100); }
+    return 'v' + m[1];
   }
 
   function create(deps) {
