@@ -81,6 +81,17 @@ window.UT = window.UT || {};
   UT.PageShell.renderBase = function (options) {
     options = options || {};
     function enabled(name) { return options[name] !== false; }
+    /* Pra-skala #stage (kanvas 1920x1080) SEBELUM JS halaman jalan: tanpa ini, HP menampilkan sudut kiri-atas kanvas yang membesar (kertas raksasa)
+       sampai fit() di modul halaman selesai. Aturan ber-specificity rendah + transform inline dari fit() tetap menang. Ukuran 0 (iframe tersembunyi) diabaikan. */
+    try {
+      var pk = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      if (pk > 0 && isFinite(pk)) {
+        var st = document.createElement('style');
+        st.id = 'ut-prefit';
+        st.textContent = ':root{--pre-k:' + pk.toFixed(4) + '}html{background:#6b4c33}#stage{transform:scale(var(--pre-k,1))}';
+        document.head.appendChild(st);
+      }
+    } catch (e) { /* abaikan */ }
 
     UT.PageShell.render({
       sharedJs: [
