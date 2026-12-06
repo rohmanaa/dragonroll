@@ -322,3 +322,22 @@ button:focus-visible{outline:4px solid #7fd0ff;outline-offset:2px}
 .ut-ov-mb{display:block;height:.7em;margin-top:.35em;border:.14em solid #000;border-radius:.4em;background:#2a1f14;overflow:hidden}.ut-ov-mb>i{display:block;height:100%;background:linear-gradient(180deg,#a8ee55 0 50%,#4aa417 50% 100%)}
 .ut-ov-mb.warn>i{background:linear-gradient(180deg,#ff8a7a 0 50%,#d22d1f 50% 100%)}
 .ut-ov-rt{display:block;font-size:.8em;opacity:.9;text-align:right}
+
+/* Indikator Lift (kiri bawah) */
+#tambang-liftchip{position:absolute;left:calc(40px - var(--ex,0px) * 0);bottom:34px;width:430px;min-height:84px;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 12px;box-sizing:border-box;border:5px solid #000;border-radius:20px;background:linear-gradient(180deg,#5b4a78 0 50%,#463a5e 50% 100%);color:#fff;z-index:6;pointer-events:none;box-shadow:0 6px 0 rgba(0,0,0,.45)}
+#tambang-liftchip .lc-ic .ut-ic{width:60px;height:60px}
+#tambang-liftchip .lc-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+#tambang-liftchip b{font:400 24px var(--ut-font-title,'Lilita One',sans-serif);letter-spacing:.06em;text-shadow:0 3px 0 #000;color:#ffd24d}
+#tambang-liftchip span{font-weight:800;font-size:22px}
+#tambang-liftchip em{font:400 30px var(--ut-font-title,'Lilita One',sans-serif);font-style:normal;text-shadow:0 3px 0 #000}
+#tambang-liftchip .lc-bar{height:14px;margin-top:6px;border:3px solid #000;border-radius:8px;background:#241b33;overflow:hidden}
+#tambang-liftchip .lc-bar i{display:block;height:100%;background:linear-gradient(180deg,#a8ee55 0 50%,#4aa417 50% 100%);transition:width .5s}
+#tambang-liftchip.lc-up,#tambang-liftchip.lc-load,#tambang-liftchip.lc-down{background:linear-gradient(180deg,#3f8f3a 0 50%,#2c6d2a 50% 100%)}
+#tambang-liftchip.lc-blocked{background:linear-gradient(180deg,#d9573a 0 50%,#a53a24 50% 100%)}
+#tambang-liftchip.lc-off{filter:grayscale(.8);opacity:.75}
+/* Peti Langka */
+.ut-rare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));gap:.4em;margin:.2em 0 .5em}
+.ut-rare-it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.4em .2em;border:.2em solid #000;border-radius:.6em;background:linear-gradient(180deg,#7a5aa8 0 50%,#5d4388 50% 100%);line-height:1.1}
+.ut-rare-ic{width:3em;height:3em;object-fit:contain;image-rendering:auto}.ut-rare-it b{font-size:.62em;font-weight:800;margin-top:.15em}.ut-rare-it em{font-style:normal;font:400 1.1em var(--ut-font-title,'Lilita One',sans-serif);text-shadow:0 .08em 0 #000}
+.ut-rare-qs{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin:.3em 0 .6em}.ut-rare-qs>span{flex:1 0 100%;font-size:.75em;opacity:.85;font-weight:800}
+.ut-rare-q{display:flex;align-items:center;gap:.3em;padding:.15em .6em .15em .3em;border:.15em solid #000;border-radius:1em;background:#3b2f52;font-size:.85em}.ut-rare-q .ut-ic{width:1.6em;height:1.6em}.ut-rare-q span{font-weight:800}.ut-rare-q.done{background:#37663a}

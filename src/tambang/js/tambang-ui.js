@@ -378,18 +378,34 @@
     ask('Konfirmasi', nm + '<br>seharga ' + fmt(c) + ' Koin + ' + wchip(c) + ' Kayu?', 'BATAL', 'YA', async () => { D.feedback(); const r = await D.liftAct(a); if (!r.ok) { toast(D.MSG[r.reason] || 'Gagal', true); return; } syncLift(); buildCard(); paintCur($('tambang-cur-co')); toast(a === 'unlock' ? 'Lift dibuka!' : 'Lift di-upgrade!'); });
   }
   let trip = null;
-  function startTrip(pl) { trip = { n: pl.n, ores: pl.ores, mine: pl.mine, ph: 'up' }; MW.logi.hold[pl.mine] = pl.n; Wd.lift.setLoad(0, 1, null); Wd.lift.goTo(pl.mine); }
+  /* status lift untuk HUD & Ringkasan (mode server tidak mengisi L.transit, jadi pakai `trip` dari animasi) */
+  function liftInfo() {
+    const l = D.lift(), g = D.gudang();
+    if (!l.on) return { ph: 'off', txt: 'Lift belum aktif', n: 0, cap: l.cap };
+    if (trip) { const m = trip.mine; return trip.ph === 'up' ? { ph: 'up', txt: 'Menuju Tambang ' + m, n: 0, cap: l.cap, mine: m } : trip.ph === 'load' ? { ph: 'load', txt: 'Memuat dari Tambang ' + m + '…', n: 0, cap: l.cap, mine: m } : { ph: 'down', txt: 'Mengangkut ke Gudang', n: trip.n, cap: l.cap, mine: m }; }
+    if (g.used >= g.cap) return { ph: 'blocked', txt: 'Gudang penuh — lift berhenti', n: 0, cap: l.cap };
+    return { ph: 'idle', txt: 'Siaga · mengambil tiap ' + Math.round(D.SWEEP_MS / 1000) + ' dtk', n: 0, cap: l.cap };
+  }
+  const chip = $('tambang-liftchip');
+  function paintLiftChip() {
+    if (!chip) return; const li = liftInfo(), moving = li.ph === 'up' || li.ph === 'load' || li.ph === 'down';
+    chip.className = 'lc-' + li.ph; chip.hidden = !D.ready;
+    chip.innerHTML = '<div class="lc-ic">' + ico('lift') + '</div><div class="lc-tx"><b>LIFT</b><span>' + li.txt + '</span>'
+      + (moving ? '<div class="lc-bar"><i style="width:' + (li.ph === 'down' ? Math.min(100, li.n / Math.max(1, li.cap) * 100) : li.ph === 'load' ? 50 : 0) + '%"></i></div>' : '') + '</div>'
+      + (li.ph === 'down' ? '<em>' + fmt(li.n) + '/' + fmt(li.cap) + '</em>' : '');
+  }
+  function startTrip(pl) { trip = { n: pl.n, ores: pl.ores, mine: pl.mine, ph: 'up' }; MW.logi.hold[pl.mine] = pl.n; Wd.lift.setLoad(0, 1, null); Wd.lift.goTo(pl.mine); paintLiftChip(); }
   const powN = (k) => k.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   function tripStep() {
     if (!trip) return; const lf = Wd.lift;
     if (Math.abs(lf.y - lf.target) >= 0.4 || lf.layer !== (trip.ph === 'up' ? trip.mine : 0)) return;
     if (trip.ph === 'load') return;
     if (trip.ph === 'up') {   /* tiba di tambang: muat dari chest (kubus melayang ke kabin), lalu naik */
-      const tp = trip; tp.ph = 'load'; MW.logi.pickup(tp.mine);
+      const tp = trip; tp.ph = 'load'; paintLiftChip(); MW.logi.pickup(tp.mine);
       setTimeout(() => { MW.logi.hold[tp.mine] = 0; }, 500);
-      setTimeout(() => { if (trip !== tp) return; lf.setLoad(tp.n, D.lift().cap, tp.ores); lf.goTo(0); tp.ph = 'down'; }, 1500); return;
+      setTimeout(() => { if (trip !== tp) return; lf.setLoad(tp.n, D.lift().cap, tp.ores); lf.goTo(0); tp.ph = 'down'; paintLiftChip(); }, 1500); return;
     }
-    const tr = D.deliver(), n = trip.n; MW.logi.hold = {}; trip = null; lf.setLoad(0, 1, null); paintGudang(true); drRender();
+    const tr = D.deliver(), n = trip.n; MW.logi.hold = {}; trip = null; lf.setLoad(0, 1, null); paintGudang(true); drRender(); paintLiftChip();
     const dp = tr && tr.drops, bonus = dp ? [dp.coin ? '+' + fmt(dp.coin) + ' Koin' : '', dp.gem ? '+' + fmt(dp.gem) + ' Emerald' : '', dp.power.length ? '🎁 Power ' + dp.power.map(powN).join(', ') : ''].filter(Boolean) : [];
     if (bonus.length) { paintCur($('tambang-cur-co')); MW.debris.spawn(new THREE.Vector3(28.6, MW.GROUND + 2.5, 1.8), 0xffd24d, 18); toast('✨ Hadiah langka! ' + bonus.join(' · '), false); }
     else if (tr && !(Wd.cur === 0 && md.classList.contains('on'))) toast('Lift tiba di Gudang · +' + fmt(n) + ' ore', false);
@@ -426,7 +442,7 @@
       t.title = st === 'locked' || !s ? 'Tambang ' + i + ' · terkunci' : 'Tambang ' + i + ' · ' + (STAT[st] || STAT.work)[0] + ' · ' + fmt(Math.floor(D.est(i))) + '/' + fmt(s.cap);
     });
   }
-  setInterval(() => { if (document.hidden) return; tickCard(); if (D.ready) { paintDots(); if (drTab === 'ov' && dr.classList.contains('on') && !drPress) drRender(); } }, 1000);
+  setInterval(() => { if (document.hidden) return; tickCard(); if (D.ready) { paintDots(); paintLiftChip(); if (drTab === 'ov' && dr.classList.contains('on') && !drPress) drRender(); } }, 1000);
   setInterval(() => { if (!document.hidden && D.ready) D.load().then(buildCard); }, 30000);
   D.load().then((r) => { if (r && r.ok === false) toast(D.MSG[r.reason] || 'Gagal memuat tambang.', true); buildCard(); });
 
@@ -451,14 +467,14 @@
   const STAT = { work: ['Bekerja', 'ok'], rest: ['Istirahat', 'rest'], full: ['Peti penuh · menunggu lift', 'full'], cheer: ['Semangat!', 'ok'], locked: ['Terkunci', 'lk'] };
   const oreIc = (k) => ico(k === 'coal' ? 'coal' : 'ore-' + k);
   function drOv() {
-    const g = D.gudang(), l = D.lift(), inv = D.bag ? D.bag() : null, bagN = g.bag || 0;
+    const g = D.gudang(), l = D.lift(), li = liftInfo(), bagN = g.bag || 0;
     let stock = 0, cap = 0, perHr = 0, working = 0, fullN = 0, open = 0;
     D.slots.forEach((s) => { if (!s.unlocked) return; open++; stock += D.est(s.slot); cap += s.cap; perHr += D.rate(s.slot); const st = D.status(s.slot); if (st === 'work' || st === 'cheer') working++; else if (st === 'full') fullN++; });
     const stage = (ic, nm, val, sub, cls) => '<div class="ut-ov-st ' + (cls || '') + '"><div class="ic">' + ic + '</div><b>' + val + '</b><span>' + nm + '</span><small>' + sub + '</small></div>';
     const arrow = '<div class="ut-ov-ar">›</div>';
     const flow = '<div class="ut-ov-flow">'
       + stage(ico('mine'), 'Tambang', fmt(Math.floor(stock)), 'dari ' + fmt(cap) + ' · ' + working + ' bekerja' + (fullN ? ' · ' + fullN + ' penuh' : ''), fullN ? 'warn' : '')
-      + arrow + stage(ico('lift'), 'Lift', l.on ? (g.transit ? fmt(g.transit) : '0') : 'OFF', l.on ? (g.transit ? 'sedang diangkut' : 'menunggu muatan') : 'belum aktif', l.on ? '' : 'off')
+      + arrow + stage(ico('lift'), 'Lift', !l.on ? 'OFF' : li.ph === 'down' ? fmt(li.n) + '/' + fmt(li.cap) : li.ph === 'load' ? 'Memuat' : li.ph === 'up' ? 'Menjemput' : li.ph === 'blocked' ? 'Berhenti' : 'Siaga', li.txt.replace(/^Menuju /, 'ke ').replace('Memuat dari ', 'dari ').replace(/…$/, ''), !l.on ? 'off' : li.ph === 'blocked' ? 'warn' : '')
       + arrow + stage(ico('gudang'), 'Gudang', fmt(g.used), 'dari ' + fmt(g.cap), g.used >= g.cap ? 'warn' : '')
       + arrow + stage(ico('bag'), 'Inventori', fmt(bagN), g.used > 0 ? 'klaim dari Gudang' : 'siap dijual', '') + '</div>';
     const tip = fullN ? ico('warn') + ' ' + fullN + ' tambang penuh — angkut lewat lift atau upgrade Lift.' : g.used >= g.cap ? ico('warn') + ' Peti Gudang penuh — klaim ke Inventori supaya lift lanjut.' : working ? 'Semua berjalan. Hasil: tambang → lift → Gudang → klaim ke Inventori › Ore.' : 'Belum ada tambang yang bekerja (istirahat atau belum dibuka).';
@@ -493,6 +509,17 @@
     h += itm(ico('lift'), 'hero', 'Kecepatan Lv ' + l.spd_lv, 'kecepatan ×' + l.spd, l.next_spd_cost == null ? gbtn('MAKS', 'disabled', 'ut-c-d') : cost(l.next_spd_cost, 1) + gbtn('UPGRADE', 'data-lup="spd"', D.wallet.coins() < l.next_spd_cost || wlack(l.next_spd_cost) ? 'ut-c-d' : 'ut-c-g'));
     return h;
   }
+  /* Peti Langka: penyimpanan terpisah (tidak memakan kapasitas Gudang) untuk temuan langka */
+  const RAREIC = (k) => '<img class="ut-rare-ic" src="data/power/3d/' + k + '.png" alt="" loading="lazy">';
+  function drRare() {
+    const pw = D.powers() || {}, keys = Object.keys(pw).filter((k) => pw[k] > 0), tot = D.powerTotal(), dr = D.drops(), mx = D.DROP;
+    const q = (ic, nm, a, b) => '<div class="ut-rare-q' + (a >= b ? ' done' : '') + '">' + ic + '<b>' + nm + '</b><span>' + a + '/' + b + '</span></div>';
+    const rows = keys.length ? '<div class="ut-rare-grid">' + keys.map((k) => '<div class="ut-rare-it">' + RAREIC(k) + '<b>' + powN(k) + '</b><em>× ' + fmt(pw[k]) + '</em></div>').join('') + '</div>'
+      : '<p class="ut-dr-note">Belum ada temuan langka. Tiap ore yang tiba di Gudang punya peluang kecil menjatuhkan Koin, Emerald, atau Power-up.</p>';
+    return '<div class="ut-dr-sec" id="dr-sec-rare">Peti Langka <small>' + fmt(tot) + ' Power-up ditemukan · tidak memakan kapasitas Gudang</small></div>' + rows
+      + '<div class="ut-rare-qs"><span>Kuota temuan hari ini</span>' + q(ico('sparkle'), 'Koin', dr.coin, mx.coin.max) + q(ico('gift'), 'Emerald', dr.gem, mx.gem.max) + q(ico('boost'), 'Power', dr.power, mx.power.max) + '</div>'
+      + (D.mode === 'server' ? '<p class="ut-dr-note">Power-up temuan langsung masuk ke <b>Inventori › Power-up</b> dan siap dipakai di pertandingan.</p>' : '');
+  }
   function drGd() {
     const g = D.gudang(), inv = D.inv(), gd = D.goods(), full = g.used >= g.cap, ready = g.used > 0;
     const ores = ['copper', 'iron', 'gold'].map((k) => itm(ico('ore-'+k), '', ore(k).n, 'antre dilebur', '<span class="ut-dr-cost">× ' + fmt(inv[k]) + '</span>', !inv[k])).join('');
@@ -505,6 +532,7 @@
       + '<button class="ut-gl ' + (ready ? 'ut-c-g' : 'ut-c-d') + ' ut-dr-big" data-claim="1"' + (ready ? '' : ' disabled') + '>' + (ready ? 'KLAIM KE INVENTORI ORE' : 'GUDANG KOSONG') + '</button>'
       + '<p class="ut-dr-note">' + (full ? ico('warn') + ' Peti penuh — pengangkutan berhenti sampai kamu klaim.' : 'Lift & penebang mengisi otomatis' + (g.transit ? ' · di lift: ' + fmt(g.transit) : '') + '. Hasil klaim masuk Inventori › Ore.') + '</p>'
       + '<div class="ut-dr-sec">Ore mentah</div>' + ores + '<div class="ut-dr-sec">Hasil lebur</div>' + bars + '<div class="ut-dr-sec">Permata</div>' + gems + '<div class="ut-dr-sec">Bahan bakar</div>' + fuel
+      + drRare()
       + '<div class="ut-dr-sec" id="dr-sec-gup">Upgrade Gudang <small>dibayar Koin</small></div>'
       + up('cap', 'Kapasitas peti', 'Muatan otomatis dari lift & hutan', fmt(g.cap) + ' item', g.next_cap == null ? null : fmt(g.next_cap), g.next_cap_cost)
       + up('off', 'Waktu offline', 'Pekerja tetap jalan saat kamu pergi', g.off_h + ' jam', g.next_off == null ? null : g.next_off + ' jam', g.next_off_cost)

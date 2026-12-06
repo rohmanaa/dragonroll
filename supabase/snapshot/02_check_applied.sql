@@ -4,7 +4,7 @@
 -- Cara pakai: tempel seluruh isi file ini di Supabase SQL Editor lalu Run. HANYA MEMBACA, tidak mengubah apa pun.
 --   Hasil 1 baris 'OK'  = semua tabel, kolom, fungsi (isinya sama persis dengan versi terbaru), dan katalog sudah lengkap.
 --   Hasil berisi daftar = itu yang BELUM masuk / masih versi lama. Perbaiki dengan menjalankan 01_update_to_latest.sql.
--- Cakupan: 70 migrasi (202611050001 s/d 202612060001); 191 fungsi, 35 tabel, 25 kolom tambahan.
+-- Cakupan: 71 migrasi (202611050001 s/d 202612060001); 191 fungsi, 35 tabel, 25 kolom tambahan.
 -- ============================================================================
 with fn(name, md5) as (values
   ('_ach_extra', '0b7762ba456b1252e4ded68b12d9ba89'),
@@ -188,7 +188,7 @@ with fn(name, md5) as (values
   ('tambang_manager', '580825bd9d0076fc0b7315448cea3823'),
   ('tambang_sell', 'b71948d8f178f8e1014ec521db7013b8'),
   ('tambang_sell_all', 'd66020be8f0931aa1f4a4df4dd1c6b94'),
-  ('tambang_sweep', 'bd44b326bc0ced229a1a2199c7f03ad8'),
+  ('tambang_sweep', '33047f6c896eb50f907fbd542b412ce5'),
   ('tambang_unlock', '14154455b33c8e4fa758c24dca252ccb'),
   ('tambang_upgrade', 'f046ffce1d860136b6b5b4c79c9cec20'),
   ('tambang_work', 'd4ce0a7261d50d20be8e74dbaaa1271e'),
