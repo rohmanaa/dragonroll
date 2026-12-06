@@ -59,6 +59,8 @@ function duelMusicStop(){
   duelMusicFade(0,500,()=>{ if(DUM.on) return; try{ if(DUM.a) DUM.a.pause(); }catch(e){} if(!DM.active&&musicOn) playMusic(); });
 }
 window.addEventListener('ut:duel-open',duelMusicStart); window.addEventListener('ut:duel-close',duelMusicStop);
+/* Autoplay: bila browser menolak play() saat duel dibuka (tanpa gestur; umum di iframe/HP), coba lagi pada ketukan pertama di layar duel (event dari duel-ui.js). */
+window.addEventListener('ut:duel-gesture',()=>{ if(!DUM.on||!musicOn||DM.active||!DUM.a||!DUM.a.paused) return; try{ const r=DUM.a.play(); if(r&&r.catch) r.catch(()=>{}); duelMusicFade(duelMusicTarget(),400); }catch(e){} });
 function dmTarget(){ return Math.max(0,Math.min(1,musicVol/100)); }
 function dmFade(to,ms,done){
   cancelAnimationFrame(DM.raf); const a=DM.a; if(!a){ if(done) done(); return; }
@@ -5971,22 +5973,31 @@ let MP_DUEL_H=null;     /* host: penantian ROLL ronde ini {did,round,pair,got:Se
 function duelLocal(f){ return ONLINE_ROOM?isLocalPlayer(f):(!f.cpu&&f.idx===0); }
 /* Opsi UI.open untuk sepasang pemain: dipakai host DAN tamu (tamu membangunnya dari pemain lokalnya sendiri). Dadu/ksatria milik sendiri hanya terlihat di layar pemilik. */
 function duelOpenOpts(pair){
+  /* Pilihan rig per petarung (rig dipasang di duel-ui.js):
+     - Pemain LOKAL: skin 'shuri' = pemanah, 'rajablok' = ksatria blok (rig BARU); skin 'ksatria' = Ksatria Mahkota; selain itu karakter aslinya (BlockyCharacter).
+     - Lawan (CPU/NPC maupun pemain lain): SELALU karakter duel baru (Shuri/Raja Blok), dipilih yang BERBEDA dari rig baru lawannya bila ada.
+     Rig lama (ksatria, karakter asli, model bidak) tetap tersedia lewat pilihan pemain lokal di atas. */
+  const own=pair.map(f=>{
+    if(!duelLocal(f)) return null;
+    const bc=f.pawn.userData&&f.pawn.userData.bc, sk=equippedGameKey('skin'), kn=(sk==='ksatria');
+    if(sk==='shuri') return {rig:'archer'};
+    if(sk==='rajablok') return {rig:'knight'};
+    if(bc&&bc.config) return kn?{config:bc.config,knight:true}:{config:bc.config};
+    if(kn) return {knight:true};
+    const u=f.pawn.userData||{},src=u.png||u.pal;
+    if(src&&src.clone){ try{ const m=src.clone(true); m.visible=true; return {model:m}; }catch(e){} }
+    return {local:true};
+  });
+  const fighters=pair.map((f,i)=>{
+    if(own[i]) return own[i];
+    const o=own[1-i]&&own[1-i].rig;
+    return {rig:o==='archer'?'knight':o==='knight'?'archer':((f.idx|0)%2?'knight':'archer')};
+  });
   return {
-    names:pair.map(f=>f.name),css:pair.map(f=>f.css),faces:pair.map(plainFace),reducedMotion:reduce,
+    names:pair.map(f=>f.name),css:pair.map(f=>f.css),reducedMotion:reduce,
+    faces:pair.map((f,i)=>fighters[i].rig?null:plainFace(f)), /* rig baru memakai potret wajahnya sendiri */
     dice:pair.map(f=>duelLocal(f)?diceKey:null), /* skin dadu dari katalog DiceKit; pemain lokal = dadu yang dipakai, lainnya bawaan */
-    fighters:pair.map(f=>{
-      const bc=f.pawn.userData&&f.pawn.userData.bc, sk=duelLocal(f)?equippedGameKey('skin'):null, kn=(sk==='ksatria'); /* rig ksatria hanya bila skin Ksatria dipakai */
-      /* rig BARU duel (duel-ui.js): skin 'shuri' = pemanah, 'rajablok' = ksatria blok; lawan CPU memakai keduanya bergantian. Rig LAMA (ksatria, karakter asli, model bidak) tetap dipakai bila tidak ada pilihan di atas */
-      if(sk==='shuri') return {rig:'archer'};
-      if(sk==='rajablok') return {rig:'knight'};
-      if(bc&&bc.config) return kn?{config:bc.config,knight:true}:{config:bc.config};
-      if(kn) return {knight:true};
-      if(f.cpu) return {rig:(f.idx%2?'knight':'archer')};
-      /* bidak tanpa rig karakter baru (mis. CPU = Villager voxel, atau bidak skin PNG): pakai model bidaknya SENDIRI, bukan preset acak */
-      const u=f.pawn.userData||{},src=u.png||u.pal;
-      if(src&&src.clone){ try{ const m=src.clone(true); m.visible=true; return {model:m}; }catch(e){} }
-      return f.cpu?{preset:2+f.idx*3}:{local:true};
-    })
+    fighters:fighters
   };
 }
 /* Host online: bungkus UI duel agar tiap panggilan presentasi juga dikirim sebagai cue (tamu memutar ulang UI yang sama). */

@@ -10,7 +10,7 @@ body.duel-active #trapBar,
 body.duel-active #diceThrowStage { visibility: hidden !important }
 body.duel-active #puCard,
 body.duel-active #trapBar { display: none !important }
-#du2{position:fixed;inset:0;z-index:10000;width:100%;height:100%}
+#du2{all:initial;position:fixed;inset:0;z-index:10000;width:100%;height:100%;display:block;font-family:var(--body);color:var(--ink)} /* all:initial = tidak mewarisi gaya halaman game */
 #du2[hidden]{display:none}
 #du2{--bg:#0d1016;--panel:rgba(14,18,26,.86);--line:#3a4a66;--ink:#f3efe4;--mute:#aab3c4;--gold:#f6cf55;--ring:#c9953a;--blue:#4f86ff;--red:#ff5a4a;--disp:"Pixelify Sans","Courier New",monospace;--body:Inter,system-ui,sans-serif;--s:1;color-scheme:dark}
 #du2 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

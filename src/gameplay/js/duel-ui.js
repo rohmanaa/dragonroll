@@ -14,16 +14,29 @@
   var TEMPLATE = "<canvas id=\"du2-c\"></canvas>\n<div id=\"du2-vig\"></div><div id=\"du2-hurt\"></div>\n<div class=\"lb\" id=\"du2-lb1\"></div><div class=\"lb\" id=\"du2-lb2\"></div>\n<div id=\"du2-top\" class=\"hud\">\n  <div class=\"pcard\"><div class=\"port\"><canvas id=\"du2-pgL\" width=\"16\" height=\"16\"></canvas></div><div class=\"pinfo\"><div class=\"pname me\" id=\"du2-nl\">KAMU</div><div class=\"hpb\"><u id=\"du2-hl2\"></u><i id=\"du2-hl\"></i></div><div class=\"hexes\" id=\"du2-el\"><b></b><b></b><b></b></div></div></div>\n  <div id=\"du2-mid\"><div id=\"du2-plaque\"><b>DADU DUEL</b><small id=\"du2-rnd\">GILIRAN 1/3</small></div></div>\n  <div class=\"pcard r\"><div class=\"port\"><canvas id=\"du2-pgR\" width=\"16\" height=\"16\"></canvas></div><div class=\"pinfo\"><div class=\"pname ai\" id=\"du2-nr\">LAWAN</div><div class=\"hpb\"><u id=\"du2-hr2\"></u><i id=\"du2-hr\"></i></div><div class=\"hexes\" id=\"du2-er\"><b></b><b></b><b></b></div></div></div>\n</div>\n<div class=\"die\" id=\"du2-dieL\"><div class=\"cube\" id=\"du2-cL\"></div></div><div class=\"die\" id=\"du2-dieR\"><div class=\"cube\" id=\"du2-cR\"></div></div>\n<div class=\"abox hud fade\" id=\"du2-aL\"><div class=\"v\" id=\"du2-vL\">—</div><div class=\"s\"><b id=\"du2-sL\">SIAP</b></div></div>\n<div class=\"abox hud fade\" id=\"du2-aR\"><div class=\"v\" id=\"du2-vR\">—</div><div class=\"s\"><b id=\"du2-sR\">SIAP</b></div></div>\n<div id=\"du2-hint\" class=\"hud fade\">Tekan ROLL untuk memulai ronde.</div>\n<button id=\"du2-roll\" class=\"hud fade\"><span class=\"ic\">🎲</span>ROLL<small>SPASI</small></button>\n<div id=\"du2-vs\">VS</div><div id=\"du2-banner\"><b id=\"du2-bt\"></b><small id=\"du2-bs\"></small></div>\n<div id=\"du2-result\"><div class=\"box\"><h2 id=\"du2-rh\"></h2><div id=\"du2-rdl\"></div></div></div>\n<div id=\"du2-choose\" hidden></div>\n<div id=\"du2-rot\"><i></i><b>Putar ponsel ke mode landscape</b></div>";
   var inner = null, bootFailed = false;
 
+  /* CSS duel dimuat juga di dalam shadow root; pakai URL yang sama dengan <link> halaman (cache) atau turunan dari base halaman */
+  function cssHref() {
+    var g = document.querySelector('link[rel="stylesheet"][href*="duel.css"]');
+    return g ? g.href : new URL('src/gameplay/css/duel.css', document.baseURI).href;
+  }
+
   function boot() {
     var T = window.THREE;
     if (!T || !T.WebGLRenderer) throw new Error('Three.js tidak tersedia');
+    /* Shadow DOM: CSS game (.hud, .die, .btn, #roll ... di gameplay.css dll.) TIDAK bocor ke overlay duel, dan sebaliknya.
+       Tanpa ini, kelas bernama sama di halaman gameplay merusak tata letak HUD/dadu/tombol ROLL di HP. Font game tetap terbaca (@font-face global). */
+    var HOST = document.createElement('div');
+    HOST.id = 'du2-host'; HOST.style.cssText = 'display:contents';
+    var SR = HOST.attachShadow ? HOST.attachShadow({ mode: 'open' }) : HOST;
+    var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = cssHref();
     var RT = document.createElement('div');
     RT.id = 'du2'; RT.hidden = true; RT.setAttribute('aria-live', 'polite');
     RT.innerHTML = TEMPLATE;
-    document.body.appendChild(RT);
+    SR.appendChild(lk); SR.appendChild(RT);
+    document.body.appendChild(HOST);
     var RIGS = UT.DuelRigs && UT.DuelRigs.toolkit(T);
     if (!RIGS) throw new Error('UT.DuelRigs (src/renderers/duel-rigs.js) belum dimuat');
-    return (function (THREE, RT, RIGS) {
+    return (function (THREE, RT, RIGS, SR) {
 /* Rig Shuri & Raja Blok + sistem pose: modul bersama src/renderers/duel-rigs.js (UT.DuelRigs), juga terdaftar di UT.CharacterRigAdapter */
 const {S,V3,flashMats,mat,bx,gp,faceTex,buildArcher,Z,applyPose,knightFace,buildKnight}=RIGS;
 
@@ -31,7 +44,7 @@ const {S,V3,flashMats,mat,bx,gp,faceTex,buildArcher,Z,applyPose,knightFace,build
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 const wrap=a=>{a=(a+Math.PI)%(Math.PI*2);if(a<0)a+=Math.PI*2;return a-Math.PI};
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const $=id=>document.getElementById('du2-'+id);
+const $=id=>SR.querySelector('#du2-'+id);
 const ARENA=12.2;
 const canvas=$('c');
 const MOBILE=!!(navigator.maxTouchPoints>0&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||''));
@@ -394,6 +407,7 @@ const rollSmall=()=>$('roll').querySelector('small');
 function clearRollTimer(){clearTimeout(rollTimer);clearInterval(rollTick);rollTimer=rollTick=0;const s=rollSmall();if(s)s.textContent='SPASI'}
 function pressRoll(){if(!rollRes||$('roll').disabled)return;ensureAudio();$('roll').disabled=true;clearRollTimer();const r=rollRes;rollRes=null;r(true)}
 $('roll').onclick=pressRoll;
+RT.addEventListener('pointerdown',()=>{try{window.dispatchEvent(new Event('ut:duel-gesture'))}catch(e){}},{passive:true});   /* gestur pemain: main.js memakainya untuk memulai ulang musik duel bila autoplay ditolak */
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!RT.hidden&&rollRes){e.preventDefault();pressRoll()}});
 $('rot').onclick=()=>RT.classList.add('norot');   /* portrait: ketuk untuk lanjut tanpa memutar ponsel */
 
@@ -534,13 +548,13 @@ function frame(nw){if(!running)return;raf=requestAnimationFrame(frame);let dt=Ma
 function loopStart(){if(running)return;running=true;last=performance.now();raf=requestAnimationFrame(frame)}
 function loopStop(){running=false;cancelAnimationFrame(raf)}
       return UI;
-    })(T, RT, RIGS);
+    })(T, RT, RIGS, SR);
   }
 
   function api() {
     if (inner || bootFailed) return inner;
     try { inner = boot(); }
-    catch (e) { bootFailed = true; console.error('[duel] arena gagal dibuat', e); var r = document.getElementById('du2'); if (r && r.parentNode) r.parentNode.removeChild(r); }
+    catch (e) { bootFailed = true; console.error('[duel] arena gagal dibuat', e); var r = document.getElementById('du2-host'); if (r && r.parentNode) r.parentNode.removeChild(r); }
     return inner;
   }
   var done = function () { return Promise.resolve(); };

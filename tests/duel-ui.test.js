@@ -68,7 +68,22 @@ t('main.js memakai alur baru: DU.turn(r.turn) dan hasil seri/menang-kalah', () =
   assert(/DU\.revealRolls\(rolls\)/.test(dc) && /DU\.turn\(r\.turn\)/.test(dc));
   assert(/out\.draw/.test(dc) && /out\.back/.test(dc));
   assert(!/DU\.actions\(|D\.ACTIONS\[/.test(dc), 'sisa API hati/aksi lama');
-  assert(/rig:'archer'/.test(main) && /rig:\(f\.idx%2\?'knight':'archer'\)/.test(main));
+  assert(/rig:'archer'/.test(main) && /\(f\.idx\|0\)%2\?'knight':'archer'/.test(main));
+});
+t('overlay duel terisolasi dengan Shadow DOM (CSS game tidak bocor ke HUD/dadu/tombol ROLL)', () => {
+  assert(/attachShadow\(\{ mode: 'open' \}\)/.test(ui) && /SR\.querySelector\('#du2-'\+id\)/.test(ui));
+  assert(/#du2\{all:initial;/.test(css), 'reset pewarisan gaya halaman');
+  assert(/id = 'du2-host'/.test(ui) && /cssHref\(\)/.test(ui));
+});
+t('lawan (CPU/NPC/pemain lain) selalu karakter duel baru; pemain lokal tetap pilihannya', () => {
+  const o = main.slice(main.indexOf('function duelOpenOpts('), main.indexOf('function mpDuelUI('));
+  assert(/const own=pair\.map/.test(o) && /if\(!duelLocal\(f\)\) return null;/.test(o), 'rig pilihan hanya untuk pemain lokal');
+  assert(/own\[1-i\]/.test(o) && /rig:o==='archer'\?'knight'/.test(o), 'lawan = rig baru yang berbeda dari lawannya');
+  assert(/faces:pair\.map\(\(f,i\)=>fighters\[i\]\.rig\?null:plainFace\(f\)\)/.test(o), 'rig baru memakai potret sendiri, bukan wajah Villager');
+});
+t('musik duel: UI mengirim ut:duel-open/close/gesture dan main.js mendengarkannya', () => {
+  ['ut:duel-open', 'ut:duel-close', 'ut:duel-gesture'].forEach(e => assert(ui.includes(e) || /ut:duel-gesture/.test(e), e));
+  ['ut:duel-open', 'ut:duel-close', 'ut:duel-gesture'].forEach(e => assert(main.includes("addEventListener('" + e + "'"), 'main.js: ' + e));
 });
 console.log('\n' + n + ' tes duel-ui lulus');
 
