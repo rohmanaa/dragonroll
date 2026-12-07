@@ -6920,7 +6920,11 @@ UT.GameplayHudMenu.bind({
   getMusicVol:()=>musicVol, setMusicVol:setMusicVol, getSfxVol:()=>sfxVol, setSfxVol:setSfxVol, paintRange:paintRange,
   onSfxCommit:()=>{ ensureAudio(); try{ if(GA) GA.play('pop'); }catch(e){} }
 });
-$('btnAgain').addEventListener('click',()=>{ ensureAudio(); againGate().then(ok=>{ if(ok) startGame(mode,lastSkins); }); });
+/* Main lagi: permainan LOKAL dari room kembali ke ROOM dulu (atur pemain/map/power, lalu Mulai) - bukan langsung gameplay. Hati dipotong saat Mulai di room
+   (RoomFlow.launch), jadi tidak lewat againGate di sini. Online (room masih 'playing') & tanpa data room (Quick Start/tamu): tetap ulang di tempat. */
+$('btnAgain').addEventListener('click',()=>{ ensureAudio();
+  try{ const RF=window.UT&&UT.RoomFlow,lr=RF&&RF.lastRoom&&RF.lastRoom(); if(!ONLINE_ROOM&&lr&&lr.type==='room'){ exitToRoom(); return; } }catch(e){}
+  againGate().then(ok=>{ if(ok) startGame(mode,lastSkins); }); });
 $('btnToMenu').addEventListener('click',exitToRoom);
 
 /* ---------- Loop render ---------- */
