@@ -106,7 +106,15 @@
       if (fx[p[0]]) { var d = document.createElement('div'); d.className = p[1]; el.appendChild(d); }
     });
     /* suasana malam (src/systems/ambience.js): bintang + bulan; tersembunyi di siang hari lewat CSS */
-    if (fx.sky) { var st = document.createElement('div'); st.className = 'sbg-stars'; try { st.style.backgroundImage = 'url(' + starTile() + ')'; } catch (e) {} el.appendChild(st); var mn = document.createElement('div'); mn.className = 'sbg-moon'; el.appendChild(mn); }
+    if (fx.sky) { var st = document.createElement('div'); st.className = 'sbg-stars';
+      /* ubin bintang (canvas + encode PNG sinkron, ~750 ms di HP lambat) dibuat HANYA saat suasana malam; siang tidak terlihat, jadi jangan bayar saat membuka halaman */
+      var starsOn = function () {
+        if (st.getAttribute('data-ready')) return true;
+        if (document.documentElement.getAttribute('data-ambience') !== 'night') return false;
+        st.setAttribute('data-ready', '1'); try { st.style.backgroundImage = 'url(' + starTile() + ')'; } catch (e) {} return true;
+      };
+      if (!starsOn()) { var onAmb = function () { if (starsOn()) window.removeEventListener('ut-ambience', onAmb); }; window.addEventListener('ut-ambience', onAmb); }
+      el.appendChild(st); var mn = document.createElement('div'); mn.className = 'sbg-moon'; el.appendChild(mn); }
     var layer = document.createElement('div'); layer.className = 'sbg-clouds';
     /* fase berbasis jam dinding -> awan melanjutkan posisinya saat pindah halaman (tidak "reset") */
     var now = Date.now() / 1000;
