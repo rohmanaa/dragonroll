@@ -381,3 +381,8 @@ body:has(#win.win-result:not([hidden])) #utGameplayHud { visibility: hidden !imp
 
 /* hadiah in-game yang sedang menghitung naik */
 #win.win-result .win-result__reward--count strong { color: #ffe27a; text-shadow: 0 0 10px rgba(255, 210, 74, .75); transform: scale(1.12); transition: transform .15s; }
+
+/* Mode laporan match (UT.GameplayMatchGuard.setUI): modal hasil yang sama, tombol diganti satu "OK" */
+#btnReportOk{display:none}
+#win.win-result--report #btnAgain,#win.win-result--report #btnToMenu{display:none}
+#win.win-result--report #btnReportOk{display:block;grid-column:1/-1;justify-self:center;min-width:46%}

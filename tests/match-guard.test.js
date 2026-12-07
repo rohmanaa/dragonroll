@@ -78,4 +78,29 @@ const KEY = 'ut-cpu-active';
     assert.ok(fs.readFileSync(path.join(root, 'src/boot/gameplay-boot.js'), 'utf8').includes("gameplay/js/match-guard.js"));
     assert.ok(fs.readFileSync(path.join(root, 'src/boot/play-boot.js'), 'utf8').includes("gameplay/js/match-guard.js"));
   });
+  await t('laporan TIDAK membuat dialog sendiri: tanpa penyaji disimpan (pending), lalu ditampilkan lewat modal hasil gameplay saat setUI didaftarkan', async () => {
+    const e = env(); e.store[KEY] = JSON.stringify({ token: 'lama', ping: 0, gone: 5, moved: true, players: 2 });
+    assert.strictEqual(e.MG.reportAbandoned(), true);
+    assert.strictEqual(e.els.length, 0, 'tidak ada elemen dialog (#ut-mg) yang dibuat');
+    await new Promise(r => setTimeout(r, 20));
+    const pend = JSON.parse(e.store[e.MG._pendingKey]);
+    assert.strictEqual(pend.won, false); assert.ok(/dihitung kalah/.test(pend.text)); assert.ok(/Tercatat kalah/.test(pend.result), 'hasil server ikut diperbarui di antrean');
+    const shown = [];
+    e.MG.setUI(o => { shown.push(o); return { textContent: '' }; });
+    assert.strictEqual(shown.length, 1); assert.strictEqual(shown[0].title, 'Kamu kalah');
+    assert.ok(!(e.MG._pendingKey in e.store), 'antrean dikosongkan setelah ditampilkan');
+  });
+  await t('dengan penyaji terdaftar, laporan langsung dipakai & baris hasil diperbarui lewat objek yang dikembalikan', async () => {
+    const e = env(); const out = { textContent: '' }; const got = [];
+    e.MG.setUI(o => { got.push(o); return out; });
+    e.store[KEY] = JSON.stringify({ token: 'x1', ping: 0, gone: 5, moved: true, players: 2 });
+    assert.strictEqual(e.MG.reportAbandoned(), true); await new Promise(r => setTimeout(r, 20));
+    assert.strictEqual(got.length, 1); assert.ok(/Tercatat kalah/.test(out.textContent));
+    assert.ok(!(e.MG._pendingKey in e.store));
+  });
+  await t('main.js & gameplay.html: modal hasil #win dipakai untuk laporan (ada tombol OK, mode win-result--report)', () => {
+    const main = fs.readFileSync(path.join(root, 'src/gameplay/js/main.js'), 'utf8'), html = fs.readFileSync(path.join(root, 'pages/gameplay.html'), 'utf8');
+    assert.ok(/UT\.GameplayMatchGuard\.setUI\(showMatchReport\)/.test(main)); assert.ok(/classList\.add\('win-result--report'\)/.test(main));
+    assert.ok(/id="btnReportOk"/.test(html));
+  });
 })().catch(e => { console.error(e); process.exit(1); });

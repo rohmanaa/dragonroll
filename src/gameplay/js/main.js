@@ -6926,6 +6926,24 @@ $('btnAgain').addEventListener('click',()=>{ ensureAudio();
   try{ const RF=window.UT&&UT.RoomFlow,lr=RF&&RF.lastRoom&&RF.lastRoom(); if(!ONLINE_ROOM&&lr&&lr.type==='room'){ exitToRoom(); return; } }catch(e){}
   againGate().then(ok=>{ if(ok) startGame(mode,lastSkins); }); });
 $('btnToMenu').addEventListener('click',exitToRoom);
+/* Laporan match (ditinggalkan / online terlewat) = modal hasil #win yang SAMA dengan kalah/menang biasa (bukan dialog tersendiri).
+   Penyaji didaftarkan ke UT.GameplayMatchGuard; laporan yang tertunda dari shell/lobi ikut ditampilkan saat ini. */
+function showMatchReport(o){
+  const w=$('win'); if(!w) return null;
+  o=o||{}; const won=o.won===true,st=$('winRewardStatus');
+  resetWinResultDetails(); updateWinLevelProgress();
+  w.dataset.state=won?'win':'lose';
+  $('winEyebrow').textContent='Laporan match';
+  $('winTitle').textContent=o.title||(won?'Kamu menang':'Kamu kalah');
+  $('winText').textContent=o.text||'';
+  $('winRewardsTitle').textContent='PROGRES PERTANDINGAN';
+  st.textContent=o.result||''; st.hidden=false;
+  w.classList.add('win-result--report');
+  setTimeout(()=>{ w.hidden=false; },0); /* sesudah startGame() menyembunyikan #win */
+  return st;
+}
+$('btnReportOk').addEventListener('click',()=>{ const w=$('win'); w.hidden=true; w.classList.remove('win-result--report'); });
+try{ if(UT.GameplayMatchGuard&&UT.GameplayMatchGuard.setUI) UT.GameplayMatchGuard.setUI(showMatchReport); }catch(e){}
 
 /* ---------- Loop render ---------- */
 let last=performance.now();

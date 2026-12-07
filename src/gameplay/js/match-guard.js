@@ -5,7 +5,7 @@
    2) pagehide (bukan bfcache) menandai match "gone"; pageshow(persisted) membatalkan tanda itu.
    3) end(): dipanggil finishGame -> tanda dihapus (hasil normal dicatat main.js).
    4) reportAbandoned(): bila ada tanda milik sesi lain yang gone/basi (ping > 3 menit) DAN sudah ada giliran jalan -> dicatat ke server
-      sebagai KALAH (submit_match_result won:false, token sama 'cpu:'+token sehingga tidak dobel) lalu tampil laporan "Match belum selesai".
+      sebagai KALAH (submit_match_result won:false, token sama 'cpu:'+token sehingga tidak dobel) lalu tampil laporan "Match belum selesai" lewat modal hasil gameplay (#win).
    Dipanggil otomatis di awal begin() (gameplay) dan saat shell dimuat (lobby). Tidak menyentuh state gameplay.
      UT.GameplayMatchGuard.begin(token) / .provide(fn -> {moved:bool, ms:{...}}) / .end() / .reportAbandoned() */
 (function (win, doc) {
@@ -38,38 +38,29 @@
   });
   win.addEventListener('pageshow', function (e) { if (cur && e.persisted) beat(); });
 
-  /* ---------- laporan ---------- */
-  function ensureStyles() {
-    if (!doc.getElementById('ut-mg-css')) {
-      var s = doc.createElement('style'); s.id = 'ut-mg-css';
-      s.textContent = '#ut-mg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(20,12,6,.72);font-family:var(--font-title,Georgia,serif)}'
-        + '#ut-mg .b{box-sizing:border-box;width:min(92vw,460px);padding:22px 22px 20px;border-radius:18px;border:5px solid #8a6a40;background:linear-gradient(180deg,#e6d6b2,#d3bf94);box-shadow:inset 0 0 0 3px #f0e2c0,0 10px 30px rgba(0,0,0,.55);color:#3f2c1a;text-align:center}'
-        + '#ut-mg .e{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7a5a35}#ut-mg h2{margin:4px 0 8px;font-size:30px;line-height:1.1;color:#9c2a1c}'
-        + '#ut-mg p{margin:0 0 6px;font-size:17px;line-height:1.35}#ut-mg .r{margin:10px 0 14px;padding:8px 10px;border-radius:12px;background:#f1e6cd;border:2px solid #cdb58a;font-size:16px;min-height:22px}'
-        + '#ut-mg button{min-width:160px;height:52px;padding:0 22px;font:700 22px/1 var(--font-title,Georgia,serif);color:#f6eccd;text-shadow:0 2px 0 rgba(0,0,0,.55);cursor:pointer}';
-      (doc.head || doc.documentElement).appendChild(s);
-    }
-    if (!doc.getElementById('ut-mg-btn-css') && !doc.querySelector('link[href*="components/button/button.css"]')) {
-      var l = doc.createElement('link'); l.id = 'ut-mg-btn-css'; l.rel = 'stylesheet';
-      try { l.href = new URL('src/components/button/button.css', doc.baseURI).href; } catch (e) { return; }
-      (doc.head || doc.documentElement).appendChild(l);
-    }
-  }
-  /* Modal laporan umum: o = {won:bool|null, title, text}; mengembalikan elemen baris hasil (.r) untuk diisi. */
+  /* ---------- laporan ----------
+     TIDAK ada dialog buatan sendiri lagi: laporan memakai modal hasil (#win, status kalah/menang) milik gameplay, jadi tampilannya SAMA dengan modal
+     kalah/menang biasa. Halaman gameplay mendaftarkan penyaji lewat setUI(fn). Bila laporan muncul saat belum ada penyaji (shell/lobi), laporan disimpan
+     ('ut-mg-pending', maks 24 jam) dan ditampilkan begitu gameplay dibuka. */
+  var ui = null, PEND_KEY = 'ut-mg-pending', PEND_TTL = 86400000;
+  function readPending() { try { return JSON.parse(win.localStorage.getItem(PEND_KEY) || 'null'); } catch (e) { return null; } }
+  function dropPending() { try { win.localStorage.removeItem(PEND_KEY); } catch (e) {} }
+  /* Modal laporan umum: o = {won:bool|null, title, text, result}; mengembalikan objek dengan .textContent (baris hasil) untuk diisi/diperbarui. */
   function showReport(o) {
     o = o || {};
-    ensureStyles();
-    var d = doc.getElementById('ut-mg'); if (d) d.remove();
-    var win_ = o.won === true;
-    d = doc.createElement('div'); d.id = 'ut-mg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Laporan match');
-    d.innerHTML = '<div class="b"><div class="e">Laporan match</div><h2' + (win_ ? ' style="color:#3f7a1a"' : '') + '>' + (o.title || 'Kamu kalah') + '</h2>'
-      + '<p>' + (o.text || '') + '</p>'
-      + '<div class="r" id="ut-mg-r">' + (o.result || '') + '</div>'
-      + '<button type="button" class="ut-gl ut-c-g" id="ut-mg-ok">OK</button></div>';
-    (doc.body || doc.documentElement).appendChild(d);
-    d.querySelector('#ut-mg-ok').addEventListener('click', function () { d.remove(); });
-    return d.querySelector('#ut-mg-r');
+    if (ui) { try { var el = ui(o); if (el) return el; } catch (e) {} }
+    var rec = { won: o.won === true, title: o.title || 'Kamu kalah', text: o.text || '', result: o.result || '', ts: Date.now() };
+    function save() { try { win.localStorage.setItem(PEND_KEY, JSON.stringify(rec)); } catch (e) {} }
+    save();
+    return { get textContent() { return rec.result; }, set textContent(v) { rec.result = String(v); save(); } };
   }
+  function flushPending() {
+    var rec = readPending(); if (!rec) return false;
+    dropPending();
+    if (!rec.ts || Date.now() - rec.ts > PEND_TTL) return false;
+    showReport(rec); return true;
+  }
+  function setUI(fn) { ui = typeof fn === 'function' ? fn : null; if (ui) flushPending(); }
 
   function reportAbandoned() {
     if (reporting) return false;
@@ -100,5 +91,5 @@
     return true;
   }
 
-  UT.GameplayMatchGuard = { begin: begin, end: end, provide: provide, reportAbandoned: reportAbandoned, report: showReport, _key: KEY };
+  UT.GameplayMatchGuard = { begin: begin, end: end, provide: provide, reportAbandoned: reportAbandoned, report: showReport, setUI: setUI, _key: KEY, _pendingKey: PEND_KEY };
 })(window, document);
