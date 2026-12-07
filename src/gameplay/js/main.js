@@ -135,7 +135,7 @@ const SEAT_COLORS=[
   {name:'Kuning',hex:0xF2B632,css:'#f2b632'},
   {name:'Hijau',hex:0x3FB36B,css:'#3fb36b'}
 ];
-const VILLAGER_DEF={name:'Villager',key:'villager',hex:0xC9A24A,css:'#a8832f'}; /* khusus Computer; tidak masuk PLAYER_DEFS (urutan default tetap) */
+const PILLAGER_DEF={name:'Pillager',key:'pillager',hex:0x6B7B78,css:'#6f817d'}; /* khusus Computer (Pillager; dulu Villager); tidak masuk PLAYER_DEFS (urutan default tetap) */
 const SKIN3D={},SKIN_IMG={};
 function refreshFaces(){ try{ if(typeof renderChips==='function'&&players&&players.length) renderChips(); }catch(e){} }
 /* Muat texture PNG (ItemArt.loadSkinTexture + makeSkinTexture). Gagal -> null (pawn tetap palette/Steve). */
@@ -186,7 +186,7 @@ async function applyOnlineLooks(gid,attempt){
   /* tarik ulang berkala (bukan hanya saat data belum ada): tampilan pemain lain yang baru dikirim/berubah ikut terpasang; hanya dipasang ulang bila isinya berubah */
   if(attempt<14) setTimeout(()=>applyOnlineLooks(gid,attempt+1),attempt<6?2500:8000);
 }
-const NEW_CHAR_CPU=false; /* false = pion CPU tetap Villager (bukan karakter preset/skin pemain) */
+const NEW_CHAR_CPU=false; /* false = pion CPU tetap Pillager (bukan karakter preset/skin pemain) */
 /* Bersorak: lengan terangkat + lompat berulang selama dur detik (menang / sampai di puncak tangga). */
 function pawnCheer(pawn,dur){ try{ const b=pawn&&pawn.userData&&pawn.userData.bc; if(!b||!b.act) return; dur=dur||2.4; b.act('cheer',dur); b.jump(); for(let i=1;i<dur/0.85;i++) trackFxTimeout(()=>{ try{ if(b.acting==='cheer') b.jump(); }catch(e){} },i*850,'pawn-cheer'); }catch(e){} }
 function upgradePawnNew(g,pal,seed){ /* seed<0 = penampilan pemain (PlayerData); >=0 = tampilan siap pakai (CPU / pemain lokal lain) */
@@ -4003,6 +4003,14 @@ function makePawn(d,nc){
     bx(0,0.7,0.152,0.24,0.03,0.02,0x4A3A2A,F);
     [-1,1].forEach(a=>{ bx(a*0.065,0.66,0.152,0.06,0.045,0.02,0xFFFFFF,F); bx(a*0.065,0.66,0.162,0.03,0.045,0.01,0x2E8B2E,F); });
     bx(0,0.6,0.17,0.07,0.13,0.07,0xC08A5F,F);
+  }else if(k==='pillager'){ /* Computer = Pillager: penjarah abu-kehijauan berjaket gelap, alis menyatu, hidung besar. Proporsi sama dgn Steve/Alex -> hop/glide/kamera tetap. */
+    const sk=0x8E9B94,jk=0x40444D;
+    [-1,1].forEach(a=>{ bx(a*0.07,0.11,0,0.13,0.22,0.13,0x373A42); bx(a*0.07,0.025,0.012,0.13,0.05,0.15,0x2D2722,F); bx(a*0.2,0.42,0,0.1,0.17,0.11,jk); bx(a*0.2,0.27,0,0.1,0.12,0.11,sk); });
+    bx(0,0.36,0,0.28,0.28,0.15,jk); bx(0,0.22,0,0.3,0.06,0.17,0x5C4430); /* sabuk kulit */
+    head(sk,0.64);
+    bx(0,0.7,0.152,0.26,0.04,0.02,0x1D1D21,F); /* alis menyatu */
+    [-1,1].forEach(a=>{ bx(a*0.065,0.66,0.152,0.06,0.04,0.02,0xE6EBE8,F); bx(a*0.065,0.66,0.162,0.03,0.04,0.01,0x2A3B52,F); });
+    bx(0,0.6,0.17,0.07,0.15,0.07,0x6E7B74,F); /* hidung besar */
   }else{
     const PP={alex:{skin:0xE8B48A,hair:0xD4701C,top:0x4FA84A,pants:0x6B4B2A,eye:0x2F8F3F},zombie:{skin:0x5E9E4A,hair:0x2F5F2A,top:0x1CA8B8,pants:0x3B3F9E,eye:0x1D1D6A},skeleton:{skin:0xE8E8E8,hair:0xCFCFCF,top:0xD6D6D6,pants:0xBDBDBD,eye:0x111111},steve:{skin:0xC58C62,hair:0x4A2E13,top:0x1CA8B8,pants:0x3B3F9E,eye:0x3B4FD8}},P=PP[k]||PP.steve;
     [-1,1].forEach(a=>{ bx(a*0.07,0.11,0,0.13,0.22,0.13,P.pants); bx(a*0.07,0.025,0.012,0.13,0.05,0.15,0x555560,F); bx(a*0.2,0.42,0,0.1,0.17,0.11,P.top); bx(a*0.2,0.27,0,0.1,0.12,0.11,P.skin); });
@@ -4943,6 +4951,7 @@ const FC={
 FC.zombie={p:{h:'#2f5f2a',s:'#5e9e4a',S:'#4c8a3b',w:'#fff',b:'#2a2a8a',m:'#1d3d18'},f:['hhhhhhhh','hsssssSh','ssssssss','swbssbws','sssSsSss','ssmmmmss','smmmmmms','ssmsmsss']};
 FC.skeleton={p:{k:'#e8e8e8',K:'#c4c4c4',d:'#222',m:'#8a8a8a'},f:['kkkkkkkk','kKkkkkKk','kkkkkkkk','kddkkddk','kddkkddk','kkkddkkk','kmdmdmkk','kkkkkkkk']};
 FC.villager={p:{s:'#d9a77a',b:'#4a3a2a',w:'#fff',g:'#2e8b2e',n:'#c08a5f',m:'#8a5b3a'},f:['ssssssss','ssssssss','bbbbbbbb','swgssgws','sssnnsss','sssnnsss','sssmmsss','ssssssss']};
+FC.pillager={p:{s:'#8e9b94',b:'#1d1d21',w:'#e6ebe8',g:'#2a3b52',n:'#6e7b74',m:'#3a2a28'},f:['ssssssss','ssssssss','bbbbbbbb','swgssgws','sssnnsss','sssnnsss','sssmmsss','ssssssss']};
 const FURL={},FCV={};
 /* Frame avatar (data/frame/*.webp): wajah pemain digabung dengan frame jadi SATU gambar, sehingga baris pemain, kartu READY,
    skor, dan panel giliran otomatis menampilkannya. Frame yang dipakai pemain lokal (pemain 1, bukan CPU) = equipped.frame; lainnya = frame default. */
@@ -5975,7 +5984,7 @@ function duelLocal(f){ return ONLINE_ROOM?isLocalPlayer(f):(!f.cpu&&f.idx===0); 
 function duelOpenOpts(pair){
   /* Pilihan rig per petarung (rig dipasang di duel-ui.js):
      - Pemain LOKAL: skin 'shuri' = pemanah, 'rajablok' = ksatria blok (rig BARU); skin 'ksatria' = Ksatria Mahkota; selain itu karakter aslinya (BlockyCharacter).
-     - Lawan (CPU/NPC maupun pemain lain): SELALU karakter duel baru (Shuri/Raja Blok), dipilih yang BERBEDA dari rig baru lawannya bila ada.
+     - Lawan: CPU/NPC = Pillager (rig baru, panah-lintang); pemain lain = Shuri/Raja Blok, dipilih yang BERBEDA dari rig baru lawannya bila ada.
      Rig lama (ksatria, karakter asli, model bidak) tetap tersedia lewat pilihan pemain lokal di atas. */
   const own=pair.map(f=>{
     if(!duelLocal(f)) return null;
@@ -5990,6 +5999,7 @@ function duelOpenOpts(pair){
   });
   const fighters=pair.map((f,i)=>{
     if(own[i]) return own[i];
+    if(f.cpu) return {rig:'pillager'}; /* NPC Computer = Pillager (panah-lintang) */
     const o=own[1-i]&&own[1-i].rig;
     return {rig:o==='archer'?'knight':o==='knight'?'archer':((f.idx|0)%2?'knight':'archer')};
   });
@@ -6523,9 +6533,9 @@ function startGame(m,keys){
   if(PAURA) PAURA.clearAll(); players.forEach(p=>scene.remove(p.pawn)); players=[];
   trapsClear(); applyPendingTheme(); resetSnakes(); resetDragon(); resetAwakening(); resetDragonDefeat(); dragonMusicStop(true);
   let defs;
-  keys=keys||(m==='cpu'?['steve','villager']:PLAYER_DEFS.slice(0,+m).map(d=>d.key));
-  if(m==='cpu') keys=[keys[0]||'steve','villager']; /* 4.1.14.10: Computer selalu Villager, bukan Mob/skin acak */
-  defs=keys.map((k,i)=>{ const d=Object.assign({},PLAYER_DEFS.find(x=>x.key===k)||PNG_DEFS.find(x=>x.key===k)||(k==='villager'?VILLAGER_DEF:null)||PLAYER_DEFS[0]); if(m==='cpu'&&i===1){ d.cpu=true; d.name+=' CPU'; } if(ONLINE_ROOM&&ROOM_CFG.players&&ROOM_CFG.players[i]){d.name=ROOM_CFG.players[i].name||d.name;d.networkId=ROOM_CFG.players[i].id;d.team=ROOM_CFG.players[i].team||0;d.cpu=false;} const sc=SEAT_COLORS[i%SEAT_COLORS.length]; d.css=sc.css; d.hex=sc.hex; d.color=sc.name; return d; });
+  keys=keys||(m==='cpu'?['steve','pillager']:PLAYER_DEFS.slice(0,+m).map(d=>d.key));
+  if(m==='cpu') keys=[keys[0]||'steve','pillager']; /* Computer selalu Pillager (dulu Villager, 4.1.14.10), bukan Mob/skin acak */
+  defs=keys.map((k,i)=>{ const d=Object.assign({},PLAYER_DEFS.find(x=>x.key===k)||PNG_DEFS.find(x=>x.key===k)||(k==='pillager'?PILLAGER_DEF:null)||PLAYER_DEFS[0]); if(m==='cpu'&&i===1){ d.cpu=true; d.name+=' CPU'; } if(ONLINE_ROOM&&ROOM_CFG.players&&ROOM_CFG.players[i]){d.name=ROOM_CFG.players[i].name||d.name;d.networkId=ROOM_CFG.players[i].id;d.team=ROOM_CFG.players[i].team||0;d.cpu=false;} const sc=SEAT_COLORS[i%SEAT_COLORS.length]; d.css=sc.css; d.hex=sc.hex; d.color=sc.name; return d; });
   if(ONLINE_ROOM&&MP_LEFT.size){ const stay=defs.filter(d=>!d.networkId||!MP_LEFT.has(d.networkId)); if(stay.length) defs=stay; } /* 'Main lagi': pemain yang sudah keluar tidak ikut lagi */
   defs.forEach((d,i)=>{
     const pawn=makePawn(d,ONLINE_ROOM?null:(i===0&&!d.cpu?-1:(d.cpu&&!NEW_CHAR_CPU?null:2+i*3))); /* online: pion lama dulu, diganti applyOnlineLooks setelah identitas & tampilan dari server tiba */ pawn.position.copy(slotPos(i,0)); pawn.rotation.y=Math.atan2(-SLOT[i][0],-SLOT[i][1]); scene.add(pawn); /* duduk menghadap api */
@@ -7069,7 +7079,7 @@ function readLobbyConfig(){
   if(!mode) mode='cpu';
   if(mode==='cpu'){
     if(!skins.length) skins=['steve'];
-    skins=[skins[0],'villager']; /* Computer = Villager (4.1.14.10) */
+    skins=[skins[0],'pillager']; /* Computer = Pillager (dulu Villager, 4.1.14.10) */
   }else{
     const n=+mode;
     if(skins.length<n) skins=PLAYER_DEFS.slice(0,n).map(d=>d.key);

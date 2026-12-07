@@ -1,11 +1,11 @@
 /* Ular Tangga Blok — src/renderers/duel-rigs.js
-   RIG KARAKTER DUEL (UT.DuelRigs): Shuri (pemanah, key 'shuri') dan Raja Blok (ksatria bermahkota, key 'rajablok').
+   RIG KARAKTER DUEL (UT.DuelRigs): Shuri (pemanah, key 'shuri'), Raja Blok (ksatria bermahkota, key 'rajablok') dan Pillager (NPC Computer, key 'pillager').
    Karakter voxel PROSEDURAL (bukan palet CharacterData) dengan ±30 sendi: pinggul, torso, kepala 3 sumbu, bahu+siku kiri/kanan,
    pinggul+lutut kiri/kanan, jubah/ekor rambut. Satu sumber untuk:
      - duel PVP (src/gameplay/js/duel-ui.js) -> UT.DuelRigs.toolkit(THREE) = {buildArcher, buildKnight, applyPose, Z, ...}
      - halaman lain yang meminta rig lewat UT.CharacterRigAdapter.resolve/create('shuri'|'rajablok') (didaftarkan di sini, bersama 6 rig palet).
    API:
-     UT.DuelRigs.keys                       -> ['shuri','rajablok']
+     UT.DuelRigs.keys                       -> ['shuri','rajablok'] (skin katalog); UT.DuelRigs.npc -> ['pillager']
      UT.DuelRigs.resolve(key)               -> {ok, baseModelKey, type:'duel-rig'} tanpa membuat mesh
      UT.DuelRigs.create(THREE, key, opts)   -> {ok, root, setPose(patch), dispose(), rig} (pose awal netral; setPose menimpa sendi, mis. {hy:.3})
      UT.DuelRigs.toolkit(THREE)             -> pembangun mentah untuk duel
@@ -15,8 +15,9 @@
   var UT = root.UT = root.UT || {};
   if (UT.DuelRigs && UT.DuelRigs.toolkit) return;
 
-  var KINDS = { shuri: 'archer', rajablok: 'knight' };
-  var INFO = { shuri: { name: 'Shuri', role: 'Pemanah' }, rajablok: { name: 'Raja Blok', role: 'Ksatria Mahkota Merah' } };
+  var KINDS = { shuri: 'archer', rajablok: 'knight', pillager: 'archer' };
+  var SKIN_KEYS = ['shuri', 'rajablok'];   /* karakter katalog (skin); 'pillager' = NPC Computer, bukan item katalog */
+  var INFO = { shuri: { name: 'Shuri', role: 'Pemanah' }, rajablok: { name: 'Raja Blok', role: 'Ksatria Mahkota Merah' }, pillager: { name: 'Pillager', role: 'Penjarah berpanah-lintang (NPC Computer)' } };
 
   function toolkit(THREE) {
     const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -51,14 +52,41 @@
       const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;return t;
     }
 
-    function buildArcher(){
+    /* Wajah Pillager: kulit abu-kehijauan, alis menyatu, hidung besar, mulut cemberut */
+    function pillagerFace(kind){
+      const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');
+      x.fillStyle='#8e9b94';x.fillRect(0,0,16,16);
+      const px=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+      px('#7f8c85',0,15,16,1);
+      const brow='#1d1d21',ink='#16161a';
+      if(kind===2){ // kena hit: mata menyipit, mulut terbuka
+        px(brow,2,4,5,1);px(brow,9,4,5,1);px(ink,3,8,3,1);px(ink,10,8,3,1);px('#4a2a2a',5,12,6,3);px('#241010',6,13,4,1);
+      }else{
+        px(brow,2,5,12,2);
+        if(kind===1){px(brow,3,4,3,1);px(brow,10,4,3,1)}
+        px('#e6ebe8',3,8,3,1);px('#e6ebe8',10,8,3,1);px('#2a3b52',4,8,2,1);px('#2a3b52',10,8,2,1);px(ink,5,8,1,1);px(ink,11,8,1,1);
+        px('#6e7b74',3,9,4,1);px('#6e7b74',9,9,4,1);
+        px('#6e7b74',6,8,4,5);px('#5e6a64',7,11,2,2);
+        if(kind===3){px('#3a2020',4,13,8,2);px('#e6e6e6',5,13,6,1)}
+        else{px('#3a2a28',4,14,8,1);px('#5a3a34',5,13,6,1)}
+      }
+      const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;return t;
+    }
+
+    /* variant 'pillager' = penjarah berpanah-lintang (NPC Computer); tanpa variant = Shuri (pemanah) */
+    function buildArcher(variant){
+      const P=variant==='pillager';
       const M={skin:mat(0xf2b896),hair:mat(0xf6d93a),hairL:mat(0xfff08a),hairD:mat(0xd9a820),
         tun:mat(0x5a6b45),tunD:mat(0x3a4a2c),leath:mat(0x6a4326),leathD:mat(0x4a2f1b),boot:mat(0x4e3a4a),pant:mat(0x3b3342),
         cape:mat(0xc43e14),capeIn:mat(0x8a2a10),scarf:mat(0xd6501e),scarfD:mat(0xa8380f),brac:mat(0x5a4458),
         pink:mat(0xe0508a),wood:mat(0xe8832a),steel:mat(0xf3efc8),feather:mat(0xf4b6d0),
         gold:mat(0xf0c040,0x4a3200),bow:mat(0x5cf06a,0x1d7a2a),leaf:mat(0xb8ffb0,0x2a8a3a),str:mat(0xf4f4e6,0x555544)};
-      const faceM=new THREE.MeshLambertMaterial({map:faceTex(0)});flashMats.push(faceM);
-      const A={mats:M,faceM,tex:[0,1,2,3].map(faceTex),hairOff:[{x:0,y:0},{x:0,y:0},{x:0,y:0}],cloakOff:{x:0}};
+      if(P)Object.assign(M,{skin:mat(0x8e9b94),noseM:mat(0x6e7b74),brow:mat(0x1d1d21),tun:mat(0x40444d),tunD:mat(0x2b2e35),leath:mat(0x5c4430),leathD:mat(0x3b2d20),
+        boot:mat(0x2d2722),pant:mat(0x373a42),scarf:mat(0x2b2e35),scarfD:mat(0x1d2025),brac:mat(0x4a4e57),pink:mat(0x9aa0a8),feather:mat(0xcfd3d8),
+        wood:mat(0x6e4d2b),steel:mat(0xc9ced6),gold:mat(0x8c919b),str:mat(0xd8d2c0,0x333322)});
+      const FT=P?pillagerFace:faceTex;
+      const faceM=new THREE.MeshLambertMaterial({map:FT(0)});flashMats.push(faceM);
+      const A={mats:M,faceM,tex:[0,1,2,3].map(FT),hairOff:P?[]:[{x:0,y:0},{x:0,y:0},{x:0,y:0}],cloakOff:{x:0}};
       const root=new THREE.Group();A.root=root;
       const flip=gp(root,0,16,0);A.flip=flip;
       const body=gp(flip,0,-16,0);A.body=body;
@@ -79,41 +107,50 @@
       bx(torso,10.6,3.2,6.6,M.scarf,0,12.4,0);bx(torso,11,1,6.9,M.scarfD,0,10.9,0);
       bx(torso,5,5,1.4,M.scarf,2,9.5,2.9);bx(torso,5,2,1.5,M.scarfD,2,6.6,2.95);
       // jubah merah-oranye (2 segmen)
-      const cl=gp(torso,0,11.8,-2.8);A.cloak=cl;bx(cl,10,14,.9,M.cape,0,-7,-.4);bx(cl,10.2,2,1.1,M.capeIn,0,-.5,-.2);
-      const cl2=gp(cl,0,-14,0);A.cloak2=cl2;bx(cl2,11,7,.9,M.cape,0,-3.5,-.4);bx(cl2,3.4,3.4,.95,M.capeIn,-3.5,-6.5,-.5);bx(cl2,3.4,2.4,.95,M.capeIn,3.5,-5.5,-.5);bx(cl2,3,2,.95,M.cape,0,-7.5,-.45);
+      const cl=gp(torso,0,11.8,-2.8);A.cloak=cl;if(!P){bx(cl,10,14,.9,M.cape,0,-7,-.4);bx(cl,10.2,2,1.1,M.capeIn,0,-.5,-.2)}
+      const cl2=gp(cl,0,-14,0);A.cloak2=cl2;if(!P){bx(cl2,11,7,.9,M.cape,0,-3.5,-.4);bx(cl2,3.4,3.4,.95,M.capeIn,-3.5,-6.5,-.5);bx(cl2,3.4,2.4,.95,M.capeIn,3.5,-5.5,-.5);bx(cl2,3,2,.95,M.cape,0,-7.5,-.45)}
       // tabung panah (sirip pink menyembul)
-      const q=gp(torso,-2.4,10.5,-4.8);q.rotation.z=.5;bx(q,3.8,9,3.4,M.leathD,0,0,0);bx(q,4.1,1,3.7,M.gold,0,3.5,0);
-      for(let i=0;i<4;i++){bx(q,.6,4,.6,M.wood,-1.3+i*.9,6,(i%2)*.8-.4);bx(q,.5,2,1.8,i%2?M.feather:M.pink,-1.3+i*.9,8.2,(i%2)*.8-.4)}
+      if(!P){const q=gp(torso,-2.4,10.5,-4.8);q.rotation.z=.5;bx(q,3.8,9,3.4,M.leathD,0,0,0);bx(q,4.1,1,3.7,M.gold,0,3.5,0);
+      for(let i=0;i<4;i++){bx(q,.6,4,.6,M.wood,-1.3+i*.9,6,(i%2)*.8-.4);bx(q,.5,2,1.8,i%2?M.feather:M.pink,-1.3+i*.9,8.2,(i%2)*.8-.4)}}
       // kepala
       const head=gp(torso,0,12,0);A.head=head;
       const sk=M.skin;
       const hm=new THREE.Mesh(new THREE.BoxGeometry(8*S,8*S,8*S),[sk,sk,sk,sk,faceM,sk]);hm.position.y=4*S;hm.castShadow=true;head.add(hm);
-      bx(head,1.9,2.2,1.5,M.skin,0,3.3,4.7);bx(head,1.9,.8,.5,M.skin,0,2.4,5.2);          // hidung
-      for(const s of[1,-1])bx(head,1,2.6,1.8,M.skin,s*4.5,3.4,-.3);                       // telinga manusia
+      if(P){bx(head,2.6,4.8,2.6,M.noseM,0,2.8,5.2);bx(head,3.4,1.2,1.5,M.noseM,0,.9,5.3);bx(head,8.6,1.1,.9,M.brow,0,5.7,4.3)}     // hidung besar + alis menyatu
+      else{bx(head,1.9,2.2,1.5,M.skin,0,3.3,4.7);bx(head,1.9,.8,.5,M.skin,0,2.4,5.2);          // hidung
+      for(const s of[1,-1])bx(head,1,2.6,1.8,M.skin,s*4.5,3.4,-.3)}                       // telinga manusia
+      A.tufts=[];
+      if(!P){
       // rambut: poni miring + sapuan panjang ke belakang
       bx(head,9,2,9.2,M.hair,0,8.6,-.2);bx(head,7.6,1.4,8,M.hairL,0,9.9,-.9);bx(head,5,1,5,M.hairL,0,10.8,-1.4);
       bx(head,9,1.5,1.7,M.hair,0,7.6,4.4);bx(head,3.6,2.2,1.7,M.hair,2.6,6.5,4.5);bx(head,2,3,1.7,M.hairD,3.5,5,4.5);
       for(const s of[1,-1]){bx(head,1.8,5,5.8,M.hair,s*4.7,6.2,-1.4);bx(head,1.2,2.6,1.4,M.hairD,s*4.5,5.0,2.6)}
       bx(head,8.8,6,1.6,M.hair,0,5.5,-4.4);
-      A.tufts=[];
       for(let i=0;i<3;i++){
         const g1=gp(head,(i-1)*.8,8.2-i*2.3,-4.4);bx(g1,8.2-i*1.2,2.4,6,i===0?M.hairL:M.hair,0,0,-3);
         const g2=gp(g1,0,0,-6);bx(g2,6.8-i*1.1,2,5,i%2?M.hairD:M.hair,0,-.2,-2.5);
         const g3=gp(g2,0,0,-5);bx(g3,4.4-i*.7,1.6,3.8,M.hair,0,-.4,-1.9);bx(g3,2,1.2,2,M.hairD,0,-.6,-4.2);
         A.tufts.push({g1,g2,g3});
       }
+      }
       // lengan: kulit terbuka + bracer ungu + pauldron zaitun
       const arm=(sx)=>{const sh=gp(torso,sx*6.2,10.5,0);bx(sh,5.4,2.6,5.4,M.tunD,0,.5,0);for(let i=0;i<3;i++)bx(sh,1.7,.9,5.4,M.tun,-1.8+i*1.8,-1.2,0);
-        bx(sh,4.2,6,4.2,M.skin,0,-3,0);
-        const el=gp(sh,0,-5.5,0);bx(el,3.8,6,3.8,M.skin,0,-3,0);bx(el,4.6,4.6,4.6,M.brac,0,-3.6,0);bx(el,4.8,.8,4.8,M.leathD,0,-1.1,0);
+        bx(sh,4.2,6,4.2,P?M.tun:M.skin,0,-3,0);
+        const el=gp(sh,0,-5.5,0);bx(el,3.8,6,3.8,P?M.tun:M.skin,0,-3,0);bx(el,4.6,4.6,4.6,M.brac,0,-3.6,0);bx(el,4.8,.8,4.8,M.leathD,0,-1.1,0);
         const hd=gp(el,0,-6,0);bx(hd,3.7,3,3.7,M.skin,0,-.6,0);bx(hd,3.9,.8,3.9,M.leathD,0,.6,0);return[sh,el,hd]};
       [A.shL,A.elL,A.handL]=arm(1);[A.shR,A.elR,A.handR]=arm(-1);
       // busur sulur hijau
       const bw=gp(A.handL,0,-1.2,0);A.bow=bw;
+      if(P){ // panah-lintang: popor kayu, rel besi, busur melintang (sumbu x), tali ditarik di bidang x-z
+        bx(bw,2.2,2.6,18,M.wood,0,-.2,4.5);bx(bw,2.6,3.2,2.4,M.leathD,0,-2.8,-1);bx(bw,2.4,.8,12,M.steel,0,1.3,6.5);
+        bx(bw,31,1.8,1.8,M.leath,0,0,-4.5);
+        for(const g of[1,-1]){bx(bw,1.6,2.2,2.2,M.steel,g*15.6,0,-4.5);bx(bw,1.4,2.4,2.4,M.gold,g*2.4,0,-4.5)}
+      }else{
       bx(bw,2,4,2,M.leathD,0,0,0);bx(bw,2.4,.9,2.4,M.gold,0,2.2,0);bx(bw,2.4,.9,2.4,M.gold,0,-2.2,0);
       for(const g of[1,-1])for(let k=1;k<=7;k++){const y=g*(2+k*1.8),z=-(k*k)*.085;const s=bx(bw,1.6,2.3,1.6,M.bow,0,y,z);s.rotation.x=Math.atan(-g*(2*k)*.085/1.8);
         const lf=bx(bw,3.4,.7,1,M.leaf,0,y,z);lf.rotation.z=(k%2?1:-1)*.5;lf.rotation.x=s.rotation.x}
       for(const g of[1,-1]){bx(bw,1.2,2.2,1.2,M.leaf,0,g*16.6,-4.6);bx(bw,3,.8,1,M.leaf,0,g*17.4,-4.8)}
+      }
       const sg=()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.35*S,1,.35*S),M.str);bw.add(m);return m};
       A.s1=sg();A.s2=sg();
       const arr=gp(bw,0,0,-4.2);A.arrow=arr;
@@ -123,6 +160,9 @@
         const seg=(m,ay,az,by,bz)=>{const dy=by-ay,dz=bz-az,L=Math.hypot(dy,dz);m.scale.y=L*S;m.position.set(0,(ay+by)/2*S,(az+bz)/2*S);m.rotation.x=Math.atan2(dz,dy)};
         seg(A.s1,16,-4.5,0,zpx);seg(A.s2,0,zpx,-16,-4.5);A.arrow.position.z=zpx*S;
       };
+      if(P){A.arrow.position.y=1.9*S;
+        A.setNock=(zpx)=>{const seg=(m,ax,az,bx2,bz)=>{const d=new THREE.Vector3(bx2-ax,0,bz-az),L=d.length();m.scale.y=L*S;m.position.set((ax+bx2)/2*S,.8*S,(az+bz)/2*S);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};
+          seg(A.s1,16,-4.5,0,zpx);seg(A.s2,0,zpx,-16,-4.5);A.arrow.position.z=zpx*S}}
       A.setNock(-4.5);
       A.setFace=k=>{faceM.map=A.tex[k];faceM.needsUpdate=true};
       A.flash=f=>{for(const m of flashMats)m.emissive.setRGB(f,f*.15,f*.1)};
@@ -222,7 +262,7 @@
     if (typeof document === 'undefined') return { ok: false, reason: 'dom-unavailable', baseModelKey: key };
     var T = toolkit(THREE), A, J = T.Z(), disposed = false;
     T.flashMats.length = 0;
-    A = r.kind === 'archer' ? T.buildArcher() : T.buildKnight();
+    A = r.kind === 'archer' ? T.buildArcher(key === 'pillager' ? 'pillager' : undefined) : T.buildKnight();
     A.root.name = 'character-base-' + key;
     T.applyPose(A, J);
     function setPose(patch) { Object.assign(J, patch || {}); T.applyPose(A, J); }
@@ -251,7 +291,7 @@
     return true;
   }
 
-  UT.DuelRigs = { keys: Object.keys(KINDS), kinds: KINDS, info: INFO, resolve: resolve, create: create, toolkit: toolkit, register: register };
+  UT.DuelRigs = { keys: SKIN_KEYS, npc: ['pillager'], kinds: KINDS, info: INFO, resolve: resolve, create: create, toolkit: toolkit, register: register };
   /* character-data.js bisa dimuat sesudah file ini: coba lagi saat halaman selesai dimuat */
   if (!register() && root.addEventListener) root.addEventListener('load', register);
 })(typeof window !== 'undefined' ? window : globalThis);

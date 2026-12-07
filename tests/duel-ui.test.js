@@ -85,6 +85,14 @@ t('musik duel: UI mengirim ut:duel-open/close/gesture dan main.js mendengarkanny
   ['ut:duel-open', 'ut:duel-close', 'ut:duel-gesture'].forEach(e => assert(ui.includes(e) || /ut:duel-gesture/.test(e), e));
   ['ut:duel-open', 'ut:duel-close', 'ut:duel-gesture'].forEach(e => assert(main.includes("addEventListener('" + e + "'"), 'main.js: ' + e));
 });
+t('Computer = Pillager (bukan Villager): nama/kunci CPU, pion papan, potret, dan rig duel', () => {
+  assert(/const PILLAGER_DEF=\{name:'Pillager',key:'pillager'/.test(main) && !/const VILLAGER_DEF/.test(main));
+  assert(/keys=\[keys\[0\]\|\|'steve','pillager'\]/.test(main) && /skins=\[skins\[0\],'pillager'\]/.test(main));
+  assert(/\}else if\(k==='pillager'\)\{/.test(main) && /FC\.pillager=\{/.test(main), 'pion & potret Pillager');
+  assert(/if\(f\.cpu\) return \{rig:'pillager'\}/.test(main), 'duel: CPU memakai rig pillager');
+  assert(/rigAvail\(r\)/.test(ui) && /'pillager'/.test(ui) && /buildArcher\(kind==='pillager'\?'pillager':undefined\)/.test(ui));
+  assert(rigs.includes("variant === 'pillager'") || rigs.includes("variant==='pillager'"));
+});
 console.log('\n' + n + ' tes duel-ui lulus');
 
 

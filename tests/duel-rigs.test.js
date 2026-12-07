@@ -70,4 +70,21 @@ t('terintegrasi dengan CharacterData asli: 6 rig palet utuh + 2 rig duel', () =>
   assert.deepStrictEqual(Array.from(w.UT.CharacterData.list('player')).filter(k => ad.resolve(k).ok).sort(), ['alex', 'creeper', 'ender', 'skeleton', 'steve', 'zombie']);
   ['shuri', 'rajablok'].forEach(k => { assert.strictEqual(ad.resolve(k).ok, true, k); assert.strictEqual(ad.create(THREE, k).ok, true, k); });
 });
+t('Pillager (NPC Computer): rig pemanah bervarian, tanpa rambut/jubah/tabung panah, hidung besar, panah-lintang', () => {
+  const R = boot().UT.DuelRigs;
+  assert.deepStrictEqual(Array.from(R.npc), ['pillager']); assert.deepStrictEqual(Array.from(R.keys), ['shuri', 'rajablok']);   /* bukan item katalog */
+  assert.strictEqual(R.resolve('pillager').ok, true); assert.strictEqual(R.resolve('pillager').kind, 'archer');
+  const pl = R.create(THREE, 'pillager'), sh = R.create(THREE, 'shuri');
+  assert.strictEqual(pl.ok, true); assert.ok(meshes(pl.root) >= 40 && meshes(pl.root) < meshes(sh.root), 'lebih sedikit mesh dari Shuri (tanpa rambut/jubah/quiver)');
+  assert.strictEqual(pl.rig.tufts.length, 0); assert.strictEqual(pl.rig.hairOff.length, 0); assert.strictEqual(sh.rig.tufts.length, 3);
+  assert.notStrictEqual(pl.rig.mats.skin.color.getHex(), sh.rig.mats.skin.color.getHex());
+  pl.setPose({ hy: .4, slx: -1.2 }); pl.rig.setNock(-12);   /* tali panah-lintang ditarik di bidang x-z tanpa melempar */
+  assert.ok(Math.abs(pl.rig.head.rotation.y - .4) < 1e-9);
+  assert.ok(Math.abs(pl.rig.arrow.position.y - 1.9 / 16) < 1e-9, 'baut di atas rel');
+  pl.dispose(); sh.dispose();
+});
+t('Pillager terdaftar di adapter bersama rig lain', () => {
+  const w = boot(w0 => { w0.UT.CharacterRigAdapter = { resolve: k => ({ ok: k === 'steve' }), create: () => ({ ok: false }) }; });
+  assert.strictEqual(w.UT.CharacterRigAdapter.resolve('pillager').ok, true); assert.strictEqual(w.UT.CharacterRigAdapter.create(THREE, 'pillager').ok, true);
+});
 console.log('\n' + n + ' tes duel-rigs lulus');

@@ -5,7 +5,7 @@
      open(opts) -> intro() -> [waitForRoll(n) -> lockRoll() -> revealRolls([a,b]) -> turn(hasilDuel.round().turn)] x maks 3 -> result() -> close()
    opts: {names, css, faces, dice, reducedMotion, fighters:[{rig|config|preset|local|knight|model}, ...]}  (tanpa fighters = layar pilih lawan)
    Rig petarung (opts.fighters[i].rig, atau dipilih otomatis oleh rigFor):
-     BARU  : 'archer' (Shuri, pemanah), 'knight' (Raja Blok)           -> rig prosedural (src/renderers/duel-rigs.js) dengan animasi sendiri
+     BARU  : 'archer' (Shuri, pemanah), 'knight' (Raja Blok), 'pillager' (NPC Computer: penjarah berpanah-lintang)           -> rig prosedural (src/renderers/duel-rigs.js) dengan animasi sendiri
      LAMA  : 'ksatria' (Ksatria Mahkota/UT.PvpKnight), 'blocky' (karakter asli/UT.BlockyCharacter), 'model' (klon model bidak)
    Semua cue tampilan bisa dicerminkan ke tamu (argumen JSON biasa). CSS: src/gameplay/css/duel.css (semua berawalan #du2). */
 (function () {
@@ -110,7 +110,7 @@ const R_FLOOR=13,torches=[],clouds=[],flags=[];
                            'model' (klon model bidak). Semua tampil lewat adapter A.ad.update(f,dt,now) yang menerjemahkan
                            state mesin duel (idle/guard/act/hit/down/dead/win) ke gerak rig masing-masing. */
 function rigAvail(r){
-  if(r==='archer'||r==='knight'||r==='model')return true;
+  if(r==='archer'||r==='knight'||r==='pillager'||r==='model')return true;
   if(r==='ksatria')return !!(UT.PvpKnight&&UT.PvpKnight.createKnight&&UT.PvpKnight.sample);
   if(r==='blocky')return !!(UT.BlockyCharacter&&UT.BlockyCharacter.create);
   return false}
@@ -125,8 +125,8 @@ function rigFor(spec,side){
   return side===0?'archer':'knight'}
 function makeChar(spec,side){
   const kind=spec.rig;
-  if(kind==='archer'||kind==='knight'){flashMats.length=0;const A=kind==='archer'?buildArcher():buildKnight();A.fm=flashMats.slice();
-    A.flash=f=>{for(const m of A.fm)m.emissive.setRGB(f,f*.15,f*.1)};A.kind=kind;return A}
+  if(kind==='archer'||kind==='knight'||kind==='pillager'){flashMats.length=0;const A=kind==='knight'?buildKnight():buildArcher(kind==='pillager'?'pillager':undefined);A.fm=flashMats.slice();
+    A.flash=f=>{for(const m of A.fm)m.emissive.setRGB(f,f*.15,f*.1)};A.kind=kind==='pillager'?'archer':kind;return A}   /* Pillager = rig pemanah (panah-lintang), gerak/serangan sama dgn Shuri */
   return makeLegacy(spec,side)}
 
 /* --- bantuan adapter --- */
@@ -309,8 +309,8 @@ const NAMES={archer:'SHURI',knight:'RAJA BLOK'};
 const ACT_NAME=['','MELESET','TANGKIS','SERANG','SERANG KUAT','SKILL','KRITIS!'];
 
 function mkFighter(spec,side){
-  spec=spec||{};const rig=rigFor(spec,side),A=makeChar(Object.assign({},spec,{rig}),side),def=DEFS[rig];sc.add(A.root);
-  return{kind:rig,A,side,def,name:spec.name||'',J:Z(),x:BASE[side],z:0,vx:0,vz:0,yaw:side?-Math.PI/2:Math.PI/2,hp:100,max:100,en:0,state:'idle',t:0,act:null,flash:0,hitLen:.4,
+  spec=spec||{};const rig=rigFor(spec,side),A=makeChar(Object.assign({},spec,{rig}),side),kind=rig==='pillager'?'archer':rig,def=DEFS[kind];sc.add(A.root);
+  return{kind,rigName:rig,A,side,def,name:spec.name||'',J:Z(),x:BASE[side],z:0,vx:0,vz:0,yaw:side?-Math.PI/2:Math.PI/2,hp:100,max:100,en:0,state:'idle',t:0,act:null,flash:0,hitLen:.4,
     hs:[{x:0,vx:0,y:0,vy:0},{x:0,vx:0,y:0,vy:0},{x:0,vx:0,y:0,vy:0}],cs:{x:0,v:0}}}
 
 let P=null,E=null;
@@ -424,10 +424,10 @@ function portraitSet(id,url,f){
   if(url){if(!im){im=document.createElement('img');im.alt='';im.style.cssText='width:100%;height:100%;display:block;object-fit:cover;image-rendering:pixelated';port.appendChild(im)}
     im.src=url;im.style.display='';c.style.display='none';return}
   if(im)im.style.display='none';c.style.display='';
-  const x=c.getContext('2d'),ar=f&&f.kind==='archer';x.clearRect(0,0,16,16);
-  x.fillStyle=ar?'#f6d93a':'#2a2a36';x.fillRect(0,0,16,16);
+  const x=c.getContext('2d'),ar=f&&f.kind==='archer',pl=f&&f.rigName==='pillager',hc=pl?'#7d8a83':ar?'#f6d93a':'#2a2a36';x.clearRect(0,0,16,16);
+  x.fillStyle=hc;x.fillRect(0,0,16,16);
   if(f&&f.A&&f.A.tex&&f.A.tex[0])x.drawImage(f.A.tex[0].image,0,0,16,16);
-  x.fillStyle=ar?'#f6d93a':'#f0c040';x.fillRect(0,0,16,3)}
+  x.fillStyle=pl?'#4a4e57':ar?'#f6d93a':'#f0c040';x.fillRect(0,0,16,3)}
 let diceCatP=null;
 const shade=(hex,k)=>{const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex||'');if(!m)return hex;return '#'+[1,2,3].map(i=>Math.round(parseInt(m[i],16)*k).toString(16).padStart(2,'0')).join('')};
 function diceSkin(i,sk){const d=$(i?'dieR':'dieL');d.style.setProperty('--df1',sk.face);d.style.setProperty('--df2',shade(sk.face,.86));d.style.setProperty('--dp',sk.pip);d.style.setProperty('--dr',sk.rim)}

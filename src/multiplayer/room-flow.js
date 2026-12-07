@@ -40,7 +40,7 @@
   }
   function gameMode(cfg) {
     var n = Math.min(4, Math.max(2, cfg.players.length || cfg.count || 2));
-    return (cfg.mode === 'vsc' && n === 2) ? 'cpu' : String(n);   /* gameplay: bot hanya 1v1 (Villager) */
+    return (cfg.mode === 'vsc' && n === 2) ? 'cpu' : String(n);   /* gameplay: bot hanya 1v1 (Pillager) */
   }
   function eqKey(slot) { var it = IC.byId(PD.equippedId(slot)); return it ? it.gameKey : null; }
 
