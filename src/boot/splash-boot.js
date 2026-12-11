@@ -1,4 +1,5 @@
 import '../core/page-shell.js';
+import '../core/native.js';
 import '../boot/pwa.js';
 import '../systems/ambience.js';
 import '../fx/splash-fx.js';

@@ -7,9 +7,21 @@
     "start": "electron .",
     "electron": "electron .",
     "build": "electron-builder",
-    "electron:build": "electron-builder"
+    "electron:build": "electron-builder",
+    "www": "node tools/build-www.mjs",
+    "cap:sync": "node tools/build-www.mjs && cap sync android",
+    "android:assets": "capacitor-assets generate --android --iconBackgroundColor '#e5a624' --splashBackgroundColor '#120d14' --assetPath resources",
+    "android:apk": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "android:aab": "npm run cap:sync && cd android && ./gradlew bundleRelease",
+    "android:open": "cap open android"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/splash-screen": "^9.0.2",
     "electron": "^45.4.1",
     "electron-builder": "^26.18.0"
   },

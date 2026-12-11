@@ -6,7 +6,8 @@ const q=new URLSearchParams(location.search);
 const nx=q.get("next")||"lobby.html";
 const dest=/^[a-z0-9_-]+\.html(\?[^#]*)?$/i.test(nx)&&!/^(splash|loading)\.html/i.test(nx)?nx:"lobby.html";
 let booted=false;try{booted=sessionStorage.getItem("ut:booted")==="1"}catch(e){}
-const quick=!!q.get("next")&&booted; /* dialihkan guard di tengah sesi: tanpa bar, langsung masuk bila sudah login */
+const native=!!(window.UT&&UT.Native&&UT.Native.isNative);   /* aplikasi Android: aset sudah di APK -> tanpa bar loading/unduh/cek pembaruan; splash-nya milik native */
+const quick=(!!q.get("next")&&booted)||native; /* dialihkan guard di tengah sesi: tanpa bar, langsung masuk bila sudah login */
 const ASSETS=[
   'src/styles/base.css',
   'src/styles/shared-ui.css',
@@ -148,7 +149,7 @@ else{
 const ML=$("#m-login"),MS=$("#m-signup");
 function show(m){ML.classList.toggle("on",m===ML);MS.classList.toggle("on",m===MS);$("#loginbtn").hidden=!!m||document.body.classList.contains("ready")}
 function setErr(id,t,info){const e=$(id);e.textContent=t||"";e.classList.toggle("info",!!info)}
-function openLogin(prefill){show(ML);setErr("#li-err","");$("#li-pw").value="";if(prefill)$("#li-id").value=prefill;setTimeout(()=>(prefill?$("#li-pw"):$("#li-id")).focus(),60)}
+function openLogin(prefill){try{window.UT&&UT.Native&&UT.Native.hideSplash()}catch(e){}show(ML);setErr("#li-err","");$("#li-pw").value="";if(prefill)$("#li-id").value=prefill;setTimeout(()=>(prefill?$("#li-pw"):$("#li-id")).focus(),60)}
 function openSignup(){show(MS);setErr("#su-err","");setTimeout(()=>$("#su-us").focus(),60)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>show(null));
 $("#loginbtn").onclick=()=>openLogin();

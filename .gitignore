@@ -3,3 +3,13 @@ supabase/.env
 node_modules/
 release/
 dist/
+
+# --- Android / Capacitor ---
+# www/ = bundel web hasil `npm run www` (dibuat ulang tiap build); keystore & rahasia JANGAN pernah di-commit
+www/
+android/keystore.properties
+*.jks
+*.keystore
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json

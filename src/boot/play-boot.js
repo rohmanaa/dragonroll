@@ -1,4 +1,5 @@
 import '../core/page-shell.js';
+import '../core/native.js';
 import '../stores/item-catalog.js';
 import '../stores/player-data.js';
 import '../core/page-module.js';

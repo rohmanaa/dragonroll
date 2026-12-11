@@ -173,6 +173,7 @@
       var imgs = quiet.then(function () { return (UT.Spa && UT.Spa.settle) ? UT.Spa.settle(wd.body || wd.documentElement) : null; });
       var fonts = imgs.then(function () { var ff = wd.fonts; return (ff && ff.ready && ff.status === 'loading') ? ff.ready : null; });
       Promise.race([fonts, new Promise(function (r) { setTimeout(r, IFR_MAX); })]).then(reveal, reveal);
+      if (!/^splash\.html$/i.test(name)) { try { UT.Native && UT.Native.hideSplash(); } catch (e) {} }   /* halaman iframe non-splash siap */
     } catch (e) { reveal(); }
     var shown = !document.hidden;
     if (name === 'gameplay.html') { setWant(false); }
@@ -211,6 +212,7 @@
         },
         cover: cover, reveal: reveal,
         ready: function (name) {
+          try { UT.Native && UT.Native.hideSplash(); } catch (e) {}   /* view (Lobby dst.) tampil = splash native boleh ditutup */
           setGp(false);   /* halaman view aktif = sudah keluar dari gameplay */
           setWant(true);
           prefetchNext(UT.Spa.page || name + '.html');
