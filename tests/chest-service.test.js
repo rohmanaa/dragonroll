@@ -65,7 +65,7 @@ t('statis: tab Chest di Inventory memuat aset yang ada; chest.html sudah dihapus
 });
 t('statis: Lobby = modal timeline klaim (Kayu/Silver/Gold); Inventory = slot chest yang dimiliki, ketuk untuk buka', () => {
   const lj = fs.readFileSync(root('data/lobby/js/lobby.js'), 'utf8'), lh = fs.readFileSync(root('pages/lobby.html'), 'utf8'), ij = fs.readFileSync(root('src/views/inventory.js'), 'utf8');
-  assert.ok(/id="b-chest" data-act="chest"/.test(lh) && lh.indexOf('id="b-chest"') < lh.indexOf('id="b-inv"'));
+  assert.ok(/id="o-chest" data-act="chest"/.test(lh) && !/id="b-chest"/.test(lh), 'Chest = objek peti di dunia Lobby (bukan tile HUD)');
   assert.ok(!/id="grp"[\s\S]*data-act="chest"[\s\S]*id="grpt"/.test(lh), 'Chest tidak di grup lipat');
   assert.ok(/id="chestMd"/.test(lh) && /act==='chest'\)\{openChest\(\)/.test(lj) && !/chest:'chest\.html'/.test(lj));
   assert.ok(lj.includes('chestClaimDaily') && !/chestCollect|chestStart|chestOpenNow/.test(lj), 'lobby hanya mengklaim, tidak membuka');

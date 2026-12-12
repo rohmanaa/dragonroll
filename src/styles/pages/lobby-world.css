@@ -1,0 +1,55 @@
+/* ===== Lobby "dunia kastil": latar 1920x1080 di dalam #stage + objek yang bisa diketuk (#objs) + tombol HUD bawah ===== */
+/* latar di luar #stage (pita samping saat layar bukan 16:9) = gambar yang sama, dikaburkan, supaya tidak ada sambungan yang tajam */
+.sbg-img{filter:blur(24px) brightness(.85) saturate(1.1)!important}
+html[data-ambience="night"] .sbg-img{filter:blur(24px) brightness(.6) saturate(.9) hue-rotate(5deg)!important}
+.sbg-lights{display:none!important}   /* lampu lama mengikuti posisi gambar latar lama */
+#world{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+html[data-ambience="night"] #world{filter:brightness(.72) saturate(.9) hue-rotate(5deg)}
+#objs{position:absolute;inset:0}
+.obj{position:absolute;padding:0;border:0;background:none;border-radius:18px;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:filter .14s ease}
+.obj:focus-visible{outline:5px solid #fff;outline-offset:2px}
+.obj:hover,.obj:focus-visible{filter:brightness(1.07)}
+.obj.locked{filter:saturate(.55) brightness(.92)}
+.obj.main{border-radius:24px}
+/* label kaca berikon di dasar objek */
+.otag{position:absolute;left:50%;top:100%;transform:translate(-50%,-62%);white-space:nowrap;overflow:hidden;pointer-events:none;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;
+  padding:6px 28px 9px 14px;font:400 36px/1.1 var(--font-title);--gl-bw:4px;--gl-r:18px;--gl-ledge:5px;letter-spacing:.3px;transition:margin-top .2s ease}
+.obj:hover .otag,.obj:focus-visible .otag{margin-top:-8px}
+.oic{flex:none;width:46px;height:46px;object-fit:contain;margin:-6px 0 -8px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.55))}
+.otx{display:block;line-height:1.1}
+.otag.big{font-size:52px;--gl-bw:5px;--gl-r:22px;--gl-ledge:7px;padding:8px 38px 12px 22px;gap:14px}
+.otag.big .oic{width:70px;height:70px;margin:-10px 0 -12px}
+.olk{position:absolute;right:6%;top:2%;width:52px;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));pointer-events:none}
+.obj .nbadge{right:-6px;top:-10px;width:68px;height:68px;animation:none}
+.obj .nbadge b{font-size:38px}
+/* sprinkle diam di objek: bintang + titik cahaya */
+.spk{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;background:#fff;opacity:0;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  filter:drop-shadow(0 0 6px #ffe98a);animation:lwTw 3.2s var(--d,0s) ease-in-out infinite}
+@keyframes lwTw{0%,60%,100%{opacity:0;transform:scale(.2) rotate(0)}78%{opacity:1;transform:scale(var(--z,1)) rotate(45deg)}}
+.spk.dot{width:11px;height:11px;margin:-5px 0 0 -5px;clip-path:none;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px #ffe98a;animation:lwDr 2.8s var(--d,0s) ease-in-out infinite}
+@keyframes lwDr{0%,100%{opacity:0;transform:translateY(10px) scale(.4)}50%{opacity:1;transform:translateY(-16px) scale(1)}}
+/* sprinkle naik saat ditap (dibuat src/views/lobby-world.js) */
+.bst{position:absolute;pointer-events:none;z-index:6;width:var(--s,24px);height:var(--s,24px);margin:calc(var(--s,24px)/-2) 0 0 calc(var(--s,24px)/-2);background:var(--c,#fff6c0);opacity:0;animation:lwBs var(--t,1.1s) var(--dl,0s) ease-out forwards}
+.bst.star{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.bst.dot{border-radius:50%;box-shadow:0 0 10px var(--c,#fff6c0)}
+@keyframes lwBs{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r,90deg))}}
+/* MULAI = balon kaca hijau berujung runcing ke atas (menunjuk papan), ikon dadu */
+#go{position:absolute;left:50%;top:80%;right:auto;bottom:auto;width:auto;height:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;cursor:pointer;
+  padding:14px 46px 18px 28px;--gl-bw:5px;--gl-r:30px;--gl-ledge:8px;font:400 54px/1 var(--font-title);letter-spacing:.5px;animation:lwBob 2.2s ease-in-out infinite;will-change:auto;z-index:4}
+@keyframes lwBob{50%{margin-top:-9px}}
+#go:hover{filter:brightness(1.08) drop-shadow(0 0 16px rgba(190,255,120,.8))}
+#go:active{animation:none;transform:translate(-50%,-47%) scale(.97)}
+#go:focus-visible{outline:5px solid #fff;outline-offset:4px}
+#go .godie{position:static;inset:auto;width:68px;height:68px;margin:-8px 0;flex:none;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.55))}
+#go .gotx{position:static;inset:auto;display:block;padding:0;font:inherit}
+#go .gotail{position:absolute;left:50%;top:-35px;width:56px;height:42px;margin-left:-28px;pointer-events:none}
+/* tombol HUD bawah: kiri Karakter + Koleksi + Ranking, kanan Misi + Hadiah + Mancing */
+#b-pet{left:178px;top:auto;bottom:26px}
+#b-rank{left:294px;bottom:26px}
+#b-misi{left:auto;right:30px;bottom:26px}
+#b-hadiah{right:178px;bottom:26px}
+#b-mancing{right:294px;bottom:26px}
+#b-pet,#b-rank,#b-hadiah,#b-mancing{animation:inB .6s cubic-bezier(.2,.9,.2,1) both}
+#b-rank{animation-delay:.07s}#b-hadiah{animation-delay:.14s}#b-mancing{animation-delay:.21s}
+@media (prefers-reduced-motion:reduce){.spk,.bst,#go,.otag{animation:none!important;transition:none!important}.spk{opacity:.9;transform:scale(.8)}}
+html[data-graphics="low"] .spk{display:none}

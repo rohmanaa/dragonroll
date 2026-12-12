@@ -34,7 +34,7 @@ const HUB_TAB={profil:'profil',teman:'teman',mail:'pesan',settings:'setelan'};
 function navTo(url){if(!/^[a-z0-9_-]+\.html(\?[^#]*)?(#.*)?$/i.test(url)||/^(play|index|splash)\.html/i.test(url))return;
  if(UT.Spa&&UT.Spa.go){UT.Spa.go(url);return}
  const f=$('#fade');if(f)f.classList.add('on');setTimeout(()=>{location.href=url},330)}
-function go(act){if(act==='chest'){openChest();return}if(SOON[act]){toast(SOON[act]);return}if(HUB_TAB[act]){navTo('profile.html?tab='+HUB_TAB[act]+'&from=lobby.html');return}const url=ACT[act];if(!url)return;
+function go(act){if(act==='chest'){openChest();return}if(act==='hadiah'){if(DR)DR.open();return}if(SOON[act]){toast(SOON[act]);return}if(HUB_TAB[act]){navTo('profile.html?tab='+HUB_TAB[act]+'&from=lobby.html');return}const url=ACT[act];if(!url)return;
  if(UT.Spa&&UT.Spa.go){UT.Spa.go(url);return}  /* di shell (play.html): pindah rute tanpa muat ulang; layar memuat milik shell */
  const f=$('#fade');f.classList.add('on');setTimeout(()=>{location.href=url},330)}
 document.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{buzz();go(el.dataset.act)}));
@@ -71,7 +71,8 @@ const paintQuestBadge=()=>setBadge('questDot',QN.misi+QN.ach);
 /* Hadiah Harian 30 hari = modal di Lobby (src/views/daily-reward-modal.js); terbuka sendiri sekali per hari (WIB) bila hadiah hari ini belum diklaim */
 const DR=UT.DailyRewardModal&&UT.DailyRewardModal.mount(env,{toast,buzz,
  sound:n=>{try{if(SET().sound)UT.Audio.play(n==='claim'?'power':'button')}catch(e){}},
- onClaimed:()=>{renderCurrency()}});
+ onClaimed:()=>{renderCurrency();setBadge('giftDot',0)}});
+if(UT.LobbyWorld)UT.LobbyWorld.mount(env);   /* sprinkle saat objek dunia ditap */
 const pullXp=()=>loadProgress().then(P=>P.getMyProfile()).then(pr=>{if(env.disposed)return {ok:false};const x=pr&&+pr.xp;if(x>0&&Math.floor(x)!==SRV_XP){SRV_XP=Math.floor(x);renderXp()}
  try{const AC=UT.Achievement;if(AC&&pr&&pr.exists!==false){QN.ach=AC.info(pr).filter(a=>a.pend>0).length;paintQuestBadge()}}catch(_){}
  return {ok:true}}).catch(()=>({ok:false}));
@@ -79,7 +80,7 @@ pullXp();
 const pullQuest=()=>{const W=UT.WalletService&&UT.WalletService.get();if(!SRV||!W)return {ok:true};
  return Promise.all([W.dailyGet?W.dailyGet():null,W.questGet?W.questGet():null]).then(([d,q])=>{
   if(env.disposed)return {ok:false};
-  if(d&&d.ok&&DR)DR.apply(d);
+  if(d&&d.ok&&DR){DR.apply(d);setBadge('giftDot',DR.dayNow()?1:0)}
   if(q&&Array.isArray(q.quests))QN.misi=q.quests.filter(x=>x.status==='ready').length+((q.bonus&&q.bonus.status==='ready')?1:0);
   paintQuestBadge();return {ok:true}}).catch(()=>({ok:false}))};
 pullQuest();
